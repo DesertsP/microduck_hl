@@ -34,6 +34,7 @@
 | 19-braking | 480c53d | [h16](checkpoints/h16/manifest.json) · assembly04 · [FINAL_PROTOCOL](FINAL_PROTOCOL.md) |
 | 20-regression | 82abe50 | [h17](checkpoints/h17/manifest.json) · [SEVEN](SEVEN.md) |
 | 21-numerics | d00eeab | [h19](checkpoints/h19/manifest.json) · [cc01](evidence/cc01.json) |
+| 22-practice | 5b5ab4e | [h20](checkpoints/h20/manifest.json) · preflight01 |
 
 ## 状态快照
 
@@ -186,3 +187,7 @@
 ### 1 月 1 日 05:56
 
 [h20](checkpoints/h20/manifest.json) 归档开发抽样、数值复核、反向过渡、安静反馈及三版整包。正式结果尚未产生。[演练记录校验](evidence/traces_preflight01.json) 覆盖所有 10024 条前后目标。
+
+### 1 月 1 日 06:01
+
+[h21](checkpoints/h21/manifest.json) 记录 08 的独立进程验证、技能对照、修正后的制动测试与反转选择。新增 14 为纯外推介入的开发包。各训练分支的成功指标不能合并。

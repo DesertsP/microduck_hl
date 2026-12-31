@@ -25,7 +25,23 @@ def save(key,spec,root=None):
     base_assemble=frozen.assemble
 
     def build(*args,**kwargs):
-        return source(base_source(*args,**kwargs),turn)
+        text=source(base_source(*args,**kwargs),turn)
+        if spec.get("braking",0)>=42:
+            tag="                    if(mode>=24){"
+            assert text.count(tag)==1
+            text=text.replace(tag,"""
+                    if(mode>=42){
+                        /* Intervene when lean projected from body rate predicts
+                           excursion. Never sample injected latencies or contacts. */
+                        double h=mode==43?.062:(mode==44?.090:.075);
+                        double margin=mode==45?.018:(mode==46?.030:.024);
+                        double future=fabs(o[3]+h*o[1]);
+                        double v=(future-margin)*24.;
+                        weight=bound(v,0.,1.);
+                        if(mode==47)weight=.12+.88*weight;
+                        if(mode==48 && t>2.)weight*=.78;
+                    }else if(mode>=24){""")
+        return text
 
     def parameters(reversal=0,portable=True,**params):
         p=base_assemble(**params)

@@ -182,3 +182,7 @@
 ### 1 月 1 日 05:42
 
 [h19](checkpoints/h19/manifest.json) 保留预选包与完整切换结果。[数值异常](evidence/cc01.json) 在新版本独立测试中已消除，原试验如实保留。[引擎单独复核](evidence/engine_calls.json) 未检出同型偏差。持续开发验证，未揭盲。
+
+### 1 月 1 日 05:56
+
+[h20](checkpoints/h20/manifest.json) 归档开发抽样、数值复核、反向过渡、安静反馈及三版整包。正式结果尚未产生。[演练记录校验](evidence/traces_preflight01.json) 覆盖所有 10024 条前后目标。

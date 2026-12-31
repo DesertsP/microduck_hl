@@ -76,6 +76,12 @@ def snapshot(folder):
     items.append(ROOT / "evidence/skills.json")
     return {
         "inputs": {p.as_posix(): frozen.digest(p) for p in sorted(items)},
+        # Preserve byte-level pins above and also enable Git checkout verification
+        # on hosts with LF/CRLF translation. Never normalize binary artifacts.
+        "lf_inputs": {
+            p.as_posix():hashlib.sha256(p.read_bytes().replace(b"\r\n",b"\n")).hexdigest()
+            for p in sorted(items) if p.suffix in (".py",".c",".h",".md",".json",".lock")
+        },
         "compiler_sha256": frozen.digest(compiler()),
         "python": platform.python_version(),
         "dependencies": {p: version(p) for p in ["numpy", "mujoco", "onnxruntime"]},

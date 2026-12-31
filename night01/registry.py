@@ -53,6 +53,14 @@ EXCEPTIONS = {
     "rescue01": "完成，实际全部抖动",
 }
 PURPOSES = {
+    "longpress01": "11/14/15 三套在八类条件下每台50次连续变速起停",
+    "longpress02": "16/17/18 三套同台对照 longpress01",
+    "stick01": "既有手柄指令幅度和合成变向序列的同机配对，含镜像及复合压力",
+    "qualify03": "五个整包的常规、连续与复合操纵及分项压力",
+    "chain03": "16整包的行走、坐起、踢球与恢复连续交接对照",
+    "preflight02": "14整包公开开发复核、保留原始轨迹与回放抽查",
+    "drive_pair": "冻结候选与驱动专项基线的事后配对分析",
+    "mass_pair": "冻结候选与配重专项基线的事后配对分析",
     "pulse05": "相同个体六种扰动两档起停对照",
     "pulse06": "四个权重在新个体50次连续变速复核",
     "project01": "仅按重力外推触发的连续变速起停",
@@ -437,7 +445,7 @@ def run(active):
             if pre
             else "正式盲测" if key == "official01"
             else "独立专项"
-            if key.startswith(("weights_", "drive_", "mass_"))
+            if key.startswith(("weights_", "drive_", "mass_")) or key in ("startupFinal", "nativecheckFinal")
             else "开发/验证"
         )
         start = end = ""

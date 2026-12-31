@@ -39,3 +39,9 @@
 - windowfit horizons nav01 与 windowfit impact01 nav01 3 至 16 测试 0.6–12 秒校准窗口及冲击代理量。6 秒效果较好。额外特征收益有限，转向反例泛化。原始情况下的 ntest01 版本 1-0.001-1 两档 50 cm 为 104、113/144，30 cm 为 77、84/144。
 - failure cases01 6 在下批 speed01 前执行，原条件、镜像、单因素回退、邻近扰动和新噪声。单独核验原版本 124021 第 100 帧跌倒，124125 全回合未走到 30 mm，124094 在下标 4032 停令、4096 帧跌倒。误差因素若单独恢复即可改变结果，仅说明局部敏感。
 - 联合版本 program.py 生成独立 C 程序。pace speed01 speed long 173000 128 6，pace halt01 brake cycle 174000 48 6，pace still01 hold stand 175000 80 5。分别验证起步与加速、收步和抗扰。原 30 cm 结果保留在 stats.jsonl 和 advanced.json，summary.json 为 50 cm。
+
+## 稳定性验证接续命令
+
+- counterreport 核对 runs/cases01。steady guard01 guard 180000 1920 6 ordinary motor 由 risk guard01 汇总。与主任务不同，随机行走为 106–279 帧，起步、至少一次交替、停后 2 秒和末段接触均纳入开发完成率，另列角度变化、扭矩 RMS 代理和硬失败。
+- bearing load01 176000 48 5 hold01-52,hold01-90,stand01-96,quiet02-86,onnx nominal warm20 lowSagFloor LLegWeak。额外记录脚心与逐轴驱动信号，已对 112004 核对前 500 帧输出与原引擎一致。reliefsearch relief01 0 6 92 使用安静时段的腿部位置反馈缓慢调节静止支撑姿态。
+- steady guard02 landing 183000 2304 5 ordinary motor。launch launch01 205000 864 6。后者 180 帧，交叉执行延迟 15/30 ms 与 IMU 0/1 帧。仅检查前段稳定性，自下令起 1.5 s 内移动 30 mm、2.6 s 内 4 次支撑交替及前进达到指令的 40%。后续仍须完整起停与长测。

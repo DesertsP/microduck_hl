@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:09:46+08:00",
+ "command": "landing_panel landCompare6 land06,land05 614000 1024 2",
+ "branch": "experiment/night01",
+ "commit": "d13dff53f400f44e5a08cdebff6bb5c92da717f5",
+ "source_sha256": "81aaa733ca21a352b6959346afddc18481e93f79a5063bdcf2487e90c692f202",
+ "uncommitted": ""
+}

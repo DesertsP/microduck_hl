@@ -36,6 +36,7 @@
 | 21-numerics | d00eeab | [h19](checkpoints/h19/manifest.json) · [cc01](evidence/cc01.json) |
 | 22-practice | 5b5ab4e | [h20](checkpoints/h20/manifest.json) · preflight01 |
 | 23-selection | 50461ba | [h22](checkpoints/h22/manifest.json) · 制动与长站复核 |
+| 24-rehearsal | bef2fc1 | [h23](checkpoints/h23/manifest.json) · 第二次演练及目标审计 |
 
 ## 状态快照
 
@@ -200,3 +201,7 @@
 ### 1 月 1 日 06:34
 
 [h23](checkpoints/h23/manifest.json) 保存外推制动、长时起停压力和整包演练。已验证 17280 条保护前后目标，另有 475 条原始诊断可离线读取。
+
+### 1 月 1 日 06:48
+
+[h24](checkpoints/h24/manifest.json) 收录五套整包的常规回归、已知反例、复合手柄输入以及 16 的连续链路。仍未揭盲。

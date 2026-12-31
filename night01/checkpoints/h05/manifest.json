@@ -1,0 +1,132 @@
+{
+ "branch": "experiment/night01",
+ "commit": "db36c7d3c1ab2ae9b5bd87ada973ba9715e0d44f",
+ "files": {
+  "back01/history.jsonl": "f5c0a0ef548057ce61051fdc06d0959bbfde00b37e21998e93b02c62aeb34bee",
+  "back02/history.jsonl": "8afd2a16d89116b435176af12b1c08092fc0dfd4b573df234a687ad45b85a5cb",
+  "front02/history.jsonl": "d6142e24f3889f1ced97fda40cbcd287ae71dae6154fecba71b5a0381849d471",
+  "omni_screen02/params.json": "d464e6781562e4f6c034101a046161effbd64dd65e0aaf275f13e1878f4ed271",
+  "omni_screen02/summary.json": "0b2236408554dc40bb11bb174e6c89bd865c27f6b89f0fb3c4a0663120a6dd06",
+  "panelback01/design.json": "2088204b2af3bf9ecf1b84d267cf8f222d2a056bc7c33f02d922757445a004b4",
+  "panelback01/summary.json": "e7c85b9427a8b6b6db5c636ce271fc715a77edef0c4d631c014ea13def60867f",
+  "panelroll01/design.json": "e185d3c2b33b3b73a20ff76c78017fc3b11018d669e54298be486c52392fa156",
+  "panelroll01/summary.json": "ed0ad88b6742b46bb086e461b99f726e0a1e987569530940073dba550840b8b4",
+  "recover01/stats.jsonl": "42bc5dcbc933cf5ac1a99941bb55bc632aaacbc0da3ac4b63b2ac278d65f0219",
+  "recover01/summary.json": "1dec06e4bd899eae72b1046d8ef84f41af66eb7f3ef32c760e1d34f707501c71",
+  "recover02/stats.jsonl": "6fb25a36cd00eb1a47bcfb545b304cd276bfb1783b9c9662e452408c5a8ba753",
+  "recover02/summary.json": "4eefc24cd5258a54b7327e688801e7c032a88f187af079a876d8e47b86fe9b00",
+  "rollfront01/history.jsonl": "dbe1d69a6e607a60cac421d3ee26723afc3196ef362ebc689e407cb5027721d0",
+  "rollside01/history.jsonl": "068d992d2cc59c86260b90bc5448b9bbb78abf9e8bc707f03dbc5abfd38860ce"
+ },
+ "runs": {
+  "back01": {
+   "history.jsonl": {
+    "bytes": 120281,
+    "rows": 96,
+    "sha256": "f5c0a0ef548057ce61051fdc06d0959bbfde00b37e21998e93b02c62aeb34bee"
+   }
+  },
+  "back02": {
+   "history.jsonl": {
+    "bytes": 131568,
+    "rows": 91,
+    "sha256": "8afd2a16d89116b435176af12b1c08092fc0dfd4b573df234a687ad45b85a5cb"
+   }
+  },
+  "front02": {
+   "history.jsonl": {
+    "bytes": 127162,
+    "rows": 91,
+    "sha256": "d6142e24f3889f1ced97fda40cbcd287ae71dae6154fecba71b5a0381849d471"
+   }
+  },
+  "omni02": {
+   "collect.json": {
+    "bytes": 196608,
+    "sha256": "713f16b99607e9cc363dddac441c58f3470e874de29d17b21af746bf5423621b"
+   }
+  },
+  "omni_screen02": {
+   "params.json": {
+    "bytes": 37463,
+    "sha256": "d464e6781562e4f6c034101a046161effbd64dd65e0aaf275f13e1878f4ed271"
+   },
+   "stats.jsonl": {
+    "bytes": 14478891,
+    "rows": 26880,
+    "sha256": "12095288df3092a1bf860349c26264ca9e8b8f01075429389ba3ffd1f2dd081c"
+   },
+   "summary.json": {
+    "bytes": 100576,
+    "sha256": "0b2236408554dc40bb11bb174e6c89bd865c27f6b89f0fb3c4a0663120a6dd06"
+   }
+  },
+  "panelback01": {
+   "design.json": {
+    "bytes": 42246,
+    "sha256": "2088204b2af3bf9ecf1b84d267cf8f222d2a056bc7c33f02d922757445a004b4"
+   },
+   "stats.jsonl": {
+    "bytes": 3309940,
+    "rows": 20992,
+    "sha256": "d03a36607aea39db068600150eb77b0e7f935c2ea1940134478f2e244c680a60"
+   },
+   "summary.json": {
+    "bytes": 24566,
+    "sha256": "e7c85b9427a8b6b6db5c636ce271fc715a77edef0c4d631c014ea13def60867f"
+   }
+  },
+  "panelroll01": {
+   "design.json": {
+    "bytes": 45064,
+    "sha256": "e185d3c2b33b3b73a20ff76c78017fc3b11018d669e54298be486c52392fa156"
+   },
+   "stats.jsonl": {
+    "bytes": 2098675,
+    "rows": 12800,
+    "sha256": "f6ff8de4743e735cafd99d5b44334470ff90514f4c3722828d9c5f2604933544"
+   },
+   "summary.json": {
+    "bytes": 19065,
+    "sha256": "ed0ad88b6742b46bb086e461b99f726e0a1e987569530940073dba550840b8b4"
+   }
+  },
+  "recover01": {
+   "stats.jsonl": {
+    "bytes": 1897837,
+    "rows": 3840,
+    "sha256": "42bc5dcbc933cf5ac1a99941bb55bc632aaacbc0da3ac4b63b2ac278d65f0219"
+   },
+   "summary.json": {
+    "bytes": 19611,
+    "sha256": "1dec06e4bd899eae72b1046d8ef84f41af66eb7f3ef32c760e1d34f707501c71"
+   }
+  },
+  "recover02": {
+   "stats.jsonl": {
+    "bytes": 2004520,
+    "rows": 3840,
+    "sha256": "6fb25a36cd00eb1a47bcfb545b304cd276bfb1783b9c9662e452408c5a8ba753"
+   },
+   "summary.json": {
+    "bytes": 33302,
+    "sha256": "4eefc24cd5258a54b7327e688801e7c032a88f187af079a876d8e47b86fe9b00"
+   }
+  },
+  "rollfront01": {
+   "history.jsonl": {
+    "bytes": 140358,
+    "rows": 80,
+    "sha256": "dbe1d69a6e607a60cac421d3ee26723afc3196ef362ebc689e407cb5027721d0"
+   }
+  },
+  "rollside01": {
+   "history.jsonl": {
+    "bytes": 119983,
+    "rows": 80,
+    "sha256": "068d992d2cc59c86260b90bc5448b9bbb78abf9e8bc707f03dbc5abfd38860ce"
+   }
+  }
+ },
+ "time": "2027-01-01T01:23:00+08:00"
+}

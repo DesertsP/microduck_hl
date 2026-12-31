@@ -54,3 +54,5 @@
 
 - omni_wide omni02 16384 6，再用 omni_fit omni02。direction omni_brake01 braking 389000 224 6，direction omni_launch01 launch 389500 192 6。仅比较多向、变向和收步。
 - rise_panel panelback01 back01,back02 380000 512 2，recover_dev recover01 rollfront01_75/rollside01_75/back02_43,rollfront01_65/rollside01_65/back02_60,onnx 398000 160 3 0，rise_panel panelroll01 rollfront01,rollside01 382000 256 3。滑地接触与离地 40 mm 两种初值独立，walk ONNX 为非起身负对照。
+
+- recover_dev recover02 rollfront01_75/rollside01_75/back02_84 400000 96 3 1。balance_rise land01 back02_84 5 fb 928 3 86；land02 back02_84 4 keys 3669 2 73；land03 land01_85 5 combo 925 3 86；land04 land02_72 4 robust 4519 2 83。标称成功样本仅用于生成 40 个时刻的两维姿态参考，不回放舵机指令。

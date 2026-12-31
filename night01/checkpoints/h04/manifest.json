@@ -1,0 +1,77 @@
+{
+ "branch": "experiment/night01",
+ "commit": "461d953b7a8db3608cf536525e3205aa7cbd48fa",
+ "files": {
+  "front01/history.jsonl": "9f9e548837a87953b2631efdead0c4f3a9bb494dfd0d2f026db93e51d68ac1cb",
+  "omni01/omd1.npz": "d7aa41a084a52dc15857cfa69ccf7493f6e4188527387154102d50b89ee4f323",
+  "omni_ref/summary.json": "71db22670c08b9cd77f7551ba8bf04a9227bb4504460d3719cd7e605f234e268",
+  "omni_screen01/summary.json": "f6e0a7e9ced4ad788d5070db7bd79f142f7b806255e8739a0f1b9bb148e28e95",
+  "phase01/design.json": "f61f837bd2502f3bedd7988009ee540884421f229ba60ef73d56e253afc9149a",
+  "still02/params.json": "38d5c01159f754a47276c1267880e5d322b1778646ce6fa120ad620ab7e0a105",
+  "still02/summary.json": "2389eb2bc1657b47b2d4252f3530f75290d5de56f129ae60f9908aad6431425e"
+ },
+ "runs": {
+  "front01": {
+   "history.jsonl": {
+    "bytes": 139102,
+    "rows": 96,
+    "sha256": "9f9e548837a87953b2631efdead0c4f3a9bb494dfd0d2f026db93e51d68ac1cb"
+   }
+  },
+  "omni01": {
+   "collect.json": {
+    "bytes": 122880,
+    "sha256": "0e60d9eeb3deedde53ebeb01d724e3c88afc0dece98ddae4fa9347ff409ca23f"
+   }
+  },
+  "omni_ref": {
+   "stats.jsonl": {
+    "bytes": 2855438,
+    "rows": 5376,
+    "sha256": "2d2532a58ca605599d6f45d6a3315110c47d1c8810802e6e47eff5dc6dda2e0b"
+   },
+   "summary.json": {
+    "bytes": 19477,
+    "sha256": "71db22670c08b9cd77f7551ba8bf04a9227bb4504460d3719cd7e605f234e268"
+   }
+  },
+  "omni_screen01": {
+   "stats.jsonl": {
+    "bytes": 12390296,
+    "rows": 24192,
+    "sha256": "c18f0084035bda59ef3bc1aa59dfcaeeca8863d87fd2592f18e99fb550deb40a"
+   },
+   "summary.json": {
+    "bytes": 117401,
+    "sha256": "f6e0a7e9ced4ad788d5070db7bd79f142f7b806255e8739a0f1b9bb148e28e95"
+   }
+  },
+  "phase01": {
+   "design.json": {
+    "bytes": 225,
+    "sha256": "f61f837bd2502f3bedd7988009ee540884421f229ba60ef73d56e253afc9149a"
+   },
+   "stats.jsonl": {
+    "bytes": 46289401,
+    "rows": 24576,
+    "sha256": "982ac1ffa9c0bfbf01dba4f44930bdcda7499d6f30c1ece920327f8d6a53be9f"
+   }
+  },
+  "still02": {
+   "params.json": {
+    "bytes": 14815,
+    "sha256": "38d5c01159f754a47276c1267880e5d322b1778646ce6fa120ad620ab7e0a105"
+   },
+   "stats.jsonl": {
+    "bytes": 2856635,
+    "rows": 1632,
+    "sha256": "a45aa455386891a6f9dcb107818df9f12f3d0bff7765fa89ca86b01f05260d3d"
+   },
+   "summary.json": {
+    "bytes": 9390,
+    "sha256": "2389eb2bc1657b47b2d4252f3530f75290d5de56f129ae60f9908aad6431425e"
+   }
+  }
+ },
+ "time": "2027-01-01T01:03:46+08:00"
+}

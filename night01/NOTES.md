@@ -48,3 +48,6 @@
 
 - 固定配重与驱动试验分别用 special 输出名 参考目录 候选目录 核查并生成配对 CSV。只有完整回合组成的配对才用于终点差值，observed 字段另记实际终止状态。独立配重对照清单见 checkpoints/refmass。
 - landings 在同一初态与相同起步控制下比较四个制动强度，校验停令前轨迹摘要一致。辨识时只允许传感器、已发命令及因果的膝部相位信号。
+
+- omni_data omni01 10240 6，omni_fit omni01，omni omni_ref reference 330000 128 6，omni omni_screen01 first 330000 96 6，omni_variants omni_screen02 lateral 331000 128 6。
+- rise_search front01 front 11 3 96 110 与 back01 back 11 2 96 150。续批 front02 front 7 3 91 820、back02 back 11 2 91 930 back01/95。roll_search rollfront01 front 12 5 3 80 511，roll_search rollside01 left 12 4 3 80 519。

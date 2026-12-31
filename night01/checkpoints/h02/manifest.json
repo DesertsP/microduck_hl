@@ -1,0 +1,56 @@
+{
+ "branch": "experiment/night01",
+ "commit": "339c17c4b49b7c792a7c505270493934ce8298e4",
+ "files": {
+  "guard01/params.json": "17160a5ae58fd57031c629e22fa590071b466c2722abd2f44d9ae0bfa51730f0",
+  "guard01/risk.json": "f6a5a92e9475445464a81cef9ec101325ba84cc0a3cb6d8c51f0bb72af214338",
+  "halt01/params.json": "59ef2787410d60cdcde8e7d3abcf3b5b614173296ba350560925bf633032d2f8",
+  "halt01/summary.json": "796bfa4ec721dae1af23a108dfc7f7c58623d66e71a5ba202524c9dca5d13ed3",
+  "still01/params.json": "445e4730f3c613325c18bf2eea34640bdc43de6b5641f139fe6a2f5d4591e0a6",
+  "still01/summary.json": "693b07c038922df6a2048af5b797b8055d7213fcb866d799673e800da83818bf"
+ },
+ "runs": {
+  "guard01": {
+   "params.json": {
+    "bytes": 24875,
+    "sha256": "17160a5ae58fd57031c629e22fa590071b466c2722abd2f44d9ae0bfa51730f0"
+   },
+   "stats.jsonl": {
+    "bytes": 32197626,
+    "rows": 61440,
+    "sha256": "3561d5648ef648e2951509e0a7fde171fd52f84d1554d865d6af4336689762cb"
+   }
+  },
+  "halt01": {
+   "params.json": {
+    "bytes": 33879,
+    "sha256": "59ef2787410d60cdcde8e7d3abcf3b5b614173296ba350560925bf633032d2f8"
+   },
+   "stats.jsonl": {
+    "bytes": 1615398,
+    "rows": 912,
+    "sha256": "fad523f6b0a44b47752f7bb3420c33675e11a1381d12461fa5252eac526082d8"
+   },
+   "summary.json": {
+    "bytes": 12399,
+    "sha256": "796bfa4ec721dae1af23a108dfc7f7c58623d66e71a5ba202524c9dca5d13ed3"
+   }
+  },
+  "still01": {
+   "params.json": {
+    "bytes": 26742,
+    "sha256": "445e4730f3c613325c18bf2eea34640bdc43de6b5641f139fe6a2f5d4591e0a6"
+   },
+   "stats.jsonl": {
+    "bytes": 481339,
+    "rows": 1200,
+    "sha256": "67efbc5839208ea7352518485228202f33240e728b3ad21462a8fdbfc767c6c0"
+   },
+   "summary.json": {
+    "bytes": 7755,
+    "sha256": "693b07c038922df6a2048af5b797b8055d7213fcb866d799673e800da83818bf"
+   }
+  }
+ },
+ "time": "2027-01-01T00:02:41+08:00"
+}

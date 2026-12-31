@@ -60,3 +60,6 @@
 - land01/02 的源码固定在 8bd3093，输出无效。land03 和 land04 采用 7706fe3，旧队列参数 land01_85 与 land02_72 均被跳过，实际起始为 back02_84。direction omni_combined01 combined 415000 224 6 是 32 套多向与收步设置全项复核。
 
 - landing_panel landCompare3 land03 417000 1152 3，landing_panel landCompare4 land04 417000 1152 2。seven seven01。rescue_data rescue01 450000 20480 3 全部有抖动。risk_grid seven02 local 0 0 6，risk_grid delays01 grid 470500 224 6，risk_grid varied01 free 471000 512 6。
+
+- getup_grid dyn01 land03_76,land04_64 dynamic 490000 192 2，barrier01 land03_76 fault 492000 64 2，rising01 land03_76,land03_76-open,land03_85,land04_64,land04_64-open,back02_84 floor 493000 384 5，rising02 land03_76,land03_85,land04_64 stress 494000 96 5。
+- rescue_fit rescue01，risk_grid correct01 correct 485000 224 3 free。skill_models 只读已授权路径，skill_panel skills_ref reference 510000 512 2。move_search sit01 sitstand 2 68 4912，low01 crouch 2 65 6832，idle01 idle_chest 2 64 2656，beak01 ground_pick 2 70 3307。新资源释放后 kickL01 kick_left 3 83 12782，kickR01 kick_right 3 83 14433，jump01 hop_stable 2 74 5239，roll01 roulade 2 91 6227。

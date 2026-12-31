@@ -33,6 +33,7 @@
 | 18-routing | 32be48d | 原技能切换、[h14](checkpoints/h14/manifest.json)、开发演练 |
 | 19-braking | 480c53d | [h16](checkpoints/h16/manifest.json) · assembly04 · [FINAL_PROTOCOL](FINAL_PROTOCOL.md) |
 | 20-regression | 82abe50 | [h17](checkpoints/h17/manifest.json) · [SEVEN](SEVEN.md) |
+| 21-numerics | d00eeab | [h19](checkpoints/h19/manifest.json) · [cc01](evidence/cc01.json) |
 
 ## 状态快照
 

@@ -23,6 +23,9 @@ def collect(out, path, first):
     def test(s, x, key, flags=31, slot=0):
         rows = np.zeros((len(x), 79))
         t = 0
+        if slot == 9:
+            from . import seated_start
+            parent,params = seated_start.prefix()
 
         @simulator.Controller
         def step(ptr, state, o, u):
@@ -32,7 +35,11 @@ def collect(out, path, first):
             a = np.ctypeslib.as_array(u, shape=(14,))
             buf = ct.cast(state, ct.POINTER(ct.c_double))
             rows[t, :61] = obs
-            if slot:
+            if slot == 9 and t < 150:
+                r = parent(params.ctypes.data,state,o,u)
+            elif slot:
+                if slot == 9 and t == 150:
+                    ct.memset(state,0,4096*8)
                 r = lib.duck_action(ptr, state, o, u, flag, slot)
             else:
                 r = lib.duck_step(ptr, state, o, u, flag)
@@ -51,13 +58,15 @@ def collect(out, path, first):
         np.testing.assert_array_equal(rows[1:t, 34:48], y[:-1, 50:64])
         rows[:t, 61:75] = y[:, 50:64]
         filename = key + ".bin"
-        rows[:t].tofile(out / filename)
+        start = 150 if slot == 9 else 0
+        assert t > start
+        rows[start:t].tofile(out / filename)
         cases.append(
             {
                 "file": filename,
                 "slot": slot,
                 "name": key,
-                "n": t,
+                "n": t - start,
                 "profile": [s.c.scale, s.c.head, s.c.legs],
             }
         )
@@ -90,6 +99,8 @@ def collect(out, path, first):
     for k, name in enumerate(frozen.SLOTS):
         x, h = a.prepare(first + k, name)
         test(a, x, name, 223, k + 1)
+    x, h = a.prepare(first, "sitstand")
+    test(a,x,"from_seated",223,9)
     (out / "cases.json").write_text(json.dumps(cases, indent=1))
     return cases
 

@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T05:47:22+08:00",
+ "command": "stop_corrected pulse03 0,2,3,10,24,25,26,27,28,29,30,31,32,33,34,35,36,37,38,39,40,41 screen 677000 440 3",
+ "branch": "experiment/night01",
+ "commit": "1f84b83089413ce318bbca3b1ba098d355d4bbbc",
+ "source_sha256": "95724667269329eb0b1848b9cd57c4059da82799580dae33e3113489724bca05",
+ "uncommitted": ""
+}

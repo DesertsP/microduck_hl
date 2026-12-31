@@ -93,3 +93,12 @@ if __name__ == "__main__":
             range(52000, 52128),
             [("long", 0.16), ("long", 0.20), ("stand", 0.0), ("cycle", 0.0)],
         )
+    elif sys.argv[1] == "sen":
+        batch(
+            "sen01",
+            [f"sen{i}" for i in range(12)],
+            [[1, 0.18, 3.0, 0.18, 1.0, 0.03, 0.012, 0.9]],
+            range(51100, 51612),
+            [("short", 0.16), ("short", 0.2)],
+            jobs=5,
+        )

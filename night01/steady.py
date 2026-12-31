@@ -19,7 +19,7 @@ from .drive_engine import Bench
 from .drives import cases, configure
 from .pace import make
 from .program import source as base_source
-from .score import angles, dist, support, switches
+from .score import angles, dist, sliding, support, switches
 from .simulator import HERE, deadline, inputs
 
 
@@ -158,7 +158,7 @@ def measure(y, j):
     start = bool(len(y) > 125 and max(y[50:125, 0] - y[49, 0]) >= 0.03)
     halt = float(dist(y[j:, :2] - y[j - 1, :2]).max()) if len(y) > j else None
     settle = bool(len(y) == j + 100 and lead <= 0.01 and np.all(y[-25:, 7:9] >= 0.2))
-    slip = float(failure.assess(y, "long")["slip"])
+    slip = float(sliding(y))
     hard = bool(flags or slip > 0.05 or (steps == 0 and dx > 0.03))
     return {
         "ticks": len(y),

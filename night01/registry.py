@@ -53,6 +53,13 @@ EXCEPTIONS = {
     "rescue01": "完成，实际全部抖动",
 }
 PURPOSES = {
+    "change04": "高速斜行组合入围者的第二轮独立压力",
+    "exit01": "有球、空脚及三种进入方式的收腿消融",
+    "warmkick01": "带坐起前序的落脚自稳联合搜索",
+    "stops01": "按候选真实观测和前帧动作采集离线纠错参考",
+    "localstop01": "分任务与联合反馈的 GPU 局部最小二乘",
+    "gate01": "收步相位、角速率与预估倾倒风险门控",
+    "gate02": "新纠错局部增益收步回归",
     "change02": "突变横移、高速斜向组合压力",
     "change03": "突变组合时延分层",
     "route02": "剩余416台原技能前后均用velstand",
@@ -89,6 +96,14 @@ PURPOSES = {
     "route01": "原技能前后切回 velstand，含电压倍率和坐姿时长对照",
 }
 FACTS = {
+    "chain01": "常规连续组合 code 115/256；跌138，其中踢球及收尾128",
+    "exit01": "650帧前序后，7号收腿有球51→21跌、无球49→18跌，有球仅1/96有效",
+    "floor06": "四向两种初态 land06_54 确认5086/5120，原版5049",
+    "flight07": "jump06_109 272/480，158硬失败",
+    "align01": "11-1:5@14 消除偏差组69跌，但实际倾斜6度反增19跌",
+    "change02": "11-1:3+0 为1597/2080、17硬失败，+4 为1655、18硬失败",
+    "stance04": "86种姿态的69秒短窗推测，未按十分钟验收",
+    "still04": "每版192台，quiet03_75 通过163，hold01_35 通过156，均无跌倒",
     "change01": "11-1:3+3 为1122/1280，无硬失败；无补偿1087，1硬失败",
     "flight06": "ball01_61 左通过612/640，ball01_84 右629/640；jump05_87 通过292、跌341",
     "rehearsal01": "2880 条开发评测，2464 份前后目标逐值重建及校验，50次起停仅5/16",
@@ -285,6 +300,16 @@ def summary(key, p, main):
             result += f"，末代损失 {rows[-1]['loss']:.4g}"
     elif main.suffix == ".jsonl":
         n, ids, cand, result = stats(key, main)
+    elif key == "stops01":
+        rows = read(main)
+        n = len(rows)
+        ids = {r[0] for r in rows}
+        result = f"候选历史对应教师查询 {sum(r[5] for r in rows)} 帧"
+        cand = "assembly03 / 11-1:5 / 8-0:5"
+    elif key == "localstop01":
+        n = 0
+        units = "复用 stops01 及离线扰动"
+        result = f"{len(read(main))} 组局部反馈"
     elif key.startswith("nativecheck"):
         data = read(p / "summary.json")
         cand = data["key"]

@@ -38,6 +38,31 @@ def start(directory, output):
     ext = {}
 
 
+def diagnostic(case, label, r, y, x=None):
+    # First example of each outcome in each worker. Never condition scoring or
+    # subsequent controller behavior on which examples have already been saved.
+    if label != "code" or not case["archive"]:
+        return
+    kind = "pass" if r.get("confirmed", r["success"]) else "failure"
+    if r.get("hard"):
+        kind = "fall" if "fall" in r["hard"] else "hard"
+    elif r.get("mask"):
+        kind = "flag"
+    key = (case["group"], kind)
+    cache = ext.setdefault("_diagnostic",set())
+    if key in cache:
+        return
+    folder = out / "diagnostics"
+    if not folder.is_dir():
+        return
+    z={"y":y}
+    if x is not None:
+        z["input"]=x[:len(y)]
+    with (folder/(case["id"]+".npz")).open("xb") as f:
+        np.savez(f,**z)
+    cache.add(key)
+
+
 def record(key, pol, y):
     # Store requested targets as float64. Clipped targets are reproduced exactly by
     # copying them and replacing the listed cells. Keep hashes for both matrices.
@@ -159,6 +184,7 @@ def main_pair(case):
         r = revision.dual(r)
         if case["archive"]:
             r.update(record(case["id"], label, y))
+        diagnostic(case,label,r,y,x)
         rows.append(r)
     assert len({r["pair"] for r in rows}) == 1
     return rows
@@ -226,6 +252,7 @@ def aux_pair(case):
             schedule=case["id"],
             profile=[a.c.scale, a.c.head, a.c.legs],
         )
+        diagnostic(case,label,r,a.latest)
         rows.append(r)
     if name == "from_seated":
         assert len({r["prefix"] for r in rows}) == 1
@@ -246,6 +273,7 @@ def recover(case):
         ext["rise"] = True
     (r,) = g.one((case["seed"], case["command"], case["world"], case["mode"]))
     attach(case, r, "code", g.sim)
+    diagnostic(case,"code",r,g.sim.latest)
     r.update(
         task="recovery",
         schedule=case["id"],
@@ -268,6 +296,7 @@ def run(key, directory, schedule, jobs):
     base = Path("runs") / key
     base.mkdir(exist_ok=False)
     (base / "traces").mkdir()
+    (base / "diagnostics").mkdir()
     spec = json.loads(Path(schedule).read_bytes())
     cases = spec["cases"]
     assert len(set(t["id"] for t in cases)) == len(cases)

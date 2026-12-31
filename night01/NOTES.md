@@ -58,3 +58,5 @@
 - recover_dev recover02 rollfront01_75/rollside01_75/back02_84 400000 96 3 1。balance_rise land01 back02_84 5 fb 928 3 86；land02 back02_84 4 keys 3669 2 73；land03 land01_85 5 combo 925 3 86；land04 land02_72 4 robust 4519 2 83。标称成功样本仅用于生成 40 个时刻的两维姿态参考，不回放舵机指令。
 
 - land01/02 的源码固定在 8bd3093，输出无效。land03 和 land04 采用 7706fe3，旧队列参数 land01_85 与 land02_72 均被跳过，实际起始为 back02_84。direction omni_combined01 combined 415000 224 6 是 32 套多向与收步设置全项复核。
+
+- landing_panel landCompare3 land03 417000 1152 3，landing_panel landCompare4 land04 417000 1152 2。seven seven01。rescue_data rescue01 450000 20480 3 全部有抖动。risk_grid seven02 local 0 0 6，risk_grid delays01 grid 470500 224 6，risk_grid varied01 free 471000 512 6。

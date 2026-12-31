@@ -15,8 +15,14 @@ from . import takeoff as up
 from .simulator import deadline
 
 
-def params(v):
-    p = up.design(up.base(), v[:44])
+def init():
+    global initial
+    initial = up.base()
+    up.search.init()
+
+
+def params(v, base=None):
+    p = up.design(initial if base is None else base, v[:44])
     p[3] = v[44]
     z = p[64:].reshape(-1, 14)
     z[22:26, 2:7] += v[45:50]
@@ -114,7 +120,7 @@ def run(out, first, jobs, gens, seed, pre):
     start = time.monotonic()
     total = 0
     with (
-        ProcessPoolExecutor(jobs, initializer=up.search.init) as pool,
+        ProcessPoolExecutor(jobs, initializer=init) as pool,
         (root / "history.jsonl").open("x") as f,
     ):
         for g in range(gens):

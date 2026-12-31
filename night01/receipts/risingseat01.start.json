@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T03:52:11+08:00",
+ "command": "seated_start risingseat01 tab2-2,load0-2,load3-2,step0_2_0,step2_3_0,step0_3_1,step1_2_1 623000 640 2",
+ "branch": "experiment/night01",
+ "commit": "6392d9e76cfe8621307bac0151f6f82229be3239",
+ "source_sha256": "09de3175dfe8f30e9eb864161a4c349b8b2d2d1f27d229bc61fe8cbc1caf9838",
+ "uncommitted": ""
+}

@@ -53,6 +53,13 @@ EXCEPTIONS = {
     "rescue01": "完成，实际全部抖动",
 }
 PURPOSES = {
+    "stance04": "长站接触风险，足向、支撑宽度及蹲深因子试验",
+    "still04": "站姿入围组合十分钟完整对照",
+    "nativecheck01": "独立 C 调用，重置与故障锁定",
+    "rehearsal01": "公开开发种子评测流程演练，非盲测",
+    "reserve01": "机械零位裕量与动作损失",
+    "jump06": "从 jump05_94 缩小步长复核腾空",
+    "flight07": "两次离地精调及旧版召回",
     "reweight01": "后退起步移重消融",
     "feet03": "左右踢球及小跳交叉验证",
     "seat04": "坐起末段接管相位",
@@ -72,6 +79,8 @@ PURPOSES = {
     "route01": "原技能前后切回 velstand，含电压倍率和坐姿时长对照",
 }
 FACTS = {
+    "still03": "quiet03_75 111/128，原 hold01_35 107/128，均只有滑移失败",
+    "pad03b": "11-1:5 为914/1088、零硬失败，11-1:4 为927但2硬失败",
     "intB": "8-2 与 8-4 均通过 2263/2304 且无硬失败",
     "catch01": "左右踢球硬跌 26→5 和 21→8，翻滚接入同一反馈退化",
     "risingseat01": "step0_3_1 通过629/640，tab2-2 仅178，后者跌倒461",
@@ -256,6 +265,13 @@ def summary(key, p, main):
             result += f"，末代损失 {rows[-1]['loss']:.4g}"
     elif main.suffix == ".jsonl":
         n, ids, cand, result = stats(key, main)
+    elif key.startswith("nativecheck"):
+        data = read(p / "summary.json")
+        cand = data["key"]
+        result = f"最大差 {data['max_rad']:.4g} rad，墙钟 >20ms 共 {data['wall']['over20ms']} 次"
+        n = len(data["cases"])
+        ids = set(range(data["first"], data["first"] + 8))
+        units = "输入序列，独立进程每段回放两次"
     elif main.name == "episodes.csv":
         a = list(csv.DictReader(main.open()))
         n = len(a)
@@ -410,6 +426,7 @@ def run(active):
                     "fit.json",
                     "lengths.json",
                     "zero.json",
+                    "summary.json",
                 )
                 if (p / k).is_file()
             ),

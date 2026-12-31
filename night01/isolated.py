@@ -54,6 +54,25 @@ def check(folder, dll, vectors):
     plan = json.loads((vectors / "cases.json").read_bytes())
     wall = []
     cpu = []
+    cycles = []
+
+    # Wall time includes preemption and ctypes overhead. Windows thread_time
+    # often advances in 15.625 ms ticks, so log scheduled thread cycles too.
+    def counter():
+        return 0
+
+    if sys.platform == "win32":
+        api = ct.WinDLL("kernel32", use_last_error=True)
+        api.GetCurrentThread.restype = P
+        api.QueryThreadCycleTime.argtypes = (P, ct.POINTER(ct.c_ulonglong))
+        handle = api.GetCurrentThread()
+        count = ct.c_ulonglong()
+
+        def counter():
+            if not api.QueryThreadCycleTime(handle, ct.byref(count)):
+                raise ct.WinError(ct.get_last_error())
+            return count.value
+
     groups = {}
     delta = 0.0
     for case in plan:
@@ -75,11 +94,13 @@ def check(folder, dll, vectors):
                 flags, status, phase, reason = map(int, rows[offset + 75 : offset + 79])
                 start = time.perf_counter_ns()
                 c = time.thread_time_ns()
+                mark = counter()
                 r = (
                     l.duck_step(p, state, obs, raw, flags)
                     if not slot
                     else l.duck_action(p, state, obs, raw, flags, slot)
                 )
+                cycles.append(counter() - mark)
                 cpu.append(time.thread_time_ns() - c)
                 wall.append(time.perf_counter_ns() - start)
                 assert r == status and state[0] == phase and state[9] == reason, (
@@ -140,6 +161,11 @@ def check(folder, dll, vectors):
                 max_rad=delta,
                 wall=timing(wall),
                 thread=timing(cpu),
+                cycles_p99=sorted(cycles)[math.ceil(len(cycles) * 0.99) - 1],
+                cycles_max=max(cycles),
+                wall_outliers=[
+                    [v, cycles[i]] for i, v in enumerate(wall) if v > 20000000
+                ],
                 isolated=True,
             )
         )

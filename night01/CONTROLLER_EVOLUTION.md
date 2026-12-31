@@ -47,3 +47,7 @@ e2a9adc 的 [vector.py](vector.py) 仅在全向运动中联合限制线速度和
 ### 04:02　保留两种入口
 
 6392d9e 增加独立坐姿的前导和验证。完整坐下后起立的优胜者 tab2-2 无法泛化到固定坐姿，组合暂选 step0_3_1。a335013 在 vector 之上另设 [短时横移分支](composition.py)，+0 为无补偿，未合入交付版。31775a6 为左右踢球、腾空增加逐候选复核。历史未约定的衔接另以 [route.py](route.py) 比较，禁止教师作为纯代码的一部分。
+
+### 04:14　试装与物理余量
+
+eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)。assembly02 的 manifest、代码及常量按原字节压缩入 h13，未冻结。5e21911 将 [独立进程](isolated.py) 与 [传感输入采集](parity.py) 分开。d13dff5 的站姿几何实验暂不替换基线。d9253c1 的 [reserve.py](reserve.py) 只使用写死的物理安全余量，0 为原输出。

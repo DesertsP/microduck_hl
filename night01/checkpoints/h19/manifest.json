@@ -1,0 +1,116 @@
+{
+ "branch": "experiment/night01",
+ "commit": "311f22aa963607dbc40984fb5681ac2510d84ba5",
+ "files": {
+  "build/assembly08/constants.bin": "442f28e08aeffab3dd9f11a39cf2f452aee427f55c2c17b5e3af80596e493880",
+  "build/assembly08/controller.c": "52734811f8f095e34fe4c7eaa8e69747ca059812aef7644df7e42a5df4679e90",
+  "build/assembly08/manifest.json": "9472d89906c30bcfdee2d9ed3460c30f23da4b331d4b6b1f7dc87ce2ab481d7a",
+  "build/assembly09/constants.bin": "7f7ba58b9eb31229cc23e3f779b1e56364eff95589d5a5932adf7a747a338d19",
+  "build/assembly09/controller.c": "394e8e9720795bb618d38e8bd72c4c8e50988abd2e0a8f27c6aa7f4d75ae73c5",
+  "build/assembly09/manifest.json": "74857a56ada8c3cfaa420e8501e4a64888a6105df6d133c48d9a827f36ac10a5",
+  "build/assembly10/constants.bin": "18509954bce016874ef93f70c041a894e19d0038d20f0c0b46127f846eb4bbea",
+  "build/assembly10/controller.c": "394e8e9720795bb618d38e8bd72c4c8e50988abd2e0a8f27c6aa7f4d75ae73c5",
+  "build/assembly10/manifest.json": "c58c966ff66af8c3bcb31249a589f4a9dc80256ff16584279a195047b20efdf0",
+  "chain02/stats.jsonl": "3904f090b2c4a1fc07522227e511178a4cfa5c2200f7ac8dd524a807ea013abd",
+  "chain02/summary.json": "858f6a5d51ccf1986bca93c3301fc2ee7f36ce5344678bb32a62e3ba794350e8",
+  "durable01b/design.json": "93735960e2d01139f8c839bfab2d6b122be9826e1b2f1ec3c67324c7b9f9f195",
+  "durable01b/stats.jsonl": "3f5c442633c8f698004aec97ea78f7a1f12c3c36c3d53b87c5d64963f065dd69",
+  "durable01b/summary.json": "72e808b686a0f84b1b1f5e5cede80fe3c81e5d04810dfa9e514233d9fbb4b451",
+  "pulse01/design.json": "d5ffca2d608e0fe807a4660901eddfa8ba73f44ffb9408dc2ec22b3c22bc408f",
+  "pulse01/stats.jsonl": "7e266d49e50f3e46693ab4f7069eb3752877088112823fd94ad174d4e1303258",
+  "pulse01/summary.json": "7c38926506a6637d4d7727aebba86d5d416954ea213fa079fcecce4cf838b460",
+  "qualify01/design.json": "181b5acfdfb6fbbcd929ff22932bfe3ca5c9dff8955679fa96bce9e834711994",
+  "qualify01/stats.jsonl": "dc8be7d1116921417085ad8d29a9588e8ce735693ab204f50c6d63915d018dd8",
+  "qualify01/summary.json": "7d57ece92cf2934be40a0c23be7014a4db798588a7d04c95f74553cd4b40a8c7",
+  "route03/design.json": "e9b43e767b73601a365a24ecccd461fc51f8e06099c6cf00ee6967632550fe89",
+  "route03/stats.jsonl": "b08f284c217431de00d2a8ab4c68eeb12c258d2d38d0aaac9197a8290ea2af99",
+  "route03/summary.json": "24577da681dbd21da2fab8cd8526443be06bac1c6ef77c096526040b0e797d07",
+  "warmcheck01/stats.jsonl": "7ae12268edef4e47f94de0eedf623c13d10ad81ff6f0ca912afbcfb108ea6b69",
+  "warmcheck01/summary.json": "8d3a88888140b765c4a3d4e16d1cc2aaa34ca58c88c681ba540af71fcb9db59a"
+ },
+ "runs": {
+  "chain02": {
+   "stats.jsonl": {
+    "bytes": 28344783,
+    "rows": 5120,
+    "sha256": "3904f090b2c4a1fc07522227e511178a4cfa5c2200f7ac8dd524a807ea013abd"
+   },
+   "summary.json": {
+    "bytes": 7909,
+    "sha256": "858f6a5d51ccf1986bca93c3301fc2ee7f36ce5344678bb32a62e3ba794350e8"
+   }
+  },
+  "durable01b": {
+   "design.json": {
+    "bytes": 28018,
+    "sha256": "93735960e2d01139f8c839bfab2d6b122be9826e1b2f1ec3c67324c7b9f9f195"
+   },
+   "stats.jsonl": {
+    "bytes": 1390830,
+    "rows": 2048,
+    "sha256": "3f5c442633c8f698004aec97ea78f7a1f12c3c36c3d53b87c5d64963f065dd69"
+   },
+   "summary.json": {
+    "bytes": 3946,
+    "sha256": "72e808b686a0f84b1b1f5e5cede80fe3c81e5d04810dfa9e514233d9fbb4b451"
+   }
+  },
+  "pulse01": {
+   "design.json": {
+    "bytes": 51198,
+    "sha256": "d5ffca2d608e0fe807a4660901eddfa8ba73f44ffb9408dc2ec22b3c22bc408f"
+   },
+   "stats.jsonl": {
+    "bytes": 21654323,
+    "rows": 29436,
+    "sha256": "7e266d49e50f3e46693ab4f7069eb3752877088112823fd94ad174d4e1303258"
+   },
+   "summary.json": {
+    "bytes": 21035,
+    "sha256": "7c38926506a6637d4d7727aebba86d5d416954ea213fa079fcecce4cf838b460"
+   }
+  },
+  "qualify01": {
+   "design.json": {
+    "bytes": 406889,
+    "sha256": "181b5acfdfb6fbbcd929ff22932bfe3ca5c9dff8955679fa96bce9e834711994"
+   },
+   "stats.jsonl": {
+    "bytes": 32440000,
+    "rows": 31200,
+    "sha256": "dc8be7d1116921417085ad8d29a9588e8ce735693ab204f50c6d63915d018dd8"
+   },
+   "summary.json": {
+    "bytes": 25641,
+    "sha256": "7d57ece92cf2934be40a0c23be7014a4db798588a7d04c95f74553cd4b40a8c7"
+   }
+  },
+  "route03": {
+   "design.json": {
+    "bytes": 44208,
+    "sha256": "e9b43e767b73601a365a24ecccd461fc51f8e06099c6cf00ee6967632550fe89"
+   },
+   "stats.jsonl": {
+    "bytes": 12773202,
+    "rows": 7680,
+    "sha256": "b08f284c217431de00d2a8ab4c68eeb12c258d2d38d0aaac9197a8290ea2af99"
+   },
+   "summary.json": {
+    "bytes": 3751,
+    "sha256": "24577da681dbd21da2fab8cd8526443be06bac1c6ef77c096526040b0e797d07"
+   }
+  },
+  "warmcheck01": {
+   "stats.jsonl": {
+    "bytes": 5548971,
+    "rows": 14112,
+    "sha256": "7ae12268edef4e47f94de0eedf623c13d10ad81ff6f0ca912afbcfb108ea6b69"
+   },
+   "summary.json": {
+    "bytes": 13093,
+    "sha256": "8d3a88888140b765c4a3d4e16d1cc2aaa34ca58c88c681ba540af71fcb9db59a"
+   }
+  }
+ },
+ "time": "2027-01-01T05:40:28+08:00"
+}

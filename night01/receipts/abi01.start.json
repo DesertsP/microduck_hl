@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T05:40:22+08:00",
+ "command": "regress abi01 runs/build/assembly07,runs/build/assembly08,runs/build/assembly09,runs/build/assembly10 history,gait,stress 682000 124 3",
+ "branch": "experiment/night01",
+ "commit": "311f22aa963607dbc40984fb5681ac2510d84ba5",
+ "source_sha256": "5c6999c448c33a01866c7fc5616e28c8326377454b17748ea39c5fb930843ae5",
+ "uncommitted": "?? night01/compiler_check.py\n?? night01/corner.py\n?? night01/portable.py"
+}

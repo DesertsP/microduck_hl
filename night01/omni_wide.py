@@ -1,7 +1,7 @@
 """Increase off-axis rollouts, sign reversals and the set of brake transitions."""
 
 import sys
-import numpy as np
+
 from . import omni_data as base
 
 

@@ -1,6 +1,6 @@
 """Full-controller development builds. No ground truth, timing labels or teacher input."""
 
-from . import unified, direction, seven
+from . import direction, seven, unified
 from .simulator import HERE
 
 

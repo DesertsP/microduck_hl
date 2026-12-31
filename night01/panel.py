@@ -31,8 +31,7 @@ def settings(name):
                 f"{run}-{g}": pack(stand=hist(run, g))
                 for run in ["stand01", "quiet02"]
                 for g in (30, 55, 79, 86, 92, 96, 101, 107)
-                if g
-                < len((Path("runs") / run / "history.jsonl").read_text().splitlines())
+                if run == "stand01" or g <= 92
             },
             [("stand", 0.0)],
         )

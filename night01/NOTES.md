@@ -1,5 +1,7 @@
 # 首夜实验记录
 
+本轮适用[用户修订的双横偏门槛](REVISION-01.md)与[优化优先级](PRIORITIES.md)。原始数据保持原口径，不改写。
+
 本目录为实际运行记录，基点 81e31a7。遵守 [PROTOCOL.md](PROTOCOL.md)。时间见 clock.json，本地 UTC+8 截止 2027-01-01 10:22:26。**开发数据均不能当作盲测**。资产与评分定义的承诺见 pins.json。主物理和评分实现锁定 d391279。工程目录 microduck_heuristic，使用 .venv/Scripts/python -m night01.模块名。各 runs 子目录在本机留存，复现时改用新输出目录。只调用本地工具，不连接设备。
 
 ## 基线与模拟器
@@ -31,3 +33,9 @@
 
 - [配重](PAYLOAD.md) 先运行 payload_test weights_ref onnx 120000 32 5。[驱动](DRIVES.md) 接续 drive_test drive_ref onnx 171000 32 5。两组独立于盲测，复用原评分，控制器均不读取变体标识。
 - 自约 23:13 起 resources 每 30 s 采集一次本机 CPU、可用内存、磁盘及独显利用率、温度、功耗、显存和核心频率。前段没有连续记录，使用各批任务日志辅助核对。多进程物理仿真与 GPU 矩阵求解分开安排。主机总体利用率包含用户其他应用。
+
+## 开跑一小时
+
+- windowfit horizons nav01 与 windowfit impact01 nav01 3 至 16 测试 0.6–12 秒校准窗口及冲击代理量。6 秒效果较好。额外特征收益有限，转向反例泛化。原始情况下的 ntest01 版本 1-0.001-1 两档 50 cm 为 104、113/144，30 cm 为 77、84/144。
+- failure cases01 6 在下批 speed01 前执行，原条件、镜像、单因素回退、邻近扰动和新噪声。单独核验原版本 124021 第 100 帧跌倒，124125 全回合未走到 30 mm，124094 在下标 4032 停令、4096 帧跌倒。误差因素若单独恢复即可改变结果，仅说明局部敏感。
+- 联合版本 program.py 生成独立 C 程序。pace speed01 speed long 173000 128 6，pace halt01 brake cycle 174000 48 6，pace still01 hold stand 175000 80 5。分别验证起步与加速、收步和抗扰。原 30 cm 结果保留在 stats.jsonl 和 advanced.json，summary.json 为 50 cm。

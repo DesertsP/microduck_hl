@@ -30,6 +30,7 @@
 | 15-landing | 4a11840 | 落地、触达、坐立和踢球复核、h09 |
 | 16-ledger | ff48cfb | 四项研发索引、retro01 与回执 |
 | 17-assembly | 63e2ced | 组合、起立独立入口、[h12](checkpoints/h12/manifest.json) |
+| 18-routing | 32be48d | 原技能切换、[h14](checkpoints/h14/manifest.json)、开发演练 |
 
 ## 状态快照
 

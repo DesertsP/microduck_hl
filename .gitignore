@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+.ruff_cache/
+*.pyc
+local/
+runs/
+.env*
+*.onnx
+*.npz
+*.mp4
+*.log

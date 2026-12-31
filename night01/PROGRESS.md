@@ -168,3 +168,7 @@
 ### 1 月 1 日 05:05
 
 [h16](checkpoints/h16/manifest.json) 收录变向、收步、离线纠错批次与 assembly04 开发包。部署差异核验见 [切换对照](HANDOFF.md)。[抽样方案](FINAL_PROTOCOL.md) 锁定前只用公开开发键演练，尚无正式结果。
+
+### 1 月 1 日 05:15
+
+[h17](checkpoints/h17/manifest.json) 保留四向起身压力、收步门控、七例回归、踢球搜索和两个临时版本。三份版本仍参与整包对照，并保留 assembly03 基线。仅开发数据。

@@ -63,3 +63,7 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 ### assembly04（开发）
 
 在 assembly03 基础上组合 11-1:3+3、惯性收步 1、quiet03_75、land06_54、双脚踢后延长反馈 7、跳跃 jump06_109。保留 20 mrad 请求余量。h16 同存源、常量和 manifest，回退点为 assembly03。局部增益 joint、stop、kick 各四组仅供试验，未写入 assembly04。
+
+### assembly05、assembly06（开发）
+
+从 assembly04 分叉。05 用 11-1:3+6、0.78 制动权重和 hold01_35；06 用 11-1:3+4、0.45 和 quiet03_75。其他技能与 04 相同。h17 分别归档两个整包，作为系统比较，不能用多处同时变化判断单一因果。门控 17 和局部反馈的专项成绩不挪用给它们。

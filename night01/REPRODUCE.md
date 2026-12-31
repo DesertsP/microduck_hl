@@ -1,0 +1,57 @@
+# 首夜交付包与离线复核
+
+从仓库根目录操作，使用 Windows x64，CPython 3.12.9，保留 Git 的 LF。以下流程不需要机器人。先读 [验收计划](FINAL_PROTOCOL.md) 和 [冻结记录](FROZEN.json)。原挑战的绝对截止和写入保护保留，重放历史证据不启动新物理回合。保留原分支 `experiment/night01` 和 `night01/frozen`，从包含报告、测试向量和归档的新提交复核。
+
+## 1. 可信根与输入
+
+~~~powershell
+git show --no-patch --format=fuller night01/frozen
+git diff --exit-code night01/frozen -- night01/release night01/FROZEN.json
+python -I -S night01/review/verify.py
+~~~
+
+[只读核验](review/verify.py) 只用标准库。校验披露文件指向的锁、206 份固定输入、候选源码和常量。仅对锁内显式列出的文本另认 LF 摘要，二进制必须一致。披露后的调度重建使用公开记录，不读取任何隐藏目录。首次登记提交的父节点为 331cdb0，原登记承诺与 [pins](pins.json) 一致。清单及本地封存用于核对内容，不能独立证明执行主机从未读过某个文件。
+
+## 2. 独立 C 包
+
+交付 [controller.c](release/night01_main/controller.c)、[constants.bin](release/night01_main/constants.bin)、[manifest.json](release/night01_main/manifest.json)。常量 3,837,565 个 little-endian binary64，占 30,700,520 B。每台机器单独分配 4096 个 double 状态，复位清零。无网络、时钟、随机数、磁盘与推理接口。只使用 C 数学和内存操作。不同编译器或架构需重新验证数值，禁止 fast-math。使用本地可信的 TCC 工具链，令环境变量 DUCK_CC 指向 tcc.exe 的绝对路径。编译器本身不随包分发，原文件摘要见冻结清单。
+
+~~~powershell
+$pkg = 'night01/release/night01_main'
+$lock = Get-Content night01/FROZEN.json -Raw | ConvertFrom-Json
+if ((Get-FileHash -Algorithm SHA256 -LiteralPath $env:DUCK_CC).Hash -ne $lock.compiler_sha256) {throw 'compiler mismatch'}
+$build = New-Item -ItemType Directory -Path (Join-Path $env:TEMP ([guid]::NewGuid().ToString()))
+$dll = Join-Path $build.FullName 'native.dll'
+& $env:DUCK_CC -shared -o $dll "$pkg/controller.c"
+if ($LASTEXITCODE) {throw 'C build failed'}
+python -m night01.checkpoint restore native01
+python -I -S night01/isolated.py $pkg $dll runs/nativecheckFinal
+~~~
+
+[独立复核](isolated.py) 每条向量从同一初态跑两次，核对逐轴输出、阶段、锁止原因、异常值处理与常量不变性，要求最大差不超过 1e−5 rad。向量是独立测试输入，包含期望输出以供断言，决策函数只能获得当前 61 维观测、固定参数、当前状态和联锁位。该程序不运行物理模型，不需要 NumPy、ONNX Runtime、MuJoCo 或原模型。测试向量离线生成过程见 [parity.py](parity.py)。
+
+### 调用契约
+
+- 先查长度与摘要，`duck_check(p,n)` 须返回 1。参数只读。每个独立回合调用 `duck_reset(s)`。50 Hz 更新，输入 `double o[61]`、输出 `double u[14]`。0–2 角速度，3–5 重力方向，6–19 相对 home 的关节角，20–33 角速度，34–47 前帧 raw，48–50 机身 vx、vy、偏航速率。头身扩展和保留值在 walk 对照中为零。角度单位 rad，线速度 m/s。所有帧都要提供完整反馈。
+- 步态与起身用 `duck_step(p,s,o,u,flags)`。健康位按 1、2、4、8、16 分别表示新鲜、全轴、校验、写入及周期正常。另有起身授权 32、净空 64。模拟器的 `control` 包装固定传健康位，不能代替实际联锁。主动倒地恢复须持续满足许可和净空；等待期间不可据旧目标继续写入。进入恢复后失败会锁定，最多一次尝试。恢复到静止后另行评估交接。
+- 单次动作用 `duck_action(p,s,o,u,flags,slot)`。1–8 顺序按清单，9 为承重坐姿独立起立，须满足健康、净空及 128 单次授权。查询 `duck_finished(s)`，完成标志只代表时序走完，仍须独立验平衡。不得用复位绕过保护。控制器不会感知障碍是否已经清除。
+- 两个入口的返回值 0 表示输出有效，1 等待禁写，2 锁定禁写。不要把禁写当零角度指令。用 `duck_profile(slot,profile)` 得到动作倍率、头和腿目标滤波系数，walk 为槽 0。crouch 为 0.8/0.5/0.7，其余代码槽为 1/1/1。保存前帧 raw，物理请求先 home 加倍率乘 raw，再对照上一帧未裁剪请求做 EMA，首帧直通。头部轴 5–8。请求超限按硬失败处理，另存保护后目标。代码内部有 20 mrad 余量和增量约束，和下游保护分开。
+- 实现来源见 [谱系](CONTROLLER_EVOLUTION.md)。步态包含用原版离线观测及扰动查询辨识的局部分区仿射律，按当前测量查最近工作点，叠加有界姿态反馈、移重、转向与收步逻辑。技能使用姿态、相位、插值和局部反馈。没有从 ONNX 提取网络权重。运行期无在线训练或跨个体参数继承。独立物理站姿、固定负对照及失败分支另列，不能把完整包称为完全没有教师数据的方案。
+
+## 3. 复核同一份盲测
+
+~~~powershell
+python -m night01.checkpoint restore formal01
+python -I -S night01/review/verify.py --results --archives
+~~~
+
+[checkpoint.py](checkpoint.py) 默认为已有文件验摘要，仅补缺失文件，同名不同内容会拒绝。归档包含逐场景设计、逐策略统计和部分完整诊断。完整目标矩阵和其余 .npz 仅存于试验主机 runs/official01。核对完整本地矩阵可在含锁定依赖的环境下调用 suite.check_trace，按每行 file 定位 traces 子目录。每个文件先存 ticks×14 个小端 float64 请求，后附按索引递增的 uint32 和 float64 替换项。逐步替换即可还原保护后矩阵。每行有两套摘要。只持有摘要无法还原帧数据。
+
+完整统计分析环境使用 `uv sync --frozen --offline`，需已有锁定依赖缓存。原依赖为 NumPy 2.5.5、MuJoCo 4.2.0、ONNX Runtime 1.32.0。要复算统计报告，在独立副本将已恢复的 runs/official01 复制成未使用的新批次名（例如 runs/review01），再执行下列命令。脚本对新批次使用开发标题，数据口径相同。原报告和归档保持不变。
+
+~~~powershell
+.venv/Scripts/python -m night01.gait_report review01
+.venv/Scripts/python -m night01.action_report review01
+~~~
+
+原始模拟命令、种子范围与版本见 [登记表](EXPERIMENT_REGISTRY.csv) 和 [回执目录](receipts)。完整物理复现实验还需要本地授权的 [锁定资产](../assets.lock.json)、[原技能文件](evidence/skills.json) 及同级 microduck_first_trial/runtime69 的对应模型目录。仿真与独立 C 运行依赖不同。绝对截止后原 runner 会拒绝再模拟。若另行授权复现实验，须使用独立副本的新实验时钟和输出名，使用原冻结包及已披露 design.json，不重复登记或揭盲，按新的复现实验单列。

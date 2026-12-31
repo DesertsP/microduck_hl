@@ -93,7 +93,7 @@ def register(key):
     deadline()
     if LOCK.exists() or PUBLIC.exists():
         raise ValueError("already registered")
-    folder = frozen.directory(key)
+    folder = frozen.directory(key).resolve().relative_to(Path.cwd().resolve())
     if git(
         "status",
         "--porcelain",
@@ -144,7 +144,7 @@ def disclose():
     obj = json.loads(LOCK.read_bytes())
     assert git("rev-parse", "HEAD^") == obj["candidate_commit"]
     assert obj["sizes"] == SIZES and obj["tasks"] == dict(plan.groups(SIZES))
-    match = snapshot(frozen.directory(obj["id"]))
+    match = snapshot(frozen.directory(obj["id"]).resolve().relative_to(Path.cwd().resolve()))
     match["inputs"]["night01/FINAL_PROTOCOL.md"] = frozen.digest(
         ROOT / "FINAL_PROTOCOL.md"
     )

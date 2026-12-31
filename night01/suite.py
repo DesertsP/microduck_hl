@@ -59,12 +59,31 @@ def record(key, pol, y):
 
 
 def check_trace(file, r):
-    a = np.fromfile(file, dtype="<f8", count=r["ticks"] * 14)
+    size = r["ticks"] * 14
+    buf = Path(file).read_bytes()
+    assert len(buf) == size * 8 + r["replacements"] * 12
+    a = np.frombuffer(buf, dtype="<f8", count=size).copy()
     assert sha(a) == r["request_sha"]
-    b = np.fromfile(file, dtype=[("index", "<u4"), ("value", "<f8")], offset=a.nbytes)
+    b = np.frombuffer(buf, dtype=[("index", "<u4"), ("value", "<f8")], offset=a.nbytes)
     assert len(b) == r["replacements"]
+    assert np.all(b["index"][1:] > b["index"][:-1])
     a[b["index"]] = b["value"]
     assert sha(a) == r["protected_sha"]
+
+
+class Capture:
+    """Expose the returned trajectory to the recorder, never to the actor."""
+
+    def run(self, *args, **kw):
+        self.latest = super().run(*args, **kw)
+        return self.latest
+
+
+def attach(case, r, label, arena):
+    y = arena.latest
+    r.update(ticks=len(y), trajectory=sha(y))
+    if case["archive"]:
+        r.update(record(case["id"], label, y))
 
 
 def monitor(y, task, at0, s):
@@ -150,7 +169,9 @@ def aux_pair(case):
     from .arena import Arena
 
     if "arena" not in ext:
-        ext["arena"] = Arena()
+        class RecordedArena(Capture, Arena):
+            pass
+        ext["arena"] = RecordedArena()
         ext["act"] = frozen.test_library(package).simulate_action
         ext["pre"] = seated_start.prefix()
         fn = skills.build()
@@ -177,6 +198,7 @@ def aux_pair(case):
                 seed,
                 world,
             )
+            attach(case, r, label, a)
         else:
             y, r = skills.evaluate(a, f, p, name, seed, world, "export")
             r = extra_panels.more(a, name, y, r)
@@ -214,13 +236,16 @@ def recover(case):
     from . import getup_grid as g
 
     if "rise" not in ext:
-        g.sim = g.Rise()
+        class RecordedRise(Capture, g.Rise):
+            pass
+        g.sim = RecordedRise()
         g.fn = frozen.test_library(package).simulate_guard
         params = np.r_[data, np.full(500, 127.0)]
         params[3] = len(data)
         g.packets = {"code": params}
         ext["rise"] = True
     (r,) = g.one((case["seed"], case["command"], case["world"], case["mode"]))
+    attach(case, r, "code", g.sim)
     r.update(
         task="recovery",
         schedule=case["id"],

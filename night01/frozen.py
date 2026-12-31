@@ -42,6 +42,10 @@ def source(composite=False, reserve_mrad=0, braking=0, extend=False):
         from . import coast
 
         steering = coast.source(steering)
+        if braking >= 24:
+            from . import pulse
+
+            steering = pulse.inject(steering)
     a = base.replace(unified.source(), steering)
     if extend:
         from . import kick_exit

@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T03:32:24+08:00",
+ "command": "seating seat04 seating 616000 512 2",
+ "branch": "experiment/night01",
+ "commit": "b4e155b43fcb4d60087c6b881ee94308cd546382",
+ "source_sha256": "4bce4a0ac283dc7b9c8d60b987a19b87a7f170a5e5b73f30cc0d57dc68b53c60",
+ "uncommitted": ""
+}

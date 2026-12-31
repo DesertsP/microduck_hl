@@ -92,3 +92,5 @@ M6 开发版独立一致性覆盖九个动作入口及行走、恢复和异常�
 06:34 · M5 · [h23](checkpoints/h23/manifest.json) 公开开发键演练通过记录完整性检查。14 长站和重复收步未达标，保留固定条件、按机器成对核查踝偏置。
 
 06:48 · M5 / P0 · [h24](checkpoints/h24/manifest.json) 旧反例已纳入回归，常规 4760 条仍有功能缺项。连续高速动作、踢后恢复和复合压力存在跌倒，保留高风险项。
+
+07:02 · M5 → M6 · 只选 [night01_main](release/night01_main/manifest.json)，保留 [h25](checkpoints/h25/manifest.json)，不因开发通过率改变零硬失败要求。

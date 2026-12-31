@@ -37,6 +37,7 @@
 | 22-practice | 5b5ab4e | [h20](checkpoints/h20/manifest.json) · preflight01 |
 | 23-selection | 50461ba | [h22](checkpoints/h22/manifest.json) · 制动与长站复核 |
 | 24-rehearsal | bef2fc1 | [h23](checkpoints/h23/manifest.json) · 第二次演练及目标审计 |
+| 25-transitions | 0d9387c | [h24](checkpoints/h24/manifest.json) · 高速与回归 |
 
 ## 状态快照
 
@@ -205,3 +206,7 @@
 ### 1 月 1 日 06:48
 
 [h24](checkpoints/h24/manifest.json) 收录五套整包的常规回归、已知反例、复合手柄输入以及 16 的连续链路。仍未揭盲。
+
+### 1 月 1 日 07:02
+
+[h25](checkpoints/h25/manifest.json) 记录最后整包对照与 18 的完整复核。唯一选择 assembly17 → night01_main。先核对源码、常量，再登记，揭盲后不改版。

@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:56:02+08:00",
+ "command": "stop_fit localstop01 stops01",
+ "branch": "experiment/night01",
+ "commit": "e459ab3ad3416bbed1d6b8416dc656e63cc9e81c",
+ "source_sha256": "d73986d369d5c4862ed0e28992149893520d739f2ab2dce74e4916a1b1f24af7",
+ "uncommitted": ""
+}

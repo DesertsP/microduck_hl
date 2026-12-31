@@ -45,3 +45,6 @@
 - counterreport 核对 runs/cases01。steady guard01 guard 180000 1920 6 ordinary motor 由 risk guard01 汇总。与主任务不同，随机行走为 106–279 帧，起步、至少一次交替、停后 2 秒和末段接触均纳入开发完成率，另列角度变化、扭矩 RMS 代理和硬失败。
 - bearing load01 176000 48 5 hold01-52,hold01-90,stand01-96,quiet02-86,onnx nominal warm20 lowSagFloor LLegWeak。额外记录脚心与逐轴驱动信号，已对 112004 核对前 500 帧输出与原引擎一致。reliefsearch relief01 0 6 92 使用安静时段的腿部位置反馈缓慢调节静止支撑姿态。
 - steady guard02 landing 183000 2304 5 ordinary motor。launch launch01 205000 864 6。后者 180 帧，交叉执行延迟 15/30 ms 与 IMU 0/1 帧。仅检查前段稳定性，自下令起 1.5 s 内移动 30 mm、2.6 s 内 4 次支撑交替及前进达到指令的 40%。后续仍须完整起停与长测。
+
+- 固定配重与驱动试验分别用 special 输出名 参考目录 候选目录 核查并生成配对 CSV。只有完整回合组成的配对才用于终点差值，observed 字段另记实际终止状态。独立配重对照清单见 checkpoints/refmass。
+- landings 在同一初态与相同起步控制下比较四个制动强度，校验停令前轨迹摘要一致。辨识时只允许传感器、已发命令及因果的膝部相位信号。

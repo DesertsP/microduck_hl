@@ -80,6 +80,12 @@ def designs(group):
     return {k: (f, choose(k)) for k in labels}
 
 
+def init(group):
+    joystick.sim = joystick.Bench()
+    joystick.actor = designs(group)
+    joystick.worlds = joystick.cases()
+
+
 if __name__ == "__main__":
-    joystick.designs = designs
+    joystick.init = init
     joystick.run(*sys.argv[1:3], *map(int, sys.argv[3:6]), *sys.argv[6:])

@@ -52,7 +52,30 @@ EXCEPTIONS = {
     "teach-30000": "残留，未确认完成",
     "rescue01": "完成，实际全部抖动",
 }
+PURPOSES = {
+    "reweight01": "后退起步移重消融",
+    "feet03": "左右踢球及小跳交叉验证",
+    "seat04": "坐起末段接管相位",
+    "land06": "热启动及低压困难例起身",
+    "pad03": "组合命令缓冲，spawn 初始化失败",
+    "pad03b": "修正初始化后组合指令限幅",
+    "pad04": "长指令组合压力",
+    "catch01": "腿部击球及翻滚结束前的平衡反馈消融",
+    "landCompare6": "比较两批起身末段困难例",
+    "jump05": "双脚同步离地与着地窗口精调",
+    "ball01": "双向踢球交接与球速共同搜索",
+    "risingseat01": "固定承重坐姿下独立起立及七项压力",
+    "mixed01": "全向运动的不对称和复合偏载对照",
+    "mixed02": "全向运动的时间步、延迟与电热对照",
+    "change01": "短时横向反转与高速组合过渡",
+    "flight06": "共同抽样复验踢球及真实腾空",
+    "route01": "原技能前后切回 velstand，含电压倍率和坐姿时长对照",
+}
 FACTS = {
+    "intB": "8-2 与 8-4 均通过 2263/2304 且无硬失败",
+    "catch01": "左右踢球硬跌 26→5 和 21→8，翻滚接入同一反馈退化",
+    "risingseat01": "step0_3_1 通过629/640，tab2-2 仅178，后者跌倒461",
+    "pad03": "零条有效数据，回执异常",
     "pad01": "同 896 个序列 prev 跌 68、8_1 跌 9，制动失败 38→67",
     "land01": "作废，不能按 wins 选优",
     "land02": "作废，不能按 wins 选优",
@@ -116,7 +139,9 @@ def entries():
     for f in (ROOT / "receipts").glob("*.start.json"):
         key = f.name.split(".")[0]
         assert key != "vault"
-        items.setdefault(key, (read(f)["command"], "见 OPTIMIZATION_LOG"))
+        items.setdefault(
+            key, (read(f)["command"], PURPOSES.get(key, "见 OPTIMIZATION_LOG"))
+        )
     return items
 
 
@@ -358,6 +383,7 @@ def run(active):
             and old[18] == FACTS.get(key, old[18])
             and old[21] == nodes
             and old[8] == cmd
+            and old[6] == title
             and status not in ("运行中", "排队")
         ):
             rows.append(old)

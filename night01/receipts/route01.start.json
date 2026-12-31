@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:21:38+08:00",
+ "command": "route route01 hold,vel,adapt,long,raw,adapt_raw 510000 96 3",
+ "branch": "experiment/night01",
+ "commit": "d90938b4feefb6fd79bb27e9a8310cf432d69d4f",
+ "source_sha256": "d4830f63fc62dd6eb462196237fe7e44c091db58098c1091dc52056d56d6e543",
+ "uncommitted": ""
+}

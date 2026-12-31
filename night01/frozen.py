@@ -27,12 +27,18 @@ def digest(f):
         return hashlib.file_digest(h, "sha256").hexdigest()
 
 
-def source():
+def source(composite=False, reserve_mrad=0):
     from . import catch, unified, vector
 
     base = catch.source()
     assert base.count(unified.source()) == 1
-    a = base.replace(unified.source(), vector.source())
+    if composite:
+        from . import composition
+
+        steering = composition.source()
+    else:
+        steering = vector.source()
+    a = base.replace(unified.source(), steering)
     key = "    int result=detect(s,o,flags);"
     assert a.count(key) == 1
     a = a.replace(
@@ -42,13 +48,23 @@ def source():
 """
         + key,
     )
-    return a + "\n" + (HERE / "action_api.h").read_text() + "\n"
+    text = a + "\n" + (HERE / "action_api.h").read_text() + "\n"
+    if reserve_mrad:
+        from . import reserve
+
+        return reserve.inject(text, reserve_mrad)
+    return text
 
 
-def assemble(walk, back, skills, idle=None):
+def assemble(walk, back, skills, idle=None, reserve_mrad=0):
     from . import catch, motion_tune, unified, vector
 
-    p = vector.choose(walk)
+    if "+" in walk:
+        from . import composition
+
+        p = composition.choose(walk)
+    else:
+        p = vector.choose(walk)
     if idle:
         q = motion_tune.choose(walk.split(":")[0], back, idle)
         for k in map(int, p[:2]):
@@ -85,7 +101,7 @@ def directory(key):
 
 def save(key, spec, root=None):
     target = directory(key) if root is None else Path(root)
-    text = source()
+    text = source("+" in spec["walk"], spec.get("reserve_mrad", 0))
     data = assemble(**spec)
     target.mkdir(exist_ok=False, parents=True)
     (target / "controller.c").write_text(text, encoding="ascii", newline="\n")

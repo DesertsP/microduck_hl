@@ -96,3 +96,5 @@ M6 开发版独立一致性覆盖九个动作入口及行走、恢复和异常�
 07:02 · M5 → M6 · 只选 [night01_main](release/night01_main/manifest.json)，保留 [h25](checkpoints/h25/manifest.json)，不因开发通过率改变零硬失败要求。
 
 07:03 · M6 · [冻结](FROZEN.json) 和 [披露](DISCLOSED.json) 已完成，正式评测、每条目标保护前后校验、两组独立专项并行，无操作真机。
+
+07:52 · M6 仍运行。已完成三档短测与长站，主任务受连续承重滑移限制。新增三批单列诊断，见 [日志](OPTIMIZATION_LOG.md)。

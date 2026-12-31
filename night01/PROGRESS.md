@@ -1,6 +1,6 @@
 # Microduck 首夜进度与复现索引
 
-**开发中，未冻结、未揭盲、无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
+**已冻结并揭盲，正式验收运行中。全程离线，无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
 
 ## 长期索引
 
@@ -38,6 +38,9 @@
 | 23-selection | 50461ba | [h22](checkpoints/h22/manifest.json) · 制动与长站复核 |
 | 24-rehearsal | bef2fc1 | [h23](checkpoints/h23/manifest.json) · 第二次演练及目标审计 |
 | 25-transitions | 0d9387c | [h24](checkpoints/h24/manifest.json) · 高速与回归 |
+| 26-candidate | b2d610a | [h25](checkpoints/h25/manifest.json) · 唯一选择 assembly17 |
+| 登记脚本修正 | 331cdb0 | 只改仓库相对路径，控制器和判据无变化 |
+| frozen | 04378a3 | [预登记](FROZEN.json) · [披露记录](DISCLOSED.json) |
 
 ## 状态快照
 
@@ -210,3 +213,7 @@
 ### 1 月 1 日 07:02
 
 [h25](checkpoints/h25/manifest.json) 记录最后整包对照与 18 的完整复核。唯一选择 assembly17 → night01_main。先核对源码、常量，再登记，揭盲后不改版。
+
+### 1 月 1 日 07:03
+
+候选提交后登记脚本发现绝对路径校验错误，修复点 331cdb0。冻结提交 04378a3。一次揭盲后开始 official01，weights_code 与 drive_code 独立评测。冻结后不调参。

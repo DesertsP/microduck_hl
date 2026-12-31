@@ -62,6 +62,10 @@ def assemble(walk, back, skills, idle=None):
 
             d, g = label.split("_")
             a = j.params(j.up.hist(d, int(g)), j.up.base())
+        elif label.startswith("ball"):
+            from . import ball_follow
+
+            a = ball_follow.load(name, label)
         else:
             a = catch.params(name, label)
         aux.append(a)

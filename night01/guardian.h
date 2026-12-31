@@ -10,9 +10,18 @@ static int lockout(double*g,int reason){
     g[9]=reason;
     return FAULT_NO_WRITE;
 }
+#include <string.h>
+/* Inspect the binary64 exponent explicitly. Some TCC builds treat
+   unordered x87 comparisons as in range when only fabs(x)<bound is used. */
+static int valid_number(double x){
+    unsigned long long bits;
+    memcpy(&bits,&x,8);
+    if(((bits>>52)&2047ULL)==2047ULL)return 0;
+    return fabs(x)<1e4;
+}
 static int check_input(const double*o,int flags){
     if((flags&HEALTH)!=HEALTH)return 0;
-    for(int i=0;i<61;i++)if(!(fabs(o[i])<1e4))return 0;
+    for(int i=0;i<61;i++)if(!valid_number(o[i]))return 0;
     double r=o[3]*o[3]+o[4]*o[4]+o[5]*o[5];
     if(r<.64||r>1.44)return 0;
     for(int i=0;i<14;i++)if(fabs(o[6+i])>3.5||fabs(o[34+i])>3.5)return 0;

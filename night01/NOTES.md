@@ -51,3 +51,6 @@
 
 - omni_data omni01 10240 6，omni_fit omni01，omni omni_ref reference 330000 128 6，omni omni_screen01 first 330000 96 6，omni_variants omni_screen02 lateral 331000 128 6。
 - rise_search front01 front 11 3 96 110 与 back01 back 11 2 96 150。续批 front02 front 7 3 91 820、back02 back 11 2 91 930 back01/95。roll_search rollfront01 front 12 5 3 80 511，roll_search rollside01 left 12 4 3 80 519。
+
+- omni_wide omni02 16384 6，再用 omni_fit omni02。direction omni_brake01 braking 389000 224 6，direction omni_launch01 launch 389500 192 6。仅比较多向、变向和收步。
+- rise_panel panelback01 back01,back02 380000 512 2，recover_dev recover01 rollfront01_75/rollside01_75/back02_43,rollfront01_65/rollside01_65/back02_60,onnx 398000 160 3 0，rise_panel panelroll01 rollfront01,rollside01 382000 256 3。滑地接触与离地 40 mm 两种初值独立，walk ONNX 为非起身负对照。

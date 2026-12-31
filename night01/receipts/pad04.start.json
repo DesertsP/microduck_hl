@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:05:06+08:00",
+ "command": "vector pad04 envelope 618400 48 3 mixedFault RLegWeak warm10 ankleMount-1",
+ "branch": "experiment/night01",
+ "commit": "63e2ced30c6199e9f6e3619b5d3976a8f56af846",
+ "source_sha256": "738a842c3fab5be78e0f10b186cce938a68c0ea4321f198e3726d7b943e4f30f",
+ "uncommitted": "?? night01/suite.py"
+}

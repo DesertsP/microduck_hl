@@ -29,6 +29,7 @@
 | 14-correction | bae0020 | 纠错与成对开发评测、h08 |
 | 15-landing | 4a11840 | 落地、触达、坐立和踢球复核、h09 |
 | 16-ledger | ff48cfb | 四项研发索引、retro01 与回执 |
+| 17-assembly | 63e2ced | 组合、起立独立入口、[h12](checkpoints/h12/manifest.json) |
 
 ## 状态快照
 

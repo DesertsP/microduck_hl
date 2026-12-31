@@ -4,8 +4,10 @@ static void landing(const double*p,int t,const double*o,double*u){
     int j=t-(int)(p[1]*p[2])+6;
     if(j<0||j>=40)return;
     const double*ref=p+160+j*2;
-    double e=clip1(o[3]-ref[0],.22);
-    double r=clip1((o[1]-ref[1])*.06,.19);
+    double e=o[3]-ref[0];
+    double r=(o[1]-ref[1])*.06;
+    if(e<-.22)e=-.22;if(e>.22)e=.22;
+    if(r<-.19)r=-.19;if(r>.19)r=.19;
     const double*a=p+120;
     double h=(j-3.)/10.;
     int k=h<0.?0:(h>=3.?2:(int)h);
@@ -18,7 +20,8 @@ static void landing(const double*p,int t,const double*o,double*u){
         const double*g=a+k*10+2*i;
         double x=e*g[0]+r*g[1];
         double y=e*g[10]+r*g[11];
-        double v=clip1(taper*(x+f*(y-x)),.30);
+        double v=taper*(x+f*(y-x));
+        if(v<-.30)v=-.30;if(v>.30)v=.30;
         u[i+2]+=v;
         if(u[i+2]<lo[i])u[i+2]=lo[i];
         if(u[i+2]>hi[i])u[i+2]=hi[i];

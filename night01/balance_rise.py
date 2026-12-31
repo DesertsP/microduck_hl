@@ -98,6 +98,10 @@ def load(key):
 
 
 def optimize(out, start, n, mode, seed, jobs, gens):
+    # The original compiled landing clamp was not an identity at zero gain.
+    # Never inherit the two invalid populations, including queued requests.
+    if start.split("_")[0] in ("land01", "land02"):
+        start = "back02_84"
     root = Path("runs") / out
     root.mkdir(exist_ok=False)
     num = 0

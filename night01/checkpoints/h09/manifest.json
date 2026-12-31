@@ -1,0 +1,141 @@
+{
+ "branch": "experiment/night01",
+ "commit": "6c4fb8fd19af4e0c6f4e7ed3bc2884e778bb95dc",
+ "files": {
+  "beak02/design.json": "0c52dfc0499125838ff81069fd848aa9f168408158043cc9945001b2758c627e",
+  "beak02/history.jsonl": "df86cc83fe55672469d496144385782984b3f5b6a523d66ce73e41c3668989b5",
+  "jump02/design.json": "da0a5bacfa2e395786f057bb51a2e814c58aeb0fa52eb723aab28dd443dd5fb6",
+  "jump02/history.jsonl": "51da375c9803dddd54f43733f8b9d674613ca11279165ef55f8a3b6541e97164",
+  "jump03/design.json": "731182330480c79a764a664468be0f87b91f5d3ba85aa134418428c706b64a29",
+  "jump03/history.jsonl": "bdf645cdeaddb8591843ba1adfc8bac61b7dd6dd52d2353f735e1734a974b674",
+  "kickL02/history.jsonl": "5d5a0033f9072d95c22d6e98479a1480795622b4ee1cee6b514d2bf99579fbe6",
+  "kicks02/summary.json": "96135b6e84dfe00317334a7d8fa5d79d0b820c6a080b9276bf85eea0ad17fa2d",
+  "land05/design.json": "a362932cc83a7dedd6a1c86e4e46e319c60cc497f5ed9bf6a173ed1dee918a6b",
+  "land05/history.jsonl": "be73fa44c1758c6145e6cbb936b287c3d84e54d35f4ad2394045517b37f29073",
+  "landCompare5/params.json": "a0d559aa9a84bc992154978298d299b0481d4cc5a35272d3724d609129431cb1",
+  "landCompare5/summary.json": "01b1c8d47e43e8137c85cc2c12c052191159a6c95ca3d23651564b5abc10d47c",
+  "poses03/summary.json": "3016f308dba0d20cf51d727d865f7dc8b798f1de819ac07547fb5a7b068d94c2",
+  "seat02/design.json": "5d8beefae6b26a44811e1317cf1ad3c1d4b333e82425c70664ad57c43acc5c35",
+  "seat02/history.jsonl": "ffbc66cb45f709775c7548e864047ccb02f2b121253c107325673ae9b1503948",
+  "sides03/summary.json": "3c9663f5b3d8938b1d82a628165fed3a129e08b39d9aba816e968b0326088429"
+ },
+ "runs": {
+  "allaxis01": {
+   "fit.json": {
+    "bytes": 1320,
+    "sha256": "82afa8ca72b2d3fd6ab35d50a1b76a5caf9876507a40c4d8a906b2024d5c9442"
+   }
+  },
+  "beak02": {
+   "design.json": {
+    "bytes": 4491,
+    "sha256": "0c52dfc0499125838ff81069fd848aa9f168408158043cc9945001b2758c627e"
+   },
+   "history.jsonl": {
+    "bytes": 379292,
+    "rows": 75,
+    "sha256": "df86cc83fe55672469d496144385782984b3f5b6a523d66ce73e41c3668989b5"
+   }
+  },
+  "jump02": {
+   "design.json": {
+    "bytes": 6059,
+    "sha256": "da0a5bacfa2e395786f057bb51a2e814c58aeb0fa52eb723aab28dd443dd5fb6"
+   },
+   "history.jsonl": {
+    "bytes": 523044,
+    "rows": 80,
+    "sha256": "51da375c9803dddd54f43733f8b9d674613ca11279165ef55f8a3b6541e97164"
+   }
+  },
+  "jump03": {
+   "design.json": {
+    "bytes": 6182,
+    "sha256": "731182330480c79a764a664468be0f87b91f5d3ba85aa134418428c706b64a29"
+   },
+   "history.jsonl": {
+    "bytes": 484442,
+    "rows": 74,
+    "sha256": "bdf645cdeaddb8591843ba1adfc8bac61b7dd6dd52d2353f735e1734a974b674"
+   }
+  },
+  "kickL02": {
+   "history.jsonl": {
+    "bytes": 132527,
+    "rows": 82,
+    "sha256": "5d5a0033f9072d95c22d6e98479a1480795622b4ee1cee6b514d2bf99579fbe6"
+   }
+  },
+  "kicks02": {
+   "stats.jsonl": {
+    "bytes": 6070789,
+    "rows": 8832,
+    "sha256": "ae823937e70146ff72045b3dccf3aeba1107572ad2b61525b3dce39271676a34"
+   },
+   "summary.json": {
+    "bytes": 8562,
+    "sha256": "96135b6e84dfe00317334a7d8fa5d79d0b820c6a080b9276bf85eea0ad17fa2d"
+   }
+  },
+  "land05": {
+   "design.json": {
+    "bytes": 4296,
+    "sha256": "a362932cc83a7dedd6a1c86e4e46e319c60cc497f5ed9bf6a173ed1dee918a6b"
+   },
+   "history.jsonl": {
+    "bytes": 485426,
+    "rows": 100,
+    "sha256": "be73fa44c1758c6145e6cbb936b287c3d84e54d35f4ad2394045517b37f29073"
+   }
+  },
+  "landCompare5": {
+   "params.json": {
+    "bytes": 63938,
+    "sha256": "a0d559aa9a84bc992154978298d299b0481d4cc5a35272d3724d609129431cb1"
+   },
+   "stats.jsonl": {
+    "bytes": 5982673,
+    "rows": 36864,
+    "sha256": "de609c41c1a724b4f4ed5f9d1ddb53e7728e2dd22c936f44278cd2007a6c13d6"
+   },
+   "summary.json": {
+    "bytes": 68327,
+    "sha256": "01b1c8d47e43e8137c85cc2c12c052191159a6c95ca3d23651564b5abc10d47c"
+   }
+  },
+  "poses03": {
+   "stats.jsonl": {
+    "bytes": 10279060,
+    "rows": 17920,
+    "sha256": "fe9e98511e86946efad2ca4a1b46ba82fb34be55e5ae0030068e9d9931938d6a"
+   },
+   "summary.json": {
+    "bytes": 10682,
+    "sha256": "3016f308dba0d20cf51d727d865f7dc8b798f1de819ac07547fb5a7b068d94c2"
+   }
+  },
+  "seat02": {
+   "design.json": {
+    "bytes": 3931,
+    "sha256": "5d8beefae6b26a44811e1317cf1ad3c1d4b333e82425c70664ad57c43acc5c35"
+   },
+   "history.jsonl": {
+    "bytes": 240445,
+    "rows": 49,
+    "sha256": "ffbc66cb45f709775c7548e864047ccb02f2b121253c107325673ae9b1503948"
+   }
+  },
+  "sides03": {
+   "stats.jsonl": {
+    "bytes": 8851346,
+    "rows": 12800,
+    "sha256": "d6e92e88f7f3b34ef298a1b71ea03ba64bff6be5481f5cbbbf93d94f6594433a"
+   },
+   "summary.json": {
+    "bytes": 14894,
+    "sha256": "3c9663f5b3d8938b1d82a628165fed3a129e08b39d9aba816e968b0326088429"
+   }
+  }
+ },
+ "time": "2027-01-01T03:08:13+08:00"
+}

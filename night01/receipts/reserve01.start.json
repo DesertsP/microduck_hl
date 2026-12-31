@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:19:48+08:00",
+ "command": "reserve reserve01 runs/build/assembly02 635000 256 2",
+ "branch": "experiment/night01",
+ "commit": "4172f8b3f929dc20fd01a537160922ce2be2aa51",
+ "source_sha256": "76e9ee575d8946f05a2662ac6b324a1171396c8ef9a1b74875d8b18be3770bac",
+ "uncommitted": ""
+}

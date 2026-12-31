@@ -53,6 +53,16 @@ EXCEPTIONS = {
     "rescue01": "完成，实际全部抖动",
 }
 PURPOSES = {
+    "warmcheck01": "同一踢球控制器的三种前序状态和有球无球试验",
+    "regress01": "整包七例、镜像、相邻相位、扰动与三台长测反例复核",
+    "regress02": "双整包与两种原版配置的连续操纵和异常世界",
+    "qualify01": "四个整包的独立全向、常规起停和复合操纵",
+    "durable01": "四个整包的十分钟站立、两档跨地面与五十次起停",
+    "pulse01": "短时惯性干预，首帧至120毫秒与持续反馈对比",
+    "official01": "唯一候选封存后按注册方案配对，按组见正式验收报告",
+    "nativecheckFinal": "交付包独立运行、目标精度与状态一致性",
+    "weights_code": "冻结包配重专项，与原版同条件配对",
+    "drive_code": "冻结包驱动专项，与原版同条件配对",
     "change04": "高速斜行组合入围者的第二轮独立压力",
     "exit01": "有球、空脚及三种进入方式的收腿消融",
     "warmkick01": "带坐起前序的落脚自稳联合搜索",
@@ -405,6 +415,7 @@ def run(active):
         stage = (
             "挑战前"
             if pre
+            else "正式盲测" if key == "official01"
             else "独立专项"
             if key.startswith(("weights_", "drive_", "mass_"))
             else "开发/验证"

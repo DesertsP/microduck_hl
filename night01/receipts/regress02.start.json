@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T05:12:08+08:00",
+ "command": "regress regress02 runs/build/assembly03,runs/build/assembly04,export,execution drive,stress 673000 192 3",
+ "branch": "experiment/night01",
+ "commit": "e05bc5e9ceddb9bf6fadb6db104ab317fc7ec710",
+ "source_sha256": "229e37cd1563cf87c96d0056e452a2294b65fcf5288b4e5aad9f7a41c7eddebb",
+ "uncommitted": "?? night01/trace_audit.py"
+}

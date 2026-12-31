@@ -107,7 +107,7 @@ def evaluate(arg):
     x, _ = inputs(seed, "stand", 0.0)
     h = configure(s, seed, grid[world], len(x))
     y = s.run("onnx" if name == "onnx" else ctrl, x, poses.get(name))
-    foot = s.xyz
+    foot = s.xyz[: len(y)]
     if not np.allclose(foot[:, :, 0], y[:, 13:15], rtol=0, atol=1e-10):
         raise ValueError("foot logging mismatch")
     return dict(

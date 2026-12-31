@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:54:00+08:00",
+ "command": "decelerate settle02 11-1:5/0-1-2-3-4-6-8,8-0:5/1-2-3-4-6-8 cycles 648000 112 3",
+ "branch": "experiment/night01",
+ "commit": "598d2ca1be219a16ef24839d3764980020636726",
+ "source_sha256": "395a82750c0f3bca220d05a8075c96bbda81f466fab25d96ce8d5852bf13b308",
+ "uncommitted": ""
+}

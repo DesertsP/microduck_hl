@@ -27,7 +27,7 @@ def digest(f):
         return hashlib.file_digest(h, "sha256").hexdigest()
 
 
-def source(composite=False, reserve_mrad=0):
+def source(composite=False, reserve_mrad=0, braking=0, extend=False):
     from . import catch, unified, vector
 
     base = catch.source()
@@ -38,7 +38,15 @@ def source(composite=False, reserve_mrad=0):
         steering = composition.source()
     else:
         steering = vector.source()
+    if braking:
+        from . import coast
+
+        steering = coast.source(steering)
     a = base.replace(unified.source(), steering)
+    if extend:
+        from . import kick_exit
+
+        a = kick_exit.inject(a)
     key = "    int result=detect(s,o,flags);"
     assert a.count(key) == 1
     a = a.replace(
@@ -56,10 +64,16 @@ def source(composite=False, reserve_mrad=0):
     return text
 
 
-def assemble(walk, back, skills, idle=None, reserve_mrad=0):
+def assemble(
+    walk, back, skills, idle=None, reserve_mrad=0, braking=0, regulator="orig", extend=0
+):
     from . import catch, motion_tune, unified, vector
 
-    if "+" in walk:
+    if braking:
+        from . import coast
+
+        p = coast.choose(walk, braking, regulator)
+    elif "+" in walk:
         from . import composition
 
         p = composition.choose(walk)
@@ -78,12 +92,20 @@ def assemble(walk, back, skills, idle=None, reserve_mrad=0):
 
             d, g = label.split("_")
             a = j.params(j.up.hist(d, int(g)), j.up.base())
+        elif label.startswith("warmkick"):
+            from . import warm_strike
+
+            a = warm_strike.load(name, label)
         elif label.startswith("ball"):
             from . import ball_follow
 
             a = ball_follow.load(name, label)
         else:
             a = catch.params(name, label)
+        if name.startswith("kick") and extend:
+            from . import kick_exit
+
+            kick_exit.params(a, extend)
         aux.append(a)
     d = len(p)
     offsets = d + len(aux) + np.cumsum([0] + list(map(len, aux[:-1])))
@@ -101,7 +123,13 @@ def directory(key):
 
 def save(key, spec, root=None):
     target = directory(key) if root is None else Path(root)
-    text = source("+" in spec["walk"], spec.get("reserve_mrad", 0))
+    text = source(
+        "+" in spec["walk"],
+        spec.get("reserve_mrad", 0),
+        spec.get("braking", 0),
+        spec.get("extend", 0)
+        or any(k.startswith("warmkick") for k in spec["skills"].values()),
+    )
     data = assemble(**spec)
     target.mkdir(exist_ok=False, parents=True)
     (target / "controller.c").write_text(text, encoding="ascii", newline="\n")

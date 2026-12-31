@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:48:26+08:00",
+ "command": "recover_pair rising06 runs/build/assembly03 stress 645800 164 2",
+ "branch": "experiment/night01",
+ "commit": "bfe0b15803fc7651ec12912256a7337632f31b1f",
+ "source_sha256": "d10e63dd44fbc7b27c169b42f32135d99114cedcdd3aba65e236354c79236518",
+ "uncommitted": ""
+}

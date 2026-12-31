@@ -125,7 +125,7 @@ def optimize(out, start, n, mode, seed, jobs, gens):
     idx = np.arange(120, 160)
     limits = np.tile([-2.4, 2.4], (40, 1))
     scale = np.full(40, 0.56)
-    if mode in ["keys", "combo"]:
+    if mode in ["keys", "combo", "heated"]:
         if mode == "keys":
             idx, limits, scale = idx[:0], limits[:0], scale[:0]
         else:
@@ -137,6 +137,8 @@ def optimize(out, start, n, mode, seed, jobs, gens):
         limits = np.vstack([limits, np.tile(up.LIMITS, (n, 1))])
     if mode == "robust":
         scale *= 0.41
+    if mode == "heated":
+        scale *= 0.39
     search = Search(p[idx], scale, limits, seed)
     pop = 48
     total = 0
@@ -148,6 +150,8 @@ def optimize(out, start, n, mode, seed, jobs, gens):
         for g in range(gens):
             deadline()
             m = 6 if g < 25 else 10 if g < 55 else 16
+            if mode == "heated":
+                m = 12 if g < 32 else 20 if g < 73 else 28
             z = search.propose(pop)
             z[-1] = p[idx]
             search.z[-1] = 0.0
@@ -155,6 +159,25 @@ def optimize(out, start, n, mode, seed, jobs, gens):
             poses[:, idx] = z
             seeds = list(range(410000 + g * 20, 410000 + g * 20 + m))
             worlds = ["nominal"] * m
+            if mode == "heated":
+                seeds = list(range(535000 + g * 32, 535000 + g * 32 + m))
+                stress = [
+                    "LLegHot20",
+                    "RLegHot20",
+                    "mixedFault",
+                    "lowSagFloor",
+                    "LLoadWeak",
+                    "RLoadWeak",
+                    "jitter",
+                    "LKneeWeak",
+                    "RKneeWeak",
+                    "LAnkleLag10",
+                    "RAnkleLag10",
+                    "warm20",
+                ]
+                for j in range(m):
+                    if (j + g) % 3:
+                        worlds[j] = stress[(j + 5 * g + g // 4) % len(stress)]
             if mode in ["robust", "combo"]:
                 for j in range(1, m, 3):
                     worlds[j] = [

@@ -65,3 +65,5 @@
 - rescue_fit rescue01，risk_grid correct01 correct 485000 224 3 free。skill_models 只读已授权路径，skill_panel skills_ref reference 510000 512 2。move_search sit01 sitstand 2 68 4912，low01 crouch 2 65 6832，idle01 idle_chest 2 64 2656，beak01 ground_pick 2 70 3307。新资源释放后 kickL01 kick_left 3 83 12782，kickR01 kick_right 3 83 14433，jump01 hop_stable 2 74 5239，roll01 roulade 2 91 6227。
 
 - skill_identify gains01 520000 1536 6 sitstand ground_pick roulade kick_left kick_right；skill_table table01 tables 522000 128 6。仿真先获得当前观测、上一实际请求和同动作指令下的原版响应，再对偏离样本扰动重查。用 GPU 对可观测状态划区，每区多输出岭回归。无原版的 idle_chest、hop_stable 和跨模式 crouch 不走此路线。
+
+- risk_grid intA integrate 530000 224 3 grid，intB integrate 530400 256 3 free。balance_rise land05 land03_85 5 heated 86212 6 100，landing_panel landCompare5 land05 538500 1536 6。pose_refine low02 crouch 3 57 2319，idle02 idle_chest 3 47 2335，seat02 sitstand 3 49 2321。jump jump02 2 80 5274，jump03 2 74 14671 jump02_79。move_search kickR02 kick_right 2 82 35672 kickL01_70，kickL02 kick_left 2 82 36533 kickL01_70。

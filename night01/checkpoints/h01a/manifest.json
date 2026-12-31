@@ -1,0 +1,52 @@
+{
+ "branch": "experiment/night01",
+ "commit": "4b4a5efc895c0e31ee7de431550ca7aac1593617",
+ "files": {
+  "endure01/design.json": "f713f1c9fab265c1b3ecea8e7ff6666e0ce3f5ad5c3a971fd48166d02d4eebac",
+  "rob01/design.json": "0db863970c866c6f919dd914f39d921af07afea1416e4c1504e68e876f17251e",
+  "sen01/design.json": "35e1a51c9baa4e5b51dda58e7ce8369058cedacccc36d6d39d0bab733965ba19"
+ },
+ "runs": {
+  "endure01": {
+   "design.json": {
+    "bytes": 1078,
+    "sha256": "f713f1c9fab265c1b3ecea8e7ff6666e0ce3f5ad5c3a971fd48166d02d4eebac"
+   },
+   "results.jsonl": {
+    "bytes": 251206,
+    "rows": 512,
+    "sha256": "5cabecc230bf6071a6b3fea87de1b9074daac7c4df8fe7d0a20bb67414875c42"
+   }
+  },
+  "ref01": {
+   "rows.jsonl": {
+    "bytes": 1722958,
+    "rows": 3200,
+    "sha256": "97b0c017f4b3b35841b62548e7f72d38d1a99b3c17cbe531dcb3718f852ebe78"
+   }
+  },
+  "rob01": {
+   "design.json": {
+    "bytes": 3874,
+    "sha256": "0db863970c866c6f919dd914f39d921af07afea1416e4c1504e68e876f17251e"
+   },
+   "results.jsonl": {
+    "bytes": 9325000,
+    "rows": 18432,
+    "sha256": "bd3384ff3997cc7a3d692812757b608d95f5eb27fb6c7dbc01045d973cde5a76"
+   }
+  },
+  "sen01": {
+   "design.json": {
+    "bytes": 3825,
+    "sha256": "35e1a51c9baa4e5b51dda58e7ce8369058cedacccc36d6d39d0bab733965ba19"
+   },
+   "results.jsonl": {
+    "bytes": 6283706,
+    "rows": 12288,
+    "sha256": "beadbec2bde189ff6ada3a9df66643b3a2d90d0cdd27a8e773b6ca243e571d51"
+   }
+  }
+ },
+ "time": "2026-12-31T23:42:34+08:00"
+}

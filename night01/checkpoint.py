@@ -35,6 +35,8 @@ def snapshot(label, batches, extra=()):
     }
     arch = out / "data"
     filenames = (
+        "rows.jsonl",
+        "results.jsonl",
         "stats.jsonl",
         "history.jsonl",
         "summary.json",

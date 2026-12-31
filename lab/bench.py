@@ -42,13 +42,16 @@ def episode(world, case, profile, policy, speed, trace=None):
     a = Adapter(world.home, PROFILES[profile])
     data = []
     over = 0
+    excess = np.zeros(14)
     status = "complete"
     history = []
     for tick in range(END):
         vx = speed if START <= tick < STOP else 0.0
         obs = a.observe(world.sense(), [vx, 0, 0])
         target = a.map(policy(obs))
-        over += int(np.any((target < world.low) | (target > world.high)))
+        error = np.abs(target - np.clip(target, world.low, world.high))
+        over += int(np.any(error > 0))
+        excess = np.maximum(excess, error)
         try:
             world.advance(target)
         except FloatingPointError:
@@ -70,23 +73,28 @@ def episode(world, case, profile, policy, speed, trace=None):
         np.savez_compressed(
             trace, obs=obs, raw=raw, target=target, qpos=qpos, states=states
         )
-    return score(states, status, over, speed)
+    result = score(states, status, over, speed)
+    result["max_excess_rad"] = float(excess.max())
+    result["over_joints"] = "|".join(
+        world.m.actuator(int(i)).name for i in np.flatnonzero(excess)
+    )
+    return result
 
 
 def score(s, status, over, speed):
-    row = dict(
-        status=status,
-        ticks=len(s),
-        over_ticks=over,
-        peak_tilt_deg=None,
-        drift_mm=None,
-        dx_mm=None,
-        dy_mm=None,
-        yaw_deg=None,
-        onset_s=None,
-        stop_excursion_mm=None,
-        alternations=None,
-    )
+    row = {
+        "status": status,
+        "ticks": len(s),
+        "over_ticks": over,
+        "peak_tilt_deg": None,
+        "drift_mm": None,
+        "dx_mm": None,
+        "dy_mm": None,
+        "yaw_deg": None,
+        "onset_s": None,
+        "stop_excursion_mm": None,
+        "alternations": None,
+    }
     if len(s):
         row.update(
             peak_tilt_deg=float(s[:, 3].max()),
@@ -139,14 +147,14 @@ def provenance():
                 ["git", *args], cwd=ROOT, text=True, stderr=subprocess.DEVNULL
             ).strip()
 
-        return dict(
-            commit=git("rev-parse", "HEAD"),
-            dirty=bool(
+        return {
+            "commit": git("rev-parse", "HEAD"),
+            "dirty": bool(
                 git("status", "--porcelain", "--", "lab", "uv.lock", "assets.lock.json")
             ),
-        )
+        }
     except (OSError, subprocess.CalledProcessError):
-        return dict(commit=None, dirty=None)
+        return {"commit": None, "dirty": None}
 
 
 def run(suite, out, traces):
@@ -154,22 +162,22 @@ def run(suite, out, traces):
     controllers = {"onnx": Onnx(), "fixed": fixed}
     cases, profiles, speeds = matrix(suite)
     out.mkdir(exist_ok=False, parents=True)
-    config = dict(
-        suite=suite,
-        git=provenance(),
-        python=platform.python_version(),
-        system=platform.system(),
-        mujoco=mj.__version__,
-        numpy=np.__version__,
-        onnxruntime=ort.__version__,
-        asset_lock_sha256=verify(),
-        uv_lock_sha256=digest(ROOT / "uv.lock"),
-        cases=list(map(asdict, cases)),
-        profiles={p: asdict(PROFILES[p]) for p in profiles},
-        speeds=speeds,
-        ticks=[START, STOP, END],
-        policies=list(controllers),
-    )
+    config = {
+        "suite": suite,
+        "git": provenance(),
+        "python": platform.python_version(),
+        "system": platform.system(),
+        "mujoco": mj.__version__,
+        "numpy": np.__version__,
+        "onnxruntime": ort.__version__,
+        "asset_lock_sha256": verify(),
+        "uv_lock_sha256": digest(ROOT / "uv.lock"),
+        "cases": list(map(asdict, cases)),
+        "profiles": {p: asdict(PROFILES[p]) for p in profiles},
+        "speeds": speeds,
+        "ticks": [START, STOP, END],
+        "policies": list(controllers),
+    }
     (out / "config.json").write_text(
         json.dumps(config, indent=2) + "\n", encoding="utf8", newline="\n"
     )
@@ -184,9 +192,12 @@ def run(suite, out, traces):
                             if traces
                             else None
                         )
-                        row = dict(
-                            seed=case.seed, profile=profile, vx=speed, policy=name
-                        )
+                        row = {
+                            "seed": case.seed,
+                            "profile": profile,
+                            "vx": speed,
+                            "policy": name,
+                        }
                         row.update(episode(world, case, profile, policy, speed, path))
                         if count == 0:
                             writer = csv.DictWriter(

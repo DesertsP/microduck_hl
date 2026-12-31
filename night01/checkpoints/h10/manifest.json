@@ -1,0 +1,101 @@
+{
+ "branch": "experiment/night01",
+ "commit": "ff48cfba3fd75073b4be1782955c9567d41abb4d",
+ "files": {
+  "floor05/stats.jsonl": "aa2789579efb92292d01bd2c763413b8f155c53d8d26b9f5fd4a8d0cd98cdc67",
+  "floor05/summary.json": "4158a192955444a63d9c3914ce381c5464b017e34cbbd1f32db18d8a2288700d",
+  "jump04/history.jsonl": "e5f80214f5fb5ebec68845a80773d66d1bcfc696ac54d1aef644bec498d90d83",
+  "kicks02/stats.jsonl": "ae823937e70146ff72045b3dccf3aeba1107572ad2b61525b3dce39271676a34",
+  "pad01/stats.jsonl": "31f5e83d4f2914182930bd145948d8ff771d0b9273968167a50868c6c7d9165e",
+  "pad01/summary.json": "6c8f5e588a23f3b359655f444b8c02b1fdfa8e6c93b3a4395aeba199ec60c32c",
+  "poses03/stats.jsonl": "fe9e98511e86946efad2ca4a1b46ba82fb34be55e5ae0030068e9d9931938d6a",
+  "quiet03/history.jsonl": "fbf0262cbfceccbb0664da96d3bf25e356bcfb32b88d77f2593672db014425a7",
+  "rising05/stats.jsonl": "8a57e5b1adec109e980f5ecdaa283caa5d4f2bf1e9ad46a86fc1012d23b4735e",
+  "rising05/summary.json": "3ab0e3fded7d2c76ad04e86339f1a1dce78f7f26c9ba2d900975f2193b701418",
+  "rotation03/stats.jsonl": "b2a20a6e673522b01409108e81ca7e86d046e088d94fc289001193ceefdbd96d",
+  "rotation03/summary.json": "37338e1e5a9b6cbad90b242d687a8c9b04bdc4a54401c5252de90445394c1fd2",
+  "seat03/stats.jsonl": "56bc8cec9c1e87e7a4d8204de03f941732ad4010a3b980492a39b6e1cf48b773",
+  "seat03/summary.json": "33662ad83aeaefe248deba0456b7ef18955c7f4e07968daa2d404b2ac592b5ba",
+  "sides03/stats.jsonl": "d6e92e88f7f3b34ef298a1b71ea03ba64bff6be5481f5cbbbf93d94f6594433a",
+  "somer01/history.jsonl": "0ce2fb630ffd1c25ce1f654c77a25513158706f66cd04539c1453443617073a7"
+ },
+ "runs": {
+  "floor05": {
+   "stats.jsonl": {
+    "bytes": 11906590,
+    "rows": 20480,
+    "sha256": "aa2789579efb92292d01bd2c763413b8f155c53d8d26b9f5fd4a8d0cd98cdc67"
+   },
+   "summary.json": {
+    "bytes": 8060,
+    "sha256": "4158a192955444a63d9c3914ce381c5464b017e34cbbd1f32db18d8a2288700d"
+   }
+  },
+  "jump04": {
+   "history.jsonl": {
+    "bytes": 101824,
+    "rows": 84,
+    "sha256": "e5f80214f5fb5ebec68845a80773d66d1bcfc696ac54d1aef644bec498d90d83"
+   }
+  },
+  "pad01": {
+   "stats.jsonl": {
+    "bytes": 14689477,
+    "rows": 9856,
+    "sha256": "31f5e83d4f2914182930bd145948d8ff771d0b9273968167a50868c6c7d9165e"
+   },
+   "summary.json": {
+    "bytes": 6487,
+    "sha256": "6c8f5e588a23f3b359655f444b8c02b1fdfa8e6c93b3a4395aeba199ec60c32c"
+   }
+  },
+  "quiet03": {
+   "history.jsonl": {
+    "bytes": 71942,
+    "rows": 76,
+    "sha256": "fbf0262cbfceccbb0664da96d3bf25e356bcfb32b88d77f2593672db014425a7"
+   }
+  },
+  "rising05": {
+   "stats.jsonl": {
+    "bytes": 17923724,
+    "rows": 30720,
+    "sha256": "8a57e5b1adec109e980f5ecdaa283caa5d4f2bf1e9ad46a86fc1012d23b4735e"
+   },
+   "summary.json": {
+    "bytes": 48465,
+    "sha256": "3ab0e3fded7d2c76ad04e86339f1a1dce78f7f26c9ba2d900975f2193b701418"
+   }
+  },
+  "rotation03": {
+   "stats.jsonl": {
+    "bytes": 5042023,
+    "rows": 8192,
+    "sha256": "b2a20a6e673522b01409108e81ca7e86d046e088d94fc289001193ceefdbd96d"
+   },
+   "summary.json": {
+    "bytes": 5180,
+    "sha256": "37338e1e5a9b6cbad90b242d687a8c9b04bdc4a54401c5252de90445394c1fd2"
+   }
+  },
+  "seat03": {
+   "stats.jsonl": {
+    "bytes": 10795637,
+    "rows": 15680,
+    "sha256": "56bc8cec9c1e87e7a4d8204de03f941732ad4010a3b980492a39b6e1cf48b773"
+   },
+   "summary.json": {
+    "bytes": 12609,
+    "sha256": "33662ad83aeaefe248deba0456b7ef18955c7f4e07968daa2d404b2ac592b5ba"
+   }
+  },
+  "somer01": {
+   "history.jsonl": {
+    "bytes": 77624,
+    "rows": 88,
+    "sha256": "0ce2fb630ffd1c25ce1f654c77a25513158706f66cd04539c1453443617073a7"
+   }
+  }
+ },
+ "time": "2027-01-01T03:25:24+08:00"
+}

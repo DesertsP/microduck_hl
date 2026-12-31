@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T05:21:52+08:00",
+ "command": "regress durable01 undefined endurance 675000 128 6",
+ "branch": "experiment/night01",
+ "commit": "82abe508b68570d293dca568668f3bfcbcc37f0f",
+ "source_sha256": "42c1f604ca81bf1e751ec9d9bb43ef37137e68e4decf53ed5a616f4c47c7efa0",
+ "uncommitted": ""
+}

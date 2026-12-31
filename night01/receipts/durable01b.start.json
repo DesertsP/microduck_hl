@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T05:23:17+08:00",
+ "command": "regress durable01b runs/build/assembly03,runs/build/assembly04,runs/build/assembly05,runs/build/assembly06 endurance 675000 128 6",
+ "branch": "experiment/night01",
+ "commit": "82abe508b68570d293dca568668f3bfcbcc37f0f",
+ "source_sha256": "32eccc42003230051d3d563572b2fae5589a29e6398dd2a57b3ab05ff73f61e9",
+ "uncommitted": "?? night01/handover.py"
+}

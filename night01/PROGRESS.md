@@ -154,3 +154,7 @@
 
 - [h13](checkpoints/h13/manifest.json) 补齐连续指令、长站和四个搜索或接口批次及临时构建。原始参数、编译、命令与评分分别查 [实验登记](EXPERIMENT_REGISTRY.csv) 与 [优化记录](OPTIMIZATION_LOG.md)。仍未打开盲测。
 - 站姿 quiet03_75 仅减少 4 次滑移超限，仍有 17/128 未通过。临时版本独立回放通过目标差及状态一致性检查，桌面 2 次墙钟超过 20 ms，单独留档。
+
+### 1 月 1 日 04:32
+
+[原版切换口径](HANDOFF.md) 与 [h14](checkpoints/h14/manifest.json) 纳入进度。原版踢球退回 velstand 后末段稳定性显著改善，仍有请求越界。临时组合 assembly03 加入 20 mrad 余量和两脚击球更新。复合偏载、安装误差和耐久起停仍有失败。正式成绩未产生。

@@ -51,3 +51,7 @@ e2a9adc 的 [vector.py](vector.py) 仅在全向运动中联合限制线速度和
 ### 04:14　试装与物理余量
 
 eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)。assembly02 的 manifest、代码及常量按原字节压缩入 h13，未冻结。5e21911 将 [独立进程](isolated.py) 与 [传感输入采集](parity.py) 分开。d13dff5 的站姿几何实验暂不替换基线。d9253c1 的 [reserve.py](reserve.py) 只使用写死的物理安全余量，0 为原输出。
+
+### 04:32　assembly03
+
+277fd08 在 assembly02 基础上采用 11-1:5、双脚 ball01_61/84、jump05_87 与固定 20 mrad 保护余量。临时 C 包在 h14，严禁用其单项最优替换整体结果。ca1f94b 对该包替换起身参数作开发消融。d90938b 初始静止安装补偿与 610b1c3 直行后惯性收步独立验证，尚未合入。纯代码链路与离线混合归因链路见 [HANDOFF](HANDOFF.md)。

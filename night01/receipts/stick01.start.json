@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T06:32:04+08:00",
+ "command": "stick_range stick01 runs/build/assembly14,runs/build/assembly16,runs/build/assembly17,runs/build/assembly19,export,execution range 693000 256 4",
+ "branch": "experiment/night01",
+ "commit": "50461baeb626727c24d35610196d8e432c961471",
+ "source_sha256": "eb5cdc17ae28713343f49580db0439f6bc8d8dd4681778822d37b0925f64ce3b",
+ "uncommitted": "M night01/registry.py\n?? night01/ankle_cycles.py"
+}

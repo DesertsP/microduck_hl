@@ -53,6 +53,8 @@ EXCEPTIONS = {
     "rescue01": "完成，实际全部抖动",
 }
 PURPOSES = {
+    "ankle01": "50 次连续起停，双踝镜像机械安装与读数分离、两种 velstand 对照",
+    "qualify04": "七例及相邻工况、历史长测和新个体持续操作回归",
     "longpress01": "11/14/15 三套在八类条件下每台50次连续变速起停",
     "longpress02": "16/17/18 三套同台对照 longpress01",
     "stick01": "既有手柄指令幅度和合成变向序列的同机配对，含镜像及复合压力",
@@ -388,6 +390,13 @@ def summary(key, p, main):
         ids = set(range(start, start + n))
         units = "采样场景，额外离线查询不计回合"
         result = f"采集 {n} 场景"
+    elif key in ("drive_pair", "mass_pair"):
+        n = 0
+        units = "复用同名专项原始记录，无新仿真"
+        split = "沿用专项，seed=0 单独汇总"
+        cand = "冻结包和 velstand 导出"
+        with (p / "effects.csv").open(encoding="utf-8-sig", newline="") as f:
+            result = f"{sum(1 for _ in csv.DictReader(f))} 组与本策略标称配对，另存 zero.json"
     elif key in ("impact01", "horizons", "mass_first", "allaxis01"):
         n = 0
         units = "复用记录，无新仿真"

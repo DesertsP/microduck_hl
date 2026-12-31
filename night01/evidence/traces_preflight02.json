@@ -1,0 +1,17 @@
+{
+  "key": "preflight02",
+  "design": "e88fa5ffb62c10bfa40563dd6da866d37b71860198669702fff9dcf8cbda842d",
+  "stats": "6ad3ec70f19b1294bcb327aa3dba751f01814ed95ed3edde4a3413491a9962c4",
+  "counts": {
+    "short": 3072,
+    "rows": 17280,
+    "changes": 447327,
+    "bytes": 2000354820,
+    "stand": 144,
+    "long": 576,
+    "cycle": 240,
+    "omni": 8064,
+    "skill": 3584,
+    "recovery": 1600
+  }
+}

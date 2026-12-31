@@ -35,6 +35,7 @@
 | 20-regression | 82abe50 | [h17](checkpoints/h17/manifest.json) · [SEVEN](SEVEN.md) |
 | 21-numerics | d00eeab | [h19](checkpoints/h19/manifest.json) · [cc01](evidence/cc01.json) |
 | 22-practice | 5b5ab4e | [h20](checkpoints/h20/manifest.json) · preflight01 |
+| 23-selection | 50461ba | [h22](checkpoints/h22/manifest.json) · 制动与长站复核 |
 
 ## 状态快照
 
@@ -195,3 +196,7 @@
 ### 1 月 1 日 06:17
 
 [h22](checkpoints/h22/manifest.json) 收录五批复核及 15–20 六套整包。50 次起停的短脉冲方案在 220 台开发样本中无跌倒，144 台 p95 未过。保留原有评分。
+
+### 1 月 1 日 06:34
+
+[h23](checkpoints/h23/manifest.json) 保存外推制动、长时起停压力和整包演练。已验证 17280 条保护前后目标，另有 475 条原始诊断可离线读取。

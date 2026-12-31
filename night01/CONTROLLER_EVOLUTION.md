@@ -59,3 +59,7 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 ### 04:53　切换后失稳
 
 29cdda8 的 [kick_exit.py](kick_exit.py) 在动作用完规定时长后延续平衡反馈，不延长单项测试时长。c07173c [warm_strike.py](warm_strike.py) 同时使用三种进入路径，不能读取路径标识。bfe0b15 为离线拟合，6c9c373 为独立制动权重试验。未批准自动校零方案进入组合。land06_54、jump06_109 仍是专项版本。
+
+### assembly04（开发）
+
+在 assembly03 基础上组合 11-1:3+3、惯性收步 1、quiet03_75、land06_54、双脚踢后延长反馈 7、跳跃 jump06_109。保留 20 mrad 请求余量。h16 同存源、常量和 manifest，回退点为 assembly03。局部增益 joint、stop、kick 各四组仅供试验，未写入 assembly04。

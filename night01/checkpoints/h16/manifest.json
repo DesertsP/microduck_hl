@@ -1,0 +1,69 @@
+{
+ "branch": "experiment/night01",
+ "commit": "5893237e933f4b7ba9809712513d3d01cec37811",
+ "files": {
+  "build/assembly04/constants.bin": "4406f89c65c981aa77604b51d7b75042d9033fccdbce48b09073c2ec291da257",
+  "build/assembly04/controller.c": "9b2bd6f8d8382efd468c7c175350067c46b8a1a17088a11719bfd9cb4d3a0957",
+  "build/assembly04/manifest.json": "6e0589b983de511facced1d8f877518a6c63012452fc06a499a1d65319cef09f",
+  "change03/stats.jsonl": "1ad3aabbf739db73bb0156d7d91b80d19c441dfb609a562ee7a2debf1a77c3be",
+  "change03/summary.json": "7b45ce1e3cf143d73474038bbfadd73d310273545fb9efc678fce91b9e32fd38",
+  "localstop01/fit.json": "8f510b616d6f8a7bd45faad71533cbf18d5caeafbec081e02e4e5f971a030723",
+  "localstop01/joint0.npz": "b0863c2a04344746b5184f67dcd7fd40375705bebc0069e118f3650c8bb00e59",
+  "localstop01/joint1.npz": "15bc6f5cc1391a62cc6529db90f4993521d50e333b96c4b0288ccd205cf2cb41",
+  "localstop01/joint2.npz": "caf0ea5ba69c8fc46bb116e5c6f32db3d4424265f860e0c50902d77d53796d96",
+  "localstop01/joint3.npz": "6704632d59019e0426ac91edddcbe04f15115c8b6415612b4db8b4b0e819632e",
+  "localstop01/kick0.npz": "1f12c37e7e584106d7240a1283a3303e76ae3f92c9bad3ac7f1fd9d4749bc086",
+  "localstop01/kick1.npz": "d917a10ed9844732e346c885747e74ed5c838196db6291abfc2d37dda12ad51c",
+  "localstop01/kick2.npz": "3a10c749747eaf28833826270a5da4eb7bbb89f05dba87d5651a3550e190402e",
+  "localstop01/kick3.npz": "2363e2c34f58f134dc26416179f36c75dda0a7c065ca215fb86ce3b42678081e",
+  "localstop01/stop0.npz": "f3acbe655f537a27380a36f980fbb75532f6086367db277dc93c178f8660828e",
+  "localstop01/stop1.npz": "2a9ad3c4737b83731e89a0b3cac72f0809a58fc073291a69adea0767f2ed9591",
+  "localstop01/stop2.npz": "18d903c1c37a6b1f1151ade7f8fca28f2ee92e34319662abeca6a2418d40328d",
+  "localstop01/stop3.npz": "3f6a7d3256f9df6acbdcd7f6a3dbb8eeda82c73988ef9d2dfb8b0f2858850ec4",
+  "settle01/design.json": "1d970ba33f5dc10126b8fc951fa14f63ead2184df22c579059887349b584c042",
+  "settle01/stats.jsonl": "a0d0ed6a57b4239442a6decd0868187edf02d548997401e31f06049a801c76c9",
+  "settle01/summary.json": "fec2de30e33948766e57db298633775230971f29f5065984d0c6457facfd4f41",
+  "stops01/collect.json": "97eb268d1ea66ea324ae4aad68e228fd00debfe1d06a639412b5eb8cbd87c97f"
+ },
+ "runs": {
+  "change03": {
+   "stats.jsonl": {
+    "bytes": 14948677,
+    "rows": 20384,
+    "sha256": "1ad3aabbf739db73bb0156d7d91b80d19c441dfb609a562ee7a2debf1a77c3be"
+   },
+   "summary.json": {
+    "bytes": 41517,
+    "sha256": "7b45ce1e3cf143d73474038bbfadd73d310273545fb9efc678fce91b9e32fd38"
+   }
+  },
+  "localstop01": {
+   "fit.json": {
+    "bytes": 1346,
+    "sha256": "8f510b616d6f8a7bd45faad71533cbf18d5caeafbec081e02e4e5f971a030723"
+   }
+  },
+  "settle01": {
+   "design.json": {
+    "bytes": 49818,
+    "sha256": "1d970ba33f5dc10126b8fc951fa14f63ead2184df22c579059887349b584c042"
+   },
+   "stats.jsonl": {
+    "bytes": 23113977,
+    "rows": 31248,
+    "sha256": "a0d0ed6a57b4239442a6decd0868187edf02d548997401e31f06049a801c76c9"
+   },
+   "summary.json": {
+    "bytes": 24365,
+    "sha256": "fec2de30e33948766e57db298633775230971f29f5065984d0c6457facfd4f41"
+   }
+  },
+  "stops01": {
+   "collect.json": {
+    "bytes": 734266,
+    "sha256": "97eb268d1ea66ea324ae4aad68e228fd00debfe1d06a639412b5eb8cbd87c97f"
+   }
+  }
+ },
+ "time": "2027-01-01T05:04:31+08:00"
+}

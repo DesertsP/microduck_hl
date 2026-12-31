@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:59:25+08:00",
+ "command": "coast gate01 early screen 670000 544 3",
+ "branch": "experiment/night01",
+ "commit": "5893237e933f4b7ba9809712513d3d01cec37811",
+ "source_sha256": "51cdd3bec1e145930645272b10bd101ce8b20e523c9c9c1f33881fcd5ae757b5",
+ "uncommitted": ""
+}

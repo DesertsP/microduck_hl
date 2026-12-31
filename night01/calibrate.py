@@ -1,13 +1,17 @@
 """Pre-search protocol calibration, no hidden cases."""
 
-import os, itertools, json, time
+import itertools
+import json
+import os
+import time
 from concurrent.futures import ProcessPoolExecutor
 from pathlib import Path
 
 os.environ["OPENBLAS_NUM_THREADS"] = "1"
 import numpy as np
-from lab.policy import Onnx, Adapter, PROFILES, load_bundle, fixed
-from lab.world import World, Case, dev_case
+
+from lab.policy import PROFILES, Adapter, Onnx, fixed, load_bundle
+from lab.world import Case, World, dev_case
 
 
 def init():

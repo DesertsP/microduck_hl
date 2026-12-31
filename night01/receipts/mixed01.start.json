@@ -1,0 +1,8 @@
+{
+ "time": "2027-01-01T04:07:29+08:00",
+ "command": "transfer mixed01 sweep asym 624000 192 6",
+ "branch": "experiment/night01",
+ "commit": "eebd396a5c6b1e7b1d7b2488ba5c424a19fe4936",
+ "source_sha256": "1077f39e7ed33984966419345ce00ef98c2b532638c9d852f62b5d318c407548",
+ "uncommitted": ""
+}

@@ -8,6 +8,7 @@ Python 3.11 及以上标准库即可验证清单、主成绩、同一条件配�
 
 ```powershell
 python -I -B q13/portable.py
+python -I -B q13/teacher_cases.py
 node q13/compare.js --verify
 node q13/course.js --verify
 node q13/test_graphs.js

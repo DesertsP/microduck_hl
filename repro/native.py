@@ -17,7 +17,7 @@ from .frozen_env import Sim, callback
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
-TRIAL = ROOT / "night01"
+TRIAL = ROOT / "experiment01"
 PKG = TRIAL / "release" / "night01_main"
 ENGINE = TRIAL / "engine.c"
 PHYSICS = "774801df45376fffb80aa61336deeda8b8ee1317e06813993774fc9ed082d3d8"
@@ -32,8 +32,10 @@ def checked(path, expected):
 
 def verify():
     inputs = json.loads((TRIAL / "FROZEN.json").read_bytes())["inputs"]
-    for name in ("assets.lock.json", "night01/engine.c", "night01/score.py", "night01/revision.py"):
-        checked(ROOT / name, inputs[name])
+    for name in ("assets.lock.json", "experiment01/engine.c", "experiment01/score.py", "experiment01/revision.py"):
+        # The immutable manifest uses the directory name at freeze time.
+        key = name.replace("experiment01/", "night01/", 1)
+        checked(ROOT / name, inputs[key])
     assets = json.loads((ROOT / "assets.lock.json").read_bytes())
     for name, sha in assets.items():
         if name.startswith("robot/"):

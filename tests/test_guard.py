@@ -3,7 +3,7 @@ import unittest
 
 import numpy as np
 
-from night01 import guarded
+from experiment01 import guarded
 
 
 class GuardTests(unittest.TestCase):

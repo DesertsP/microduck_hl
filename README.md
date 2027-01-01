@@ -1,19 +1,19 @@
 # Microduck-HL — Code Is the Policy
 
-[English](README.en.md) · [跑一次仿真](repro/README.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [验收标准](docs/acceptance.current.md) · [完整报告](night01/REPORT.md)
+[English](README.en.md) · [跑一次仿真](repro/README.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [验收标准](docs/acceptance.current.md) · [完整报告](experiment01/REPORT.md)
 
 **只靠写代码，能让 Microduck 比原来的神经网络走得更稳吗？**
 
 Microduck 收到停令时，一只脚可能还在空中。该立刻收脚，还是再迈半步？控制器以 50 Hz 运行。每隔 20 ms，本地 C 程序读取 61 维输入，包括机身姿态、关节状态和运动指令，再算出 14 个关节的目标角度。**这段程序就是策略。**
 
 - **最终目标 · 0 NN，0 RL。** 让编程智能体根据物理仿真的反馈直接修改策略，争取达到甚至超越原版的稳定性，也能独立设计没有示范的新动作。
-- **首轮结果 · 纯代码运行，研发用过神经网络。** 冻结版 `night01_main` 靠 [C 代码](night01/release/night01_main/controller.c)和[常量表](night01/release/night01_main/constants.bin)独立运行。研发时，我们用原版 ONNX 输出的动作拟合了部分反馈系数。短程直行 3,072 次全部通过，七项核心任务共发生 9 次跌倒。**整套替换未通过，保留原版。**
+- **首轮结果 · 纯代码运行，研发用过神经网络。** 冻结版 `night01_main` 靠 [C 代码](experiment01/release/night01_main/controller.c)和[常量表](experiment01/release/night01_main/constants.bin)独立运行。研发时，我们用原版 ONNX 输出的动作拟合了部分反馈系数。短程直行 3,072 次全部通过，七项核心任务共发生 9 次跌倒。**整套替换未通过，保留原版。**
 
 ## 停下来，为什么反而会倒？
 
-在[一组开发反例](night01/SEVEN.md)里，双脚已经落地，机身却还在前后摇晃，幅度越来越大。传感和执行都有延迟。等关节动起来，机身可能已经倾得更厉害了。能不能用陀螺仪的读数，提前算一下它接下来会往哪边倒？
+在[一组开发反例](experiment01/SEVEN.md)里，双脚已经落地，机身却还在前后摇晃，幅度越来越大。传感和执行都有延迟。等关节动起来，机身可能已经倾得更厉害了。能不能用陀螺仪的读数，提前算一下它接下来会往哪边倒？
 
-我们给控制器加了[有界姿态预测](night01/predict.c)，在同一批 512 台虚拟机器上比较不同改法。[每个版本都跑了 4,608 次](night01/PROGRESS.md#1-月-1-日-0239)，向前预测 15 ms 让跌倒从 48 次降到 27 次，通过数从 4,412 增至 4,466。另一版让步态多延续一小段，跌倒更少，只有 24 次，却有 355 次刹停不达标。最终冻结版的全向控制采用 12 ms 姿态预测参数。
+我们给控制器加了[有界姿态预测](experiment01/predict.c)，在同一批 512 台虚拟机器上比较不同改法。[每个版本都跑了 4,608 次](experiment01/PROGRESS.md#1-月-1-日-0239)，向前预测 15 ms 让跌倒从 48 次降到 27 次，通过数从 4,412 增至 4,466。另一版让步态多延续一小段，跌倒更少，只有 24 次，却有 355 次刹停不达标。最终冻结版的全向控制采用 12 ms 姿态预测参数。
 
 这就是我们从 Jiayi Weng 的 [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/#zh) 借鉴的 **Heuristic Learning**。看它怎么失败，提出解释，直接改策略代码，在相同条件下再试，最后换一批机器检验。这是一次开发对照，各版都复用了从原版模型拟合的反馈。
 
@@ -59,9 +59,9 @@ uv run --project repro --locked --extra baseline python -m repro --case r000000 
 | 50 次连续起停 | 304 | 0 | 2 |
 
 - **短测过关，四项耐久都没过。** 短测前进量下限是指令积分的 40%。两档主速度的停距 P95 比导出基线减少 15.37% 和 15.15%，低于 20% 的超越目标。10 m 全程最大绝对横偏按 50 cm 正式计分，改用 30 cm 进阶目标分别通过 597、646 次。
-- **跌倒和任务失败分开看。** 七项共 7,168 次，代码跌倒 9 次，两种原版各 0 次。原版仍有目标越界、距离不足等失败。两套基准使用同一模型和倍率 1，头腿滤波分别为 1/1 和 0.5/0.7。详见[配对统计](night01/evidence/official01_walk.md)和[失败记录](night01/FAILURES.md)。
+- **跌倒和任务失败分开看。** 七项共 7,168 次，代码跌倒 9 次，两种原版各 0 次。原版仍有目标越界、距离不足等失败。两套基准使用同一模型和倍率 1，头腿滤波分别为 1/1 和 0.5/0.7。详见[配对统计](experiment01/evidence/official01_walk.md)和[失败记录](experiment01/FAILURES.md)。
 - **全向 8/14 项达标，四向已倒地恢复 3,048/3,072 次成功。** 起身依赖外部净空确认和许可。其余八项技能只有 `crouch` 和 `idle_chest` 达到自身仿真门槛，两者都缺同条件原版。`ground_pick` 只测触达，未证实抓取。[逐动作来源与结果](docs/POLICY_PROVENANCE.md)
-- **没有冻结版真机成功率。** [早期现场片段](night01/P0.md)来自另一版本。[V2](night01/V2_COMPARISON.md)仅重算原数据。[揭盲后研究版 8](night01/RESCUE.md)在另 192 台机器上跌倒 57 次，冻结版 52 次，未采纳。三者均不改变 V1 结论。[迁移证据](docs/sim2real.md)不足以支持真机试走。
+- **没有冻结版真机成功率。** [早期现场片段](experiment01/P0.md)来自另一版本。[V2](experiment01/V2_COMPARISON.md)仅重算原数据。[揭盲后研究版 8](experiment01/RESCUE.md)在另 192 台机器上跌倒 57 次，冻结版 52 次，未采纳。三者均不改变 V1 结论。[迁移证据](docs/sim2real.md)不足以支持真机试走。
 
 ## 怎样才算实现最终目标？
 
@@ -77,6 +77,6 @@ uv run --project repro --locked --extra baseline python -m repro --case r000000 
 ## 复核与许可
 
 - [首轮任务书](CHALLENGE.current.md) · [研究路线](docs/plan.md) · [评分细则](docs/acceptance.current.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [挑战核对表](docs/RELEASE_CHECKLIST.md)
-- [早期探索](docs/references.md#m0-开发记录) · [进度](night01/PROGRESS.md) · [里程碑](night01/MILESTONES.md) · [实验登记](night01/EXPERIMENT_REGISTRY.csv) · [优化日志](night01/OPTIMIZATION_LOG.md) · [版本谱系](night01/CONTROLLER_EVOLUTION.md) · [离线交互页](night01/REVIEW.html)
-- [开跑前任务书](CHALLENGE.md)与[原验收条文](docs/acceptance.md)保留冻结时的措辞。分支 `experiment/night01`，候选 `331cdb0`，[冻结](night01/FROZEN.json)标签 `night01/frozen`（`04378a3`），正式结果 `fd575d4`。上面的浅克隆可用 `git fetch --unshallow --tags` 补齐历史，再按[归档说明](night01/REPRODUCE.md)核验。Git 保存部分回放，完整原始轨迹留在本地。
+- [早期探索](docs/references.md#m0-开发记录) · [进度](experiment01/PROGRESS.md) · [里程碑](experiment01/MILESTONES.md) · [实验登记](experiment01/EXPERIMENT_REGISTRY.csv) · [优化日志](experiment01/OPTIMIZATION_LOG.md) · [版本谱系](experiment01/CONTROLLER_EVOLUTION.md) · [离线交互页](experiment01/REVIEW.html)
+- [开跑前任务书](CHALLENGE.md)与[原验收条文](docs/acceptance.md)保留冻结时的措辞。分支 `experiment/night01`，候选 `331cdb0`，[冻结](experiment01/FROZEN.json)标签 `night01/frozen`（`04378a3`），正式结果 `fd575d4`。上面的浅克隆可用 `git fetch --unshallow --tags` 补齐历史，再按[归档说明](experiment01/REPRODUCE.md)核验。Git 保存部分回放，完整原始轨迹留在本地。
 - 原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，许可限制特定使用主体，按源码可见项目说明。第三方代码与机器人几何另有许可，见 [NOTICE](NOTICE) 和[参考来源](docs/references.md)。

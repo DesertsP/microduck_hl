@@ -1,6 +1,6 @@
 import unittest
 
-from night01.inference import interval, paired_bootstrap, pairs
+from experiment01.inference import interval, paired_bootstrap, pairs
 
 
 class Bounds(unittest.TestCase):

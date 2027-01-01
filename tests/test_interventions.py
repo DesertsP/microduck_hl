@@ -2,10 +2,10 @@ import unittest
 
 import numpy as np
 
-from night01 import payload
-from night01.drive_engine import Bench
-from night01.drives import cases, configure
-from night01.simulator import Sim, inputs
+from experiment01 import payload
+from experiment01.drive_engine import Bench
+from experiment01.drives import cases, configure
+from experiment01.simulator import Sim, inputs
 
 
 class Interventions(unittest.TestCase):
@@ -51,7 +51,7 @@ class Interventions(unittest.TestCase):
             mech[0, [68, 77]] - base[0, [68, 77]], np.deg2rad([1, -1])
         )
         configure(s, 0, cases()["ankleMount+3"], len(x))
-        from night01.simulator import callback
+        from experiment01.simulator import callback
 
         y = s.run(callback(lambda o: np.ones(14) * 10), x, early=True)
         self.assertTrue(y[0, 15] == 1)

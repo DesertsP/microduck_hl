@@ -97,3 +97,5 @@ python -I -S night01/review/delivery.py
 [程序](review/delivery.py) 从 formal01 的压缩统计复算 [V2](V2_COMPARISON.md)，从 h34–h37 恢复研究记录，逐组核对测试个体、条件标识、时延、命令及配置覆盖，汇总跌倒，再重建[研究分组表](evidence/rescue.csv)。两份输出均按字节比对。只有在原主机另行运行 `python -I -S night01/review/index_check.py --local` 才会核对仅保存在本机的主记录。链接检查只查本地文件目标，不访问网络。
 
 [486d647 干净复核](evidence/clean_final.json) 从 Git 临时导出并校验 206 个输入、37,376 个场景、89,600 条策略记录与 1,027 个压缩成员。1,027 是清单逐项之和，允许不同检查点保留同一文件。交互页逐字节一致。22 条向量两遍共 27,236 次调用，最大误差 1.06×10⁻⁷ rad，P99 52.8 µs，最大 197.1 µs。另回放 80,430 帧存档观测，最大差 0。桌面结果保留第 6 节并发超时记录。
+
+[最终补充复核回执](evidence/analysis_final.json) 对应 46acd58，包含无 runs 的 Git 导出、原主机本地核验及两份输出摘要。f848d1b 的索引工具要求 runs 路径下已有解压后的摘要，干净复核请使用 46acd58 或之后的交付版本。

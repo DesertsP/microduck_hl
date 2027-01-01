@@ -10,7 +10,7 @@ def pick():
     bank=R.branches()
     opts={n:H.add(bank[n][0]) for n in chosen}
     main=bank[names[0]][0]
-    for d,u,h in [(.2,0,0),(.3,0,0),(.3,.04,0),(.3,0,.5),(.3,0,1.),(0,0,1.)]:
+    for d,u,h in [(.2,0,0),(.3,0,0),(.42,0,0),(.3,.04,0),(.3,0,.5),(.42,.04,0)]:
         opts[f'mix_{d}_{u}_{h}']=H.add(main,d,u,h)
     return opts
 def test(workers,count):

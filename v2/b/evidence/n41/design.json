@@ -1,0 +1,30 @@
+{
+ "launched_at": 1798786276.12939,
+ "baseline": "bank_novel",
+ "baseline_hash": "59d6aeaa3d1a9faa33e947c4957643d84f11dba5d4cb9031fc404ee4f071ddf9",
+ "workers": 1,
+ "full": false,
+ "head": "3b972ae8dad23f0f7e2d670cf635970b9612896b",
+ "driver": "1ea3344d52bc29c81ecf7155090088a617155d00e2b8dfeb8d2c59c685376e94",
+ "source": "fb5f3ac6f1bd407bdfcfc8d6db22eac77a1ec60cfb0d37d9a464473e005d786b",
+ "script": "aab23cb451e3203867d9bb16dbbdd84589e3913cb87489bb48d6302747cc776e",
+ "variants": {
+  "B41": [
+   0.32,
+   0.93,
+   0.18,
+   0.78,
+   1.1,
+   0.82,
+   0.025,
+   13,
+   0.41,
+   0.22,
+   0.44,
+   0.124
+  ]
+ },
+ "match": "",
+ "pressure": true,
+ "extended": false
+}

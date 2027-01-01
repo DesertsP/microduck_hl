@@ -1,0 +1,30 @@
+{
+ "launched_at": 1798786391.9565241,
+ "baseline": "bank_pressure",
+ "baseline_hash": "33d35067522e01ac3fc66b6d50a425a74699ffcdca7edd2fef6154193ff15c60",
+ "workers": 1,
+ "full": false,
+ "head": "e807d5d238342d1d91da96e566ca937d216750ef",
+ "driver": "1ea3344d52bc29c81ecf7155090088a617155d00e2b8dfeb8d2c59c685376e94",
+ "source": "fe3f4c3270daf8312c1dcb16964eedbd4aacd65b5d75c778a22bfeaddccdb531",
+ "script": "aab23cb451e3203867d9bb16dbbdd84589e3913cb87489bb48d6302747cc776e",
+ "variants": {
+  "B42": [
+   0.46,
+   0.93,
+   0.18,
+   0.78,
+   1.1,
+   0.82,
+   0.025,
+   13,
+   0.41,
+   0.22,
+   0.44,
+   0.124
+  ]
+ },
+ "match": "",
+ "pressure": true,
+ "extended": true
+}

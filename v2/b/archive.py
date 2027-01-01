@@ -25,7 +25,12 @@ def reduce(label):
     create(table/'design.json',(p/'design.json').read_bytes())
     info={}
     mode='screen' if 'variants' in d else 'probe' if 'model' in d else 'expand'
-    if mode=='screen':
+    if d.get('stage')=='counterexample':
+        mode='cases'
+        bases={key(r):r for r in rows if r['actor']=='code'}
+        cmd='python -m v2.b.cases COPY'
+        create(table/'matched.jsonl.gz',gzip.compress((p/'stats.jsonl').read_bytes(),mtime=0))
+    elif mode=='screen':
         if d.get('pressure'):
             loc=OUT.parent/d['baseline']
             mode='pressure'
@@ -42,6 +47,7 @@ def reduce(label):
         cmd='python -m v2.b.'+module+' COPY --archived v2/b/evidence/'+label+' --base '+d['baseline']
         if d['match']:cmd+=' --match '+d['match']
         if d['full']:cmd+=' --full'
+        if d.get('serial'):cmd='python -m v2.b.serial COPY '+d['serial']+' '+d['baseline']
     elif d.get('teacher'):
         mode='teacher'
         src=OUT/d['baseline']/'manifest.json'
@@ -56,7 +62,10 @@ def reduce(label):
     else:
         opts=d['opts']
         cmd=f"python -m v2.b.expand {label} {opts['start']} {opts['n']} --workers {opts['workers']}"
-        for key0 in ('tasks','kinds','stress'):cmd+=' --'+key0+' '+' '.join(opts[key0])
+        if d.get('direct'):
+            cmd=f"python -m v2.b.fresh {label} {opts['start']} {opts['n']} --workers {opts['workers']}"
+        else:
+            for key0 in ('tasks','kinds','stress'):cmd+=' --'+key0+' '+' '.join(opts[key0])
     allrows=set()
     bad={}
     for row in rows:

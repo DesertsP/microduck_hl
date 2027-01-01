@@ -14,16 +14,21 @@ def parent():
     if t.sha(b)!=DIGEST or not b.startswith(t.BASE.encode()):raise ValueError("A47 hash")
     return b.decode()
 
-def with_brake(primary):
+def with_brake(primary,brake=None,knobs=None):
     assert primary.startswith(t.BASE) and primary.count("API int adaptive(")==1
-    q=parent()[len(t.BASE):]
+    assert (brake is None)==(knobs is None)
+    second=parent() if brake is None else brake
+    assert second.startswith(t.BASE) and not 'a[247]' in second[len(t.BASE):]
+    q=second[len(t.BASE):]
     # A47 stores only the rebound state in this part of the walk buffer.
     q=q[:q.index("static double cfgA")]+"""
 static int after_drive(double*s,const double*o,double*u){
     double *a=s+3200;
-    const double k[12]={"""+",".join(map(str,PARAMS))+"""};
+    const double k[12]={"""+",".join(map(str,PARAMS if knobs is None else knobs))+"""};
 """+q[q.index("    double body[200],tr[10];"):]
-    q=q.replace("    if(!braking)a[246]=0.;","""    if(!braking)a[246]=0.;
+    mark="    if(!braking)a[246]=0.;" if brake is None else "    int braking=tr[1]>0.;"
+    assert q.count(mark)==1
+    q=q.replace(mark,mark+"""
     if(s[3800]>0.)a[247]=1.;
     else if(!braking)a[247]=0.;
     if(a[247]){

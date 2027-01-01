@@ -8,11 +8,13 @@ def pin(number,source,selection):
     cfg=json.loads((path/'design.json').read_bytes())
     code=gzip.decompress((path/'program.c.gz').read_bytes())
     assert digest(code)==cfg['source']
-    table=HERE/'evidence/programs'/f"{cfg['source'][:16]}.c.gz"
+    return pin_text(number,code,cfg['variants'][selection])
+def pin_text(number,code,k):
+    mod='b'+str(number)
+    table=HERE/'evidence/programs'/f"{digest(code)[:16]}.c.gz"
     if not table.exists():
         with table.open('xb') as f:f.write(gzip.compress(code,compresslevel=9,mtime=0))
     assert gzip.decompress(table.read_bytes())==code
-    k=cfg['variants'][selection]
     csum=digest(code);ksum=digest(struct.pack('<12d',*k))
     args=json.dumps({mod.upper():k},separators=(',',':'))+'\n'
     text=(HERE/'b30.py').read_text(encoding='utf8').replace('conservative B30',mod.upper()).replace('b30',mod).replace('B30',mod.upper())

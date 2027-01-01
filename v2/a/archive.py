@@ -63,6 +63,16 @@ PURPOSE={
   'a49':'A47 v05 independent new development set full paired runs',
   'a50':'A47 v05 new development stress set full paired runs',
   'a51':'combined first crest and reversal admission',
+  'a52':'temporary corrective pulse and axis groups on stroke reversals',
+  'a53':'nested A47 thresholds at all active A49 and A50 episodes',
+  'a54':'A47 v01 new development stress set full paired runs',
+  'a55':'A47 v01 new development standard set full paired runs',
+  'a56':'two-scale angular agreement with crest and reversal',
+  'a58':'sensors at A54 newly observed activation boundaries',
+  'a59':'moderate early cue after forward motion on nested episodes',
+  'a60':'new balanced pressure screen with moderate reversal',
+  'a61':'new balanced pressure screen with two-scale confirmation',
+  'x08':'q09 on balanced family-by-pressure development screen',
   'x01':'q09 fresh development controls',
 }
 

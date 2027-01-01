@@ -8,10 +8,10 @@ from . import trial as t,bridge
 from .b import b30
 import argparse,json
 
-def with_b30(primary):
+def with_b30(primary, module=b30):
     common=t.BASE
     assert primary.startswith(common)
-    b=b30.source()
+    b=module.source()
     assert b.startswith(common)
     b=b[len(common):]
     header=bridge.old('support.h')
@@ -25,7 +25,7 @@ def with_b30(primary):
         b=re.sub(r'\b'+key+r'\b','post_'+key,b)
     i=b.index('static double post_kb')
     j=b.index('}',b.index('API void tune(',i))
-    k=b30.variants()['B30']
+    k=next(iter(module.variants().values()))
     b=b[:i]+"static const double post_kb[12]={"+",".join(map(str,k))+"};\n"+b[j+1:]
     h=b.index('API int adaptive(')
     q=b[b.index('    a[19]+=1.;',h):]

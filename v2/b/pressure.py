@@ -5,7 +5,7 @@ are re-simulated. Always retain original simulator scores and additional flags.
 from .screen import *
 from v2 import trial as t, check
 def bankcache(label):
-    if label not in ('bank_pressure','bank_novel','bank_endurance'):
+    if label not in ('bank_pressure','bank_novel','bank_endurance','bank_motor'):
         raise ValueError('expected development pressure bank')
     root=t.OUT/label
     d,g,e=check.read(root)

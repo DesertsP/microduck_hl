@@ -16,6 +16,6 @@ def v1():
         yield f"a{i:02}",[.14,.07,w,da,max(.10,da*.7),.2,ts,0,1,0,0,0]
 if __name__=="__main__":
     name=sys.argv[1];v=dict(v1());cases=list(subset(theta=.13))
-    run(name,v,cases,policy.source())
+    run(name,v,cases,policy.impulse_source())
     summarize(name)
 

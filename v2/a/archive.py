@@ -58,6 +58,11 @@ PURPOSE={
   'a44':'negative rate and reversal forecast at braking',
   'a45':'downward crossing after peak pitch at braking',
   'a46':'speed-conditioned cue and rearm when quiet',
+  'a47':'single conservative reversal admission per straight stop',
+  'a48':'crest and rate window on braking',
+  'a49':'A47 v05 independent new development set full paired runs',
+  'a50':'A47 v05 new development stress set full paired runs',
+  'a51':'combined first crest and reversal admission',
   'x01':'q09 fresh development controls',
 }
 

@@ -1,0 +1,44 @@
+{
+  "bootstrap_draws": 5000,
+  "bootstrap_seed": 48390,
+  "input": {
+    "cases": 1152,
+    "elapsed_s": 100.07685319999928,
+    "files": {
+      "design.json": "2bf9413c947cfa9a0d2ad99e0cb4c0d467e66794568285f3db6b0ebc6cc198fd",
+      "parity.json": "9fb06f4698f6129a360d0c197008da3dd60b0d1fff9cf3f11fcf6c2e350358aa",
+      "post.bin.gz": "a4da28b2713dc688c2b239680eddfe62c13a9b972ebc74e13821fc91bdaacb34",
+      "stats.jsonl.gz": "36dff156f257fd1fae914912712caa354a86c58e96c9ebb2f668be5edd95185b"
+    },
+    "parity_pairs": 24,
+    "post_sha256": "fe896e388cf1aa63f3de62fb1fd7ff81e104bf359d725a8f7d316f5b79a640c2",
+    "records_sha256": "bec7859f26d493ab852005ef910363cc048607bab40d8bed18d9999ea390bff4"
+  },
+  "tables": {
+    "conditions.csv": {
+      "rows": 96,
+      "sha256": "f34c1ff8ab26edea51d459902e4a8d5219ecef3ff6d52b0871cb08545a12d479"
+    },
+    "detail.csv": {
+      "rows": 1152,
+      "sha256": "e448bc9954e09d73abd6dba15c645bd5139db7294a754e3c14c1f98dac867366"
+    },
+    "diagnostic.csv": {
+      "rows": 186,
+      "sha256": "3629ce9e37b19a9bb748dbca630255be4937c6bcc20f9453c8b6df724a4dcbef"
+    },
+    "families.csv": {
+      "rows": 120,
+      "sha256": "96bded73732b37da59ec061834a2d4cd64129ec07ec27b5bb68fe57b575d9cc6"
+    },
+    "paired_counts.csv": {
+      "rows": 220,
+      "sha256": "b871fac40093511a38f9e6bcf48f75ec050af05ac4a2664ff0aa2a1bebcbd275"
+    },
+    "pairs.csv.gz": {
+      "rows": 2640,
+      "sha256": "52c134909d2d4db96691fffcf4e3d1a80c9b4a3f8a5dc806868d4e9e53fb6bd9"
+    }
+  },
+  "units": "paired machine"
+}

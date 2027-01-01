@@ -245,3 +245,7 @@
 ### 1 月 1 日 08:38
 
 正式批次 07:03–08:34 已结束。206 个输入、89,600 条评测的配对和全部目标摘要通过验证，1,038 个完整诊断已核验。见 [步态](evidence/official01_walk.md)、[动作](evidence/official01_actions.md)、[失败](FAILURES.md) 与 [正式归档](checkpoints/formal01/manifest.json)。
+
+### 1 月 1 日 08:41
+
+[时延与停令时刻专项](review/phase.py) 放在物理步长和独立运行核验之后，使用全新非盲测个体，不改变正式结论。

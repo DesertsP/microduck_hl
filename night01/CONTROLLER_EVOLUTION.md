@@ -97,3 +97,7 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 ### 正式评测
 
 冻结提交 04378a3，唯一主包未改。正式结果已封存 [formal01](checkpoints/formal01/manifest.json)，短测优势没有扩展到全部长时任务。无替补、无合并、无第二次揭盲，旧技能与原模型仍保留。
+
+### 后验诊断边界
+
+31-formal 对应 fd575d4。phaseFinal 只改仿真外部时序，未改交付源码、常量和正式结果。

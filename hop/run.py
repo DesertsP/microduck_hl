@@ -59,9 +59,27 @@ def second():
         a[12:]=rng.choice([0.,.1,.22,.36]),rng.choice([0.,.05,.14])
         v[f"b{i}"]=np.round(a,4).tolist()
     return v
+def refine():
+    v=dict(q09=None)
+    k=0
+    for pre in [0.,.12,.24]:
+        for after in [.06,.16,.26]:
+            for combo in [False,True]:
+                a=np.zeros(14)
+                if combo:a[[4,7,9]]=[.045,-.055,-.035]
+                a[-2:]=pre,after
+                v[f'c{k}']=a.tolist()
+                k+=1
+    for key in ["b34","b13","b11"]:
+        a=np.array(second()[key])
+        a[:3]=0
+        a[3:12]*=.5
+        v[key+"h"]=a.tolist()
+    return v
 if __name__=="__main__":
     name=sys.argv[1]
     if name=="screen":run(name,cases(0,16,"wood")+cases(0,4,"mat"),screening())
     elif name=="joint":run(name,cases(0,16,"wood")+cases(0,4,"mat"),second())
+    elif name=="refine":run(name,cases(100,24,"wood")+cases(100,8,"mat"),refine())
     else:report(name)
 

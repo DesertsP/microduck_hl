@@ -4,7 +4,7 @@ compiled into the archived source. Their gains never vary at test time.
 """
 import sys,gzip,json
 from . import trial as t,assemble,straight_stop
-from .b import b43,b44
+from .b import b43,b44,b45
 
 A59='3c7687dd772e85276c01fec8bbbb7f940a413896640184c186675d2ec98d6b79'
 def add_stop(primary,tag):
@@ -15,8 +15,8 @@ def add_stop(primary,tag):
     return straight_stop.with_brake(primary,packet.decode(),k)
 def pair(name,family,actor,stop=None):
     meta=dict(family=family,actor=actor,after=stop)
-    if family in ('B43','B44'):
-        m={'B43':b43,'B44':b44}[family]
+    if family in ('B43','B44','B45'):
+        m={'B43':b43,'B44':b44,'B45':b45}[family]
         s=m.source()
         k=m.variants()[actor]
     else:

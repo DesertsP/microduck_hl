@@ -32,5 +32,5 @@ def archived(branch):
 
 def source():
     """Use variants.json. Brake-only, after forward motion without a sharp turn."""
-    return archived("a47")
+    return archived("a59")
 

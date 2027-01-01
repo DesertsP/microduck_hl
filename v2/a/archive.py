@@ -79,6 +79,8 @@ PURPOSE={
   'a64':'new full paired standard, matched stress, stick and long development',
   'a65':'full paired development confirmation',
   'a66':'independent windows for direct reversal and crest cue',
+  'a67':'A59 direct-only diagnostic on newly observed A64 crest failure',
+  'a68':'A59 direct-only diagnostic on all A64 activations',
   'x01':'q09 fresh development controls',
 }
 

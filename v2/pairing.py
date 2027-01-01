@@ -21,8 +21,9 @@ def add_stop(primary,tag):
     return straight_stop.with_brake(primary,packet.decode(),k)
 def pair(name,family,actor,stop=None):
     meta=dict(family=family,actor=actor,after=stop)
-    if family in ('B43','B44','B45'):
-        m={'B43':b43,'B44':b44,'B45':b45}[family]
+    if family in ('B43','B44','B45','B50'):
+        from .b import b50
+        m={'B43':b43,'B44':b44,'B45':b45,'B50':b50}[family]
         s=m.source()
         k=m.variants()[actor]
     else:

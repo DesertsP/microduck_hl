@@ -9,7 +9,7 @@ from terrain import gate
 
 FAST="""
 API void signals(const float*x,int n,double*r){
-    double a[296]={0},o[61],u[14];
+    double a[592]={0},o[61],u[14];
     for(int i=0;i<n;i++,x+=75,r+=6){
         for(int j=0;j<61;j++)o[j]=x[j];
         for(int j=0;j<14;j++)u[j]=x[61+j];

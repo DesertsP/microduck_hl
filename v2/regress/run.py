@@ -63,7 +63,10 @@ def inputs(a):
     if a.frozen:
         raw = (ROOT / "v2/final/freeze.json").read_bytes()
         frozen = load(raw)
-        require(a.source and a.start == 9783000 and a.panel == "full" and
+        require(a.name == "final" and a.count == 32 and a.source and
+                a.start == 9783000 and a.panel == "full" and
+                frozen["protocol"] == sha((ROOT / "v2/PROTOCOL.md").read_bytes()) and
+                frozen["actor"] == actor and
                 frozen["source"] == sha(candidate.encode()) and frozen["knobs"] == gains,
                 "incorrect frozen source, parameters or regression suite")
         actor, freeze = frozen["actor"], sha(raw)

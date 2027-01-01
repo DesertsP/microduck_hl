@@ -1,0 +1,69 @@
+{
+ "stage": "counterexample",
+ "args": [
+  "loss5",
+  "b58"
+ ],
+ "launched_at": 1798787712.188826,
+ "cases": [
+  [
+   9662041,
+   "long20",
+   "enter",
+   "base"
+  ],
+  [
+   9661001,
+   "short30",
+   "enter",
+   "combo"
+  ],
+  [
+   9660061,
+   "short20",
+   "splitR",
+   "base"
+  ],
+  [
+   9660005,
+   "short14",
+   "patch",
+   "base"
+  ],
+  [
+   9660064,
+   "short30",
+   "patch",
+   "base"
+  ],
+  [
+   9660102,
+   "short30",
+   "enter",
+   "base"
+  ]
+ ],
+ "head": "a6fc02f30314e7e3545ae4a0c89ab58d816e48c3",
+ "script": "8f092710db77f901d707ff0ccb5f9953d18727021f286c76cbfc67fd2500b4f8",
+ "variants": {
+  "B58": {
+   "source": "22cf074ee8ea0c2731894fa9dd9d57000954ccb8787950ee15facf3fdaaa09d1",
+   "k": {
+    "B58": [
+     0.46,
+     0.93,
+     0.18,
+     0.78,
+     1.1,
+     0.82,
+     0.025,
+     13,
+     0.41,
+     0.22,
+     0.44,
+     0.124
+    ]
+   }
+  }
+ }
+}

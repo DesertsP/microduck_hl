@@ -29,7 +29,7 @@ def trial(job):
     return k,g
 def jobs():
     for k,g in read('final01original'):
-        if k[3]=='base' and k[5]==0 and k[2]==False and k[4] in ('wood','mat','patch'):
+        if k[3]=='base' and k[5]!='grid':
             yield k,list(g),[v['hash'] for v in g.values()]
 def run(n):
     if n==0:
@@ -39,7 +39,7 @@ def run(n):
         print('45 prefixes exact')
         return
     tasks=list(jobs())
-    assert len(tasks)==1920
+    assert len(tasks)==3840
     d=TMP/'tail01';d.mkdir(exist_ok=False)
     (d/'plan.json').write_text(json.dumps(dict(extra=EXTRA,keys=[t[0] for t in tasks],model=MODEL,scale=1,
         filter=[.5,.7],hz=50,source=sha(E.payload()),driver=fingerprint(__file__),parent=fingerprint(TMP/'final01original/stats.gz'))))

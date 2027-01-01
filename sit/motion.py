@@ -15,7 +15,7 @@ def fit(reg=.01,wide=1):
         return json.dumps(np.array(arr).round(7).tolist(),separators=(',',':')).replace('[','{').replace(']','}')
     return f'#define NPHASE {len(edge)}\nstatic const int edge[]={emit(edge)};\nstatic const double xbar[][48]={emit(xx)},mean[][14]={emit(yy)},K[][48][14]={emit(kk)};\n'+(HERE/'motion.c').read_text()
 def keys_for(name):
-    return nn(name)[0]['keys']
+    return list(map(tuple,nn(name)[0]['keys']))
 if __name__=='__main__':
     cfg={'stock':[0]*6,'time':[1,0,0,1,58,1],'rise':[0,1,1,2,58,1],
          'both':[1,1,1,2,58,1],'low':[1,.8,.8,1,58,1],'up':[1,1,1.06,2,58,1]}

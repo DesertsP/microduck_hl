@@ -27,9 +27,19 @@ def active(d,o,kb):
     return d.screen_b(o.ctypes.data,len(o))
 def scan(rr,O,code,variants,full=False):
     d=load_dll(code)
+    grid=hasattr(d,'grid_b')
+    if grid:
+        d.grid_b.argtypes=[ct.c_void_p,ct.c_int,ct.c_void_p,ct.c_int,ct.c_void_p]
+        d.grid_b.restype=None
+        k=np.ascontiguousarray(list(variants.values()),dtype=float)
+        assert k.shape==(len(variants),12) and np.isfinite(k).all()
+        when=np.empty(len(k),dtype=np.int32)
     for ix,r in enumerate(rr):
         o=np.require(O[ix,:r['ticks']],dtype=float,requirements='C')
-        gate=[(tag,active(d,o,k)) for tag,k in variants.items()]
+        if grid:
+            d.grid_b(o.ctypes.data,len(o),k.ctypes.data,len(k),when.ctypes.data)
+            gate=list(zip(variants,when.tolist()))
+        else:gate=[(tag,active(d,o,m)) for tag,m in variants.items()]
         if not full:gate=[(tag,at) for tag,at in gate if at>=0]
         if gate:yield r,gate
 

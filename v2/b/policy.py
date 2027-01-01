@@ -5,5 +5,7 @@ HERE=Path(__file__).parent
 
 def source():
     verify()
-    return '\n'.join(f.read_text(encoding='utf8') for f in (
-        PKG/'controller.c',HERE/'support.h',HERE/'gain.h',HERE/'balance.c'))
+    start='\n'.join(f.read_text(encoding='utf8') for f in (
+        PKG/'controller.c',HERE/'support.h',HERE/'gain.h',HERE/'forecast.h',HERE/'prognosis.h'))
+    ctrl=(HERE/'balance.c').read_text(encoding='utf8')
+    return start+'\n'+ctrl.replace('API int screen_b(', (HERE/'inertia.h').read_text(encoding='utf8')+'\nAPI int screen_b(')

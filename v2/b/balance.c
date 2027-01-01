@@ -2,24 +2,6 @@
  * swing legs. Authority is zero in the ordinary q09 envelope. */
 static double kb[12];
 API void tune(const double*k){memcpy(kb,k,sizeof(kb));}
-static int wake_b(const double *o,double *a){
-    const double *k=kb;
-    double w=clip1(o[2]*o[4]-o[1]*o[5],3.);
-    double pred=o[3]+clip1(k[2]*w,.15);
-    double smooth=.25*(pred+a[36]+a[37]+a[38]);
-    a[38]=a[37];a[37]=a[36];a[36]=pred;
-    int forward=o[48]>.05;
-    int idle=fabs(o[48])<=.02&&fabs(o[49])<=.02&&fabs(o[50])<=.06;
-    a[33]=forward?1.:(idle?a[33]:0.);
-    a[34]=forward?0.:a[34]+1.;
-    a[35]=a[33] && a[34]<=100.;
-    if(!forward || smooth>-k[0])return 0;
-    if(o[3]*o[3]+o[4]*o[4]>k[11]*k[11])return 0;
-    FootB l=foot_b(o,0), r=foot_b(o,1);
-    if(fabs(l.reach-r.reach)>k[10])return 0;
-    double shift=.036*(l.reach+r.reach-12.);
-    return shift>k[4];
-}
 API int screen_b(const double*o,int n){
     double a[296]={0};
     for(int i=0;i<n;i++)if(wake_b(o+51*i,a))return i;

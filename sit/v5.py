@@ -1,3 +1,4 @@
+from .north import effect
 from .stop5 import *
 from .score3 import verify
 def dev():
@@ -33,3 +34,4 @@ if __name__=='__main__':
     for i in range(100):
         cfg[f'f{i}']=[*np.round(rng.uniform([-.28,-.24,-.2,-.38],[.32,.34,.54,.3]),3),int(rng.choice([5,9,14,22])),1]
     launch('arrest',keys,cfg,render(),15,'unified')
+

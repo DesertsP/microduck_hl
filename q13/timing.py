@@ -3,23 +3,24 @@ No late states, impulses, event direction, or fall objective. B never in loss.
 """
 from . import fit_down as F,uncertainty as U,cross as C
 from .arena import *
-def evaluate(par):
+def evaluate(par,event=0):
     r=F.r
-    F.N.use(0)
-    ref=r.real[r.T-166:r.T+30]
+    F.N.use(event)
+    length=150+F.N.wait
+    ref=r.real[r.T-length:r.T+30]
     def pitch(x):return np.degrees(np.arctan2(x[:,14],-x[:,16]))
     def score(y):
         def rms(z):return float(np.sqrt(np.mean(z*z)))
-        return [rms(np.degrees(y[:,:14]-ref[:,:14])[166:]),rms((pitch(y)-pitch(ref))[166:]),
-              rms((y[:,18]-ref[:,18])[166:]),rms((pitch(y)-pitch(ref))[50:166]),
-              rms(np.degrees(y[:,:14]-ref[:,:14])[50:166])]
-    y,f=F.run(0,par,last=30)
+        return [rms(np.degrees(y[:,:14]-ref[:,:14])[length:]),rms((pitch(y)-pitch(ref))[length:]),
+              rms((y[:,18]-ref[:,18])[length:]),rms((pitch(y)-pitch(ref))[50:length]),
+              rms(np.degrees(y[:,:14]-ref[:,:14])[50:length])]
+    y,f=F.run(event,par,last=30)
     a=score(y)
     original=F.L.act
     def replay(h,t,*args):
         if t<0:return original(h,t,*args)
         return r.x['u'][r.T+t]-r.home,0
-    with patch.object(F.L,'act',replay):z,_=F.run(0,par,last=30)
+    with patch.object(F.L,'act',replay):z,_=F.run(event,par,last=30)
     b=score(z)
     # Early state error only; issued checks short-horizon plant consistency.
     value=np.dot(a,[.32,.35,1.1,.35,.35])+np.dot(b[:3],[.4,.3,1.2])

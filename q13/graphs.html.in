@@ -37,11 +37,12 @@ label{font-size:14px}h2{margin:0;font-size:16px}svg{display:block;width:100%;hei
 const series=/*DATA*/;
 const $=id=>document.getElementById(id);
 const fields=['俯仰角 (°)','俯仰角速度 (rad/s)','左足法向载荷 (N)','右足法向载荷 (N)','左足前后位移 (mm)','右足前后位移 (mm)','质心前后位置差 (mm)','颈俯仰实测模拟值 (rad)','颈俯仰限幅目标 (rad)','左髋俯仰 (rad)','左膝 (rad)','左踝 (rad)'];
-const colors={joint:'#b64924',onnx:'#006d76',q12:'#7564a0'},labels={joint:'联合版 V6',onnx:'原版 sitstand ONNX',q12:'实走 q12 代码'};
+const colors={student:'#234a9b',joint:'#b64924',onnx:'#006d76',q12:'#906592'},labels={student:'冻结候选',joint:'联合版 V6',onnx:'原版 sitstand ONNX',q12:'实走 q12 代码'};
 let timer,arms,cur,last;
 function build(){
  last=+$('zoom').value;$('tick').max=last;cur=series[$('model').value+'_'+$('force').value];
  arms=$('field').checked?['joint','onnx','q12']:['joint','onnx'];
+ if(cur.student)arms.unshift('student');
  $('legend').innerHTML=arms.map(a=>'<span style="color:'+colors[a]+'">'+labels[a]+'</span>').join('');
  $('grid').innerHTML=fields.map((f,j)=>{
  const list=arms.flatMap(a=>cur[a].slice(0,last-54).map(v=>v[j]));

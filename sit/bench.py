@@ -29,6 +29,15 @@ def setup(code,parent="original"):
     return obj
 
 def apply(b,c,alpha):
+    if alpha in ("q12","near","grid"):
+        c.kp*=.925
+        c.fr[5:9]=np.array(c.fr[5:9])*.8
+        b.m.dof_armature[6::2]*=.9
+        b.m.dof_armature[16:24:2]*=.8
+        c.p[12]*=.9 if alpha=="q12" else 1.2
+        c.lag=2 if alpha=="near" else 3
+        if alpha!="q12":c.imu_lag=1
+        return
     def mul(name):return 1+alpha*(FIT[name]-1)
     c.kp*=mul("kp")
     f=np.array(c.fr)*mul('fr')
@@ -58,7 +67,16 @@ def work(key):
     settings.update(alpha=alpha,low=low)
     results={}
     for name,k in params.items():
-        with patch.object(lab,"BASE",k):
+        if alpha in ("near","grid"):
+            lab_contact=lab.contact
+            original_profile=lab_contact.profile
+            def prof(*args):
+                bench.seat.sim.m.geom_friction[bench.seat.sim.m.geom_contype==4,0]=.7 if alpha=="near" else .5
+                return original_profile(*args)
+        else:
+            lab_contact=lab.contact
+            prof=lab_contact.profile
+        with patch.object(lab,"BASE",k),patch.object(lab_contact,"profile",prof):
             a,y=bench.run(("rise",seed,wait,prior,stress,kind),"candidate")
         b=bench.seat.sim
         j=150+wait+230*prior

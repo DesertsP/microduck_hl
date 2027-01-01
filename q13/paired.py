@@ -38,7 +38,7 @@ def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False,push=None,observer=Non
             obs=np.r_[a[17:],a[14:17],a[:14]-r.home,speed,u,np.zeros(13)].astype('f').astype('d')
             out=np.zeros(14)
             args=(r.p.ctypes.data,walk.ctypes.data,obs.ctypes.data,out.ctypes.data)
-            if actor=='joint':
+            if actor in ('joint','student'):
                 rc=L.models[actor].candidate(*args)
             else:
                 rc=L.models['q12'].duck_step(*args,31)

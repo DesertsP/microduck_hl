@@ -16,7 +16,15 @@ def render():
     rows=load(ROOT/"groups.csv")
     source={(r["actor"],r["suite"],r["group"]):r for r in rows}
     require(len(rows)==len(source),"non-unique group")
-    main=[r["actor"] for r in rows if r["suite"]=="main" and r["group"]=="all"]
+    main=[r["actor"] for r in rows if r["suite"]=="main" and r["group"]=="all" and r["actor"]!="Q33"]
+    for r in load(ROOT/"confirm37/groups.csv"):
+        g=r["group"]
+        parent=source["G37","second",g]
+        require(all(r[k]==parent[k] for k in ("n","base_fall","base_pass","wood_pass"))
+                and r["parent_fall"]==parent["fall"] and r["parent_pass"]==parent["passed"],
+                "P37 supplement differs from F15")
+        require(("P37","second",g) not in source,"duplicate P37")
+        source["P37","second",g]=r
     extras={}
     for p in (ROOT/"filters",ROOT/"followup/filters"):
         for r in load(p/"groups.csv"):
@@ -56,8 +64,8 @@ def render():
         r=entry(a,"main")
         clauses.append(f"| {a} | {reduction(a,'main')} | {reduction(a,'second')} | {r['rescued']} | {r['full_rescue']} / {r['graded_full']} / {r['no_slide_veto_full']} | {r['new_slide_flag']} | {r['lost']} | {r['protected']} |")
     clauses+=["", "## 条件与限制", "",
-          "- 上表的第二组仅呈现 F15 原批次。P37 后补的同组 8,960 条物理回合单独与 q09 和 G37 对照，见[补充结果](confirm37/groups.csv)与[风险明细](confirm37/risks.csv)。",
-          "- 首组与第二组每台含 35 个指令和地面组合。两组均从初态全量运行。第二组只比较另行指定的五个研究版本与 q09。这两组均不属于原独立验收。",
+          "- 第二组中 P37 为事后追加的 8,960 条物理回合，与原批次 F15 的 q09 和 G37 在相同条件下直接对照。见[补充结果](confirm37/groups.csv)与[风险明细](confirm37/risks.csv)。",
+          "- 首组与第二组每台含 35 个指令和地面组合。两组均从初态全量运行。第二组含原先指定的五个研究版本、后补的 P37 与 q09。两组均不属于原独立验收。",
           "- 压力覆盖供电、装配、驱动和地面变化。前进含 10 m、手柄序列、长站和起停。短反例与补充反例取自已发现的风险，不代表总体概率。另有未参加首组的对照见[完整逐批统计](RESULTS.md)。",
           "- 滤波专项选择先前扩域的 4 个设置，共 128 台 × 7 地面 × 2 速度 × 4 条件。均为执行 30 ms，分别搭配额外 20 ms IMU 滞后、三点中值、中值与低压强压降、后者再叠加停令漏读。q09 和 S29H 复用[已有扩域记录](../interaction/README.md)，不重复计入仿真量。",
           "- [第一批滤波](filters/groups.csv) · [新增风险](filters/risks.csv) · [第二批滤波](followup/filters/groups.csv) · [新增风险](followup/filters/risks.csv)。其他门槛、变化和参数见[明细](RESULTS.md)。",

@@ -1,16 +1,25 @@
-# Microduck-HL — 0 NN, 0 RL and Code only as Policy
+# Microduck-HL — Code Is the Policy
 
-[English](README.en.md) · [独立仿真](repro/README.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [挑战核对表](docs/RELEASE_CHECKLIST.md) · [许可](LICENSE)
+[English](README.en.md) · [跑一次仿真](repro/README.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [验收标准](docs/acceptance.current.md) · [完整报告](night01/REPORT.md)
 
-我们的目标是让 Microduck 仅靠可读的控制程序学会站稳、行走、受扰后恢复平衡，并能完成没有现成示范的新动作。AI 负责写代码、分析失败和改进算法。机器人每一帧的动作都由本地程序根据机载观测、指令和自身状态计算。
+**只靠写代码，能让 Microduck 比原来的神经网络走得更稳吗？**
 
-**首轮实验已实现纯代码运行，研发阶段仍使用了神经网络。** 冻结版 `night01_main` 运行时无需神经网络。部分行走和收步反馈系数由原版 ONNX 的动作输出离线拟合得到。短程直行通过仿真验收，整套替换未通过。保留原版，冻结包未获真机准入。
+Microduck 收到停令时，一只脚可能还在空中。该立刻收脚，还是再迈半步？控制器以 50 Hz 运行。每隔 20 ms，本地 C 程序读取 61 维输入，包括机身姿态、关节状态和运动指令，再算出 14 个关节的目标角度。**这段程序就是策略。**
 
-## 从 GitHub 跑第一次仿真
+- **最终目标 · 0 NN，0 RL。** 让编程智能体根据物理仿真的反馈直接修改策略，争取达到甚至超越原版的稳定性，也能独立设计没有示范的新动作。
+- **首轮结果 · 纯代码运行，研发用过神经网络。** 冻结版 `night01_main` 靠 [C 代码](night01/release/night01_main/controller.c)和[常量表](night01/release/night01_main/constants.bin)独立运行。研发时，我们用原版 ONNX 输出的动作拟合了部分反馈系数。短程直行 3,072 次全部通过，七项核心任务共发生 9 次跌倒。**整套替换未通过，保留原版。**
 
-Microduck HD1910 的双足步态实验。冻结策略每 20 ms 读取 61 维观测，用 C 代码和参数表生成 14 个关节目标。完整部署程序不在这项运行时结论的范围内。
+## 停下来，为什么反而会倒？
 
-准备 [Git](https://git-scm.com/downloads) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。仓库仍为私有，克隆需要有读取权限的 GitHub 账号。以下命令从仓库根目录启动，不需要本地模型包、机器人、显卡或其他项目。
+在[一组开发反例](night01/SEVEN.md)里，双脚已经落地，机身却还在前后摇晃，幅度越来越大。传感和执行都有延迟。等关节动起来，机身可能已经倾得更厉害了。能不能用陀螺仪的读数，提前算一下它接下来会往哪边倒？
+
+我们给控制器加了[有界姿态预测](night01/predict.c)，在同一批 512 台虚拟机器上比较不同改法。[每个版本都跑了 4,608 次](night01/PROGRESS.md#1-月-1-日-0239)，向前预测 15 ms 让跌倒从 48 次降到 27 次，通过数从 4,412 增至 4,466。另一版让步态多延续一小段，跌倒更少，只有 24 次，却有 355 次刹停不达标。最终冻结版的全向控制采用 12 ms 姿态预测参数。
+
+这就是我们从 Jiayi Weng 的 [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/#zh) 借鉴的 **Heuristic Learning**。看它怎么失败，提出解释，直接改策略代码，在相同条件下再试，最后换一批机器检验。这是一次开发对照，各版都复用了从原版模型拟合的反馈。
+
+## 试跑 Microduck HD1910
+
+安装 [Git](https://git-scm.com/downloads) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。私有仓库需要读取权限。参考环境为 Windows x64、Python 3.12.9、MuJoCo 4.2.0。首次运行会下载锁定的依赖并编译 C 源码。默认仿真只用 CPU，无需机器人、GPU、ONNX 或其他项目。
 
 ```sh
 git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
@@ -18,72 +27,56 @@ cd microduck_hl
 uv run --project repro --locked python -m repro --require-pass
 ```
 
-首次运行会安装依赖并编译 C 源码。默认在 CPU 上重新计算 7 秒 MuJoCo 仿真。标称机在 1 秒准备后按 0.20 m/s 指令走 4 秒，再用 2 秒收步。成功时 JSON 的 `results.code.success` 为 `true`。Windows 参考运行得到 350 帧、前移约 49.9 cm、停距约 12.8 mm。这里的前移量是实际计算值，指令速度不等于实测速度。
+标称机先站 1 秒，按 0.20 m/s 指令走 4 秒，再用 2 秒收步。Windows x64 参考结果为 `results.code.success = true`，350 帧，前移约 49.9 cm，停距约 12.8 mm。指令速度与实际速度要分开看。
 
-| 接下来可以做什么 | 在仓库根目录执行 |
+| 在仓库根目录试一试 | 命令 |
 |---|---|
-| 在图形桌面看原地换向 | `uv run --project repro --locked python -m repro --task pivot --view` |
-| 在地面与时延扰动下走 10 米 | `uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3` |
-| 重算一个真实记录过的仿真跌倒 | `uv run --project repro --locked python -m repro --case r004852` |
-| 在参考环境复核 11 个成功和失败案例 | `uv run --project repro --locked python -m repro.check --extended --exact` |
+| 在桌面窗口看原地换向 | `uv run --project repro --locked python -m repro --task pivot --view` |
+| 在地面与延迟扰动下走 10 米 | `uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3` |
+| 重算一次已记录的仿真跌倒 | `uv run --project repro --locked python -m repro --case r004852` |
+| 精确复核 11 个成败案例 | `uv run --project repro --locked python -m repro.check --extended --exact` |
 
-**精确对照使用 Windows x64。** Linux 已验证可以运行默认仿真，跨平台轨迹和任务结局会有差异。验证范围、参数、可选 ONNX 基准与平台实测见[独立运行说明](repro/README.md)。本入口覆盖核心步态和 14 类全向指令。其他技能、起身及手柄压力测试见研究报告，不在这个入口中。
+[独立入口](repro/README.md)覆盖站立、直行、起停与 14 项全向任务，未覆盖其他技能、起身、连续手柄压力测试或完整的 `robotd`。Windows x64 参考环境的 11/11 条轨迹摘要与判定一致，包括两次跌倒。WSL Ubuntu 24.04 判定一致 9/11，摘要一致 0/11，两次跌倒都未复现。
 
-## 许可与复核范围
+可选对照需要自行取得授权的 [velstand 模型](assets.lock.json)。基准单独运行，先核验模型摘要。
 
-原创内容使用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。此许可排除特定使用主体，按源码可见项目说明。机器人几何和第三方代码分别保留原许可，详见 [NOTICE](NOTICE) 和[资产来源](docs/references.md)。完整历史包含归档和少量回放样本。全部额外原始轨迹留在本地。查看首夜提交与标签时请使用完整 Git 历史。
+```sh
+uv run --project repro --locked --extra baseline python -m repro --case r000000 --model /path/to/policy.onnx
+```
 
-## 我们如何定义这条路线
+## 首轮仿真通过了什么？
 
-| 原则 | 在 Microduck-HL 中的含义 |
+[12 小时实验](docs/night-01.md)只冻结了一套控制器。正式 V1 盲测共 95 组、37,376 个场景，含对照共 89,600 条策略评测。主速度与耐久任务逐项要求 **通过率 ≥99%、每族 ≥98%、硬失败为零**。下表只列严格通过数，提前终止也计入分母。
+
+| 每项每策略 1,024 次 | 纯代码 | velstand 导出 | velstand 执行 |
+|---|---:|---:|---:|
+| 短测 0.12 m/s（补充） | 1,024 | 217 | 327 |
+| 短测 0.16 m/s | 1,024 | 118 | 454 |
+| 短测 0.20 m/s | 1,024 | 36 | 274 |
+| 600 秒受扰站立 | 819 | 24 | 35 |
+| 10 m · 0.16 m/s | 848 | 0 | 0 |
+| 10 m · 0.20 m/s | 891 | 0 | 0 |
+| 50 次连续起停 | 304 | 0 | 2 |
+
+- **短测过关，四项耐久都没过。** 短测前进量下限是指令积分的 40%。两档主速度的停距 P95 比导出基线减少 15.37% 和 15.15%，低于 20% 的超越目标。10 m 全程最大绝对横偏按 50 cm 正式计分，改用 30 cm 进阶目标分别通过 597、646 次。
+- **跌倒和任务失败分开看。** 七项共 7,168 次，代码跌倒 9 次，两种原版各 0 次。原版仍有目标越界、距离不足等失败。两套基准使用同一模型和倍率 1，头腿滤波分别为 1/1 和 0.5/0.7。详见[配对统计](night01/evidence/official01_walk.md)和[失败记录](night01/FAILURES.md)。
+- **全向 8/14 项达标，四向已倒地恢复 3,048/3,072 次成功。** 起身依赖外部净空确认和许可。其余八项技能只有 `crouch` 和 `idle_chest` 达到自身仿真门槛，两者都缺同条件原版。`ground_pick` 只测触达，未证实抓取。[逐动作来源与结果](docs/POLICY_PROVENANCE.md)
+- **没有冻结版真机成功率。** [早期现场片段](night01/P0.md)来自另一版本。[V2](night01/V2_COMPARISON.md)仅重算原数据。[揭盲后研究版 8](night01/RESCUE.md)在另 192 台机器上跌倒 57 次，冻结版 52 次，未采纳。三者均不改变 V1 结论。[迁移证据](docs/sim2real.md)不足以支持真机试走。
+
+## 怎样才算实现最终目标？
+
+| 原则 | 我们如何检验 |
 |---|---|
-| **0 NN（零神经网络）** | 从设计、调参到运行，运动策略都独立于神经网络。不用神经网络生成示范、提供训练标签或搜索参数，不通过模仿学习、蒸馏或继承旧参数引入原版策略。大语言模型只作为开发工具，不充当动作教师，也不进入控制回路。 |
-| **0 RL（零强化学习）** | 离线和在线都不用强化学习训练策略或价值函数。允许用物理仿真比较明确写出的候选控制律，通过数值优化、参数扫描或进化搜索调整增益、姿态和时序。 |
-| **Code only as Policy（纯代码策略）** | 从状态估计、步态生成、动作切换到保护与恢复，每一步都能追溯到源码和来源明确的常量。允许物理公式、反馈控制、状态机和插值。检查范围包括环境、SDK 和上层服务中实际决定动作的逻辑，禁止隐藏模型调用、硬编码网络权重或用神经网络兜底。 |
-| **Heuristic Learning（启发式学习）** | AI 从失败轨迹提出可检验的假设，修改策略代码，在相同工况下比较改动前后，再用未参与调参的虚拟机器检验泛化。记录改进、退化、失败和保留或回退的理由。 |
+| **Code-only policy · 纯代码策略** | 从传感器到关节目标，包含 SDK、状态估计、切换和保护，逐层核对源码与常量。移除推理库和模型，控制器仍须独立运行。 |
+| **0 NN · 零神经网络** | 策略设计、参数生成、选版和运行均独立于神经网络策略。禁用教师示范、蒸馏、继承的拟合表和网络兜底。LLM 只参与研发，不生成逐帧动作。 |
+| **0 RL · 零强化学习** | 不用在线或离线强化学习训练策略或价值函数。可以优化显式控制律的增益、时序与轨迹，公开目标和更新方法。 |
+| **Heuristic Learning · 启发式学习** | 留下失败回放、假设、代码差异、配对结果和新机器复核，记录每次保留或放弃改动的原因。 |
 
-**如何区分独立研发与对照评测？** 按最终目标，先锁定任务标准，独立开发并冻结代码和参数，再让原版 ONNX 在相同条件下参加对照。原版输出不回流到策略开发。即使某个动作没有对应的 ONNX，也要核查它的初始化、共用平衡控制和收尾参数来自哪里。
+按[项目原则](docs/PRINCIPLES.md)，先独立开发并冻结，再让原版参加隔离对照。没有同类 ONNX 的新动作，事先定义可测效果、失败条件和恢复要求，单独报告。例如，若要声称踢球力度可调，就要让同一台机器在相同球位下踢出两档可区分的球速，并且两次都能站稳。首轮行走、坐立、翻滚用过原版模型提供的示范动作，左右踢球也复用了来自教师的平衡反馈。首轮还没有实现完整目标。
 
-**一次启发式迭代。** 我们发现机器人收到停令后仍会前后摇晃，幅度越来越大，于是尝试用机载角速度预测 15 ms 后的姿态。在[同一批 512 台虚拟机器的 4,608 次开发测试](night01/PROGRESS.md#1-月-1-日-0239)中，跌倒从 48 次降到 27 次。另一种延续步态相位的方案将跌倒降到 24 次，却有 355 次刹停不达标。两种方案都基于同一个行走控制器，因此这组结果只说明改动对稳定性和停距的影响。
+## 复核与许可
 
-## 实验范围
-
-本轮实验覆盖全向 `walk`、跌倒保护与四向起身，以及另外八项动作。优先解决跌倒、起停与跨机器泛化。以下记录沿用当时的任务书和验收口径。
-
-[现行挑战任务书](CHALLENGE.current.md) · [现行验收标准与判定](docs/acceptance.current.md) · [主线进度](night01/PROGRESS.md) · [揭盲后独立研究](night01/RESCUE.md)
-
-## 交付与复现
-
-[正式验收报告](night01/REPORT.md) · [V2 独立复算](night01/V2_COMPARISON.md) · [离线交互页](night01/REVIEW.html) · [复现与运行](night01/REPRODUCE.md)
-
-- 正式实验分支 `experiment/night01`，唯一主候选 `night01_main`，冻结标签 `night01/frozen`（`04378a3`），成绩归档 `fd575d4`。[控制器](night01/release/night01_main/controller.c) 和 [常量](night01/release/night01_main/constants.bin) 运行时不依赖神经网络，部分反馈系数通过离线参考原版动作辨识。
-- 3,072 条短测全部通过。两档 10 m 正式横偏上限 50 cm，分别通过 848/1,024 和 891/1,024。进阶上限 30 cm，分别通过 597 和 646 条。七项核心任务共 9 次跌倒，原版两种配置均无跌倒。按原标准保留失败，V2 为同一批数据的事后敏感性分析。
-- `research/night01-rescue` 从 `04668bd` 分出，用新开发个体复核高延迟收步和起步反馈。[研究版 8](night01/RESCUE.md) 独立留出已完成，192 台 × 39 项 × 4 种控制配置共 29,952 条。常规 50 次起停新增 2 次跌倒，连续手柄合计多 4 次。**不采纳 8 号**，仅合入研究记录与复现材料。正式验收、研究与交付共用 2026-12-31 22:22:26 至 2027-01-01 10:22:26（UTC+8）的 12 小时离线预算。
-- [里程碑](night01/MILESTONES.md) · [实验登记](night01/EXPERIMENT_REGISTRY.csv) · [优化与失败记录](night01/OPTIMIZATION_LOG.md) · [控制器谱系](night01/CONTROLLER_EVOLUTION.md)
-
-## 从这里开始
-
-1. [现行挑战任务书](CHALLENGE.current.md) 列出优先级、九项动作、起身与历次授权变更。
-2. [现行验收标准](docs/acceptance.current.md) 汇总正式 V1、10 m 双门槛与 V2 的区别。两档全程最大绝对横偏均为 **50 cm 正式、30 cm 进阶**。
-3. [开放研究路线](docs/plan.md) 汇总可组合的算法、在线适应与能力边界探索。
-4. [实验安排与资源使用](docs/night-01.md) 区分原计划、实际仿真覆盖和揭盲后研究。
-5. [Sim2Real 证据](docs/sim2real.md) 区分历史现场观察、冻结包仿真与尚缺的实机证据。
-6. [参考项目](docs/references.md) 记录参考仓库、模型来源与对照链路。
-
-> [开跑前任务书](CHALLENGE.md) 和 [原验收条文](docs/acceptance.md) 是 [冻结清单](night01/FROZEN.json) 校验的输入，保留当时的措辞。启动状态、动作范围与长测横偏请以上方现行版为准。
-
-## 验收结论
-
-- **耐久四项均未通过。** 600 秒站立通过 819/1,024，50 次连续起停通过 304/1,024。两档短测停距 P95 较导出基线下降 15.37% 和 15.15%，均未达到 20% 的超越目标。
-- **能力仍有缺口。** 全向 14 项中 8 项达标，四向已倒地恢复确认 3,048/3,072。crouch 和 idle_chest 达到自定动作门槛，缺同契约原版对照。其他动作见[逐项判定](night01/REPORT.md)。
-- **实机证据不足。** 现场静止片段来自另一个早期版本。冻结包缺独立实测留出、目标板时序和独立停机证据，详见[迁移诊断](night01/TRANSFER.md)。
-
-## 既有探索的边界
-
-以下数据来自正式实验前的 M0 离线探索，仅用于提出问题。**实机预测能力尚未验证**。正式成绩与基线见[验收报告](night01/REPORT.md)。
-
-- 同一 ONNX 有不同的倍率与滤波记录。标称条件下 0.20 m/s 指令持续 4 秒，四种设置的前进量约 0.26–0.44 m。优先核实真实运行链。
-- 在导出配置下，16 个开发场景中 0.12 m/s 有 9 次达到初步起步判据（前移 30 mm 且至少两次支撑切换）。0.20 m/s 全部达到，但横漂绝对值中位数约 165 mm。必须分开评价起步、方向和停止。
-- 64 个随机工况 ONNX 回合中有 31 个出现髋侧摆目标超出包内标定区间，最大约 0.057 rad。记录的是仿真目标，不能据此推断实际关节越界。板端限幅、动作缩放及当前标定需要独立核实。
-
-本地探索记录为 `runs/sweep-002` 与 `runs/dev-002`，生成版本 `9f94eb7`，逐回合表见[回溯归档清单](night01/checkpoints/retro02/manifest.json)。这些开发回合未计入正式盲测。
+- [首轮任务书](CHALLENGE.current.md) · [研究路线](docs/plan.md) · [评分细则](docs/acceptance.current.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [挑战核对表](docs/RELEASE_CHECKLIST.md)
+- [早期探索](docs/references.md#m0-开发记录) · [进度](night01/PROGRESS.md) · [里程碑](night01/MILESTONES.md) · [实验登记](night01/EXPERIMENT_REGISTRY.csv) · [优化日志](night01/OPTIMIZATION_LOG.md) · [版本谱系](night01/CONTROLLER_EVOLUTION.md) · [离线交互页](night01/REVIEW.html)
+- [开跑前任务书](CHALLENGE.md)与[原验收条文](docs/acceptance.md)保留冻结时的措辞。分支 `experiment/night01`，候选 `331cdb0`，[冻结](night01/FROZEN.json)标签 `night01/frozen`（`04378a3`），正式结果 `fd575d4`。上面的浅克隆可用 `git fetch --unshallow --tags` 补齐历史，再按[归档说明](night01/REPRODUCE.md)核验。Git 保存部分回放，完整原始轨迹留在本地。
+- 原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，许可限制特定使用主体，按源码可见项目说明。第三方代码与机器人几何另有许可，见 [NOTICE](NOTICE) 和[参考来源](docs/references.md)。

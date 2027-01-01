@@ -3,7 +3,7 @@ from .predict import *
 from collections import Counter
 FRESH,PATH,POSE,PLAN,STOP,CANCEL,TAKEOVER,VALID=4,8,16,32,64,128,256,512
 HEALTH,ENABLE,CLEAR=31,32,64
-def service(src):return src+'\n'+cfile('rejoin')
+def service(src):return src if 'API int task_r(' in src else src+'\n'+cfile('rejoin')
 def mock(src):return service(src)+'\n'+cfile('mock')
 def engine_r():
     return engine().replace('    memcpy(o,d->qpos,7*sizeof(double));','''    logbuf[t*4]=state[0];
@@ -102,5 +102,6 @@ if __name__=='__main__':
     from .dynamic import dynamic,fixed,learned
     src=locked(dynamic(extra=fixed(learned('care1'))),FORECAST)
     batch('restore1',src,tasks(8170000,432),4)
+
 
 

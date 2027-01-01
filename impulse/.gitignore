@@ -5,3 +5,6 @@ evidence/*/source.c
 !evidence/*/gains.npy
 !evidence/*/regions.bin
 
+evidence/transfer/
+evidence/dry*/
+!evidence/blind/traces/*.npz

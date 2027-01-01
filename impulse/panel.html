@@ -1,0 +1,61 @@
+<!doctype html><html lang="zh"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Microduck · 扰动与恢复</title>
+<style>
+*{box-sizing:border-box}body{background:#f5f6f3;color:#152c32;margin:0;font:15px/1.55 "Microsoft Yahei",system-ui,sans-serif}main{margin:auto;max-width:1130px;padding:36px 24px 70px}
+header,section{margin:0 0 24px}section{background:white;padding:24px;border:1px solid #dce2e0;border-radius:12px}
+h1{font-size:34px;letter-spacing:-1px;margin:12px 0}h2{font-size:20px;margin:0}h3{font-size:15px}small,p{color:#51666a}
+label,select{font:inherit}select{background:#fff;border:1px solid #acbcbc;border-radius:7px;padding:6px;margin-left:7px;max-width:100%}
+.flex{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}table{border-collapse:collapse;width:100%;min-width:690px;text-align:right;font-variant-numeric:tabular-nums}
+th,td{padding:11px 7px;border-bottom:1px solid #e4e9e8}th{font-weight:500;color:#4f606a;font-size:13px}td:first-child,th:first-child{text-align:left}tr:nth-child(2) td{background:#e8f5ef}
+.metric{flex:1;min-width:160px}.metric b{font-size:26px;display:block}.metric small{font-size:13px}
+.path{display:flex;gap:8px;align-items:center;margin:10px 0;font-variant-numeric:tabular-nums}.path span{width:90px}.bar{height:12px;border-radius:2px}.value{width:82px;text-align:right}
+#flag{background:#fff1df;border-left:4px solid #d78936;padding:12px}svg{display:block;width:100%}.legend b{margin-right:18px}
+@media(max-width:650px){main{padding:20px 12px}section{padding:14px}h1{font-size:26px}}
+</style>
+<main><header><small>MICRODUCK　 /　50 Hz 纯 C　 /　离线独立验收</small><h1>受扰后能站住吗？</h1>
+<div id="flag"></div></header>
+<section><div class="flex"><h2>同条件三方表现</h2><label>筛选<select id="subset"></select></label></div>
+<p id="scope"></p><div class="flex" id="cards"></div>
+<h3>跌倒率</h3><div id="rates"></div><div style="overflow:auto"><table id="metrics"></table></div>
+<p id="pair"></p><small>计数单位为回合。滑移按单脚连续承重期间超过 50 mm 计算。收稳时间只统计未倒且找到连续 25 帧稳定窗口的回合。RL 使用已校验的 execution 配置。</small></section>
+<section><div class="flex"><h2>双方都倒时的冲击</h2><span id="mutual"></span></div>
+<div style="overflow:auto"><table id="touch"></table></div>
+<p>每个 5 ms 子步汇总同组法向力，头部含喙。含未接触零值。地面材料分区只影响足底，机身撞击使用统一碰撞模型。仿真力不能直接预测真机损伤。</p></section>
+<section><div class="flex"><h2>关键轨迹</h2><label>独立案例<select id="sample"></select></label></div>
+<p id="caption"></p><div class="legend" id="legend"></div><div id="plot"></div>
+<small>横轴为相对第一帧施力的时间。浅黄色区域表示施力，曲线按 20 ms 展示，同一帧内接触取物理子步峰值。案例独立于上方筛选。</small></section>
+<section><h2>起身与续行</h2><p id="service"></p><p>连续仿真包含外部授权、净空、稳定保持和新指令。手柄按新机身方向执行，自主任务接收模拟定位后的新路线。实际导航、真机起身及部署未验证。</p></section></main>
+<script>
+const result=__REPORT__, traces=__TRACES__, service=__SERVICE__;
+const $=s=>document.getElementById(s),keys=['full_base','full_test','full_execution'],names=['主线','候选','RL'],colors=['#6b7b8a','#078573','#9454ad'];
+const labels={pushed:'全部受扰',all:'含零扰动',clean:'无扰动',early_failure:'施力前已跌倒',reached_push:'施力前未跌倒',task:'动作',ground:'地面',support:'施力前支撑',direction:'方向编号',impulse:'冲量 N·s',wave:'波形',family:'随机化族',boundary:'经过边界',walk:'前进',stand:'站立',fast:'快走',stop:'急停',back:'后退',turnL:'左转',turnR:'右转',sideL:'左移',sideR:'右移',wood:'木地',mat:'软垫',enter:'进入软垫',exit:'离开软垫',patch:'不均匀',split:'左右异质',hit:'单击',train:'连续推搡',press:'持续',both:'双脚',left:'左脚',right:'右脚',transfer:'换脚',saved:'补步后通过',static:'站立救回',slide:'免跌但滑移',new:'新增跌倒',teacher:'RL 救回',program:'纯 C 救回',truncated:'停写截断',head_loss:'头部冲击退化',trunk_loss:'躯干冲击退化',shield:'头部减冲'};
+const fmt=x=>x==null?'—':Number(x).toFixed(1),table=(head,rows)=>'<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
+const diff=result.walk.contrasts.walk_base__walk_test;
+$('flag').textContent='常规步行原判新增 '+diff.new+' 条跌倒，其中 '+diff.new_after_refusal+' 条主线停写截断。全身组新增 '+result.all.contrasts.full_base__full_test.new+' 条。门槛为双轨逐对零新增。';
+for(const k in result)if(result[k].absolute&&!['walk','q09'].includes(k))$('subset').add(new Option(labels[k]||k.split('_').map(s=>labels[s]||s).join(' · '),k));
+function update(){
+const g=result[$('subset').value],a=keys.map(k=>g.absolute[k]),p=g.contrasts.full_base__full_test,t=g.contrasts.full_test__full_execution;
+$('scope').textContent='全身碰撞模型，同条件配对 '+p.n+' 组';
+$('cards').innerHTML=[['主线倒、候选站住',p.saved],['其中完整通过',p.saved_pass],['候选新增跌倒',p.new],['丢失原通过',p.lost_pass]].map(([x,y])=>'<div class="metric"><small>'+x+'</small><b>'+y+'</b></div>').join('');
+$('rates').innerHTML=a.map((r,i)=>'<div class="path"><span>'+names[i]+'</span><div style="flex:1;background:#eef0ed"><div class="bar" style="background:'+colors[i]+';width:'+100*r.fall/r.n+'%"></div></div><div class="value">'+fmt(100*r.fall/r.n)+'%</div></div>').join('');
+$('metrics').innerHTML=table(['策略','跌倒','完整通过','头触地','滑移','限位','未收稳','收稳中位 ms'],a.map((r,i)=>[names[i],r.fall,r.pass_count,r.touch,r.slide,r.limit,r.unsettled,r.calm_ms?.[0]??'—']));
+$('pair').textContent='候选站住、RL 跌倒 '+t.new+' 条。RL 站住、候选跌倒 '+t.saved+' 条。';
+$('mutual').textContent='主线与候选共倒 '+p.common_falls+' 条';
+$('touch').innerHTML=table(['策略','头部中位 N','头部 P95 N','最坏 N','躯干中位 N','躯干 P95 N','最坏 N'],[0,1].map(i=>[names[i],...[0,2].flatMap(j=>[0,1,2].map(k=>fmt(p.both_peaks?.[i]?.[k]?.[j])))]));}
+$('subset').value='pushed';$('subset').onchange=update;update();
+for(const k in traces)$('sample').add(new Option(labels[k]||k,k));
+$('legend').innerHTML=names.map((n,i)=>'<b style="color:'+colors[i]+'">━ '+n+'</b>').join('');
+function plot(){
+const r=traces[$('sample').value],c=r.case,h=c[3],v=['base','test','execution'].map(k=>r.curves[k]),start=Math.max(0,h-15),end=Math.min(349,h+120);
+$('caption').textContent=[c[0],labels[c[1]],labels[c[2]],labels[c[5]],c[6]+' N·s'].join('　');
+const px=i=>65+(i-start)/(end-start)*890;
+$('plot').innerHTML=['倾角 °','横滚与俯仰角速度模 rad/s','头部接触 N','躯干接触 N'].map((label,j)=>{
+let ceil=Math.ceil(Math.max(1,...v.flatMap(a=>a.slice(start,end).map(o=>o[j])))),py=z=>145-z*108/ceil,s='<svg viewBox="0 0 980 175"><text x="6" y="18" font-size="15">'+label+'</text>';
+for(const [i,n] of c[5]=='train'?[[0,4],[10,4],[20,4]]:[[0,c[5]=='hit'?5:18]])s+='<rect x="'+px(h+i)+'" y="37" width="'+(px(n)-px(0))+'" height="108" fill="#ffedc3"/>';
+for(const y of [0,ceil/2,ceil])s+='<path d="M65 '+py(y)+'H955" stroke="#dbe4e1"/><text x="55" y="'+(py(y)+4)+'" text-anchor="end">'+y+'</text>';
+for(let i=h;i<=end;i+=25)s+='<text x="'+px(i)+'" y="163" text-anchor="middle">'+(i-h)/50+'s</text>';
+for(const i of [0,2,1])s+='<polyline points="'+v[i].slice(start,end).map((o,k)=>px(start+k)+','+py(o[j])).join(' ')+'" fill="none" stroke="'+colors[i]+'" stroke-width="2"/>';
+return s+'</svg>'}).join('');}
+$('sample').onchange=plot;plot();
+$('service').textContent=service;
+</script></html>

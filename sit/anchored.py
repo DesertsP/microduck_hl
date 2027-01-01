@@ -5,6 +5,9 @@ def test(j,x,grid=None):
     code=(HERE/"pulse.c").read_text()
     cases=json.loads((HERE/"cross/plan.json").read_bytes())["params"]
     if grid:cases=grid
+    elif (HERE/"freeze.json").exists():
+        code=(HERE/"window.c").read_text()
+        cases={"stock":[0]*6,"tight":json.loads((HERE/"freeze.json").read_bytes())["params"]}
     host=setup(code)
     params=host.seat.rt.params
     cb=host.bridge.replay
@@ -55,7 +58,7 @@ def test(j,x,grid=None):
                 x["V"][j+start:].ctypes.data if a else None,out.ctypes.data,cb,params.ctypes.data,history.ctypes.data)
             assert np.isfinite(out).all()
             tilt=np.degrees(np.arccos(out[:,14].clip(-1.,1.)))
-            results[name]=(round(tilt[90-start],1),round(tilt[-1],1),int(history[985])-1,int(history[990]>0))
+            results[name]=(round(float(tilt[90-start]),1),round(float(tilt[-1]),1),int(history[985])-1,int(history[990]>0))
         if grid:print(a,start,sorted((float(v[1]),key) for key,v in results.items() if not v[-1])[:12])
         else:print(a,start,results)
     open_loop(j,x,at)

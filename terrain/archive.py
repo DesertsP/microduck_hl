@@ -54,6 +54,8 @@ def command(m):
     if name in SCRIPTS:
         return SCRIPTS[name]
     args = m["args"]
+    if args and args[0]==name and args[1:2] in (["forward"],["reverse"],["stresses"]):
+        return subprocess.list2cmdline(["python","-m","terrain.panel",*args])
     if args and args[0] == name:
         return subprocess.list2cmdline(["python", "-m", "terrain.run",
                                         *("local/model/policy.onnx" if a == "<local>" else a for a in args)])

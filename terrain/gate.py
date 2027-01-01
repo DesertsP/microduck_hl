@@ -106,6 +106,9 @@ def load(path):
         require(group.keys() == variants.keys(), f"incomplete {key}")
         require(all(r[k] == group["code"][k] for r in group.values() for k in CONDITIONS),
                 f"unpaired conditions {key}")
+        if "panel.py" in design["source"] and design["args"][1:2] in (["forward"],["reverse"],["stresses"]):
+            require(all(r[k] == group["code"][k] for r in group.values() for k in ("total_mass","weak")),
+                    f"unpaired motor or payload {key}")
     return design, name, by_case, end["sha256"]
 
 
@@ -150,8 +153,14 @@ def audit(path):
         if not same:
             changes.append(dict(case=key, originally_passed=a["success"], trigger=b["trigger"],
                                 **compare(a, b)))
+    if name.startswith("rev_"):
+        hashes={g[name]["reverse_sha256"] for g in groups.values()}
+        require(len(hashes)==1 and re.fullmatch("[a-f0-9]{64}",next(iter(hashes))), "reverse source mismatch")
+        ctrl_hash=next(iter(hashes))
+    else:
+        ctrl_hash=design["source"].get("response.c") or design["source"]["adaptive.c"]
     return dict(batch=design["batch"], sha256=digest, candidate=name, params=design["variants"][name],
-                adaptive_sha256=design["source"].get("response.c") or design["source"]["adaptive.c"],
+                adaptive_sha256=ctrl_hash,
                 wood_equal=not changes, counts=total,
                 by_stress=stress, by_family=families, changes=changes)
 

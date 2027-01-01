@@ -1,0 +1,6 @@
+# Byte-for-byte records. Preserve original line endings for indexed digests.
+evidence/**/design.json -text
+evidence/**/complete.json -text
+evidence/**/source.c -text
+regress/evidence/** -text
+*.gz -text

@@ -1,0 +1,5 @@
+{
+  "status": "aborted_prefix",
+  "sha256": "3bbe7c13f0b181b07c5a6b01f05935daeff84842d611e06d001af7e85c5dec60",
+  "reason": "Aborted on protective refusal. Prefix excluded from all results. Ignore tracking RMS. Untracked test_contact.py listed in design."
+}

@@ -3,6 +3,7 @@ import csv
 from .. import registry
 
 PURPOSES = {
+    "pitchFinal": "补测±2、4、5°和205帧静止入场的IMU俯仰敏感性",
     "resolutionFinal": "同机三组物理步长和执行模型，站立、双档直行、连续变速",
     "routeFinal": "冻结包和原版前后切换、混接、联锁与末稳",
     "stickExposure": "120 秒连续手柄，12 次变向与停步，8 类工况",

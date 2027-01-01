@@ -12,7 +12,7 @@ def full():
         name=min(score(r,n) for n in p['params'] if n.endswith(suffix))[2]
         cfg[name]=p['params'][name]
     assert paired()==(HERE/'pair5/assist.c').read_text()
-    launch('dev5',read('stop7')[0]['keys'],cfg,paired(),15,'unified')
+    launch('dev5',map(tuple,read('stop7')[0]['keys']),cfg,paired(),15,'unified')
 def lock():
     rank('dev5')
     rows=verify('dev5')
@@ -31,3 +31,4 @@ def run():
     launch_nn('nnconfirm5',keys,'unified',15)
     launch('confirm5',keys,{'stock':[0]*6,'parent':[0,0,0,0,0,-1],'candidate':d['params']},code,15,'unified')
 if __name__=='__main__':{'full':full,'lock':lock,'run':run}[sys.argv[1]]()
+

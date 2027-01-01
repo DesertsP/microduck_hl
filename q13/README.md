@@ -48,3 +48,7 @@ ONNX 使用 1c94934c…，共同前导 50 帧后独立维护 raw 历史，头腿
 私有复核需要同级 microduck_deploy/sysid 的本地工具、两份木地记录、原拟合与反例缓存及授权 sitstand 模型。脚本摘要见 audit.json。原始现场轨迹、DLL 与模型均不入库。使用结果归档前的独立副本执行 `python -B -m q13.check` 与 `python -B -m q13.paired`，输出文件独占创建。开发脚本不连接设备。
 
 [抗扰联合回归与坐起交接分析](JOINT.md)
+
+## 坐起与动态平衡
+
+[独立配对报告](REPORT.md) · [五版交互对照](COMPARISON.html) · [补偿步逐帧图](DYNAMICS.html) · [真实后仰与仿真误差](CALIBRATION.md) · [版本和实验索引](PROGRESS.md)

@@ -38,7 +38,7 @@ def show(f):
         for plan in root.glob('*/plan.json'):
             if plan.parent.name not in (f,'nn'+f):
                 assert not ids.intersection(k[0] for k in json.loads(plan.read_bytes())['keys'])
-        for ref in ['stock','parent','ONNX']:
+        for ref in ['stock','parent','ONNX']+(['V3'] if f=='confirm4' else []):
             z=np.zeros((len(ids),2))
             pairs=Counter()
             for k,g in rows:

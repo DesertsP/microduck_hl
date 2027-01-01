@@ -1,0 +1,386 @@
+{
+ "shape": "concatenated rows of 96 little-endian float64 in engine.c order",
+ "sha256": "24f4d30e8312eb85fdc3cbc6f3a64e52b0df6e8896eeab9b2e6166afbe8c1910",
+ "pairs": [
+  {
+   "case": [
+    9901006,
+    30,
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 350,
+   "trajectory": "bee68ebb2006e2759b692cabf91a47598a972cd0ee68fe4b1d7724c71cb507f8",
+   "tilt10": null,
+   "pitch_at_10_deg": null,
+   "switch_s": 0.48,
+   "switch2_s": 0.6,
+   "side": 1,
+   "swaps": 16,
+   "fall": false,
+   "x_at_1s_mm": -14.289756267205231
+  },
+  {
+   "case": [
+    9901006,
+    30,
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 181,
+   "trajectory": "a213fc80bbe067c5b5e3742c11c6eb31a2bfe636bb95151f3ee3885eebe108e3",
+   "tilt10": 173,
+   "pitch_at_10_deg": -10.143869286232492,
+   "switch_s": 0.16,
+   "switch2_s": null,
+   "side": -1,
+   "swaps": 1,
+   "fall": true,
+   "x_at_1s_mm": -5.510838583738335
+  },
+  {
+   "case": [
+    9901006,
+    34,
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 350,
+   "trajectory": "fedbdbd8d90e40de1de2e34380caefa987baf0db3a00a2365742f338562468a7",
+   "tilt10": null,
+   "pitch_at_10_deg": null,
+   "switch_s": 0.28,
+   "switch2_s": 0.36,
+   "side": 1,
+   "swaps": 19,
+   "fall": false,
+   "x_at_1s_mm": -3.844123123786068
+  },
+  {
+   "case": [
+    9901006,
+    34,
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 141,
+   "trajectory": "ab93bf3dc174c553ba598f78a82fba3676f591301c7a24563e4c35e71d63f8ad",
+   "tilt10": 132,
+   "pitch_at_10_deg": -10.417931901350013,
+   "switch_s": 0.16,
+   "switch2_s": 1.6400000000000001,
+   "side": -1,
+   "swaps": 3,
+   "fall": true,
+   "x_at_1s_mm": -10.074622431391026
+  },
+  {
+   "case": [
+    9901006,
+    35,
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 149,
+   "trajectory": "9c0131cc0b42331cbcda7e7751cbefa136ae0771d2bc0cfa259f99106b09ceef",
+   "tilt10": 129,
+   "pitch_at_10_deg": -9.641269894663262,
+   "switch_s": 0.16,
+   "switch2_s": 1.62,
+   "side": -1,
+   "swaps": 4,
+   "fall": true,
+   "x_at_1s_mm": -10.357480236371467
+  },
+  {
+   "case": [
+    9901006,
+    35,
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 149,
+   "trajectory": "9c0131cc0b42331cbcda7e7751cbefa136ae0771d2bc0cfa259f99106b09ceef",
+   "tilt10": 129,
+   "pitch_at_10_deg": -9.641269894663262,
+   "switch_s": 0.16,
+   "switch2_s": 1.62,
+   "side": -1,
+   "swaps": 4,
+   "fall": true,
+   "x_at_1s_mm": -10.357480236371467
+  },
+  {
+   "case": [
+    9901006,
+    39,
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 135,
+   "trajectory": "a78f62f5146a35070c1b208b93f348d8e8a9cfc0ccf204befe59b46605850bc7",
+   "tilt10": 116,
+   "pitch_at_10_deg": -11.804547914886978,
+   "switch_s": 0.16,
+   "switch2_s": 1.34,
+   "side": -1,
+   "swaps": 4,
+   "fall": true,
+   "x_at_1s_mm": -14.570743302470591
+  },
+  {
+   "case": [
+    9901006,
+    39,
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 135,
+   "trajectory": "a78f62f5146a35070c1b208b93f348d8e8a9cfc0ccf204befe59b46605850bc7",
+   "tilt10": 116,
+   "pitch_at_10_deg": -11.804547914886978,
+   "switch_s": 0.16,
+   "switch2_s": 1.34,
+   "side": -1,
+   "swaps": 4,
+   "fall": true,
+   "x_at_1s_mm": -14.570743302470591
+  },
+  {
+   "case": [
+    9901006,
+    "jitter",
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 350,
+   "trajectory": "b89c9b9a45929b27c59e0bf1c10bd52f2e1e61033ed9350c5d4f9838f798ba99",
+   "tilt10": null,
+   "pitch_at_10_deg": null,
+   "switch_s": 0.92,
+   "switch2_s": 1.06,
+   "side": 1,
+   "swaps": 13,
+   "fall": false,
+   "x_at_1s_mm": -4.468673023095377
+  },
+  {
+   "case": [
+    9901006,
+    "jitter",
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 161,
+   "trajectory": "848d59fbf21328a048844c22f7beb2bc584d6c351b99a872d01d4d4ffea20ce5",
+   "tilt10": 152,
+   "pitch_at_10_deg": -9.957010814159556,
+   "switch_s": 0.16,
+   "switch2_s": null,
+   "side": -1,
+   "swaps": 1,
+   "fall": true,
+   "x_at_1s_mm": -8.981906581118917
+  },
+  {
+   "case": [
+    9901006,
+    "returnLight",
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 400,
+   "trajectory": "636ab7b9e2d2a9c39fd179b843e6cf4d302117a9b46a1af80697af1c1422618c",
+   "tilt10": null,
+   "pitch_at_10_deg": null,
+   "switch_s": 0.28,
+   "switch2_s": 0.36,
+   "side": 1,
+   "swaps": 12,
+   "fall": false,
+   "x_at_1s_mm": -3.844123123786068
+  },
+  {
+   "case": [
+    9901006,
+    "returnLight",
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 141,
+   "trajectory": "ab93bf3dc174c553ba598f78a82fba3676f591301c7a24563e4c35e71d63f8ad",
+   "tilt10": 132,
+   "pitch_at_10_deg": -10.417931901350013,
+   "switch_s": 0.16,
+   "switch2_s": 1.6400000000000001,
+   "side": -1,
+   "swaps": 3,
+   "fall": true,
+   "x_at_1s_mm": -10.074622431391026
+  },
+  {
+   "case": [
+    9901020,
+    110,
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 110,
+   "trajectory": "8453bd7b61fdb8ee2fbf0c724332547d9e5c735947dd4bbf69df98656aea765e",
+   "tilt10": 98,
+   "pitch_at_10_deg": -11.221805060211658,
+   "switch_s": 1.12,
+   "switch2_s": null,
+   "side": -1,
+   "swaps": 1,
+   "fall": true,
+   "x_at_1s_mm": -47.33107623505394
+  },
+  {
+   "case": [
+    9901020,
+    110,
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 110,
+   "trajectory": "8453bd7b61fdb8ee2fbf0c724332547d9e5c735947dd4bbf69df98656aea765e",
+   "tilt10": 98,
+   "pitch_at_10_deg": -11.221805060211658,
+   "switch_s": 1.12,
+   "switch2_s": null,
+   "side": -1,
+   "swaps": 1,
+   "fall": true,
+   "x_at_1s_mm": -47.33107623505394
+  },
+  {
+   "case": [
+    9901020,
+    "return",
+    "wood",
+    "base"
+   ],
+   "actor": "code",
+   "frames": 108,
+   "trajectory": "5fc7a736d43dab2b758f4749a553ff991b8801fbe70bf63e742de1255b1482ad",
+   "tilt10": 94,
+   "pitch_at_10_deg": -11.79551615685216,
+   "switch_s": 0.8,
+   "switch2_s": 0.9,
+   "side": -1,
+   "swaps": 3,
+   "fall": true,
+   "x_at_1s_mm": -64.61446535439823
+  },
+  {
+   "case": [
+    9901020,
+    "return",
+    "wood",
+    "base"
+   ],
+   "actor": "fast",
+   "frames": 108,
+   "trajectory": "5fc7a736d43dab2b758f4749a553ff991b8801fbe70bf63e742de1255b1482ad",
+   "tilt10": 94,
+   "pitch_at_10_deg": -11.79551615685216,
+   "switch_s": 0.8,
+   "switch2_s": 0.9,
+   "side": -1,
+   "swaps": 3,
+   "fall": true,
+   "x_at_1s_mm": -64.61446535439823
+  },
+  {
+   "case": [
+    9901042,
+    "returnLight",
+    "wood",
+    "zero"
+   ],
+   "actor": "code",
+   "frames": 233,
+   "trajectory": "0b1d9fcee56fe6386f3e1267911e85d0f974cdb83df4634176f6d435cc9e2620",
+   "tilt10": 219,
+   "pitch_at_10_deg": 10.599627876561236,
+   "switch_s": null,
+   "switch2_s": null,
+   "side": null,
+   "swaps": 0,
+   "fall": true,
+   "x_at_1s_mm": -1.7936369879842036
+  },
+  {
+   "case": [
+    9901042,
+    "returnLight",
+    "wood",
+    "zero"
+   ],
+   "actor": "fast",
+   "frames": 400,
+   "trajectory": "cd5bc96979759c3e7a47abe78db1fa69431f5fab45cfd48868f9f62a34515240",
+   "tilt10": null,
+   "pitch_at_10_deg": null,
+   "switch_s": 0.16,
+   "switch2_s": 0.48,
+   "side": -1,
+   "swaps": 11,
+   "fall": false,
+   "x_at_1s_mm": -13.431572893146017
+  },
+  {
+   "case": [
+    9901042,
+    "returnLight",
+    "wood",
+    "combo"
+   ],
+   "actor": "code",
+   "frames": 400,
+   "trajectory": "60f5122b0f15e8831f6414cd513a117f36ff6e8a653becdcad001902504b4ef2",
+   "tilt10": null,
+   "pitch_at_10_deg": null,
+   "switch_s": null,
+   "switch2_s": null,
+   "side": null,
+   "swaps": 0,
+   "fall": false,
+   "x_at_1s_mm": -0.8749012151923435
+  },
+  {
+   "case": [
+    9901042,
+    "returnLight",
+    "wood",
+    "combo"
+   ],
+   "actor": "fast",
+   "frames": 227,
+   "trajectory": "e0d11c1dd0f641a43c5c2c9cbbfbbe8340d97a9b7af2529c0b17c4426cec28d8",
+   "tilt10": 212,
+   "pitch_at_10_deg": 10.46734740973372,
+   "switch_s": 0.16,
+   "switch2_s": null,
+   "side": -1,
+   "swaps": 1,
+   "fall": true,
+   "x_at_1s_mm": -2.985050696692359
+  }
+ ]
+}

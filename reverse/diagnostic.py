@@ -19,9 +19,9 @@ def main():
             actions={}
             prefix=None
             for speed in [19,21,34,36,39,41,144,146]:
-                b.sim.reset(seed,seed%4,"export")
+                b.rt.sim.reset(seed,seed%4,"export")
                 x[50,0]=-speed/1000.
-                y=b.sim.run(b.policies[actor],x[:51],b.rt.params)
+                y=b.rt.sim.run(b.policies[actor],x[:51],b.rt.params)
                 assert len(y)==51 and not np.any(y[:,15])
                 if prefix is not None:assert np.array_equal(prefix,y[:50])
                 prefix=y[:50].copy()

@@ -277,3 +277,7 @@
 ### 1 月 1 日 09:02
 
 [干净恢复](evidence/clean_restore.json) 成功。phaseFinal 后依次追加机械零位的物理角测量与历史静止角速率敏感性。
+
+### 1 月 1 日 09:29
+
+[V2 独立报告](V2_COMPARISON.md) 和 [复算工具](review/v2_compare.py) 已收录，未替代 V1。[h30](checkpoints/h30/manifest.json) 和 [h31](checkpoints/h31/manifest.json) 封存时延和物理角专项。

@@ -1,0 +1,27 @@
+{
+ "branch": "experiment/night01",
+ "commit": "1c650abaacbe7f433a11b926f8d0b5561288bd8e",
+ "files": {
+  "phaseFinal/design.json": "2e721108ee82024b3e49249d2ba09619716fccde1b44b4213116b1b17714aa38",
+  "phaseFinal/stats.jsonl": "36dff7a8b3e0c9e3f47e6ca9511be58d6272331d097c4483fd27a3876061098d",
+  "phaseFinal/summary.json": "c696b9e91f868cdf7c87ec01a70af5ba43e8e0b83d0ea7cccaaadb7da616c89c"
+ },
+ "runs": {
+  "phaseFinal": {
+   "design.json": {
+    "bytes": 733,
+    "sha256": "2e721108ee82024b3e49249d2ba09619716fccde1b44b4213116b1b17714aa38"
+   },
+   "stats.jsonl": {
+    "bytes": 143960505,
+    "rows": 276480,
+    "sha256": "36dff7a8b3e0c9e3f47e6ca9511be58d6272331d097c4483fd27a3876061098d"
+   },
+   "summary.json": {
+    "bytes": 16042,
+    "sha256": "c696b9e91f868cdf7c87ec01a70af5ba43e8e0b83d0ea7cccaaadb7da616c89c"
+   }
+  }
+ },
+ "time": "2027-01-01T09:26:21+08:00"
+}

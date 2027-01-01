@@ -96,8 +96,8 @@ def assemble(label,names,workers,batch):
         extended=ext, controller=None, baseline=baseline, reference=False, variants=variants,
         inputs={n:[*POOL[n],digest(s.encode())] for n,(s,v) in programs.items()},
         source={p.name:digest(p.read_bytes()) for p in (Path(__file__),Path(t.__file__),
-                  Path(t.bench.__file__),Path(t.panel.__file__),V2/"terrain/contact.py",
-                  V2/"sim/frozen_env.py",V2/"experiment01/score.py",V2/"experiment01/revision.py")},
+                  Path(t.bench.__file__),Path(t.panel.__file__),t.ROOT/"terrain/contact.py",
+                  t.ROOT/"sim/frozen_env.py",t.ROOT/"experiment01/score.py",t.ROOT/"experiment01/revision.py")},
         batch=batch, panel=label, start=time.time(), args=["v2.rescue.competition",batch,label,*names,"--workers",workers])
     t.put(folder/"design.json",d)
     h=hashlib.sha256()

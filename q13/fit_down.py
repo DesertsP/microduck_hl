@@ -65,6 +65,8 @@ def run(i,pars,actor='q12',last=0,mode='diff',extra=False):
     for j in (3,12):c.fr[j]*=a['kfr']
     for j in (4,13):c.fr[j]*=a['afr']
     load=np.array(model_cfg,float);load[[1,2,5,7]]*=a['load'];load[1]*=a['brake']
+    if 'el' in a:
+        load[3],load[6]=a['resist'],a['el']
     load_fn.load_config(load.ctypes.data);load_fn.set_min(a['volt'])
     c.drop=0;c.voltage=x['volt'][idx]
     r.mj.mj_forward(m,d)
@@ -83,7 +85,9 @@ def run(i,pars,actor='q12',last=0,mode='diff',extra=False):
         vel=d.qvel[6::2]+d.qvel[7::2]
         if fir is not None:
             history.append(y[:14].copy())
-            vel=50.*np.asarray(fir)@np.diff(np.asarray(history[-6:]),axis=0)[::-1]
+            filtered=50.*np.asarray(fir)@np.diff(np.asarray(history[-6:]),axis=0)[::-1]
+            alpha=a.get('blend',1.)
+            vel=filtered if alpha==1. else alpha*filtered+(1.-alpha)*vel
         if fault is None:
             if t<200:u,rc=L.act(h,t,obs,vel,u)
             else:
@@ -93,6 +97,11 @@ def run(i,pars,actor='q12',last=0,mode='diff',extra=False):
                 if not rc:u=out.astype('f').astype('d')
             if rc:fault=t
         seq[step+8]=np.clip(r.home+u,low,high)+off
+        if 'servo' in a:
+            lag=a['servo']
+            seq[step+8]+=lag*(seq[step+7]-seq[step+8])
+            for axis in (3,12):
+                seq[step+8,axis]+=a['kservo']*(seq[step+7,axis]-seq[step+8,axis])
         if fault is not None:seq[step+8]=seq[step+7]
         prev=y
         b.gap(m._address,d._address,s.v.mj_step,ct.byref(c),seq[step:].ctypes.data,1,a['lag'],tmp.ctypes.data)

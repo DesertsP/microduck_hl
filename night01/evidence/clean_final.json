@@ -1,0 +1,178 @@
+{
+ "commit": "486d6476134bd990841fc285faa9f24ce0d7127b",
+ "compiler": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+ "inputs": "inputs 206 LF-only differences 70",
+ "verification": [
+  "inputs 206 LF-only differences 70",
+  "scenarios 37376 planned rows 89600",
+  "verified paired rows 89600",
+  "verified gzip members 1027"
+ ],
+ "vectors": {
+  "key": "night01_main",
+  "bytes": 30700520,
+  "state": 32768,
+  "dll": 78848,
+  "max_rad": 1.0555214391416712e-07,
+  "wall": {
+   "n": 27236,
+   "p50_us": 23.6,
+   "p99_us": 52.8,
+   "worst_us": 197.1,
+   "over20ms": 0
+  },
+  "thread": {
+   "n": 27236,
+   "p50_us": 0.0,
+   "p99_us": 0.0,
+   "worst_us": 15625.0,
+   "over20ms": 0
+  },
+  "cycles_p99": 200378,
+  "cycles_max": 446867,
+  "wall_outliers": [],
+  "isolated": true
+ },
+ "case_count": 22,
+ "walk_replay": {
+  "archived_only": true,
+  "episodes": 22,
+  "frames": 80430,
+  "max_rad": 0.0,
+  "cases": [
+   {
+    "id": "r003413",
+    "ticks": 30000,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r004806",
+    "ticks": 3780,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r004852",
+    "ticks": 241,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r005136",
+    "ticks": 2941,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r005612",
+    "ticks": 3586,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r006548",
+    "ticks": 6255,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r006687",
+    "ticks": 16602,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r006995",
+    "ticks": 11232,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r008077",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r009221",
+    "ticks": 318,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r009433",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r010211",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r011386",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r012999",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r013733",
+    "ticks": 183,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r013967",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r014694",
+    "ticks": 350,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r015295",
+    "ticks": 525,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r015924",
+    "ticks": 525,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r017516",
+    "ticks": 259,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r017558",
+    "ticks": 758,
+    "archived": true,
+    "max_rad": 0.0
+   },
+   {
+    "id": "r017582",
+    "ticks": 775,
+    "archived": true,
+    "max_rad": 0.0
+   }
+  ]
+ },
+ "dashboard_sha256": "03df2a140828848e0ccace4f4d6b45b4d41ba9ccea7c8665ae50a7ddd6b39c38"
+}

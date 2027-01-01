@@ -1,0 +1,36 @@
+{
+  "controller": "6432de7fb28091ea052fed072787d78f232ae82f9b672eaf8ce325c86d860dfe",
+  "original": "blind",
+  "replay": "repeat01",
+  "verified": {
+    "": {
+      "rows": 9072,
+      "original_uncompressed_sha256": "64b069b3bc9c3b3a1666d2fd7834e10b9c7a1968cd141beeec5806ee576f169f",
+      "rerun_gzip_sha256": "17c765bdc70647fdff4014ddbb6a6421bfcf359d7e0dbfad3d0b796f95e74265"
+    },
+    "_rl": {
+      "rows": 9072,
+      "original_uncompressed_sha256": "4ee1d5b4704480172c6e88f3593f56d7deec821b5da95b0802ba7334b4316aad",
+      "rerun_gzip_sha256": "d05b81d1c665c998b5ad0cb26899aca97c908dd37dedd05d1098dc491ac5388b"
+    },
+    "_q09": {
+      "rows": 3024,
+      "original_uncompressed_sha256": "ab32c57f2d8df0e7d9572f48f9fa60dd675f9b936ed2c4a9ff4f960eba0dff4a",
+      "rerun_gzip_sha256": "55bd476820c808689d698279a6807db949feff3f539221b228a7e3e27059d38f"
+    },
+    "_reg": {
+      "rows": 2448,
+      "original_uncompressed_sha256": "0b0058312b2077a060a13b8c69403082b41e048c5a96e8aae6d0f2ca9cd434b7",
+      "rerun_gzip_sha256": "64c978c483eaa441b0726d5c7b590d621555901c4e9db911b1ec0b392863bd3b"
+    },
+    "_task": {
+      "rows": 432,
+      "original_uncompressed_sha256": "9155ccc29ac8d1b7480238056a495f914fd071f9f02b18e3a08b3d790c08dc8a",
+      "rerun_gzip_sha256": "64e29576ac8aec89f2c0b26339ff2c21695bac3e028bbc7176b613c33f96822b"
+    },
+    "_fault": {
+      "rows": 248,
+      "data": "873796efa105cd19aa43de1dd799e633ece0bd56d98fb70488b7bff18e35d2b0"
+    }
+  }
+}

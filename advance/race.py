@@ -22,6 +22,12 @@ def run(job):
     d=lab.simulate(case,'test')
     y=d[0]
     r=score(case,d)
+    t=case[3]
+    side=support(y)
+    other=side[t:]!=side[t-1]
+    i=first(other & (side[t:]!=0))
+    r['load_ms']=(i+1)*20 if i>=0 else -1
+    r['switches']=int(switches(side[t-1:250]))
     if case[1]!='stand':r['motion']=assess_motion(y,d[5])['segments'][0]
     return r
 def view(rows):
@@ -49,3 +55,4 @@ def race(tag,configs,levels=(0.,.24,.44,.68,1.),workers=9,tasks=TASKS[1:-1],benc
             print(i,cfg[0],round(time.time()-start),end=' ');view(list(zip([c for c,r in rows],data)))
 if __name__=='__main__':
     race('first',[config(m,r,v) for r,v in [(0,1.),(1,.45),(0,.45)] for m in ['b1','b2','b3']],(0.,.44,.84))
+

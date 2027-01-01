@@ -59,7 +59,8 @@
 | 37-rescue-results | 91d94f4 | [h37](checkpoints/h37/manifest.json)，独立留出 29,952 条，拒绝替换 |
 | 合并 | 4231a79 | 保留 research/night01-rescue 分支和原提交，正式包不变 |
 | 38-review | 486d647 | 更新[主报告](REPORT.md)及七份现行文档，准备干净归档复核 |
-| 39-repro | night01/39-repro | [独立编译与回放](evidence/clean_final.json)、[V2 与研究复算](review/delivery.py) |
+| 39-repro | f848d1b | [独立编译与回放](evidence/clean_final.json)、[V2 与研究复算](review/delivery.py) |
+| 40-index | 46acd58 | [无本机 runs 的归档复核](evidence/analysis_final.json)，涵盖 V2、研究与链接 |
 | final | night01/final | 交付索引、干净复核与整机采样。用 git rev-parse night01/final 查询提交 |
 
 ## 状态快照
@@ -317,3 +318,11 @@
 ### 1 月 1 日 10:18
 
 f848d1b 的附加分析在原主机通过，干净导出在第一份未解压的 fullstand01 摘要处中止。核对 136 条不同的 runs 摘要路径，均已归档。修复索引工具，在新副本核对清单及对应压缩文件存在，--local 额外核对本机摘要内容。全部压缩内容的逐项哈希仍由 verify.py --archives 检验。
+
+### 1 月 1 日 10:18 · 复核通过
+
+从 46acd58 的 Git 导出重新执行 delivery.py，未依赖原机 runs 目录。39 份文档 649 个本地链接、全部 7,488 组留出配对和 683 组统计核对通过。原主机另以 --local 核对主记录、已归档摘要和提交。见[回执](evidence/analysis_final.json)。
+
+### 1 月 1 日 10:21 · 首夜交付
+
+资源采集器正常退出。[1,324 条整机采样](evidence/resources.json)覆盖 23:13:31–10:20:24，CPU 平均 95.82%，GPU 峰值 98%。[交付报告](REPORT.md)保留首段和收尾缺测说明。67cc4de 的[项目定义](../README.md)明确区分长期零神经网络目标与首夜的离线教师辨识。所有仿真已结束，不自动续时或上机。交付标签 night01/final，正式冻结仍为 night01/frozen。

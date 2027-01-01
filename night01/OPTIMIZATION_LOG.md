@@ -229,3 +229,7 @@ imuExposure 的 128 台 0.12 起步，pitch −6°、+6° 各跌 112、79，分�
 ### 08:54 · 早期记录补存
 
 [retro02](checkpoints/retro02/manifest.json) 从 2a690a2 工作区的既有早期文件补存 225 份，含先前仅留本地的逐代日志、参数、失效分支、历次标称及前测。local01 原文件独立压缩，解压后与原登记摘要一致。未重跑。teach-30000 只有未确认完成的 650 MiB 中间数组，原地保留。
+
+### 08:57 · resolutionFinal / nativecheckFinal
+
+[h29](checkpoints/h29/manifest.json) 步长减半让 128 台中站立多过 20、连续起停少过 5，多 1 跌。4 ms 联合变化出现 3 次起停跌倒。保留 5 ms 原口径，后续需独立实测辨识。[native01](checkpoints/native01/manifest.json) 使用 22 组固定输入独立重编译回放，27,236 次调用最大误差 1.06×10⁻⁷ rad，墙钟 P99 49.1 µs、最坏 130.4 µs。桌面证据不能证明目标板准入。

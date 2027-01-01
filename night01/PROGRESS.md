@@ -266,3 +266,7 @@
 ### 1 月 1 日 08:54
 
 [retro02](checkpoints/retro02/manifest.json) 与 [local01](evidence/local01.jsonl.gz) 补齐早期主记录。仍未确认结束的 teach-30000 没有原始回合数，不能用 NPY 大小推测。
+
+### 1 月 1 日 08:57
+
+[步长敏感性](TRANSFER.md) 与 [独立运行](checkpoints/native01/manifest.json) 已核验，开始 phaseFinal。同一冻结候选继续对比两种 velstand。

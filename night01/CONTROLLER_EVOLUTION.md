@@ -107,3 +107,7 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 [保存的观测独立核验](evidence/native_walk_replay.json) 覆盖唯一候选 262 个轨迹。对照只验证编译和重放一致性，未改变任何常量。
 
 开跑前和早期专项参数见 [retro02](checkpoints/retro02/manifest.json)，保留旧版和作废分支，不能用于替换 04378a3。
+
+### 08:57 · 独立构建
+
+原始包和常量不变。22 组覆盖 9 个技能入口与步态、恢复、异常，记录保存在 native01。启动提交 6a6c6d8，冻结仍为 04378a3。

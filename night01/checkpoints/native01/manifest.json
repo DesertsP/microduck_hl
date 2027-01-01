@@ -1,0 +1,39 @@
+{
+ "branch": "experiment/night01",
+ "commit": "6a6c6d8ab70d023028a1a3f3d51282b8827044f9",
+ "files": {
+  "nativecheckFinal/axes.bin": "c155a28afa3561b2250269141f074c9f91966f2d7a7000fa3d5ddc3c6416f1e9",
+  "nativecheckFinal/back.bin": "af26c4e7bef3076fca3ed8411002d58d2c23b749c56ff61d842a3eb49e7fc327",
+  "nativecheckFinal/blend.bin": "88ff460579b732120c402436505bd722d995f93fc2dcfae06a933c296e3f1388",
+  "nativecheckFinal/block.bin": "9a83608ab5e5f7e158a392b95f0e9fe1d17c9454db4a653e2cc87606cb729965",
+  "nativecheckFinal/broad.bin": "48db4a03d2da28856040b27c0e948910455fd597b602f6dfacfb910c18b9f30f",
+  "nativecheckFinal/cases.json": "c8a7f1885f5490da16c7fb54b780e2266faf019bd8e6e0adac9526279c81bb28",
+  "nativecheckFinal/crouch.bin": "f7d61492ae45835b2b961ee15658a15893192125ef45c78e5303eaf507633958",
+  "nativecheckFinal/from_seated.bin": "315e2d125bab9f2ca822a1d2bd813395021374ee57b40fb45f3ab651a6632d79",
+  "nativecheckFinal/front.bin": "0a851d75c5331f31be6178a306d863caa94af80fdc9e2cf5af2434db77a6855c",
+  "nativecheckFinal/ground_pick.bin": "ddb05ec4b96c28fb28e770c235574c6a30e62806badfcf1900f051af430ffdbb",
+  "nativecheckFinal/hop_stable.bin": "8ecc64e9f6d9568a1ce5cd5f8fda0deb6b0406b0addd64aba18d9ce4967aa5a1",
+  "nativecheckFinal/idle_chest.bin": "2e136546561ec81a60c693df60eeb8755a03ae7fa97cfe0a2122bb6bf1be2826",
+  "nativecheckFinal/kick_left.bin": "cda8994a0299972d471e9ffb4beacce4d6169f47e1ea4274027bf38260ebbf16",
+  "nativecheckFinal/kick_right.bin": "d4e1f755acd04cf0e30c60b8a89085dd13a9d8d18a2d0c59283af44507e96f82",
+  "nativecheckFinal/left.bin": "50bb1270153e7c8e3d8be5875b4f384c5f900c1c3c904e75499a91aa96e86072",
+  "nativecheckFinal/long.bin": "191a45065d2b4e973777a9568b09956cf5accfe055e03c3219caf4d4ce0bc6c1",
+  "nativecheckFinal/pivot.bin": "e11cae2a38c3e6e693c077414213a6fbf8a91d1bfe976ec009546f48486b80b5",
+  "nativecheckFinal/reverse.bin": "fa0378ef30070060c4efa45d20f3ce0d4fad69b205e76a631b3d36ff5ffd5884",
+  "nativecheckFinal/right.bin": "0ae8d3776bfe9667ea476f8a63540204dd11fb6bad0d255d246015bf62d0edf3",
+  "nativecheckFinal/roulade.bin": "8139b60cd47b934283beec9592a7921ecb78d8d172304e20026a830d5c34e540",
+  "nativecheckFinal/short.bin": "e2f206b289384efcdacc4034fe0461876cc1f1026112767ddf0e299e30d51467",
+  "nativecheckFinal/sitstand.bin": "94d3b8dd0f8c74ed76b5fe9084b62e89644492a1716cb5cec0c976438e1ec23d",
+  "nativecheckFinal/stale.bin": "855e2fb9798a27b7ec3791fd8d4732361719975d4710f608e5f9cdc930b1bb22",
+  "nativecheckFinal/summary.json": "c47adb96a74f162398faaca4809edd540337d48bdef90871d0248490d8f5e7e3"
+ },
+ "runs": {
+  "nativecheckFinal": {
+   "summary.json": {
+    "bytes": 5340,
+    "sha256": "c47adb96a74f162398faaca4809edd540337d48bdef90871d0248490d8f5e7e3"
+   }
+  }
+ },
+ "time": "2027-01-01T08:57:18+08:00"
+}

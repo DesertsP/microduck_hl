@@ -122,3 +122,7 @@ M7 所需证据仅能补独立运行环境检查，无法验证真机准入。�
 ### 08:54 · Git 证据范围
 
 补齐 [retro02](checkpoints/retro02/manifest.json) 和 [local01](evidence/local01.jsonl.gz)。启动提交仅按同期回执填报，恢复范围按登记表逐列区分。
+
+### 08:57 · 迁移与软件一致性
+
+[步长](TRANSFER.md) 独立 4,608 条，连续起停对执行设置敏感。[标准库向量](checkpoints/native01/manifest.json) 通过。真实留出轨迹、板端时序与停机证据仍缺。

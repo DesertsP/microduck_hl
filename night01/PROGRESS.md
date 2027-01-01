@@ -282,3 +282,19 @@
 ### 1 月 1 日 09:29
 
 [V2 独立报告](V2_COMPARISON.md) 和 [复算工具](review/v2_compare.py) 已收录，未替代 V1。[h30](checkpoints/h30/manifest.json) 和 [h31](checkpoints/h31/manifest.json) 封存时延和物理角专项。
+
+### 1 月 1 日 09:49
+
+[h32](checkpoints/h32/manifest.json) 存陀螺，用户追加 [救险分支](RESCUE.md) 的新样本系数和二阶矩在 [h33](checkpoints/h33/manifest.json)。
+
+### 1 月 1 日 09:54
+
+[研究变化](RESCUE.md) 有效性参差，完成 40 台高时延复核。待完成压力面板后固定研究分支，正式 04378a3 仍然唯一。
+
+### 1 月 1 日 09:56
+
+[研究选择](review/rescue_choice.json) 先提交再独立验证。仅使用新开发保留区，按硬失败、停距与跟踪拆分。
+
+### 1 月 1 日 10:10
+
+独立研究留出 192 台全部完成，研究版 8 不采纳。原时延 50 周期新增 2 次跌倒，手柄多 4 次。见 [h37](checkpoints/h37/manifest.json) 和 [分组表](evidence/rescue.csv)。

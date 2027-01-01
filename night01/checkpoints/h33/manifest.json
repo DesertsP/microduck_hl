@@ -1,0 +1,23 @@
+{
+ "branch": "research/night01-rescue",
+ "commit": "7170284b37f1adb6dbdafbc737cd0fa1bde1b3a5",
+ "files": {
+  "rescueFit/coeff.bin": "5c7146784d853b68a056e3088b28649dd2fd83078013ae8fbb339633069fa073",
+  "rescueFit/design.json": "26c2e97f327bbe7095b4206b12438ce6e00fe0f3cb3128eb2f3cdbf66c0b8426",
+  "rescueFit/moments.bin": "73a92b36eaa11b611358e135a1d0583ab8bf54ce9671bff84f05d267ff872741",
+  "rescueFit/summary.json": "49eaf134f2559dfbf9583aee17d82893c549ec70e15e0eb50dfe6692cc45460e"
+ },
+ "runs": {
+  "rescueFit": {
+   "design.json": {
+    "bytes": 78,
+    "sha256": "26c2e97f327bbe7095b4206b12438ce6e00fe0f3cb3128eb2f3cdbf66c0b8426"
+   },
+   "summary.json": {
+    "bytes": 2449,
+    "sha256": "49eaf134f2559dfbf9583aee17d82893c549ec70e15e0eb50dfe6692cc45460e"
+   }
+  }
+ },
+ "time": "2027-01-01T09:47:21+08:00"
+}

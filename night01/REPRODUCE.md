@@ -75,3 +75,11 @@ python -I -S night01/review/replay_walk.py $dll
 从仓库根目录配置前述 DUCK_CC 后，执行 `python -I -S night01/review/clean.py`。脚本只读取本地 Git 提交，在临时空目录解包并恢复正式归档与向量，校验所有归档成员，独立编译、回放并核对交互页。无物理模拟。首次测试发现 FINAL_PROTOCOL.md 三个 CRLF 位置被 Git 规范化，归档校验辅助脚本已在 7046b64 修正，冻结文件和锁未改。70 个文本文件的 5,274 处换行位置只用于内存重构，全部比对原始 SHA-256。
 
 [7046b64 实测](evidence/clean_restore.json) 验过 206 个输入、37,376 个场景、89,600 条结果与当时 1,002 个 gzip 成员，重建页面逐字节一致。22 条独立向量精度与空闲桌面一致，22 个可恢复的步态诊断共 80,430 帧，原接口逐帧最大差 0。并发时独立向量 27,236 次调用墙钟 P99 71.5 µs，最坏 31.8156 ms，4 次超过 20 ms，线程周期峰值 428,423。调度、缺页和其他进程均可能影响，无法据该测量分离原因。
+
+## 7. 揭盲后研究仅作诊断
+
+此分支以 [rescue_choice.json](review/rescue_choice.json) 锁定的单一 8 号为独立研究对象，随原冻结包保留，不能替换正式成绩。开发时实用源见 [rescue_study.c](review/rescue_study.c)。该文件包含测试入口和消融，不是新的发布包。它在原控制器副本后追加反馈常量、选择函数和研究代码。使用原 `constants.bin`，代码不读 ONNX。在临时目录里按第 2 节改用这一份源编译到一个新 DLL。仅验证器可用 4 参数 `test8`，它按健康帧假设测试。携带联锁位的 C 接口为 `assist(p,s,o,u,flags,8)`。此研究入口未经板端适配和独立实机验证。
+
+恢复 `h33` 至 `h37` 后，`python -m night01.review.rescue_report` 可以在没有旧文件 night01/evidence/rescue.csv 的独立副本重新生成该 CSV。h33 含 6×66×66 个 double 的二阶矩，行列依次为常数 1、51 个观测量、14 个教师输出。训练正则和 6×52×14 系数见 [辨识代码](review/rescue_fit.py)。本机复核过在源副本末尾追加仅供检查的表地址访问函数，用同一 TCC 编译后读回 34,944 字节，与 coeff.bin 逐字节一致。验证使用前已经完成研究版本选择。不得将新验证集作为新的调参面板。
+
+[实验总表](EXPERIMENT_REGISTRY.csv) 用 `python -I -S night01/review/index_check.py` 核对索引、回执和主记录归档关系，原主机加 `--local` 对照本地首要记录 SHA-256 和 Git 提交。使用第 3 节的 --archives 验证每个归档成员的实际内容。历史 local01 单独用 gzip 解压 [文件](evidence/local01.jsonl.gz)，核对登记表中解压后的摘要。

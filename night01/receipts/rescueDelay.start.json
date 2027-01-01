@@ -1,0 +1,7 @@
+{
+ "time": "2027-01-01T09:50:15+08:00",
+ "command": "review.rescue_next rescueDelay 15",
+ "branch": "research/night01-rescue",
+ "commit": "1cbd5d13955fe59b21f31e6c3ad72530f606f4dd",
+ "uncommitted": "M night01/review/ledger.py"
+}

@@ -3,6 +3,11 @@ import csv
 from .. import registry
 
 PURPOSES = {
+    "rescueFit": "揭盲后新开发轨迹的六段局部反馈辨识",
+    "rescueScan": "18组髋膝、全轴和风险反馈消融及零增益复现",
+    "rescueDelay": "独立新机器30/20 ms连续50次起停预测反馈消融",
+    "rescuePanel": "拟选救险律独立压力筛选，连续手柄和相位",
+    "rescueCheck": "揭盲后研究版本完整配对验证，未参与选择的开发个体",
     "poseFinal": "205帧静止后实测仿真关节物理角，对照机械零位和读数偏置",
     "gyroFinal": "历史静止角速度代理、加速斜行、复合时序电热干扰与连续变向",
     "phaseFinal": "冻结后时延与停令相位交叉诊断，3秒观察窗，非盲测",
@@ -27,6 +32,13 @@ def run():
             if key.endswith("Exposure"):
                 r[13]="night01_main / export / execution"
                 r[20]="night01/review/exposure.py night01/OPTIMIZATION_LOG.md"
+        if key in ("rescueFit","rescueScan","rescueDelay","rescuePanel","rescueCheck"):
+            r[2]="揭盲后研发"
+            r[20]+=" night01/RESCUE.md"
+            if key=="rescueFit":
+                r[13:19]=["night01_main / velstand 导出离线查询","720000…720255","256","2048","仿真回合，含同机不同参数","220672 个查询帧，6组×52×14 系数"]
+            elif key=="rescueCheck":
+                r[18]="按单项看跌倒、越界和跟踪，详见 night01/RESCUE.md"
         if key=="local01":
             r[20]+=" night01/evidence/local01.jsonl.gz"
             r[23]="local01.jsonl"

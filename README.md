@@ -1,6 +1,6 @@
 # Microduck-HL · Code Is the Policy
 
-**中文** · [English](README.en.md)　 | 　[仿真](sim/README.md) · [控制器](policies/README.md) · [真机适配](real/README.md) · [验收报告](experiment01/REPORT.md)
+**中文** · [English](README.en.md)　 | 　[仿真可视化](#仿真可视化) · [快速开始](#跑一次仿真) · [控制器](policies/README.md) · [真机适配](real/README.md) · [验收报告](experiment01/REPORT.md)
 
 我们想让一只双足机器人用纯 C 代码学会走路、转身和跌倒后起身。编程智能体在仿真中找反例、改代码、换一批虚拟机器验证。Microduck HD1910 每 20 毫秒执行一次控制器，运行时无需神经网络。
 
@@ -9,6 +9,52 @@
 ![同一纯 C 策略以 0.16 m/s 指令起步，两台虚拟机器分别继续前进和反向失衡](docs/walk.gif)
 
 *同一条 10 米直行指令，两台不同的虚拟机器。画面同步展示前 4.82 秒，x 是相对起点的前向位移。左侧 `r004096` 最终完成 10 米，右侧 `r004852` 先前进、再后退，触发跌倒判定。两段均由 [MuJoCo 重算渲染](sim/preview.py)。*
+
+## 仿真可视化
+
+以下 18 段 MuJoCo 仿真都使用同一套纯 C 策略 `night01_main`。除翻滚对照右侧的 `r023296` 外，均使用标称机（种子 0）。每格左下角是任务名，右下角是本次运行的测量结果。短动作结束后保留末帧，等待同组其他动作结束。
+
+### 踢球、低头触达和小跳
+
+![上排为左右脚踢球，下排为喙尖触达和双脚小跳](docs/sim/skills.gif)
+
+左右脚踢球的水平峰值球速分别为 **0.63 和 0.65 m/s**。左下角的喙尖最低距地 29.9 mm，只测触达。右下角双脚连续离地 **60 ms**，可用下方的慢放命令观察落地。
+
+<details>
+<summary><strong>全向移动</strong>　后退、左移、逆时针转向、左转弧线</summary>
+
+![四个固定机位展示后退、左移、原地逆时针转向和向左走弧线](docs/sim/steering.gif)
+
+四段都从静止开始，接收 4 秒运动指令，随后收步。上排数值是指令期间沿机身前向、左向累计的位移，下排是同一时段的航向变化。
+
+</details>
+
+<details>
+<summary><strong>姿态控制</strong>　坐下再站起、承重坐姿起立、下蹲、胸部律动</summary>
+
+![上排对照完整坐立与承重起立，下排展示下蹲与胸部俯仰](docs/sim/posture.gif)
+
+左上从站立开始评完整坐立。右上先用独立准备动作坐下，确认最后 25 帧均有座部承重，再从第 151 帧接管起立。下排显示下蹲深度和俯仰角变化范围。
+
+</details>
+
+<details>
+<summary><strong>四向起身</strong>　俯卧、仰卧、左侧卧、右侧卧</summary>
+
+![四台仿真机器人从四种倒地姿态调整支撑并恢复站立](docs/sim/recovery.gif)
+
+每例从已倒地状态开始，外部已确认净空并允许起身。画面标出末秒最大倾角。四例均通过恢复确认，完整判定还检查双脚支撑、漂移与保护状态。
+
+</details>
+
+<details>
+<summary><strong>前滚翻对照</strong>　同一策略在两种工况下的落地差异</summary>
+
+![固定机位下，左侧机器人翻转 271.6 度后仰卧，右侧翻转 360.1 度后恢复站立](docs/sim/roll.gif)
+
+左侧标称机翻转 271.6° 后仰卧，翻转幅度和末段平衡均未通过。右侧归档工况 `r023296` 翻转 360.1° 后站稳。单个成功案例不能代表整项通过率。
+
+</details>
 
 ## 跑一次仿真
 
@@ -28,9 +74,10 @@ uv run --project sim --locked python -m sim --require-pass
 uv run --project sim --locked python -m sim --task pivot --view
 uv run --project sim --locked python -m sim --task kick_left --view --rate 0.5
 uv run --project sim --locked python -m sim --task rise_front --view
+uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 ```
 
-**复现上图。** 在参考环境中，两条命令都应正常退出。左例 `passed` 为真，右例为假，右例的 `results.code.hard` 包含 `fall`。`--require-exact` 检查轨迹摘要和判定是否与归档一致，`--require-pass` 才要求动作成功。
+**复现页首的两段直行。** 在参考环境中，两条命令都应正常退出。左例 `passed` 为真，右例为假，右例的 `results.code.hard` 包含 `fall`。`--require-exact` 检查轨迹摘要和判定是否与归档一致，`--require-pass` 才要求动作成功。
 
 ```sh
 uv run --project sim --locked python -m sim --case r004096 --require-exact
@@ -40,13 +87,14 @@ uv run --project sim --locked python -m sim --case r004852 --require-exact
 <details>
 <summary>更多命令 · 31 个任务、离线回放页、视频导出和批量复核</summary>
 
-在仓库根目录执行。视频需要 OpenGL 渲染环境，输出文件须使用新路径。回放页包含 13 个标称演示和一个翻滚对照，生成后打开输出的 `index.html`。生成首页 GIF 的 `sim.preview` 还要求两例的轨迹摘要及判定与 Windows 参考记录完全一致。若平台有差异，可用 `--case r004852 --view` 查看本机结果。
+在仓库根目录执行。视频需要 OpenGL 渲染环境，输出文件须使用新路径。回放页包含 13 个标称演示和一个翻滚对照，生成后打开输出的 `index.html`。`sim.montage` 生成上述五组动图，`sim.preview` 生成页首直行对照。两者都会校验所用归档案例的轨迹摘要及判定。详见[渲染说明](sim/ACTIONS.md#重建首页动图)与[仿真参数](sim/README.md)。若平台有差异，可用 `--case r004852 --view` 查看本机结果。
 
 ```sh
 uv run --project sim --locked python -m sim --list
 uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3
 uv run --project sim --locked --extra video python -m sim.gallery
 uv run --project sim --locked --extra video python -m sim --task rise_left --video runs/rise_left.mp4
+uv run --project sim --locked --extra video python -m sim.montage runs/panels
 uv run --project sim --locked --extra video python -m sim.preview walk.gif
 ```
 

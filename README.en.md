@@ -1,6 +1,6 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　 | 　[Simulation](sim/README.md) · [Controller](policies/README.md) · [Hardware integration](real/README.md) · [Results](experiment01/REPORT.md)
+[中文](README.md) · **English**　 | 　[Simulation gallery](#simulation-gallery) · [Quick start](#run-a-simulation) · [Controller](policies/README.md) · [Hardware integration](real/README.md) · [Results](experiment01/REPORT.md)
 
 Can a small biped walk, turn and get back on its feet using C alone? In this project, a coding agent finds failures in simulation, changes the control code and checks the result on fresh virtual robots. The Microduck HD1910 controller runs every 20 ms without a neural network.
 
@@ -9,6 +9,52 @@ Can a small biped walk, turn and get back on its feet using C alone? In this pro
 ![The same C controller on two virtual robots. One walks ahead while the other reverses and loses balance.](docs/walk.gif)
 
 *The first 4.82 seconds of two simulated 10 m walks at a commanded 0.16 m/s. The x readout measures forward displacement from the start. Left, `r004096` went on to finish 10 m. Right, `r004852` moved forward, reversed and crossed the fall threshold. Both views are [rendered from fresh MuJoCo runs](sim/preview.py).*
+
+## Simulation gallery
+
+These 18 MuJoCo runs use the same C controller, `night01_main`. All use the nominal robot (seed 0) except the right-hand roll, `r023296`. Each tile shows the task name on the left and a measurement from the run on the right. Shorter clips hold their final pose until the group finishes.
+
+### Kicks, ground reach and a short hop
+
+![Left and right kicks above a ground reach and a two-foot hop](docs/sim/skills.gif)
+
+The left and right kicks produced peak horizontal ball speeds of **0.63 and 0.65 m/s**. The beak came within 29.9 mm of the floor in a reach-only test. Both feet left the ground for **60 ms** during the hop. Use the slow-motion command below to inspect the landing.
+
+<details>
+<summary><strong>Directional control</strong> · Reverse, sidestep, turn in place and follow an arc</summary>
+
+![Four fixed cameras show a backward walk, a left sidestep, a counterclockwise turn and a left arc](docs/sim/steering.gif)
+
+Each robot starts at rest, follows a command for four seconds, then stops. The top row reports displacement integrated along the body’s forward and left axes during the command. The bottom row reports heading change over the same interval.
+
+</details>
+
+<details>
+<summary><strong>Posture control</strong> · Sit and stand, loaded-seat start, crouch and chest motion</summary>
+
+![A complete sit and stand beside a rise from a loaded seat, with crouching and chest motion below](docs/sim/posture.gif)
+
+Top left tests the complete sequence. Top right uses a separate preparation motion to sit. The seat carried load for all 25 frames before the controller took over at frame 151. The bottom row reports crouch depth and pitch range.
+
+</details>
+
+<details>
+<summary><strong>Four get-ups</strong> · Prone, supine, left side and right side</summary>
+
+![Four simulated robots changing support and returning to their feet from four lying positions](docs/sim/recovery.gif)
+
+Each run begins on the floor with external clearance and permission to rise. The readouts show peak tilt over the final second. All four passed confirmation, which also checks support on both feet, drift and safety state.
+
+</details>
+
+<details>
+<summary><strong>Forward roll</strong> · Two landings with the same controller</summary>
+
+![The nominal robot ends on its back after 271.6 degrees, while the other stands after 360.1 degrees](docs/sim/roll.gif)
+
+The nominal robot on the left rolled 271.6° and ended on its back, missing the rotation and final balance criteria. Archived case `r023296` on the right rotated 360.1° and stood up. One successful example cannot establish a pass rate.
+
+</details>
 
 ## Run a simulation
 
@@ -28,9 +74,10 @@ The command prints JSON. The robot stands for one second, receives a 0.20 m/s co
 uv run --project sim --locked python -m sim --task pivot --view
 uv run --project sim --locked python -m sim --task kick_left --view --rate 0.5
 uv run --project sim --locked python -m sim --task rise_front --view
+uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 ```
 
-**Reproduce the two cases above.** Both commands should exit successfully on the reference platform. The left case returns `passed: true`. The right returns `passed: false` with `fall` in `results.code.hard`. The `--require-exact` flag checks the trajectory digest and verdict against the archive. Use `--require-pass` to require a successful motion.
+**Reproduce the two walks at the top of this page.** Both commands should exit successfully on the reference platform. The left case returns `passed: true`. The right returns `passed: false` with `fall` in `results.code.hard`. The `--require-exact` flag checks the trajectory digest and verdict against the archive. Use `--require-pass` to require a successful motion.
 
 ```sh
 uv run --project sim --locked python -m sim --case r004096 --require-exact
@@ -40,13 +87,14 @@ uv run --project sim --locked python -m sim --case r004852 --require-exact
 <details>
 <summary>More commands · 31 tasks, offline gallery, video export and batch checks</summary>
 
-Run from the repository root. Video output requires OpenGL and a new file path. The gallery includes 13 nominal demonstrations and a second roll for comparison. Open the generated `index.html` locally. The README animation generator, `sim.preview`, also requires both trajectory digests and verdicts to match the Windows reference. If they differ, use `--case r004852 --view` to inspect your local run.
+Run from the repository root. Video output requires OpenGL and a new file path. The gallery includes 13 nominal demonstrations and a second roll for comparison. Open the generated `index.html` locally. `sim.montage` renders the five groups above and `sim.preview` renders the opening pair of walks. Both verify trajectory digests and verdicts for the archived cases they use. See the [rendering notes](sim/ACTIONS.md#重建首页动图) and [simulator options](sim/README.md). If an archived trajectory differs locally, use `--case r004852 --view` to inspect your local run.
 
 ```sh
 uv run --project sim --locked python -m sim --list
 uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3
 uv run --project sim --locked --extra video python -m sim.gallery
 uv run --project sim --locked --extra video python -m sim --task rise_left --video runs/rise_left.mp4
+uv run --project sim --locked --extra video python -m sim.montage runs/panels
 uv run --project sim --locked --extra video python -m sim.preview walk.gif
 ```
 

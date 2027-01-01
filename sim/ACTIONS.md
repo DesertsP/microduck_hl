@@ -23,7 +23,31 @@ uv run --project sim --locked --extra video python -m sim --task rise_left --vid
 
 - 回放页默认写入 `runs/gallery/`，再次运行自动选择新目录。也可以传 `--output runs/demo` 指定尚不存在的目录。单独导出视频同样要求目标文件不存在。
 - 生成视频会安装 Pillow、imageio-ffmpeg。MuJoCo 需要可用的 OpenGL 渲染环境。无桌面的 Linux 主机如已支持 EGL，可在命令前加 `MUJOCO_GL=egl`。普通数值仿真无需视频依赖。回放使用本地相对路径，移动时请保留整个目录。
-- 画面来自仿真完成后保存于内存的真实关节和机身姿态。踢球时以橙色显示同一物理球体，随球的位置拉远镜头。文件末尾额外停留约一秒。没有把视频或完整逐帧轨迹提交到 Git。
+- 画面来自仿真完成后保存于内存的真实关节和机身姿态。踢球时以橙色显示同一物理球体，随球的位置拉远镜头。文件末尾额外停留约一秒。仓库内提供首页 GIF，MP4 和完整逐帧轨迹留在本地。
+
+## 重建首页动图
+
+[首页可视化](../README.md#仿真可视化)包含 5 组共 18 个独立回合。[拼图脚本](montage.py)直接用仿真器的关节和机身状态渲染每个视角。所有格子展示的是本次回合的汇总指标。进度条按各自时长变化，短回合停留在最后一个实测姿态。图中的并列回合没有共享控制器状态，不能用来判断动作之间的交接。
+
+从仓库根目录运行。前两条命令分别生成全部五组和单独一组，第三条重建页首的两段直行。每次请指定新目录或新文件，保留已有结果。
+
+```sh
+uv run --project sim --locked --extra video python -m sim.montage runs/panels
+uv run --project sim --locked --extra video python -m sim.montage runs/roll-only --group roll
+uv run --project sim --locked --extra video python -m sim.preview runs/walk.gif
+```
+
+| `--group` | 从左至右、从上至下 | 如何读数 |
+|---|---|---|
+| [skills](../docs/sim/skills.gif) | 左踢、右踢、低头触达、小跳 | 球的水平峰值速度、喙尖最低高度、双脚连续离地时长。未模拟抓取 |
+| [steering](../docs/sim/steering.gif) | 后退、左移、逆时针转向、左弧线 | 4 秒指令期间机身坐标系内累计位移或展开航向变化，收步单独计分 |
+| [posture](../docs/sim/posture.gif) | 坐立、承重起立、下蹲、胸部律动 | 下沉深度、初态承重帧数、下蹲深度、俯仰角范围 |
+| [recovery](../docs/sim/recovery.gif) | 前倒、后倒、左倒、右倒 | 末秒最大倾角。起身使用 `floor` 模式并检查 `confirmed` |
+| [roll](../docs/sim/roll.gif) | 标称机、`r023296` | 同一固定机位，按俯仰角展开后的净变化读数，成败还要看恢复和保护 |
+
+控制与计分均使用 50 Hz 的完整记录。翻滚按每两帧、其余组按每四帧采样，另保留末帧。要观察小跳 60 ms 内的全部控制帧，用 `uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25` 慢放。
+
+渲染器输出轨迹摘要，核对通过或失败的预期，并对编号案例核验归档摘要与判定。若跨平台出现偏差，先用 `--task` 或 `--case` 查看本机结果。重复渲染时 GIF 的调色和像素可能略有差异，复核时请比较轨迹与判定。
 
 ## 动作清单
 

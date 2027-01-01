@@ -65,7 +65,7 @@ def read_batches(paths):
         panel=d.get("panel","main")
         require(panel in SECTIONS,"bad panel")
         if d.get("inputs"):
-            from .settle import versions
+            from .repaired import versions
             codes=versions(list(d["inputs"]))
             for n,(src,values) in codes.items():
                 require(digest(src.encode())==d["inputs"][n][-1] and d["variants"][n]==values,"program mismatch")
@@ -110,6 +110,7 @@ def tables(paths):
          "所有版本分别从相同初态闭环运行，按整条 q09 轨迹哈希核对跨批次配对。下表的“新跌”逐对统计，不能用其他机器上救回的数量抵消。木地原通过样本的轨迹更改和新增的非滑移保护问题仍逐项审查。详见[研发规则](RULES.md)。", "",
          "“救回”三列依次为原来跌倒后来免跌、免跌且按原标准完整通过、免跌且按滑移分级完整通过。通过三列分别按原 50 mm、分级 100 mm 和仅移除滑移否决，保留其他失败。新增滑移三列是从下方或等于界线变为超过 50 / 80 / 100 mm，三项可重叠。", "",
          "各面板分别报告。反例是已经发现过问题的开发条件，不能从中估计总体风险。压力和前进也只对部分版本执行。不得用不同版本的最佳数字拼接，不能从本复评改变独立验收。"]
+    doc+=["", "**Q33 为已确认的实现缺陷对照**，不参加选优。它的角速度状态与振动历史重叠。Q33R 单独分配状态、重新仿真。具体见[修正记录](REPAIR.md)。"]
     for panel,caption in SECTIONS.items():
         entries=[r for r in rows if r["suite"]==panel and r["group"]=="all"]
         if not entries:continue

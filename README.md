@@ -1,6 +1,6 @@
 # Microduck-HL — 0 NN, 0 RL and Code only as Policy
 
-[English](README.en.md) · [独立仿真](repro/README.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [挑战核对表](docs/RELEASE_CHECKLIST.md) · [许可](LICENSE)
+[English](README.en.md) · [独立仿真](repro/README.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [许可](LICENSE)
 
 我们的目标是让 Microduck 仅靠可读的控制程序学会站稳、行走、受扰后恢复平衡，并能完成没有现成示范的新动作。AI 负责写代码、分析失败和改进算法。机器人每一帧的动作都由本地程序根据机载观测、指令和自身状态计算。
 

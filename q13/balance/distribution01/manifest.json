@@ -1,0 +1,27 @@
+{
+ "input.json": [
+  "382a35f1cc3c6d45644b0e20027aaa19dc3d7fd4f216d793d64de4ec83a928c6",
+  1585352,
+  true
+ ],
+ "lock.json": [
+  "af328bc7adc72e788e8e865ccac4303b04b492e82ee83faf996d5af8804bdcd6",
+  2937,
+  true
+ ],
+ "pre.gz": [
+  "7b3eea400aec691029111b016f171113408c0a2ee506a189f2b80b597f290f24",
+  207969,
+  true
+ ],
+ "pre.json": [
+  "1d06d7f3a8cece030a07283e21fa1fa8f48624bd39fa7af1640fee0c4cbe3dab",
+  242,
+  true
+ ],
+ "scores.gz": [
+  "8df22d51676a3b1245edc6f54fbbbd9bd31951168d8d8e1c5386c5e708158b39",
+  619385,
+  true
+ ]
+}

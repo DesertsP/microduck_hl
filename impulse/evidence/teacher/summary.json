@@ -1,0 +1,1614 @@
+{
+  "all": {
+    "base": {
+      "n": 4320,
+      "fall": 1114,
+      "success": 2494,
+      "head": 1114,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.551,
+      "mutual_head": [
+        63.06,
+        77.7
+      ]
+    },
+    "code": {
+      "n": 4320,
+      "fall": 1186,
+      "success": 2463,
+      "head": 1186,
+      "safe": 1,
+      "lost": 73,
+      "valid": 0,
+      "steps": 3.538,
+      "mutual_head": [
+        63.09,
+        77.84
+      ]
+    },
+    "export": {
+      "n": 4320,
+      "fall": 202,
+      "success": 402,
+      "head": 199,
+      "safe": 958,
+      "lost": 46,
+      "valid": 64,
+      "steps": 3.373,
+      "mutual_head": [
+        66.06,
+        80.66
+      ]
+    },
+    "execution": {
+      "n": 4320,
+      "fall": 280,
+      "success": 653,
+      "head": 279,
+      "safe": 900,
+      "lost": 66,
+      "valid": 97,
+      "steps": 3.33,
+      "mutual_head": [
+        63.31,
+        80.24
+      ]
+    }
+  },
+  "back": {
+    "base": {
+      "n": 480,
+      "fall": 85,
+      "success": 286,
+      "head": 85,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.66,
+      "mutual_head": [
+        66.59,
+        81.71
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 85,
+      "success": 286,
+      "head": 85,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.66,
+      "mutual_head": [
+        66.59,
+        81.71
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 19,
+      "success": 4,
+      "head": 18,
+      "safe": 72,
+      "lost": 6,
+      "valid": 0,
+      "steps": 4.46,
+      "mutual_head": [
+        71.18,
+        80.2
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 29,
+      "success": 2,
+      "head": 28,
+      "safe": 64,
+      "lost": 8,
+      "valid": 0,
+      "steps": 4.302,
+      "mutual_head": [
+        58.83,
+        75.19
+      ]
+    }
+  },
+  "fast": {
+    "base": {
+      "n": 480,
+      "fall": 132,
+      "success": 277,
+      "head": 132,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.267,
+      "mutual_head": [
+        61.25,
+        77.81
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 155,
+      "success": 268,
+      "head": 155,
+      "safe": 1,
+      "lost": 24,
+      "valid": 0,
+      "steps": 4.208,
+      "mutual_head": [
+        61.15,
+        79.31
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 40,
+      "success": 0,
+      "head": 40,
+      "safe": 98,
+      "lost": 6,
+      "valid": 0,
+      "steps": 4.856,
+      "mutual_head": [
+        66.19,
+        80.25
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 50,
+      "success": 6,
+      "head": 51,
+      "safe": 91,
+      "lost": 9,
+      "valid": 0,
+      "steps": 4.692,
+      "mutual_head": [
+        63.29,
+        85.45
+      ]
+    }
+  },
+  "sideL": {
+    "base": {
+      "n": 480,
+      "fall": 76,
+      "success": 266,
+      "head": 76,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.438,
+      "mutual_head": [
+        64.51,
+        82.01
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 76,
+      "success": 266,
+      "head": 76,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.438,
+      "mutual_head": [
+        64.51,
+        82.01
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 7,
+      "success": 0,
+      "head": 7,
+      "safe": 71,
+      "lost": 2,
+      "valid": 0,
+      "steps": 1.444,
+      "mutual_head": [
+        64.44,
+        68.46
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 14,
+      "success": 0,
+      "head": 14,
+      "safe": 67,
+      "lost": 5,
+      "valid": 0,
+      "steps": 1.498,
+      "mutual_head": [
+        64.06,
+        68.3
+      ]
+    }
+  },
+  "sideR": {
+    "base": {
+      "n": 480,
+      "fall": 113,
+      "success": 240,
+      "head": 113,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.102,
+      "mutual_head": [
+        62.94,
+        77.98
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 113,
+      "success": 240,
+      "head": 113,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.102,
+      "mutual_head": [
+        62.94,
+        77.98
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 17,
+      "success": 0,
+      "head": 16,
+      "safe": 102,
+      "lost": 6,
+      "valid": 0,
+      "steps": 2.41,
+      "mutual_head": [
+        69.44,
+        81.3
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 22,
+      "success": 0,
+      "head": 21,
+      "safe": 97,
+      "lost": 6,
+      "valid": 0,
+      "steps": 2.442,
+      "mutual_head": [
+        70.14,
+        78.52
+      ]
+    }
+  },
+  "stand": {
+    "base": {
+      "n": 480,
+      "fall": 159,
+      "success": 321,
+      "head": 159,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 0.023,
+      "mutual_head": [
+        66.12,
+        73.42
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 159,
+      "success": 321,
+      "head": 159,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 0.023,
+      "mutual_head": [
+        66.12,
+        73.42
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 9,
+      "success": 380,
+      "head": 8,
+      "safe": 150,
+      "lost": 0,
+      "valid": 63,
+      "steps": 0.721,
+      "mutual_head": [
+        32.63,
+        76.3
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 9,
+      "success": 388,
+      "head": 9,
+      "safe": 150,
+      "lost": 0,
+      "valid": 70,
+      "steps": 0.823,
+      "mutual_head": [
+        71.86,
+        75.29
+      ]
+    }
+  },
+  "stop": {
+    "base": {
+      "n": 480,
+      "fall": 140,
+      "success": 247,
+      "head": 140,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 1.629,
+      "mutual_head": [
+        63.85,
+        75.87
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 151,
+      "success": 246,
+      "head": 151,
+      "safe": 0,
+      "lost": 11,
+      "valid": 0,
+      "steps": 1.64,
+      "mutual_head": [
+        64.02,
+        75.87
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 28,
+      "success": 18,
+      "head": 27,
+      "safe": 120,
+      "lost": 8,
+      "valid": 1,
+      "steps": 1.806,
+      "mutual_head": [
+        67.83,
+        78.71
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 21,
+      "success": 142,
+      "head": 21,
+      "safe": 123,
+      "lost": 4,
+      "valid": 13,
+      "steps": 1.967,
+      "mutual_head": [
+        73.6,
+        85.79
+      ]
+    }
+  },
+  "turnL": {
+    "base": {
+      "n": 480,
+      "fall": 141,
+      "success": 276,
+      "head": 141,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.227,
+      "mutual_head": [
+        59.18,
+        78.43
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 144,
+      "success": 276,
+      "head": 144,
+      "safe": 0,
+      "lost": 3,
+      "valid": 0,
+      "steps": 4.227,
+      "mutual_head": [
+        59.18,
+        78.43
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 34,
+      "success": 0,
+      "head": 35,
+      "safe": 109,
+      "lost": 2,
+      "valid": 0,
+      "steps": 4.771,
+      "mutual_head": [
+        66.5,
+        82.76
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 44,
+      "success": 51,
+      "head": 45,
+      "safe": 102,
+      "lost": 5,
+      "valid": 8,
+      "steps": 4.669,
+      "mutual_head": [
+        60.71,
+        78.98
+      ]
+    }
+  },
+  "turnR": {
+    "base": {
+      "n": 480,
+      "fall": 148,
+      "success": 277,
+      "head": 148,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.171,
+      "mutual_head": [
+        58.92,
+        77.38
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 152,
+      "success": 277,
+      "head": 152,
+      "safe": 0,
+      "lost": 4,
+      "valid": 0,
+      "steps": 4.171,
+      "mutual_head": [
+        58.77,
+        77.38
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 26,
+      "success": 0,
+      "head": 26,
+      "safe": 134,
+      "lost": 12,
+      "valid": 0,
+      "steps": 4.858,
+      "mutual_head": [
+        61.95,
+        78.44
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 57,
+      "success": 8,
+      "head": 56,
+      "safe": 111,
+      "lost": 20,
+      "valid": 3,
+      "steps": 4.642,
+      "mutual_head": [
+        64.09,
+        78.69
+      ]
+    }
+  },
+  "walk": {
+    "base": {
+      "n": 480,
+      "fall": 120,
+      "success": 304,
+      "head": 120,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.44,
+      "mutual_head": [
+        63.07,
+        77.89
+      ]
+    },
+    "code": {
+      "n": 480,
+      "fall": 151,
+      "success": 283,
+      "head": 151,
+      "safe": 0,
+      "lost": 31,
+      "valid": 0,
+      "steps": 4.369,
+      "mutual_head": [
+        63.07,
+        77.89
+      ]
+    },
+    "export": {
+      "n": 480,
+      "fall": 22,
+      "success": 0,
+      "head": 22,
+      "safe": 102,
+      "lost": 4,
+      "valid": 0,
+      "steps": 5.031,
+      "mutual_head": [
+        62.87,
+        77.06
+      ]
+    },
+    "execution": {
+      "n": 480,
+      "fall": 34,
+      "success": 56,
+      "head": 34,
+      "safe": 95,
+      "lost": 9,
+      "valid": 3,
+      "steps": 4.933,
+      "mutual_head": [
+        62.45,
+        78.57
+      ]
+    }
+  },
+  "enter": {
+    "base": {
+      "n": 720,
+      "fall": 195,
+      "success": 416,
+      "head": 195,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.61,
+      "mutual_head": [
+        62.88,
+        76.61
+      ]
+    },
+    "code": {
+      "n": 720,
+      "fall": 199,
+      "success": 414,
+      "head": 199,
+      "safe": 0,
+      "lost": 4,
+      "valid": 0,
+      "steps": 3.607,
+      "mutual_head": [
+        62.88,
+        76.61
+      ]
+    },
+    "export": {
+      "n": 720,
+      "fall": 25,
+      "success": 67,
+      "head": 25,
+      "safe": 178,
+      "lost": 8,
+      "valid": 13,
+      "steps": 3.261,
+      "mutual_head": [
+        60.51,
+        77.19
+      ]
+    },
+    "execution": {
+      "n": 720,
+      "fall": 29,
+      "success": 133,
+      "head": 29,
+      "safe": 172,
+      "lost": 6,
+      "valid": 22,
+      "steps": 3.325,
+      "mutual_head": [
+        61.8,
+        73.14
+      ]
+    }
+  },
+  "exit": {
+    "base": {
+      "n": 720,
+      "fall": 197,
+      "success": 424,
+      "head": 197,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.432,
+      "mutual_head": [
+        64.64,
+        81.0
+      ]
+    },
+    "code": {
+      "n": 720,
+      "fall": 207,
+      "success": 423,
+      "head": 207,
+      "safe": 0,
+      "lost": 10,
+      "valid": 0,
+      "steps": 3.4,
+      "mutual_head": [
+        64.64,
+        81.0
+      ]
+    },
+    "export": {
+      "n": 720,
+      "fall": 41,
+      "success": 67,
+      "head": 41,
+      "safe": 161,
+      "lost": 5,
+      "valid": 9,
+      "steps": 3.269,
+      "mutual_head": [
+        65.98,
+        79.71
+      ]
+    },
+    "execution": {
+      "n": 720,
+      "fall": 62,
+      "success": 80,
+      "head": 62,
+      "safe": 147,
+      "lost": 12,
+      "valid": 10,
+      "steps": 3.199,
+      "mutual_head": [
+        63.93,
+        79.37
+      ]
+    }
+  },
+  "mat": {
+    "base": {
+      "n": 720,
+      "fall": 171,
+      "success": 375,
+      "head": 171,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.701,
+      "mutual_head": [
+        61.42,
+        75.74
+      ]
+    },
+    "code": {
+      "n": 720,
+      "fall": 199,
+      "success": 363,
+      "head": 199,
+      "safe": 1,
+      "lost": 29,
+      "valid": 0,
+      "steps": 3.675,
+      "mutual_head": [
+        61.76,
+        75.98
+      ]
+    },
+    "export": {
+      "n": 720,
+      "fall": 28,
+      "success": 61,
+      "head": 27,
+      "safe": 153,
+      "lost": 10,
+      "valid": 7,
+      "steps": 3.36,
+      "mutual_head": [
+        65.62,
+        79.71
+      ]
+    },
+    "execution": {
+      "n": 720,
+      "fall": 35,
+      "success": 81,
+      "head": 35,
+      "safe": 144,
+      "lost": 8,
+      "valid": 16,
+      "steps": 3.394,
+      "mutual_head": [
+        63.29,
+        77.18
+      ]
+    }
+  },
+  "patch": {
+    "base": {
+      "n": 720,
+      "fall": 176,
+      "success": 356,
+      "head": 176,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.746,
+      "mutual_head": [
+        62.57,
+        76.69
+      ]
+    },
+    "code": {
+      "n": 720,
+      "fall": 205,
+      "success": 340,
+      "head": 205,
+      "safe": 0,
+      "lost": 29,
+      "valid": 0,
+      "steps": 3.728,
+      "mutual_head": [
+        62.36,
+        76.69
+      ]
+    },
+    "export": {
+      "n": 720,
+      "fall": 34,
+      "success": 64,
+      "head": 33,
+      "safe": 152,
+      "lost": 10,
+      "valid": 10,
+      "steps": 3.414,
+      "mutual_head": [
+        60.96,
+        77.23
+      ]
+    },
+    "execution": {
+      "n": 720,
+      "fall": 43,
+      "success": 95,
+      "head": 42,
+      "safe": 148,
+      "lost": 15,
+      "valid": 12,
+      "steps": 3.35,
+      "mutual_head": [
+        60.21,
+        80.98
+      ]
+    }
+  },
+  "split": {
+    "base": {
+      "n": 720,
+      "fall": 177,
+      "success": 459,
+      "head": 177,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.511,
+      "mutual_head": [
+        64.06,
+        78.22
+      ]
+    },
+    "code": {
+      "n": 720,
+      "fall": 177,
+      "success": 459,
+      "head": 177,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.511,
+      "mutual_head": [
+        64.06,
+        78.22
+      ]
+    },
+    "export": {
+      "n": 720,
+      "fall": 42,
+      "success": 60,
+      "head": 41,
+      "safe": 143,
+      "lost": 8,
+      "valid": 10,
+      "steps": 3.553,
+      "mutual_head": [
+        66.42,
+        79.4
+      ]
+    },
+    "execution": {
+      "n": 720,
+      "fall": 67,
+      "success": 126,
+      "head": 67,
+      "safe": 127,
+      "lost": 17,
+      "valid": 16,
+      "steps": 3.428,
+      "mutual_head": [
+        64.35,
+        83.33
+      ]
+    }
+  },
+  "wood": {
+    "base": {
+      "n": 720,
+      "fall": 198,
+      "success": 464,
+      "head": 198,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.304,
+      "mutual_head": [
+        62.67,
+        77.26
+      ]
+    },
+    "code": {
+      "n": 720,
+      "fall": 199,
+      "success": 464,
+      "head": 199,
+      "safe": 0,
+      "lost": 1,
+      "valid": 0,
+      "steps": 3.304,
+      "mutual_head": [
+        62.67,
+        77.26
+      ]
+    },
+    "export": {
+      "n": 720,
+      "fall": 32,
+      "success": 83,
+      "head": 32,
+      "safe": 171,
+      "lost": 5,
+      "valid": 15,
+      "steps": 3.382,
+      "mutual_head": [
+        72.97,
+        85.31
+      ]
+    },
+    "execution": {
+      "n": 720,
+      "fall": 44,
+      "success": 138,
+      "head": 44,
+      "safe": 162,
+      "lost": 8,
+      "valid": 21,
+      "steps": 3.282,
+      "mutual_head": [
+        63.55,
+        81.63
+      ]
+    }
+  },
+  "hit": {
+    "base": {
+      "n": 1470,
+      "fall": 539,
+      "success": 696,
+      "head": 539,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 2.792,
+      "mutual_head": [
+        62.38,
+        76.57
+      ]
+    },
+    "code": {
+      "n": 1470,
+      "fall": 562,
+      "success": 685,
+      "head": 562,
+      "safe": 1,
+      "lost": 24,
+      "valid": 0,
+      "steps": 2.771,
+      "mutual_head": [
+        62.39,
+        76.58
+      ]
+    },
+    "export": {
+      "n": 1470,
+      "fall": 139,
+      "success": 107,
+      "head": 138,
+      "safe": 427,
+      "lost": 27,
+      "valid": 25,
+      "steps": 3.079,
+      "mutual_head": [
+        65.76,
+        79.79
+      ]
+    },
+    "execution": {
+      "n": 1470,
+      "fall": 188,
+      "success": 167,
+      "head": 187,
+      "safe": 389,
+      "lost": 38,
+      "valid": 34,
+      "steps": 3.044,
+      "mutual_head": [
+        63.48,
+        79.21
+      ]
+    }
+  },
+  "press": {
+    "base": {
+      "n": 1410,
+      "fall": 335,
+      "success": 843,
+      "head": 335,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.706,
+      "mutual_head": [
+        62.93,
+        79.65
+      ]
+    },
+    "code": {
+      "n": 1410,
+      "fall": 359,
+      "success": 833,
+      "head": 359,
+      "safe": 0,
+      "lost": 24,
+      "valid": 0,
+      "steps": 3.694,
+      "mutual_head": [
+        63.04,
+        79.77
+      ]
+    },
+    "export": {
+      "n": 1410,
+      "fall": 49,
+      "success": 133,
+      "head": 47,
+      "safe": 301,
+      "lost": 15,
+      "valid": 17,
+      "steps": 3.416,
+      "mutual_head": [
+        66.19,
+        79.25
+      ]
+    },
+    "execution": {
+      "n": 1410,
+      "fall": 63,
+      "success": 225,
+      "head": 63,
+      "safe": 291,
+      "lost": 19,
+      "valid": 28,
+      "steps": 3.363,
+      "mutual_head": [
+        62.8,
+        80.42
+      ]
+    }
+  },
+  "train": {
+    "base": {
+      "n": 1440,
+      "fall": 240,
+      "success": 955,
+      "head": 240,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.173,
+      "mutual_head": [
+        64.54,
+        77.65
+      ]
+    },
+    "code": {
+      "n": 1440,
+      "fall": 265,
+      "success": 945,
+      "head": 265,
+      "safe": 0,
+      "lost": 25,
+      "valid": 0,
+      "steps": 4.166,
+      "mutual_head": [
+        64.23,
+        77.65
+      ]
+    },
+    "export": {
+      "n": 1440,
+      "fall": 14,
+      "success": 162,
+      "head": 14,
+      "safe": 230,
+      "lost": 4,
+      "valid": 22,
+      "steps": 3.632,
+      "mutual_head": [
+        68.75,
+        81.33
+      ]
+    },
+    "execution": {
+      "n": 1440,
+      "fall": 29,
+      "success": 261,
+      "head": 29,
+      "safe": 220,
+      "lost": 9,
+      "valid": 35,
+      "steps": 3.589,
+      "mutual_head": [
+        62.67,
+        81.92
+      ]
+    }
+  },
+  "0.0": {
+    "base": {
+      "n": 864,
+      "fall": 11,
+      "success": 748,
+      "head": 11,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.919,
+      "mutual_head": [
+        56.75,
+        75.08
+      ]
+    },
+    "code": {
+      "n": 864,
+      "fall": 19,
+      "success": 741,
+      "head": 19,
+      "safe": 0,
+      "lost": 8,
+      "valid": 0,
+      "steps": 3.92,
+      "mutual_head": [
+        56.75,
+        75.08
+      ]
+    },
+    "export": {
+      "n": 864,
+      "fall": 0,
+      "success": 102,
+      "head": 0,
+      "safe": 11,
+      "lost": 0,
+      "valid": 0,
+      "steps": 2.881,
+      "mutual_head": []
+    },
+    "execution": {
+      "n": 864,
+      "fall": 0,
+      "success": 178,
+      "head": 0,
+      "safe": 11,
+      "lost": 0,
+      "valid": 0,
+      "steps": 2.832,
+      "mutual_head": []
+    }
+  },
+  "0.18": {
+    "base": {
+      "n": 864,
+      "fall": 28,
+      "success": 724,
+      "head": 28,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.889,
+      "mutual_head": [
+        62.37,
+        72.58
+      ]
+    },
+    "code": {
+      "n": 864,
+      "fall": 46,
+      "success": 718,
+      "head": 46,
+      "safe": 0,
+      "lost": 18,
+      "valid": 0,
+      "steps": 3.888,
+      "mutual_head": [
+        62.37,
+        72.58
+      ]
+    },
+    "export": {
+      "n": 864,
+      "fall": 0,
+      "success": 100,
+      "head": 0,
+      "safe": 28,
+      "lost": 0,
+      "valid": 1,
+      "steps": 2.958,
+      "mutual_head": []
+    },
+    "execution": {
+      "n": 864,
+      "fall": 0,
+      "success": 166,
+      "head": 0,
+      "safe": 28,
+      "lost": 0,
+      "valid": 2,
+      "steps": 2.932,
+      "mutual_head": []
+    }
+  },
+  "0.32": {
+    "base": {
+      "n": 864,
+      "fall": 144,
+      "success": 552,
+      "head": 144,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.744,
+      "mutual_head": [
+        61.48,
+        75.72
+      ]
+    },
+    "code": {
+      "n": 864,
+      "fall": 160,
+      "success": 547,
+      "head": 160,
+      "safe": 0,
+      "lost": 16,
+      "valid": 0,
+      "steps": 3.728,
+      "mutual_head": [
+        61.48,
+        75.72
+      ]
+    },
+    "export": {
+      "n": 864,
+      "fall": 7,
+      "success": 90,
+      "head": 6,
+      "safe": 141,
+      "lost": 4,
+      "valid": 19,
+      "steps": 3.368,
+      "mutual_head": [
+        41.25,
+        70.55
+      ]
+    },
+    "execution": {
+      "n": 864,
+      "fall": 15,
+      "success": 144,
+      "head": 15,
+      "safe": 136,
+      "lost": 7,
+      "valid": 27,
+      "steps": 3.31,
+      "mutual_head": [
+        65.66,
+        85.82
+      ]
+    }
+  },
+  "0.46": {
+    "base": {
+      "n": 864,
+      "fall": 369,
+      "success": 315,
+      "head": 369,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.368,
+      "mutual_head": [
+        62.8,
+        76.82
+      ]
+    },
+    "code": {
+      "n": 864,
+      "fall": 385,
+      "success": 306,
+      "head": 385,
+      "safe": 1,
+      "lost": 17,
+      "valid": 0,
+      "steps": 3.356,
+      "mutual_head": [
+        62.76,
+        76.83
+      ]
+    },
+    "export": {
+      "n": 864,
+      "fall": 47,
+      "success": 70,
+      "head": 47,
+      "safe": 337,
+      "lost": 15,
+      "valid": 24,
+      "steps": 3.73,
+      "mutual_head": [
+        65.88,
+        79.47
+      ]
+    },
+    "execution": {
+      "n": 864,
+      "fall": 77,
+      "success": 106,
+      "head": 74,
+      "safe": 317,
+      "lost": 25,
+      "valid": 38,
+      "steps": 3.69,
+      "mutual_head": [
+        61.78,
+        77.78
+      ]
+    }
+  },
+  "0.6": {
+    "base": {
+      "n": 864,
+      "fall": 562,
+      "success": 155,
+      "head": 562,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 2.833,
+      "mutual_head": [
+        63.78,
+        79.5
+      ]
+    },
+    "code": {
+      "n": 864,
+      "fall": 576,
+      "success": 151,
+      "head": 576,
+      "safe": 0,
+      "lost": 14,
+      "valid": 0,
+      "steps": 2.795,
+      "mutual_head": [
+        63.79,
+        79.59
+      ]
+    },
+    "export": {
+      "n": 864,
+      "fall": 148,
+      "success": 40,
+      "head": 146,
+      "safe": 441,
+      "lost": 27,
+      "valid": 20,
+      "steps": 3.928,
+      "mutual_head": [
+        66.21,
+        81.18
+      ]
+    },
+    "execution": {
+      "n": 864,
+      "fall": 188,
+      "success": 59,
+      "head": 190,
+      "safe": 408,
+      "lost": 34,
+      "valid": 30,
+      "steps": 3.884,
+      "mutual_head": [
+        64.89,
+        81.04
+      ]
+    }
+  },
+  "left": {
+    "base": {
+      "n": 1015,
+      "fall": 286,
+      "success": 578,
+      "head": 286,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.072,
+      "mutual_head": [
+        61.52,
+        79.09
+      ]
+    },
+    "code": {
+      "n": 1015,
+      "fall": 299,
+      "success": 570,
+      "head": 299,
+      "safe": 0,
+      "lost": 13,
+      "valid": 0,
+      "steps": 4.064,
+      "mutual_head": [
+        61.59,
+        79.09
+      ]
+    },
+    "export": {
+      "n": 1015,
+      "fall": 48,
+      "success": 7,
+      "head": 48,
+      "safe": 247,
+      "lost": 9,
+      "valid": 0,
+      "steps": 3.962,
+      "mutual_head": [
+        65.09,
+        81.86
+      ]
+    },
+    "execution": {
+      "n": 1015,
+      "fall": 65,
+      "success": 55,
+      "head": 65,
+      "safe": 235,
+      "lost": 14,
+      "valid": 5,
+      "steps": 3.878,
+      "mutual_head": [
+        64.09,
+        77.22
+      ]
+    }
+  },
+  "right": {
+    "base": {
+      "n": 865,
+      "fall": 208,
+      "success": 542,
+      "head": 208,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 3.92,
+      "mutual_head": [
+        63.11,
+        78.03
+      ]
+    },
+    "code": {
+      "n": 865,
+      "fall": 211,
+      "success": 536,
+      "head": 211,
+      "safe": 1,
+      "lost": 4,
+      "valid": 0,
+      "steps": 3.916,
+      "mutual_head": [
+        63.11,
+        78.04
+      ]
+    },
+    "export": {
+      "n": 865,
+      "fall": 43,
+      "success": 3,
+      "head": 44,
+      "safe": 173,
+      "lost": 8,
+      "valid": 0,
+      "steps": 3.749,
+      "mutual_head": [
+        71.78,
+        80.69
+      ]
+    },
+    "execution": {
+      "n": 865,
+      "fall": 68,
+      "success": 91,
+      "head": 68,
+      "safe": 151,
+      "lost": 11,
+      "valid": 9,
+      "steps": 3.658,
+      "mutual_head": [
+        68.45,
+        85.79
+      ]
+    }
+  },
+  "transfer": {
+    "base": {
+      "n": 1805,
+      "fall": 411,
+      "success": 1005,
+      "head": 411,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 4.058,
+      "mutual_head": [
+        61.32,
+        78.28
+      ]
+    },
+    "code": {
+      "n": 1805,
+      "fall": 464,
+      "success": 990,
+      "head": 464,
+      "safe": 0,
+      "lost": 53,
+      "valid": 0,
+      "steps": 4.028,
+      "mutual_head": [
+        61.16,
+        78.42
+      ]
+    },
+    "export": {
+      "n": 1805,
+      "fall": 95,
+      "success": 12,
+      "head": 92,
+      "safe": 343,
+      "lost": 27,
+      "valid": 1,
+      "steps": 3.624,
+      "mutual_head": [
+        64.86,
+        78.63
+      ]
+    },
+    "execution": {
+      "n": 1805,
+      "fall": 134,
+      "success": 118,
+      "head": 133,
+      "safe": 318,
+      "lost": 41,
+      "valid": 12,
+      "steps": 3.581,
+      "mutual_head": [
+        62.22,
+        78.31
+      ]
+    }
+  },
+  "both": {
+    "base": {
+      "n": 635,
+      "fall": 209,
+      "success": 369,
+      "head": 209,
+      "safe": 0,
+      "lost": 0,
+      "valid": 0,
+      "steps": 0.773,
+      "mutual_head": [
+        65.42,
+        74.49
+      ]
+    },
+    "code": {
+      "n": 635,
+      "fall": 212,
+      "success": 367,
+      "head": 212,
+      "safe": 0,
+      "lost": 3,
+      "valid": 0,
+      "steps": 0.787,
+      "mutual_head": [
+        65.47,
+        74.49
+      ]
+    },
+    "export": {
+      "n": 635,
+      "fall": 16,
+      "success": 380,
+      "head": 15,
+      "safe": 195,
+      "lost": 2,
+      "valid": 63,
+      "steps": 1.206,
+      "mutual_head": [
+        59.78,
+        76.73
+      ]
+    },
+    "execution": {
+      "n": 635,
+      "fall": 13,
+      "success": 389,
+      "head": 13,
+      "safe": 196,
+      "lost": 0,
+      "valid": 71,
+      "steps": 1.293,
+      "mutual_head": [
+        61.57,
+        75.08
+      ]
+    }
+  }
+}

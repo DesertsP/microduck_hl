@@ -121,6 +121,7 @@ uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 | 研究方向 | 配对仿真结果 | 代码与证据 |
 |---|---|---|
 | 行走与后退 | G37 + RR01 在 10,552 组测试中比 q09 少跌 37.6%。RR01 比单用 G37 多通过 24 组，未增加跌倒。 | [控制器](v2/g37/original/merged.c) · [联合验收](v2/g37/README.md) · [后退研究](rr/README.md) |
+| 抗扰动与自主恢复 | 全身受扰组跌倒减少 18.19%。常规轨新增 42 次跌倒，候选仅供离线研究。 | [三方对比](impulse/compare.html) · [专项入口](impulse/README.md) · [验收报告](impulse/REPORT.md) |
 | 坐姿站起 | 2,688 组测试中，V5、V6 和原版 ONNX 分别跌倒 149、133 和 39 次。V6 完成率为 93.86%，ONNX 为 91.26%。 | [控制器](sit/confirm6/assist.c) · [配对验证](sit/V6.md) · [研究记录](sit/PROGRESS.md) |
 
 相对 q09，合并版在软垫 10 米测试中仍有[两次新增跌倒](v2/g37/original/replays.csv)。行走评测沿用 q09 坐起。V6 单独验证，两项成绩不能合并为整机验收结论。

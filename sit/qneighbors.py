@@ -1,8 +1,11 @@
 from .qcase import *
 from collections import Counter
 if __name__=='__main__':
-    lib=controller('dual.c')
+    frozen=sys.argv[1]=='candidate'
+    lock=json.loads((HERE/'qlock.json').read_bytes()) if frozen else {}
+    lib=controller(lock.get('source','dual.c'))
     cfg=json.loads((HERE/'qdev/plan.json').read_bytes())['params']
+    if frozen:cfg={"stock":[0]*6,"candidate":lock["params"]}
     for label,k in cfg.items():
         z=dict(suite(lib,k,label=='stock'))
         print(label,{i:v for i,v in z.items() if i in ['grid','near','stock-166','new-166','new60']},

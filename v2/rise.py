@@ -7,7 +7,6 @@ from . import elastic,bridge,quick
 from .trial import ROOT
 def source():
     src=elastic.source()
-    src=src.replace(bridge.old("gain.h"),bridge.old("gain.h"))
     i=src.index("static const double forward_pitch")
     j=src.index("static double g_bridge",i)
     k=src.index("static double prediction",j)

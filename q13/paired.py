@@ -4,7 +4,7 @@ from .lab import r,np,ct,select,HERE,json,hashlib,SYS
 import itertools,sys
 mj=r.mj
 arms=['q12','v5','q13','onnx']
-def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False):
+def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False,push=None):
     select(actor)
     i0=r.T+start
     c=r.b.init(i0,mode)
@@ -34,7 +34,11 @@ def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False):
         elif fault is None:
             obs=np.r_[a[17:],a[14:17],a[:14]-r.home,speed,u,np.zeros(13)].astype('f').astype('d')
             out=np.zeros(14)
-            rc=L.models['q12'].duck_step(r.p.ctypes.data,walk.ctypes.data,obs.ctypes.data,out.ctypes.data,31)
+            args=(r.p.ctypes.data,walk.ctypes.data,obs.ctypes.data,out.ctypes.data)
+            if actor=='joint':
+                rc=L.models[actor].candidate(*args)
+            else:
+                rc=L.models['q12'].duck_step(*args,31)
             if not rc:u=out.astype('f').astype('d')
         if rc and fault is None:fault=t
         target=r.home+u
@@ -50,6 +54,10 @@ def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False):
                 loads[feet.index(gid) if gid in feet else 2]+=force[0]
             tail.append(np.r_[d.qpos[:3],loads])
         prev=y
+        if push is not None:
+            onset,impulse=push
+            assert m.body_jntadr[1]==0 and m.jnt_type[0]==mj.mjtJoint.mjJNT_FREE
+            d.xfrc_applied[1,0]=impulse/.1 if onset<=t<onset+5 else 0.
         r.b.gap(m._address,d._address,r.s.v.mj_step,ct.byref(c),seq[i:].ctypes.data,1,par.get('lag',4),tmp.ctypes.data)
         assert not any(w.number for w in d.warning)
     state=np.array(state);tail=np.array(tail)
@@ -60,6 +68,8 @@ def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False):
     v.update(fault=fault,trigger=bool(h[926]),finished=bool(complete),clip=clipped,
         stable=bool(v['first45'] is None and fault is None and complete and support and end<8 and drift<=.015),
         support=support,end=round(end,3),drift_mm=round(drift*1000,2),jump=round(float(np.degrees(peakjump)),3))
+    if push is not None:
+        v.update(response=int(walk[3300]),shield=int(walk[3301]))
     return v,state
 def cases():
     for group in ['stock','old','new']:

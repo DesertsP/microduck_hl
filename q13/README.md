@@ -46,3 +46,5 @@ ONNX 使用 1c94934c…，共同前导 50 帧后独立维护 raw 历史，头腿
 从仓库根目录运行 `python -B -m q13.review` 只读复核摘要。[逐项记录](paired.json)只含仿真条件与指标。使用 `python -B -m q13.candidate` 可在空的 local/q13 路径生成 native_walk.c，拒绝覆盖。使用项目仿真环境运行 `python -B -m q13.parity` 复算历史轨迹对照。
 
 私有复核需要同级 microduck_deploy/sysid 的本地工具、两份木地记录、原拟合与反例缓存及授权 sitstand 模型。脚本摘要见 audit.json。原始现场轨迹、DLL 与模型均不入库。使用结果归档前的独立副本执行 `python -B -m q13.check` 与 `python -B -m q13.paired`，输出文件独占创建。开发脚本不连接设备。
+
+[抗扰联合回归与坐起交接分析](JOINT.md)

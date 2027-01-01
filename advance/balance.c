@@ -71,7 +71,13 @@ static void gait_c(double*s,const double*o,double*u,const double*k,double risk){
     if(h[8]>6.283185307179586)h[8]-=6.283185307179586;
     double cycle=sin(h[8]);
     double support=.65*load+.35*(.5+.5*tanh(2.*cycle));
-    double amp=active*(.28+.72*h[7]);
+        double amp=active*(.28+.72*h[7]);
+    if(k[33]){
+        amp*=bound(1.+k[34]*h[7]+k[35]*(1.-h[7])+
+                    k[36]*fmin(1.,fabs(o[50]))+k[37]*fmin(1.,fabs(o[49])*8.),0.,2.3);
+        support=bound(support+k[38]*(load-support),0.,1.);
+        ex+=k[39]*o[1]+k[40]*o[3];ey-=k[41]*o[0]-k[42]*o[4];
+    }
     for(int i=0;i<2;i++){
         int j=9*i;double side=i?-1.:1.;
         double stance=i?1.-support:support;
@@ -118,6 +124,16 @@ API int candidate(const double*p,double*s,const double*o,double*u){
     x[3]+=k[25]*o[1]*b;
     x[4]-=k[26]*o[0]*b;
     for(int j=0;j<14;j++)x[20+j]*=1.+b*k[27];
+    /* Bound velocity changes used only to recruit a corrective step.
+       Never decode the disturbance magnitude or use the simulator clock. */
+    if(k[33]){
+        double front=o[3]+.045*o[1],side=o[4]-.045*o[0];
+        double gain=bound((risk-.082)*6.,0.,1.);
+        x[48]+=gain*clip1(k[43]*front,.165);
+        x[49]+=gain*clip1(k[44]*side,.135);
+        x[2]*=1.+gain*k[45];
+        for(int i=0;i<14;i++)x[34+i]+=gain*k[46]*(o[i+34]-x[34+i]);
+    }
     feedback_b(x,u,k);
     for(int j=0;j<14;j++){
         a[8+j]=(double)(float)clip1(u[j],3.);
@@ -128,6 +144,7 @@ API int candidate(const double*p,double*s,const double*o,double*u){
     a[0]+=1.;
     return APPLIED;
 }
+
 
 
 

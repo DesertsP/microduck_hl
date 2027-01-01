@@ -22,6 +22,9 @@ restriction is asserted over separately licensed upstream material.
   UPSTREAM-NOTICE.md and TRAINING-LICENSE for the upstream scope and credits.
   Those documents also describe upstream files outside this distribution.
   Relative links in UPSTREAM-NOTICE.md now point to that upstream revision.
+* docs/walk.gif is a new MuJoCo rendering of the two simulated episodes
+  r004096 and r004852 using the robot geometry credited above. The rendering
+  is distributed under CC BY-NC-SA 4.0 with the same attribution.
 * The M6 drive equations in lab/world.py and experiment01/engine.c are adapted
   from Rhoban BAM via the local Microduck simulation, with changes to the
   actuator dynamics, stepping loop and evaluation. See third_party/BAM-LICENSE.txt
@@ -33,5 +36,12 @@ restriction is asserted over separately licensed upstream material.
 * Python, MuJoCo, NumPy, Zig, TinyCC and other dependencies are installed
   separately under their respective licenses. Optional video output uses
   Pillow and imageio-ffmpeg with its own FFmpeg distribution. See sim/uv.lock.
+
+* real/runtime69/ contains an adapter patch against Microduck control.69 at
+  https://github.com/fanhao375/microduck/tree/4d60c300c6d271feaafe75aa9b342cae42b4b9fe.
+  The upstream portions retain Apache-2.0 (real/runtime69/UPSTREAM-LICENSE).
+  Local changes integrate the native controller, add validation and interlocks,
+  and omit embedded audio in the private motion build. Device bindings, original
+  calibration and model packages are not distributed here.
 
 This independent research project is not endorsed by the upstream authors.

@@ -14,7 +14,12 @@ static int (*teacher)(const double*,double*);
 API void bind_net(int(*cb)(const double*,double*)){teacher=cb;}
 static int assist(const double*p,double*s,int t,const double*o,double*u){
     int j=t-100;
-    if(!gains[5] || j<(int)gains[0])return baseline(p,s,t,o,u);
+    if(!gains[5] || gains[0]==.05)return baseline(p,s,t,o,u);
+    if(j<(int)gains[0]){
+        double from=gains[0];gains[0]=.05;
+        int rc=baseline(p,s,t,o,u);
+        gains[0]=from;return rc;
+    }
     double x[61],raw[14];
     memcpy(x,o,sizeof(x));
     if(s[950])memcpy(x+34,s+920,14*sizeof(double));

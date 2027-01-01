@@ -157,6 +157,8 @@ def audit(path):
         hashes={g[name]["reverse_sha256"] for g in groups.values()}
         require(len(hashes)==1 and re.fullmatch("[a-f0-9]{64}",next(iter(hashes))), "reverse source mismatch")
         ctrl_hash=next(iter(hashes))
+    elif re.fullmatch(r"f\d\d",name):
+        ctrl_hash=hashlib.sha256((design['source']['feedback.c']+design['source']['feedback.h']).encode()).hexdigest()
     else:
         ctrl_hash=design["source"].get("response.c") or design["source"]["adaptive.c"]
     return dict(batch=design["batch"], sha256=digest, candidate=name, params=design["variants"][name],

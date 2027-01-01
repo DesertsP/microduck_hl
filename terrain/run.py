@@ -47,7 +47,7 @@ def batch(name,cases,variants,workers=8,model=None,save=False):
     if traces:traces.mkdir()
     start=time.time()
     manifest=dict(batch=name,version=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
-        source={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(HERE.iterdir()) if p.suffix in ('.py','.c')},
+        source={p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(HERE.iterdir()) if p.suffix in ('.py','.c','.h')},
         cases=cases,variants=variants,workers=workers,start=start,reference=bool(model),
         args=[x if not (i and sys.argv[i-1]=="--model") else "<local>" for i,x in enumerate(sys.argv[1:],1)])
     (path/"design.json").write_text(json.dumps(manifest,ensure_ascii=False,indent=1),encoding='utf8')

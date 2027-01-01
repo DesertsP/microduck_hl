@@ -1,0 +1,12 @@
+{
+  "elapsed_s": 58.48590064048767,
+  "totals": {
+    "code/n": 1824,
+    "code/pass": 1211,
+    "code/fall": 79,
+    "f07/n": 1824,
+    "f07/pass": 1210,
+    "f07/fall": 72
+  },
+  "sha256": "89b63109eb9d75fc7e165fb52f465d54b22704433225a905cda1a6b420268a5e"
+}

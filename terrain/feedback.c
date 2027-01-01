@@ -11,6 +11,10 @@ API int adaptive(const double*p,double*s,const double*o,double*u){
     for(int i=7;i>=1;i--){z+=a[21+i];a[22+i]=a[21+i];}
     a[22]=fabs(o[3]+clip1(.07*omega,.16));
     double risk=bound((z*.125-k[0])/.018,0.,1.);
+    /* T03 requires a confirmed pitch excursion as well as sustained risk.
+       Do not wake on an isolated high angular rate. After entry retain
+       authority through recovery until the original decay completes. */
+    if(k[6]>0. && a[0]==0. && fabs(o[3])<k[6])risk=0.;
     a[0]+=clip1(risk>a[0]?risk-a[0]:-a[0]*k[3],.5);
     a[19]+=1.;
     if(a[0]<.005){a[0]=0.;return APPLIED;}
@@ -30,6 +34,7 @@ API int adaptive(const double*p,double*s,const double*o,double*u){
         double change=a[0]*k[1]*clip1(proposal-u[i],k[4]);
         a[1+i]+=clip1(change-a[1+i],k[5]);
         u[i]+=a[1+i];
+        if(k[7]>0.)u[i]=o[34+i]+clip1(u[i]-o[34+i],k[7]);
     }
     if(allocate(u))return lockout(s,10);
     inside(s,u,1.);

@@ -10,11 +10,13 @@ def rate(rows,field):
     return sum(bool(r[field]) for r in rows)
 
 def interval(pairs):
-    # T01/T02 all-machine panels have equal cluster size within each surface.
+    # Resample whole machines, keep all observations of each sampled machine.
     c=defaultdict(list)
     for a,b in pairs:c[a['seed']].append(int(b['fall'])-int(a['fall']))
-    d=np.array([np.mean(v) for v in c.values()])
-    bs=np.random.default_rng(176).choice(d,size=(10000,len(d))).mean(axis=1)
+    d=np.array([sum(v) for v in c.values()])
+    n=np.array([len(v) for v in c.values()])
+    i=np.random.default_rng(176).integers(len(d),size=(10000,len(d)))
+    bs=d[i].sum(axis=1)/n[i].sum(axis=1)
     return [round(float(x),2) for x in 100*np.percentile(bs,[2.5,97.5])]
 
 def metrics(rows):
@@ -22,7 +24,7 @@ def metrics(rows):
         v=[r[key] for r in rows if r[key] is not None]
         return round(float(np.percentile(v,p)),4) if v else None
     return dict(n=len(rows),passed=rate(rows,'success'),fall=rate(rows,'fall'),hard=rate(rows,'hard'),
-        idle=rate(rows,'refused'),limits=sum("limit" in r["hard"] for r in rows),
+        refused=rate(rows,'refused'),limits=sum("limit" in r["hard"] for r in rows),
         over_ticks=sum(r["over_ticks"] for r in rows),max_excess=max(r["excess"] for r in rows),
         completion=round(rate(rows,'success')/len(rows),5),elapsed_p05=q("elapsed",5),
         stable10_p05=q("seconds_before10",5),tilt=q('tilt'),slip=q('slip_mm'),stop=q('stop_mm'),
@@ -43,6 +45,19 @@ def compare(g,name):
         trigger=rate(b,"trigger"),risk_end=sum(r["alpha_end"]>0 for r in b),
         delta_fall_pp_95=interval(x))
 
+def transition(rows):
+    kind=rows[0]["kind"]
+    def ordered(r):
+        a,b=r["first_hard"],r["first_soft"]
+        if a is None or b is None:return False
+        return a<b if kind=="enter" else b<a
+    done=[r for r in rows if ordered(r)]
+    back=[r for r in done if r["back_on_hard"] is not None and r["trigger"]>0]
+    return dict(n=len(rows),ordered=len(done),fall=rate(done,"fall"),passed=rate(done,"success"),
+            straddle=rate(rows,"straddle"),phase=Counter(str(r["entry_side" if kind=="enter" else "exit_side"]) for r in done),
+            back_active=len(back),still_active=sum(r['alpha_end']>0 for r in back),
+            back_failed=rate(back,'fall'))
+
 def table(path):
     design,name,groups,_=load(path)
     out={"candidate":name,"wood":audit(path)["counts"],"by":{}}
@@ -57,6 +72,8 @@ def table(path):
     for k,pg in sorted(parts.items()):
         out["by"][k]={actor:metrics([q[actor] for q in pg]) for actor in design["variants"]}
         out["by"][k]["pair"]=compare(pg,name)
+        if k in ("ground/enter","ground/exit"):
+            out.setdefault('boundaries',{})[k]={a:transition([q[a] for q in pg]) for a in ['code',name]}
     return out
 
 def report(batches):

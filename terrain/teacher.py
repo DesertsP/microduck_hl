@@ -77,12 +77,13 @@ if __name__=="__main__":
         cases=itertools.product(range(9602400,9602432),["short14","short20","short30","turnL","turnR"],
                                 ["wood","mat","enter","exit","patch","deep"],["base"])
         run.batch("teachcross",cases,{k:knobs()[k] for k in ['code',*sys.argv[2:]]},6)
-    elif cmd=="test":
-        cases=itertools.product(range(9710000,9710064),["short14","short20","short30","turnL","turnR"],
+    elif cmd in ("test","bounded"):
+        start=9720000 if cmd=="bounded" else 9710000
+        cases=itertools.product(range(start,start+64),["short14","short20","short30","turnL","turnR"],
                             ["wood","mat","enter","exit","patch","split","splitR"],["base"])
         assert sys.argv[2]=="--model"
-        v=json.loads((HERE/"t02.json").read_text())
+        v=json.loads((HERE/("t03.json" if cmd=="bounded" else "t02.json")).read_text())
         v.update(export=None,execution=None)
-        run.batch("teachtest",cases,v,8,sys.argv[3])
+        run.batch("bounded" if cmd=="bounded" else "teachtest",cases,v,8,sys.argv[3])
     else:raise ValueError(cmd)
 

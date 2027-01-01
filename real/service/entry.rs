@@ -20,6 +20,7 @@ let native_status=safety.feetech_control_status();
           3=>{intents.stop();intents.set_enabled(false);intents.request_init();}
           _=>{}
         }
+        if trial.allowed(){if trial.phase()==2{intents.set_twist(trial.twist);}else{intents.stop();}}
         if trial.cut{
             intents.stop();intents.request_relax();
         }

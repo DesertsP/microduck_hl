@@ -39,11 +39,12 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q03'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q04'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1
 check.write_text(s)
+(src/'pad.rs').write_text(read(here/'pad.rs'))
 (src/'trial.rs').write_text(read(here/'trial.rs'))
 main=src/'main.rs'
 s=read(main)
@@ -80,8 +81,9 @@ change('''    let mut policy_cfg = resolve_runtime_policy(
 before('    if let Some(reason) = state.policy_error.load_full() {\n        state.startup_step(3,','''    if !controller.as_ref().is_some_and(Controller::md_native)|| !trial::clean(){
         tracing::error!("controller load failed or runtime contamination");return
     }''')
-after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("no protected lease socket");return};''')
+after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("pad trial unavailable");return};''')
 before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false;')
+before('        for ((ema, target), accel) in twist_ema','        if !trial.allowed()||trial.phase()!=2{twist_ema=[0.;3];}')
 before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs')+'''
         // Never use pre-enable positions for a post-enable trajectory.
         if std::mem::take(&mut need_rebase) {
@@ -109,14 +111,14 @@ change('        if !powered_off\n            && let (Bringup::Limp, true, true, 
 assert s.count('safety.set_torque(true)')==3
 s=s.replace('safety.set_torque(true)','if trial.allowed() && trial.phase()==1 {safety.set_torque(true)}else{safety.set_torque(false).and_then(|_|Err(duck_control::io::IoError::Bus("trial denied torque".into()))) }')
 change('                    let flags=md_gate.flags(tick_start,phase,valid);','''                    let flags=if trial.allowed()&&trial.phase()==2&&phase==0&&valid&&
-                         adapted.twist==[0.;3]&&!snapshot.pose.active&&adapted.head.iter().all(|a|*a==0.){
+                         trial::bounded(adapted.twist)&&!snapshot.pose.active&&adapted.head.iter().all(|a|*a==0.){
                          md_gate.flags(tick_start,phase,valid)&31
                     }else{0};''')
 change('                            if md_gate.recovering && phase==0 {md_gate.locked=true;md_skip=true;}','''                            if phase!=0||!controller.md_state().is_some_and(|(k,_,status,_)|k==0&&status==0) {
                               md_gate.locked=true;md_skip=true;trial.revoke();
                             }''')
 change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_off && shutdown_rest.is_none()) {','''        if trial.armed&&(!trial.allowed()||md_skip||md_gate.locked||tick_start.elapsed()>=Duration::from_millis(if setup_frame {60}else{20})||
-           !targets.iter().all(|x|x.is_finite())||!snapshot.command.twist.iter().all(|v|*v==0.)||
+           !targets.iter().all(|x|x.is_finite())||!trial::bounded(snapshot.command.twist)||(trial.phase()!=2&&snapshot.command.twist!=[0.;3])||
            trial.phase()==2&&(!driving||!md_wrote)||safety.fallen()||powered_off||
            !safety.feetech_control_status().is_some_and(|v|v.all_joints_fresh&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
               trial.revoke();

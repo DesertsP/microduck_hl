@@ -40,76 +40,114 @@ def run(binary,folder,params,mode):
     return rpc(d,'robot.zeroStatus')['result']
    try:
     deadline=time.monotonic()+35
-    while not (d/'fixture-trial.sock').exists() and time.monotonic()<deadline and p.poll() is None:time.sleep(.03)
-    check(p.poll() is None and (d/'fixture-trial.sock').exists(),'mock boot')
+    while not (d/'bench.sock').exists() and time.monotonic()<deadline and p.poll() is None:time.sleep(.03)
+    check(p.poll() is None and (d/'bench.sock').exists(),'mock boot')
     st=status()
     check(st['fixture'] and not st['armed'] and st['ort_absent'],'not isolated')
     inspect(p)
     routes=rpc(d,'robot.policies')['result']
     check('.onnx' not in json.dumps(routes).lower() and 'walk.mdwalk' in json.dumps(routes),'wrong policy list '+str(routes)[:160])
     denied=['robot.init','robot.do','robot.enable','robot.move','robot.loadPolicy','robot.setSkill','robot.busCommand','robot.shutdown','robot.setMode','robot.rebootMotors']
-    for m in denied:check('locked protected-zero' in str(rpc(d,m,{'on':True})),m)
+    for m in denied:check('locked pad-only' in str(rpc(d,m,{'on':True})),m)
     while not status()['qualified'] and time.monotonic()<deadline:
      time.sleep(.04)
     check(status()['qualified'] and not status()['armed'],'no steady observation')
     inspect(p)
     steps=[]
-    with socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM) as lease:
-     lease.settimeout(.035)
-     lease.connect(str(d/'fixture-trial.sock'))
-     t=time.monotonic_ns()
-     def send(stage):
-      now=time.monotonic_ns()
-      lease.send(struct.pack('<QQBB',t,now,stage,3))
-     def pulse(q,period):
-      until=time.monotonic()+period
-      while time.monotonic()<until:
-       send(q)
-       time.sleep(.012)
-      st=status()
-      steps.append((q,st['phase'],st['cycles']))
-      check(st['armed'] and st['phase']==q and not st['aborted'],st)
+    def move(x=0.,y=0.,r=0.):
+     with socket.socket(socket.AF_UNIX) as s:
+      s.settimeout(.5)
+      s.connect(str(d/'bench.sock'))
+      s.sendall((json.dumps(dict(jsonrpc='2.0',method='robot.move',params=dict(vx=x,vy=y,vyaw=r)))+'\n').encode())
+    def press(first=False):
+     res=rpc(d,'robot.init' if first else 'robot.enable',{} if first else dict(on=False,toggle=True))
+     return res['result']['accepted']
+    def pulse(sec,vector=(),gap=.095):
+     until=time.monotonic()+sec
+     while time.monotonic()<until:
+      move(*vector)
+      time.sleep(gap)
+    def sample():
+     with socket.socket(socket.AF_UNIX) as s:
+      s.settimeout(.5)
+      s.connect(str(d/'bench.sock'))
+      s.sendall(b'{"jsonrpc":"2.0","id":1,"method":"robot.subscribe","params":{}}\n')
+      f=s.makefile('rb')
+      check('result' in json.loads(f.readline()),'subscribe')
+      return json.loads(f.readline())['params']
+    def step():
+     st=status()
+     steps.append((st['phase'],st['walk_frames'],st['input_frames'],st['home_ok']))
+     return st
+    check(not (d/'fixture-trial.sock').exists(),'legacy socket')
+    (d/'fixture-pad').touch()
+    check(not press(True),'no heartbeat')
+    pulse(.09,(.25,0.,0.),.018)
+    check(not press(True),'stick held at entry')
+    pulse(.25)
+    check(press(True),'init')
+    time.sleep(.03)
+    check(not press(),'early arm')
+    if mode!='arm_timeout':
+     pulse(2.36)
+     st=step()
+     check(st['phase']==1 and st['armed'] and not st['walk_frames'],st)
      if mode=='inclined':
-      pulse(1,2.45)
-      check(not status()['confirmed_off'],'mock HOME not energized')
-      send(2)
-     elif mode=='arm_timeout':send(1)
-     elif mode=='premature':send(2)
+      check(not st['home_ok'] and not press(),'tilted')
+      rpc(d,'robot.relax')
      else:
-      pulse(1,2.45)
-      pulse(2,.52)
-      check(status()['walk_frames']>=20 and not status()['confirmed_off'],'walk output missing')
+      check(st['home_ok'],st)
       if mode=='normal':
-       pulse(3,2.35)
-       send(0)
+       pulse(.10,(.15,0.,0.),.02)
+       check(not press(),'stick held at walk entry')
+       pulse(.24)
+      check(press(),'walk')
+      pulse(.31)
+      st=step()
+      check(st['phase']==2 and st['walk_frames']>=10 and not st['input_frames'],st)
+      pulse(.36,(.32,0.,0.),.018)
+      v=sample()['move']
+      check(.01<v['applied'][0]<=.120001 and .1199<=v['requested'][0]<=.120001,v)
+      st=step()
+      check(st['input_frames']>=12 and st['armed'],st)
+      if mode=='normal':
+       for vec,axis,sign in [((0,-.2,0),1,-1),((0,0,.8),2,1),((-.22,0.,0),0,-1)]:
+        pulse(.32,vec,.018)
+        v=sample()['move']
+        check(sign*v['applied'][axis]>.001 and abs(v['requested'][axis])<=[.060001,.060001,.400001][axis],v)
+       pulse(.55)
+       v=sample()['move']
+       check(v['requested']==[0,0,0] and max(map(abs,v['applied']))<.01,v)
+       step()
+       rpc(d,'robot.relax')
       elif mode=='estop':rpc(d,'robot.stop')
+      elif mode=='toggle':check(press(),'third press did not stop')
       elif mode=='stale':pass
+      elif mode=='idle_loss':
+       pulse(.2)
+       time.sleep(.24)
+      elif mode=='timeout':
+       pulse(3.63,(.16,0.,0.),.018)
+       check(sample()['move']['requested']==[0,0,0],'last second coasting')
+       pulse(.91)
       elif mode in ('feedback','write'):
        marker=d/('fixture-stale' if mode=='feedback' else 'fixture-bus-error')
        marker.touch()
-       for i in range(7):
-        send(2)
-        time.sleep(.012)
+       time.sleep(.051)
        marker.unlink()
       else:raise ValueError(mode)
-     time.sleep(.18)
-     stop=status()
-     check(stop['aborted'] and not stop['armed'] and stop['phase']==9 and stop['confirmed_off'],stop)
-     check(stop['walk_frames']==0 if mode in ('premature','inclined','arm_timeout') else stop['walk_frames']>=20,stop)
-     send(1)
-     time.sleep(.07)
-     check(not status()['armed'] and status()['aborted'],'rearm')
-     inspect(p)
-     with socket.socket(socket.AF_UNIX) as client:
-      client.settimeout(1)
-      client.connect(str(d/'bench.sock'))
-      client.sendall(b'{"jsonrpc":"2.0","id":1,"method":"robot.subscribe","params":{}}\n')
-      f=client.makefile('rb')
-      check('result' in json.loads(f.readline()),'subscribe')
-      for i in range(6):
-       v=json.loads(f.readline())['params']
-       check(v["safety"]["limp"] and v['policy']=='held' and v['move']['applied']==[0,0,0],'not relaxed')
-     return dict(mode=mode,stages=steps,locked=True,limp_frames=6,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],max_walk_write_us=stop['max_walk_write_us'])
+    time.sleep(.19)
+    stop=step()
+    check(not stop['armed'] and stop['aborted'] and stop['phase']==9 and stop['confirmed_off'],stop)
+    check(stop['walk_frames']==0 if mode in ('inclined','arm_timeout') else stop['walk_frames']>=20,stop)
+    if mode in ('feedback','write'):check(stop['cut_code']!=3,stop)
+    pulse(.2)
+    check(not press(True),'rearm')
+    inspect(p)
+    for i in range(4):
+     v=sample()
+     check(v["safety"]["limp"] and v['policy']=='held' and v['move']['applied']==[0,0,0],(v['move'],v['policy'],v['safety']['limp']))
+    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],max_walk_write_us=stop['max_walk_write_us'])
    except BaseException:
     print((d/'test.log').read_text()[-1450:],file=sys.stderr)
     raise

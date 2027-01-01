@@ -57,4 +57,16 @@ if __name__=="__main__":
                 variants[f'a{axis}{sign}']=g
         variants.update(bend=[-.025,.042,-.025,15,1,.05],lean=[-.06,.0,-.04,13,1,.075])
         trial(name,cases,variants)
+    if name=="early":
+        d=[json.loads(line) for line in (OUT/'dev/stats.jsonl').read_text().splitlines()]
+        cases=[[r[k] for k in ('seed','wait','prior','stress','kind')] for j,r in enumerate(d)
+            if not r['ok'] or (r['x600']<44 and j%2==0) or j%21==0]
+        variants=dict(q09=BASE)
+        for onset in [0,8]:
+            for axis in range(3):
+                for sign in [-1,1]:
+                    g=[0.,0.,0.,onset,-1.,.038]
+                    g[axis]=.072*sign
+                    variants[f'b{onset}{axis}{sign}']=g
+        trial(name,cases,variants)
 

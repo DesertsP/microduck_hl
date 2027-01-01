@@ -12,7 +12,13 @@ static int assist(const double *p,double *s,int t,const double *o,double *u){
     double effort=bound((o[37]-o[9])-(o[46]-o[18]),-.3,.3);
     double knee_rate=clip1((o[23]-o[32])*.5,3.);
     double risk=bound((.043-trend)*9.,0.,1.);
-    double a=gains[4]*w*risk*bound(1.-.12*bend-.15*effort-.025*knee_rate,.85,1.15);
+    if(gains[4]<0.){
+        /* Anticipate loss of forward momentum during extension. */
+        double ref=.035+.090*bound((21.-j)/7.,0.,1.);
+        risk=bound((ref-trend)*10.,0.,1.);
+        w*=bound((24.-j)/6.,0.,1.);
+    }
+    double a=fabs(gains[4])*w*risk*bound(1.-.12*bend-.15*effort-.025*knee_rate,.85,1.15);
     for(int k=0;k<3;k++){
         double step=clip1(gains[k]*a,.08);
         s[980+k]+=clip1(step-s[980+k],.016);

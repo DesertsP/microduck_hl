@@ -25,8 +25,15 @@ def test(tag,n,release):
     c=list(cases())
     (d/'plan.json').write_text(json.dumps(dict(cases=c,model=MODEL,release=release)))
     jobs=[(k,i,v) for k,v in c for i in [0,1]]
-    with ProcessPoolExecutor(n,initializer=U.prepare,initargs=(release,)) as pool,gzip.open(d/'rows.gz','xt') as f:
-        for j,a in enumerate(pool.map(U.one,jobs,chunksize=3),1):
+    def evaluate():
+        if n==1:
+            U.prepare(release)
+            yield from map(U.one,jobs)
+        else:
+            with ProcessPoolExecutor(n,initializer=U.prepare,initargs=(release,)) as pool:
+                yield from pool.map(U.one,jobs,chunksize=3)
+    with gzip.open(d/'rows.gz','xt') as f:
+        for j,a in enumerate(evaluate(),1):
             f.write(json.dumps(a)+'\n')
             if j%100==0:print(j,flush=True)
     (d/'end.json').write_text(json.dumps(dict(n=j,sha=fingerprint(d/'rows.gz'))))

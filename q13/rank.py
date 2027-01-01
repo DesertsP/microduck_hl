@@ -4,6 +4,7 @@ from .arena import *
 def compare(job):
     k,names=job
     D.P.push=(150+k[1]+k[7],k[8]) if len(k)>7 else None
+    if 'teacher_joint' in names:return D.one(job)[1]
     return {name:A.run(k[:7],name) for name in names}
 def paired(tag,base,variants,src,workers,limit=0):
     parent=TMP/base

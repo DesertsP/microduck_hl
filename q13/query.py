@@ -3,7 +3,7 @@ from . import arena as A
 from .arena import *
 REC="""
 static double logq[300][62];
-API const double* records(void){return logq;}
+API const double* records(void){return &logq[0][0];}
 API void reset_log(void){memset(logq,0,sizeof logq);}
 """
 def init_query(ext='',variants=None):

@@ -6,36 +6,6 @@ Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://
 
 We gave the agent [12 hours](docs/night-01.md) to study how an 820 g Microduck HD1910 takes a step, turns and stops in MuJoCo. It revised the controller autonomously and tested its changes on fresh virtual robots. The resulting policy computes an action every 20 ms using [C code](policies/night01_main/controller.c) and a [table of constants](policies/README.md). **It runs without neural networks, ONNX Runtime or cloud services.**
 
-## G37 + RR01 · Current research mainline
-
-[Pure C controller](v2/g37/original/merged.c) · [Frozen parameters](v2/g37/original/lock.json) · [Integration report](v2/g37/README.md) · [Paired results](v2/g37/original/comparison.csv)
-
-G37 handles walking and balance recovery. RR01 assists when a sustained, light reverse command fails to move the robot backward. The combined controller runs at 50 Hz and keeps q09 sit-to-stand. In **10,552 matched simulation cases** on 320 virtual robots, it reduced falls by **37.6%** relative to q09 and preserved all **2,462** previously passing wood-floor trajectories.
-
-| Controller | Falls | Full passes | New falls vs. q09 |
-|---|---:|---:|---:|
-| q09 | 420 | 6,513 | — |
-| G37 | 262 | 6,599 | 2 |
-| **G37 + RR01** | **262** | **6,623** | **2** |
-
-RR01 added **24 full passes** over G37, including 14 in reverse, 4 under stress and 6 during transitions back to forward walking. It introduced no new falls or hard failures. Assistance starts after about 2.6 seconds, too late to address falls on the first two steps.
-
-**Deployment status.** Against q09, the combined controller still had two new falls on 10 m mat walks and two new slip violations. [All four replays](v2/g37/original/replays.csv) matched G37 with RR01 inactive. The combined controller has not cleared hardware acceptance. The robot and gamepad mapping remain unchanged.
-
-We retained G37 after a [separate blind evaluation](v2/g37/BLIND.md) on 6,992 cases. G37 fell 203 times, the revised guard 209 times and the P37 backup 280 times. See also the [three-hour challenge](v2/REPORT.md), [interactive comparison](v2/dashboard/index.html), [fall-prevention study](v2/rescue/OVERVIEW.md) and [reverse experiments](rr/README.md).
-
-### First-round highlights and hardware trials
-
-These highlights from the [first blind simulation evaluation](experiment01/REPORT.md) all come from one frozen controller, `night01_main`.
-
-| Task | Result | What we tested |
-|---|---:|---|
-| Short walks | **3,072 / 3,072** | Starts, foot alternation, direction and stopping across three commanded speeds, 1,024 runs each |
-| Get-ups from four orientations | **3,048 / 3,072** | With external clearance and permission, the robot recovered in 99.22% of runs from its front, back or either side |
-| Crouch and chest motion | **768 / 768 each** | Depth and hold time for the crouch, pitch range and cycles for chest motion, and balance for both |
-
-**Hardware progress.** [q08](real/Q08.md) completed a gamepad walking trial on one HD1910. [q09](real/Q09.md) adds eight gamepad actions. The operator subsequently [reported](terrain/FIELD.md) steady forward walking on wood, frequent falls on a cushioned mat and instability when getting up from sitting or starting to reverse on wood. [Separate paired simulations](terrain/README.md) examine these observations and forward jump distance. The field controller, original blind results and button mapping remain unchanged.
-
 ## Simulation gallery
 
 ![Four fixed cameras show a backward walk, a left sidestep, a counterclockwise turn and a left arc](docs/sim/steering.gif)
@@ -124,6 +94,8 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 
 ## Round 1 blind evaluation
 
+The same frozen policy passed **all 3,072 short walks** and completed **3,048 of 3,072 get-ups** from four orientations with external clearance and permission.
+
 The official V1 evaluation covered **95 groups, 37,376 scenarios and 89,600 policy runs** including comparisons. Each row below represents 1,024 runs per policy with matched virtual robots, surfaces, disturbances and commands. Early terminations count in the denominator.
 
 | Task | Code passes | Code falls | ONNX export passes | ONNX execution passes |
@@ -141,6 +113,8 @@ The two ONNX columns simulate the same velstand model at scale 1. Head and leg f
 At the two main short-walk speeds of 0.16 and 0.20 m/s, the C controller’s 95th percentile stopping distances were **30.61 and 31.99 mm**, reductions of 15.37% and 15.15% from the ONNX export configuration. Eight of 14 separate directional tasks met their targets, including forward and backward walking, right sidesteps, turns in either direction, both arcs and reversing a turn in place. [Full report](experiment01/REPORT.md)
 
 ## Hardware progress
+
+[Field observations with q09](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).
 
 2027-01-01 · Both service revisions use the frozen `night01_main` policy. These integration tests took place after Round 1 and are separate from the blind evaluation.
 
@@ -184,6 +158,15 @@ The nominal robot on the left rolled 271.6° and ended on its back. Archived cas
 ### From simulation to hardware
 
 [Transfer tests](experiment01/TRANSFER.md) varied mass distribution, centers of mass, mounting offsets, servo asymmetry, voltage, thermal derating, floors and delays. Some ranges were exploratory and still need [physical calibration](docs/sim2real.md). [Earlier hardware observations](experiment01/P0.md) involved a different controller. The later q08 trial cannot establish a success rate across robots. It did not evaluate a measured 10 m walk or the full action set. [Hardware integration and test scope](real/README.md)
+
+## Research by motion
+
+| Motion | Paired simulation results | Code and evidence |
+|---|---|---|
+| Walking and reversing | Across 10,552 cases, G37 + RR01 reduced falls by 37.6% relative to q09. RR01 added 24 passes over G37 alone with no additional falls. | [Controller](v2/g37/original/merged.c) · [Integration tests](v2/g37/README.md) · [Reverse study](rr/README.md) |
+| Sit-to-stand | In 2,688 cases, V5, V6 and the original ONNX policy fell 149, 133 and 39 times respectively. V6 completed 93.86% of cases and ONNX completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
+
+The walking evaluation used q09 for sit-to-stand. V6 was evaluated separately. These results do not establish hardware readiness for a combined controller.
 
 ## Reproduce the results
 

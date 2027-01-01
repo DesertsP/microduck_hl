@@ -26,15 +26,20 @@ def reduce(label):
     info={}
     mode='screen' if 'variants' in d else 'probe' if 'model' in d else 'expand'
     if mode=='screen':
-        src=OUT/d['baseline']/'manifest.json'
-        loc=Path(json.loads(src.read_text())['source'])
+        if d.get('pressure'):
+            loc=OUT.parent/d['baseline']
+            mode='pressure'
+        else:
+            src=OUT/d['baseline']/'manifest.json'
+            loc=Path(json.loads(src.read_text())['source'])
         assert sha((loc/'stats.jsonl').read_bytes())==d['baseline_hash']
         bases={key(r):r for r in data(loc)}
         prog=gzip.decompress((p/'program.c.gz').read_bytes())
         assert sha(prog)==d['source']
         (D/'programs').mkdir(exist_ok=True)
         create(D/'programs'/(d['source'][:16]+'.c.gz'),gzip.compress(prog,compresslevel=9,mtime=0))
-        cmd='python -m v2.b.screen COPY --archived v2/b/evidence/'+label+' --base '+d['baseline']
+        module='pressure' if d.get('pressure') else 'screen'
+        cmd='python -m v2.b.'+module+' COPY --archived v2/b/evidence/'+label+' --base '+d['baseline']
         if d['match']:cmd+=' --match '+d['match']
         if d['full']:cmd+=' --full'
     elif mode=='probe':

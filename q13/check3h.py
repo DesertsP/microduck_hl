@@ -30,5 +30,30 @@ def verify():
         for m in ('walk','full'):assert g[m+'_joint']==g[m+'_student']
     assert len(rows)==1296
     assert U.summarize(R.OUT)==json.load(open(HERE/'final01.json'))
+    # Additional diagnostics are never incorporated into the primary scores.
+    for tag in ['original','fir']:
+        info=json.loads((R.OUT/('clock01'+tag)/'plan.json').read_bytes())
+        assert info['payload']==lock['source']
+        z=read('clock01'+tag,R.OUT)
+        assert len(z)==3072 and [k for k,g in z]==info['keys']
+        for k,g in z:
+            assert all((a['lag'],a['imu'])==(5*k[-2],20*k[-1]) for a in g.values())
+    keys=lambda tag:[k for k,g in read(tag,R.OUT)]
+    assert keys('clock01original')==keys('clock01fir')
+    assert keys('tail01')==[k for k in keys('final01original') if U.routine(k)]
+    assert keys('linger01')==[k for k in keys('latewood01') if k[0]!=12900239]
+    assert keys('handoff01')==keys('linger01')
+    prefixes={tuple(k):g['student']['prefix300'] for k,g in read('latewood01',R.OUT)}
+    for k,g in read('handoff01',R.OUT):
+        assert g['student']['hash']==prefixes[tuple(k)]
+    activation=iter(read('activation01',R.OUT))
+    for tag in ('original','push'):
+        for k,g in read('final01'+tag,R.OUT):
+            index,a=next(activation)
+            assert index==[tag,k] and a['hash']==g['student']['hash']
+    assert next(activation,None) is None
+    for tag in ['tail01','latewood01','linger01','handoff01','nearby01','activation01','phasefit01','history02','course01']:
+        info=json.loads((R.OUT/tag/'plan.json').read_bytes())
+        assert info['source']==lock['source'] and info['model']==lock['model']
     print('paired checks passed',lock['source'])
 if __name__=='__main__':verify()

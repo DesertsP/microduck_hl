@@ -91,3 +91,12 @@ if __name__=="__main__":
     else:
         assert (HERE/"results.csv").read_text()==buf.getvalue()
     print(buf.getvalue())
+    if "--pack-r02" in sys.argv:pack("r02")
+    if (ARCHIVE/"r02").exists():
+        probes,design,_=read("r02")
+        assert all(g[0]["seed"]<9805000 for g in probes)
+        for name,col in zip(design["variants"],zip(*probes)):
+            for k in ("wood","mat"):
+                v=[r for r in col if r["kind"]==k]
+                print(name,k,len(v),sum(r["ok"] for r in v),
+                      sum((r["fall_pitch"] or 0)<0 for r in v),sum((r["fall_pitch"] or 0)>0 for r in v))

@@ -1,0 +1,58 @@
+{
+ "launched_at": 1798788281.7993395,
+ "baseline": "bank_endurance",
+ "baseline_hash": "cbae048ac72a7ec4b2e1f8dd7d9f472b1730a0efbf13c6e26e399846d20c01e5",
+ "workers": 1,
+ "full": false,
+ "head": "f02bb6dcd6ee3323f60197c3e62bc3ae8d6e926d",
+ "driver": "1ea3344d52bc29c81ecf7155090088a617155d00e2b8dfeb8d2c59c685376e94",
+ "source": "cff8f526319f23879ae4210e14d27baaaabb7dce6c91c9aef809ed0c4d7c624d",
+ "script": "34f28f6e45e0b9ae4068716b59944abc6c654067f83540c90bb7f786dd73b400",
+ "variants": {
+  "B61": [
+   20.0,
+   1.5,
+   0.082,
+   0.78,
+   0.71,
+   0.82,
+   0.025,
+   13,
+   0.41,
+   0.22,
+   0.125,
+   0.068
+  ],
+  "B62": [
+   24.0,
+   1.4,
+   0.087,
+   0.78,
+   0.72,
+   0.56,
+   0.025,
+   13,
+   0.32,
+   0.12,
+   0.133,
+   0.061
+  ],
+  "B63": [
+   18.0,
+   2.1,
+   0.075,
+   0.78,
+   0.66,
+   0.75,
+   0.025,
+   13,
+   0.37,
+   0.18,
+   0.118,
+   0.07
+  ]
+ },
+ "match": "",
+ "pressure": true,
+ "extended": true
+}

@@ -43,9 +43,9 @@ def build(name,family,actor,stop='m00'):
     }
     if(a[22]>0.)s[3499]=2.;""")
     if stop!='off':
-        assert stop=='m00'
+        assert stop in ('m00','late')
         s=pairing.add_stop(s,stop)
     assemble.package(t.OUT/'proposals'/name,s,name,d['variants'][actor],
         dict(arbiter='first to claim',parent=family,motion=actor,first=d['controller'],
-             second=b50.C_SHA256,after=stop,brake_sha=pairing.A59 if stop!='off' else None))
+             second=b50.C_SHA256,after=stop,brake_sha=pairing.BRAKES.get(stop)))
 if __name__=='__main__':build(*sys.argv[1:])

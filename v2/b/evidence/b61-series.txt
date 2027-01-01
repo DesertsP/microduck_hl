@@ -1,0 +1,5 @@
+DEVELOPMENT ['b61', 'x61', 'y61', 'z61', 'w61', 'n61', 'motor61', 'p61', 'e61'] Counter({'n': 54064, 'woodpass': 6473, 'fall': 2947, 'matfall': 887})
+tag active active_pass saved full gain loss wood_change new_fall flags slide jump mat_saved mat_full mat_new decreases_by_group
+B61 368 6 208 28 36 0 0 0 59 57 0 41 6 0 {}
+B62 288 3 115 8 15 0 0 0 43 43 0 20 1 0 {}
+B63 482 10 277 32 42 0 0 1 68 65 0 60 6 1 {}

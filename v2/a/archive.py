@@ -84,6 +84,14 @@ PURPOSE={
   'a69':'knee separation and tracking lag before low-speed reversal',
   'x10':'new family-balanced low-speed stop development bank',
   'a70':'A69 first-cue recovery on X10 with full trigger audit',
+  'a71':'single hip-knee-pitch admission after A69 p00 first crossing',
+  'a72':'A71 guard ablation on the X10 trigger panel',
+  'x11':'additional low-speed family-balanced development panel',
+  'a73':'first-cue admission and trigger audit on X11',
+  'a74':'direct A59 replay on X10 new slide after ten stop samples',
+  'a75':'A59 with first-cue veto in initial eleven stop samples',
+  'a76':'early warning veto on both first cues after A71',
+  'a77':'A75 direct timing veto on X11 warnings',
   'x01':'q09 fresh development controls',
 }
 

@@ -9,7 +9,7 @@ from .paired import cohort, init_panel
 import json
 
 PANEL={"a64":("a63","c01",9626000,112),"a65":("a59","m00",9626400,56)}
-PARAM={"a47":"a47","a48":"reversal","a59":"moderate","a63":"fused"}
+PARAM={"a47":"a47","a48":"reversal","a59":"moderate","a63":"fused","a75":"deferred"}
 
 def get(name):
     assert re.fullmatch('[a-z0-9_-]+',name)
@@ -45,7 +45,7 @@ def check(local=False):
             assert obs["source"]==sha(archived(version).encode())==r["candidate_source_sha256"]
             assert obs["params"]==get(PARAM[version])[version+var]
             assert obs["data"]["stats.jsonl"]==r["stats_sha256"]
-    assert source()==archived("a59") and get("variants")==get("moderate")
+    assert source()==archived("a75") and get("variants")==get("deferred")
     print(len(rows),"batches",sum(int(x['simulations']) for x in rows),"physical episodes")
     print("default controller SHA-256",sha(source().encode()))
 

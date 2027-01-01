@@ -1,6 +1,6 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　 | 　[Simulation gallery](#simulation-gallery) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Blind evaluation](#round-1-blind-evaluation) · [Hardware integration](real/README.md)
+[中文](README.md) · **English**　 | 　[Simulation gallery](#simulation-gallery) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Blind evaluation](#round-1-blind-evaluation) · [Hardware progress](#hardware-progress)
 
 Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). We applied the article’s idea of heuristic learning to a biped, letting an AI coding agent rewrite the motion policy in response to simulation feedback. **Could a pure C controller match or beat Microduck’s original reinforcement learning policy on walking stability?**
 
@@ -13,6 +13,8 @@ These highlights from the [first blind simulation evaluation](experiment01/REPOR
 | Short walks | **3,072 / 3,072** | Starts, foot alternation, direction and stopping across three commanded speeds, 1,024 runs each |
 | Get-ups from four orientations | **3,048 / 3,072** | With external clearance and permission, the robot recovered in 99.22% of runs from its front, back or either side |
 | Crouch and chest motion | **768 / 768 each** | Depth and hold time for the crouch, pitch range and cycles for chest motion, and balance for both |
+
+**Hardware progress.** [q08](real/Q08.md) completed a gamepad walking trial on one HD1910. [q09](real/Q09.md) adds eight gamepad actions to the same service. It has passed host tests and awaits hardware validation.
 
 ## Simulation gallery
 
@@ -116,9 +118,22 @@ The two ONNX columns simulate the same velstand model at scale 1. Head and leg f
 
 At the two main short-walk speeds of 0.16 and 0.20 m/s, the C controller’s 95th percentile stopping distances were **30.61 and 31.99 mm**, reductions of 15.37% and 15.15% from the ONNX export configuration. Eight of 14 separate directional tasks met their targets, including forward and backward walking, right sidesteps, turns in either direction, both arcs and reversing a turn in place. [Full report](experiment01/REPORT.md)
 
+## Hardware progress
+
+2027-01-01 · Both service revisions use the frozen `night01_main` policy. These integration tests took place after Round 1 and are separate from the blind evaluation.
+
+| Version | Test environment | Result |
+|---|---|---|
+| [q08 gamepad walking](real/Q08.md) | One physical HD1910 | The robot responded to forward, reverse, lateral and turning commands in both directions. Three control intervals produced **5,961 walk frames**. Torque was confirmed off at the end |
+| [q09 gamepad actions](real/Q09.md) | Mock bus on a Linux host | 20 scenarios including a single process running all eight actions and returning to walk after each. The ARM64 candidate is packaged. No on-device test is documented |
+
+q08 spent about 188 seconds under torque, including HOME and waiting. Stationary samples after stick release showed roughly 0.64° of tilt. Peak forward and turn commands were about 0.298 m/s and 1.50 rad/s. No external measurement of speed or distance was available. The operator reported a positive experience. A matched hardware comparison with ONNX is still missing.
+
+The [event timeline](real/evidence/q08-events.csv) shows three `fallen=true` transitions during the walking intervals and two more after the last interval. ID 11 recorded 34 additional read timeouts. The causes of the flags remain unknown, so the record cannot establish a flat-ground fall rate. q09 retains existing button mappings. Mock tests cover commands, writes and interlocks. They do not establish balance under load or autonomous recovery.
+
 ## Current limitations
 
-**Both main short walks passed. All four endurance tasks fell short. We recommend keeping the original policy in service.** The [acceptance criteria](docs/acceptance.current.md) require ≥99% overall, ≥98% in every condition family and zero hard failures for each main task.
+**Both main short walks passed. All four endurance tasks fell short. Round 1 recommended retaining the original policy. The later single-robot trial leaves that verdict unchanged.** The [acceptance criteria](docs/acceptance.current.md) require ≥99% overall, ≥98% in every condition family and zero hard failures for each main task.
 
 - **Walking accuracy.** The minimum travel for a short walk is 40% of integrated commanded distance. At 0.20 m/s, median speed over the four seconds including startup was 0.126 m/s. The official peak lateral limit over 10 m is 50 cm. At the advanced 30 cm limit, 597 and 646 runs passed in speed order.
 - **Stance and stopping.** Across 1,024 ten-minute disturbed stance trials, the robot never fell but exceeded cumulative slip limits 203 times. In 719 repeated-stop trials, the within-trial 95th percentile stopping distance exceeded 30 mm. Across the seven core tasks, the C controller fell 9 times in 7,168 trials. Neither original configuration fell. The separate directional tests recorded 4 more falls for the C controller.
@@ -146,7 +161,7 @@ The nominal robot on the left rolled 271.6° and ended on its back. Archived cas
 
 ### From simulation to hardware
 
-[Transfer tests](experiment01/TRANSFER.md) varied mass distribution, centers of mass, mounting offsets, servo asymmetry, voltage, thermal derating, floors and delays. Some ranges were exploratory and still need [physical calibration](docs/sim2real.md). [Earlier hardware observations](experiment01/P0.md) involved a different controller. Mock bus tests leave real loads and Bluetooth unverified. Round 1 establishes no hardware success rate for the frozen release. The evidence does not support direct deployment.
+[Transfer tests](experiment01/TRANSFER.md) varied mass distribution, centers of mass, mounting offsets, servo asymmetry, voltage, thermal derating, floors and delays. Some ranges were exploratory and still need [physical calibration](docs/sim2real.md). [Earlier hardware observations](experiment01/P0.md) involved a different controller. The later q08 trial cannot establish a success rate across robots. It did not evaluate a measured 10 m walk or the full action set. [Hardware integration and test scope](real/README.md)
 
 ## Reproduce the results
 
@@ -182,7 +197,7 @@ uv run --project sim --locked --extra baseline python -m sim --case r000000 --mo
 |---|---|
 | [sim/](sim/README.md) | Standalone simulation, replay and verification. Replace `repro` with `sim` in both the project path and the Python module name |
 | [policies/](policies/README.md) | C source, constants and manifest shared by simulation and hardware integration. Verify the frozen copy with `python -I -S policies/verify.py` |
-| [real/](real/README.md) | control.69 adapter and q01–q08 history. q08 passed eight simulated bus tests on a Linux host. Default builds refuse real hardware |
+| [real/](real/README.md) | control.69 adapter, q01–q09 history, walking observations and mock bus tests. Default builds refuse real hardware |
 | [experiment01/](experiment01/REPORT.md) | Round 1 research, frozen candidate, original scoring and failure records. The original ID `night01_main` is retained |
 
 ## Audit and license

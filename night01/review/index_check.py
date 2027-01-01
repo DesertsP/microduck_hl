@@ -45,7 +45,13 @@ def check(local):
         if r[7]!="lab":
             assert Path(*r[7].split(".")).with_suffix(".py").is_file(),k
         for a in r[20].split():
-            assert Path(a).is_file(),a
+            # Runs are restored on demand. Check the archived summary even on a clean export.
+            if a.startswith("runs/"):
+                assert a in raw,a
+                if local:
+                    assert sha(Path(a))==raw[a],a
+            else:
+                assert Path(a).is_file(),a
         for n in r[21].split():
             assert n in checkpoints,n
         if r[19] in raw:

@@ -52,6 +52,12 @@ PURPOSE={
   'a38':'gate by first cue posture and angular velocity',
   'a39':'braking based on low-speed torso trend',
   'a40':'measured neutral handoff after motion rescue',
+  'a41':'closed-loop expert sample refresh and gain audit',
+  'a42':'risk-based speed correction and step at stop',
+  'a43':'limited action-time projection of pitch and joints',
+  'a44':'negative rate and reversal forecast at braking',
+  'a45':'downward crossing after peak pitch at braking',
+  'a46':'speed-conditioned cue and rearm when quiet',
   'x01':'q09 fresh development controls',
 }
 

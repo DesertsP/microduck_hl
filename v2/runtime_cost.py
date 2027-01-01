@@ -9,7 +9,13 @@ import ctypes as ct
 import time,json,argparse,numpy as np,platform
 
 def measure(bundle,out):
-    f=json.loads((bundle/'freeze.json').read_bytes())
+    files=[p for p in (bundle/'freeze.json',bundle/'proposal.json') if p.is_file()]
+    require(len(files)==1,"one source manifest")
+    f=json.loads(files[0].read_bytes())
+    cfg=json.loads((bundle/'knobs.json').read_bytes())
+    require(len(cfg)==1 and f["actor"] in cfg,"one actor")
+    f.setdefault("knobs",cfg[f["actor"]])
+    require(f["knobs"]==cfg[f["actor"]],"knobs")
     src=(bundle/'source.c').read_bytes()
     require(f['source']==t.sha(src) and src.startswith(t.BASE.encode()),"modified source")
     bank=t.OUT/'bank_novel'
@@ -59,7 +65,7 @@ def measure(bundle,out):
                     refused+=int(j>=3)
                     break
         report[which]=dict(all=stats(inactive+active),active=stats(active),inactive=stats(inactive),refused_off_trajectory=refused)
-    result=dict(actor=f['actor'],source=f['source'],development=e['sha256'],unit='microseconds',
+    result=dict(actor=f['actor'],source=f['source'],development=e['sha256'],unit='microseconds',manifest=files[0].name,
                 python=platform.python_version(),platform=platform.machine(),timer='perf_counter_ns',
                 started_on_wood=128,mat_baseline_falls=len(soft),n=len(items),records=report)
     t.put(out,result)

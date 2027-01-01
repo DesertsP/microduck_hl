@@ -5,7 +5,7 @@ from pathlib import Path
 
 def generate(gain='gain.h',forecast='prognosis.h',veto='inertia.h',controller='balance.c',adjunct=None):
     h=policy.HERE
-    text=policy.source()
+    text=policy.base_source()
     for base,chosen in [('gain.h',gain),('prognosis.h',forecast),('inertia.h',veto)]:
         if chosen==base:continue
         old=(h/base).read_text(encoding='utf8')
@@ -35,3 +35,4 @@ if __name__=='__main__':
         from .pressure import run_bank
         run_bank(a.name,a.base,src,cfg,a.workers,a.full)
     else:screen.run(a.name,cfg,src,a.base,a.workers,a.full,a.match)
+

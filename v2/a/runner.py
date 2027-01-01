@@ -29,7 +29,8 @@ def sha(data):return hashlib.sha256(data).hexdigest()
 def seal(path, names=("stats.jsonl","design.json")):
     return {fn:sha((path/fn).read_bytes()) for fn in names}
 
-def run(name,variants,cases,source="",save=False,workers=5,runner=run_case,initializer=init,extra=None):
+def run(name,variants,cases,source="",save=False,workers=None,runner=run_case,initializer=init,extra=None):
+    if workers is None:workers=int(os.environ.get("V2A_WORKERS","4"))
     cases=list(cases)
     assert len(set(cases))==len(cases)>0 and 0<workers<=5
     assert all(9610000<=c[0]<9610096 or 9620000<=c[0]<9630000 for c in cases)

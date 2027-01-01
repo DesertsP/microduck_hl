@@ -44,6 +44,14 @@ PURPOSE={
   'a30':'earlier braking forecast on train',
   'a31':'earlier braking forecast on X01',
   'a32':'earlier braking forecast on X04',
+  'a33':'response timing and continuous slide telemetry X01',
+  'a34':'response timing and continuous slide telemetry X03',
+  'a35':'early forecast closed loop X03',
+  'a36':'early forecast closed loop X05',
+  'a37':'differential swing damping on hard and near-slide cases',
+  'a38':'gate by first cue posture and angular velocity',
+  'a39':'braking based on low-speed torso trend',
+  'a40':'measured neutral handoff after motion rescue',
   'x01':'q09 fresh development controls',
 }
 

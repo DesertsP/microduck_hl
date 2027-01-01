@@ -7,4 +7,8 @@ b/evidence/** -text
 a/evidence/** -text
 speed_review/results/** -text
 near.json -text
+final/** -text
+*.bin -text
+*/weights.h -text
+rise16/advance.h -text
 *.gz -text

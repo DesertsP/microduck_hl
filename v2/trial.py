@@ -154,8 +154,13 @@ def begin(name, jobs, variants, src=None, workers=8, model=None, extended=False,
         frozen=json.loads((ROOT/"v2/final/freeze.json").read_bytes())
         if not (src and sha(src.encode())==frozen["source"] and variants.get(frozen["actor"])==frozen["knobs"]):
             raise ValueError("controller differs from freeze")
-        if not all(9780000<=c[0]<9783000 for c in jobs):
-            raise ValueError("wrong suite")
+        if sha((ROOT/"v2/PROTOCOL.md").read_bytes())!=frozen["protocol"]:
+            raise ValueError("protocol changed")
+        panel_name={"final_main":"main","final_stress":"stresses","final_forward":"forward"}.get(name)
+        if not panel_name or bool(model)!=(panel_name=="main") or extended!=(panel_name!="main"):
+            raise ValueError("wrong suite or reference profiles")
+        if jobs!=list(cases(panel_name,9780000,128)) or [a for a,v in variants.items() if v is not None]!=[frozen["actor"]]:
+            raise ValueError("frozen experiment must be complete and unique")
     manifest=verify()
     if model:
         bench.reference.runtime(model)

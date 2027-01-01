@@ -7,8 +7,15 @@ static int wake_b(const double *o,double *a){
     double w=clip1(o[2]*o[4]-o[1]*o[5],3.);
     double pred=o[3]+clip1(k[2]*w,.15);
     a[32]+=(pred-a[32])*k[3];
-    if(fabs(o[3])<k[4])return 0;
-    return a[32]<-k[0] || a[32]>k[1];
+    int forward=o[48]>.05;
+    int idle=fabs(o[48])<=.02&&fabs(o[49])<=.02&&fabs(o[50])<=.06;
+    a[33]=forward?1.:(idle?a[33]:0.);
+    a[34]=forward?0.:a[34]+1.;
+    a[35]=a[33] && a[34]<=100.;
+    if(a[22]<=0. && a[34]>k[10])return 0;
+    if(!a[35] || fabs(o[3])<k[4])return 0;
+    if(a[22]<=0. && o[3]*o[3]+o[4]*o[4]>k[11]*k[11])return 0;
+    return a[32]<-k[0];
 }
 API int screen_b(const double*o,int n){
     double a[296]={0};
@@ -34,6 +41,7 @@ API int adaptive(const double*p,double*s,const double*o,double*u){
     if(ret||s[0]!=NORMAL)return ret;
     a[19]+=1.;
     if(wake_b(o,a))a[22]=k[6]+k[7];
+    if(!a[35] && a[22]>k[7])a[22]=k[7];
     if(a[22]<=0.){a[0]=0.;return APPLIED;}
     if(!a[20])a[21]=a[19];
     a[20]+=1.;
@@ -44,6 +52,7 @@ API int adaptive(const double*p,double*s,const double*o,double*u){
     for(int i=0;i<14;i++){
         double g=(i>=5&&i<9)?k[9]:1.;
         double v=u[i]+a[0]*g*clip1(b[i]-u[i],k[8]);
+        v+=k[1]*(o[34+i]-v);
         u[i]=o[34+i]+clip1(v-o[34+i],.39);
     }
     if(allocate(u))return lockout(s,10);

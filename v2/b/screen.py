@@ -113,7 +113,9 @@ if __name__=='__main__':
     args=p.parse_args()
     if args.archived:
         cfg=json.loads((args.archived/'design.json').read_text())
-        src=gzip.decompress((args.archived/'program.c.gz').read_bytes()).decode()
+        program=args.archived/'program.c.gz'
+        if not program.exists():program=args.archived.parent/'programs'/(cfg['source'][:16]+'.c.gz')
+        src=gzip.decompress(program.read_bytes()).decode()
         assert digest(src.encode())==cfg['source']
         variants=cfg['variants']
     else:

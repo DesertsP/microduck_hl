@@ -42,7 +42,7 @@ def source():
       memcpy(o+50,o-96+50,42*sizeof(double));
     }else{
     if(act(par,state""")
-    change("    memcpy(d->xfrc_applied", "    }\n    memcpy(d->xfrc_applied")
+    change("    memcpy(d->xfrc_applied", "    }\n    logbuf[t*4+3]=state[3800];\n    memcpy(d->xfrc_applied")
     change("      step(m,d);", """      for(j=0;j<14;j++)logbuf[t*4+2]+=d->ctrl[j]*d->ctrl[j]/c->ticks;
       step(m,d);""")
     return code
@@ -121,10 +121,22 @@ def runscore(y,mode,segments,x,aux,events):
     def err(diff,cmd):
         if not ts.size:return None
         a=np.r_[0.,np.cumsum(diff)]
-        b=np.r_[0.,np.cumsum(cmd)]
+        b=np.r_[0.,np.cumsum(cmd)*.02]
         ed=(a[ts+19]-a[ts-1])/.4-(b[ts+20]-b[ts])/.4
         return float(np.sqrt(np.mean(ed**2)))
     crossed=soft.any() and hard.any()
+    # Entry/exit evidence requires one loaded sample on each side, in order.
+    def first(a):
+        ix=np.flatnonzero(a)
+        return int(ix[0]) if ix.size else None
+    sf=first(soft.any(axis=1))
+    hf=first(hard.any(axis=1))
+    returned=None
+    if sf is not None and soft[-1].sum()==0:
+        last=int(np.flatnonzero(soft.any(axis=1))[-1])
+        ix=np.flatnonzero(hard[last+1:].any(axis=1))
+        if ix.size:returned=last+1+int(ix[0])
+    active=np.flatnonzero(aux[:n,3]>.0)
     rec=dict(ticks=n,elapsed=n*.02,success=bool(row["success"]),hard=row["hard"],
         errors=row["errors"],fall="fall" in row["hard"],tilt=float(tilt.max()),
         first10=onset,prior_left=int((before>0).sum()),prior_right=int((before<0).sum()),
@@ -136,6 +148,12 @@ def runscore(y,mode,segments,x,aux,events):
         vx_err=err(tr.real,x[:,0]),vy_err=err(tr.imag,x[:,1]),turn_err=err(np.diff(yaw),x[:,2]),
         power_proxy=float(aux[:n,2].mean()),jump=float(np.max(abs(np.diff(y[:,64:78],axis=0)),initial=0)),
         edge=bool(crossed),straddle=int(dual.sum()),soft_frames=int(soft.any(axis=1).sum()),
+        first_soft=sf,first_hard=hf,back_on_hard=returned,
+        last_active=int(active[-1]) if active.size else None,
+        entry_side=int(support[sf]) if sf is not None else None,
+        exit_side=int(support[returned]) if returned is not None else None,
+        seconds_before10=(n if onset is None else onset)*.02,
+        over_ticks=row["over_ticks"],excess=float(abs(y[:,64:78]-y[:,78:92]).max()),
         drops=int(events[:n].sum()),advanced30=row.get("advanced30"),
         trajectory=hashlib.sha256(y).hexdigest())
     return rec
@@ -177,9 +195,19 @@ class Bench:
             if k.shape!=(12,) or not np.isfinite(k).all():raise ValueError("knobs")
             self.ctrl.tune(k.ctypes.data)
         y=sim.run(self.policies[actor],x,self.rt.params,stopx=10 if mode=="long" else 0)
-        if not np.isfinite(y).all() or np.any(y[:,15].astype(int)&(16|8)):
+        if not np.isfinite(y).all() or np.any(y[:,15].astype(int)&8):
             raise RuntimeError(("solver/actor failure",seed,kind,task,actor))
-        row=runscore(y,mode,seg,x,aux,lost)
+        # A controller refusal ends the episode before mj_step. The final row
+        # has no pose. Keep the full trace hash, score the last real pose and
+        # propagate the original invalid bit as a hard failure.
+        refused=bool(int(y[-1,15])&16)
+        valid=y
+        if refused:
+            if len(y)<2:raise RuntimeError("invalid initial state")
+            valid=y[:-1].copy()
+            valid[-1,15]=int(valid[-1,15])|16
+        row=runscore(valid,mode,seg,x,aux,lost)
+        row.update(refused=refused,trajectory=hashlib.sha256(y).hexdigest())
         row.update(seed=seed,family=fam,kind=kind,task=task,stress=stress,actor=actor,
             lag=int(c.lag*5),imu=int(c.imu_lag*20),surface=cfg.tolist(),
             trigger=int(sim.state[3820]),first_trigger=int(sim.state[3821])-1,alpha_end=float(sim.state[3800]))

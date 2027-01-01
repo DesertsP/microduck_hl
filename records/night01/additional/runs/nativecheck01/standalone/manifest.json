@@ -1,0 +1,33 @@
+{
+  "id": "assembly02",
+  "spec": {
+    "walk": "11-1:2",
+    "back": "land05_44",
+    "skills": {
+      "sitstand": "step0_3_1",
+      "crouch": "low02_37",
+      "idle_chest": "idle02_37",
+      "ground_pick": "beak02_64",
+      "kick_left": "place01_80:8:1",
+      "kick_right": "place01_80:11:6",
+      "hop_stable": "jump05_94",
+      "roulade": "somer01_51"
+    }
+  },
+  "slots": [
+    "sitstand",
+    "crouch",
+    "idle_chest",
+    "ground_pick",
+    "kick_left",
+    "kick_right",
+    "hop_stable",
+    "roulade"
+  ],
+  "format": "float64-le",
+  "doubles": 3837565,
+  "sha256": {
+    "controller.c": "b72ebe448b48de4445653ed50151fd8809b48c73da167c7da6ec13857de80ad7",
+    "constants.bin": "a9e8d4de7edf06a3191563c1cf6c867fdfa829c2967abb264ff1e0d32a92ead7"
+  }
+}

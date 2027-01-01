@@ -1,0 +1,182 @@
+{
+  "suite": "dev",
+  "git": {
+    "commit": "6ddb40729df1eab6e4f22b8380c32ec1643c5779",
+    "dirty": false
+  },
+  "python": "3.12.9",
+  "system": "Windows",
+  "mujoco": "4.2.0",
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "asset_lock_sha256": "39def7348fdd98ee28f57b0648dcb5e3b1af38abc402c1b5ec12b80a71eb3f6c",
+  "uv_lock_sha256": "e0184bc4f21047f426271e1210ed04479aa2a140fb8b0355e2c0eab19efc11d9",
+  "cases": [
+    {
+      "seed": 1910,
+      "lag": 6,
+      "voltage": 7.612832677340364,
+      "drop": 0.045050316340618846,
+      "friction": 1.0961033967064215,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1911,
+      "lag": 3,
+      "voltage": 7.702671898594023,
+      "drop": 0.06764604769167071,
+      "friction": 1.2087791894337845,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1912,
+      "lag": 6,
+      "voltage": 7.546669597600515,
+      "drop": 0.16131686082856575,
+      "friction": 0.9173808927537237,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1913,
+      "lag": 5,
+      "voltage": 7.517983787962228,
+      "drop": 0.16709790618885922,
+      "friction": 0.8316952553206477,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1914,
+      "lag": 6,
+      "voltage": 7.839944314109147,
+      "drop": 0.01567941112170801,
+      "friction": 0.7266938273654434,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1915,
+      "lag": 6,
+      "voltage": 7.744963771022902,
+      "drop": 0.016363127259747246,
+      "friction": 0.9400690974200353,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1916,
+      "lag": 5,
+      "voltage": 7.698129457619826,
+      "drop": 0.08074386043190063,
+      "friction": 0.7990042580606813,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1917,
+      "lag": 5,
+      "voltage": 7.426974295243931,
+      "drop": 0.10799238796676719,
+      "friction": 0.795436473022056,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1918,
+      "lag": 3,
+      "voltage": 7.477077475174214,
+      "drop": 0.11957567025687244,
+      "friction": 0.8789876882331197,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1919,
+      "lag": 4,
+      "voltage": 7.938221410968975,
+      "drop": 0.1549742696038576,
+      "friction": 1.0808463079518944,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1920,
+      "lag": 5,
+      "voltage": 7.599096160474241,
+      "drop": 0.15232814942248862,
+      "friction": 0.9765022301317535,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1921,
+      "lag": 4,
+      "voltage": 7.990310842989949,
+      "drop": 0.04410987962317268,
+      "friction": 1.112999191372445,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1922,
+      "lag": 5,
+      "voltage": 7.744103148676277,
+      "drop": 0.13048400683664965,
+      "friction": 0.7765106359162964,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1923,
+      "lag": 4,
+      "voltage": 7.863679587133635,
+      "drop": 0.15733660844781294,
+      "friction": 1.1913640525417546,
+      "noise": true,
+      "imu_lag": 1
+    },
+    {
+      "seed": 1924,
+      "lag": 6,
+      "voltage": 7.711478008107932,
+      "drop": 0.12494563912287203,
+      "friction": 0.8613988057310047,
+      "noise": true,
+      "imu_lag": 0
+    },
+    {
+      "seed": 1925,
+      "lag": 3,
+      "voltage": 7.804337125673497,
+      "drop": 0.025265574469436693,
+      "friction": 1.2952259623341247,
+      "noise": true,
+      "imu_lag": 0
+    }
+  ],
+  "profiles": {
+    "export": {
+      "scale": 1,
+      "head": 1,
+      "legs": 1
+    }
+  },
+  "speeds": [
+    0.0,
+    0.12,
+    0.16,
+    0.2
+  ],
+  "ticks": [
+    50,
+    250,
+    350
+  ],
+  "policies": [
+    "onnx",
+    "fixed"
+  ]
+}

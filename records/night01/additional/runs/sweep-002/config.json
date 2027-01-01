@@ -1,0 +1,62 @@
+{
+  "suite": "sweep",
+  "git": {
+    "commit": "9f94eb718c338bb5f0902f7083edf8b4ef69b3bf",
+    "dirty": false
+  },
+  "python": "3.12.9",
+  "system": "Windows",
+  "mujoco": "4.2.0",
+  "numpy": "2.5.5",
+  "onnxruntime": "1.32.0",
+  "asset_lock_sha256": "39def7348fdd98ee28f57b0648dcb5e3b1af38abc402c1b5ec12b80a71eb3f6c",
+  "uv_lock_sha256": "e0184bc4f21047f426271e1210ed04479aa2a140fb8b0355e2c0eab19efc11d9",
+  "cases": [
+    {
+      "seed": 0,
+      "lag": 4,
+      "voltage": 7.7,
+      "drop": 0.1,
+      "friction": 1.0,
+      "noise": false,
+      "imu_lag": 0
+    }
+  ],
+  "profiles": {
+    "export": {
+      "scale": 1,
+      "head": 1,
+      "legs": 1
+    },
+    "execution": {
+      "scale": 1,
+      "head": 0.5,
+      "legs": 0.7
+    },
+    "ft_direct": {
+      "scale": 0.7,
+      "head": 1,
+      "legs": 1
+    },
+    "ft_filtered": {
+      "scale": 0.7,
+      "head": 0.5,
+      "legs": 0.7
+    }
+  },
+  "speeds": [
+    0.0,
+    0.12,
+    0.16,
+    0.2
+  ],
+  "ticks": [
+    50,
+    250,
+    350
+  ],
+  "policies": [
+    "onnx",
+    "fixed"
+  ]
+}

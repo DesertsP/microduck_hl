@@ -17,14 +17,17 @@ def paired(job):
         rows.append(r)
     return rows
 
-def trial(name,cases,variants):
+def trial(name,cases,variants,workers=4):
     path=OUT/name
     path.mkdir(exist_ok=False,parents=True)
     manifest=dict(variants=variants,cases=cases,git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
        sources={str(p.relative_to(HERE.parent)):hashlib.sha256(p.read_bytes()).hexdigest() for p in [HERE/"rise.c",HERE/"lab.py",HERE/"run.py",HERE.parent/"terrain/bench.py",HERE.parent/"terrain/contact.py"]},start=time.time())
+    if name=="r02":
+        manifest["sources"].update({p.name:hashlib.sha256(p.read_bytes()).hexdigest() for p in [HERE/"r02.c",HERE/"r02.py"]})
+    manifest["workers"]=workers
     (path/"design.json").write_text(json.dumps(manifest))
     summary={a:Counter() for a in variants}
-    with (path/'stats.jsonl').open('x',encoding='utf8') as f, mp.get_context('spawn').Pool(4,init) as pool:
+    with (path/'stats.jsonl').open('x',encoding='utf8') as f, mp.get_context('spawn').Pool(workers,init) as pool:
         for rows in pool.imap(paired,[(c,variants) for c in cases],chunksize=2):
             for r in rows:
                 f.write(json.dumps(r,separators=(',',':'),allow_nan=False)+'\n')

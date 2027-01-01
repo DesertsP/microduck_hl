@@ -31,11 +31,16 @@ def run(name,src,cfg,workers):
     if catalog['hash']!=t.sha((t.OUT/'scan/design.json').read_bytes()):raise ValueError('input digest')
     base={}
     jobs=[]
+    # The packed file contains scored frames only. A terminal refusal adds
+    # a sentinel row to the original trace but never to the scored length.
+    cursor=0
     for row,obs_hash in zip(rows,catalog['traces'],strict=True):
         key=tuple(row[k] for k in check.KEY)
         assert key not in base and (9610000<=key[0]<9610096 or 9640000<=key[0]<9640384)
         base[key]=row
-        jobs.append((0,key,row['offset'],row['ticks'],row['refused'],obs_hash))
+        jobs.append((0,key,cursor,row['ticks'],row['refused'],obs_hash))
+        cursor+=row['ticks']
+    assert (t.OUT/'old_inputs/obs.bin').stat().st_size==cursor*75*4
     banks={}
     for b in scan.SOURCES:
         d,g,e=check.read(record.directory(b))
@@ -47,8 +52,8 @@ def run(name,src,cfg,workers):
     ready=cache.exists()
     tmp=cache.with_suffix('.'+name+'.tmp')
     if not ready:
-        with tmp.open('xb') as f:f.truncate(48*len(x))
-    elif cache.stat().st_size!=48*len(x):raise ValueError('cache')
+        with tmp.open('xb') as f:f.truncate(48*cursor)
+    elif cache.stat().st_size!=48*cursor:raise ValueError('cache')
     path=t.OUT/name
     path.mkdir(exist_ok=False)
     start=time.time()

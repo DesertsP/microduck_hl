@@ -4,7 +4,7 @@
 
 - [交互报告](evidence/blind/review.html)可在本机浏览器离线打开，含三方分组和选例轨迹。另有 [分场景 CSV](evidence/blind/scenes.csv)、[全量汇总](evidence/blind/summary.json)、[异常清单](evidence/blind/exceptions.json) 与 [可重放轨迹](evidence/blind/traces/index.json)。
 - [预注册](PROTOCOL.md)和[终验补充](AMENDMENT.md)保留原判。唯一候选在上海时间 19:47:51 冻结于 85ba5d3，基点 123fc74。详见[冻结身份](frozen/lock.json)、[纯 C 源码](frozen/impulse.c)、[开发过程与否决实验](DEVELOPMENT.md)、[复现和接入约定](INTEGRATION.md)。
-- [补充核查](CHECKS.md)在冻结后执行，单列延长观察、加密冲量、恢复压力和接触数据。含 355 条已揭盲头颈反例。未用于调参，不能替换门槛或分母。
+- [补充核查](CHECKS.md)在冻结后执行，单列延长观察、加密冲量、恢复压力和接触数据。含 355 条已揭盲头颈反例。另附[同机无推力参考与按支撑分层的轨迹分析](PHASES.md)。未用于调参，不能替换门槛或分母。
 
 ## 复现情况
 

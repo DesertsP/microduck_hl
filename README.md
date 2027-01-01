@@ -1,6 +1,6 @@
 # Microduck-HL — Code Is the Policy
 
-[English](README.en.md) · [跑一次仿真](repro/README.md) · [动作与起身](repro/ACTIONS.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [验收标准](docs/acceptance.current.md) · [完整报告](experiment01/REPORT.md)
+[English](README.en.md) · [跑一次仿真](sim/README.md) · [动作与起身](sim/ACTIONS.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [验收标准](docs/acceptance.current.md) · [完整报告](experiment01/REPORT.md)
 
 **只靠写代码，能让 Microduck 比原来的神经网络走得更稳吗？**
 
@@ -24,29 +24,29 @@ Microduck 收到停令时，一只脚可能还在空中。该立刻收脚，还�
 ```sh
 git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
 cd microduck_hl
-uv run --project repro --locked python -m repro --require-pass
+uv run --project sim --locked python -m sim --require-pass
 ```
 
 标称机先站 1 秒，按 0.20 m/s 指令走 4 秒，再用 2 秒收步。Windows x64 参考结果为 `results.code.success = true`，350 帧，前移约 49.9 cm，停距约 12.8 mm。指令速度与实际速度要分开看。
 
 | 在仓库根目录试一试 | 命令 |
 |---|---|
-| 在浏览器逐个看 13 项标称演示及翻滚对照 | `uv run --project repro --locked --extra video python -m repro.gallery`，打开输出的 `index.html` |
-| 半速观看左脚踢球 | `uv run --project repro --locked python -m repro --task kick_left --view --rate 0.5` |
-| 观看前倒自主起身 | `uv run --project repro --locked python -m repro --task rise_front --view` |
-| 在桌面窗口看原地换向 | `uv run --project repro --locked python -m repro --task pivot --view` |
-| 在地面与延迟扰动下走 10 米 | `uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3` |
-| 重算一次已记录的仿真跌倒 | `uv run --project repro --locked python -m repro --case r004852` |
-| 精确复核 11 个成败案例 | `uv run --project repro --locked python -m repro.check --extended --exact` |
+| 在浏览器逐个看 13 项标称演示及翻滚对照 | `uv run --project sim --locked --extra video python -m sim.gallery`，打开输出的 `index.html` |
+| 半速观看左脚踢球 | `uv run --project sim --locked python -m sim --task kick_left --view --rate 0.5` |
+| 观看前倒自主起身 | `uv run --project sim --locked python -m sim --task rise_front --view` |
+| 在桌面窗口看原地换向 | `uv run --project sim --locked python -m sim --task pivot --view` |
+| 在地面与延迟扰动下走 10 米 | `uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3` |
+| 重算一次已记录的仿真跌倒 | `uv run --project sim --locked python -m sim --case r004852` |
+| 精确复核 11 个成败案例 | `uv run --project sim --locked python -m sim.check --extended --exact` |
 
-[独立入口](repro/README.md)覆盖站立、直行、起停、14 项全向任务、八个技能、承重坐姿起立和四向起身。连续手柄压力测试和完整的 `robotd` 另行评估。Windows x64 参考环境的 11/11 条轨迹摘要与判定一致，包括两次跌倒。WSL Ubuntu 24.04 判定一致 9/11，摘要一致 0/11，两次跌倒都未复现。
+[独立入口](sim/README.md)覆盖站立、直行、起停、14 项全向任务、八个技能、承重坐姿起立和四向起身。连续手柄压力测试和完整的 `robotd` 另行评估。Windows x64 参考环境的 11/11 条轨迹摘要与判定一致，包括两次跌倒。WSL Ubuntu 24.04 判定一致 9/11，摘要一致 0/11，两次跌倒都未复现。
 
 **动作演示与复验。** Windows 标称机上 13 项演示中有 12 项通过。前滚翻约 272° 后没能站稳，回放页另列同一版本在指定工况 `r023296` 完成约 360° 的片段。对 9,216 个技能试验和 10,240 个起身试验逐例复算，轨迹摘要、判定和可比指标均与原记录一致，其中包含原始失败。
 
 可选对照需要自行取得授权的 [velstand 模型](assets.lock.json)。基准单独运行，先核验模型摘要。
 
 ```sh
-uv run --project repro --locked --extra baseline python -m repro --case r000000 --model /path/to/policy.onnx
+uv run --project sim --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
 ```
 
 ## 首轮仿真通过了什么？

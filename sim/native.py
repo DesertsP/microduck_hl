@@ -18,7 +18,7 @@ from .frozen_env import Sim, callback
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 TRIAL = ROOT / "experiment01"
-PKG = TRIAL / "release" / "night01_main"
+PKG = ROOT / "policies" / "night01_main"
 ENGINE = TRIAL / "engine.c"
 PHYSICS = "774801df45376fffb80aa61336deeda8b8ee1317e06813993774fc9ed082d3d8"
 

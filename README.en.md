@@ -1,6 +1,6 @@
 # Microduck-HL — Code Is the Policy
 
-[中文](README.md) · [Run a simulation](repro/README.md) · [Skills and recovery](repro/ACTIONS.md) · [Policy provenance](docs/POLICY_PROVENANCE.md) · [Acceptance criteria](docs/acceptance.current.md) · [Full report](experiment01/REPORT.md)
+[中文](README.md) · [Run a simulation](sim/README.md) · [Skills and recovery](sim/ACTIONS.md) · [Policy provenance](docs/POLICY_PROVENANCE.md) · [Acceptance criteria](docs/acceptance.current.md) · [Full report](experiment01/REPORT.md)
 
 **Can we make Microduck walk more reliably than its original neural controller just by writing code?**
 
@@ -24,41 +24,41 @@ Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/
 ```sh
 git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
 cd microduck_hl
-uv run --project repro --locked python -m repro --require-pass
+uv run --project sim --locked python -m sim --require-pass
 ```
 
 The nominal robot stands for 1 second, walks under a 0.20 m/s command for 4 seconds and gets 2 seconds to stop. The Windows x64 reference gives `results.code.success = true`, 350 ticks, about 49.9 cm of travel and 12.8 mm of braking displacement. Commanded and measured speed differ.
 
 | Try from the repository root | Command |
 |---|---|
-| Watch a pivot reversal on a graphical desktop | `uv run --project repro --locked python -m repro --task pivot --view` |
-| Walk 10 m with floor and latency variation | `uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3` |
-| Recompute a recorded simulated fall | `uv run --project repro --locked python -m repro --case r004852` |
-| Check 11 successes and failures for exact agreement | `uv run --project repro --locked python -m repro.check --extended --exact` |
+| Watch a pivot reversal on a graphical desktop | `uv run --project sim --locked python -m sim --task pivot --view` |
+| Walk 10 m with floor and latency variation | `uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3` |
+| Recompute a recorded simulated fall | `uv run --project sim --locked python -m sim --case r004852` |
+| Check 11 successes and failures for exact agreement | `uv run --project sim --locked python -m sim.check --extended --exact` |
 
-The [standalone runner](repro/README.md) covers standing, straight walks, starts and stops, and 14 directional tasks. It also includes eight skills, a loaded seated start and four-way recovery. Continuous joystick stress tests and the full `robotd` service remain separate. Windows x64 matched 11/11 trajectory hashes and verdicts, including two falls. WSL Ubuntu 24.04 matched 9/11 verdicts and 0/11 hashes, reproducing neither fall.
+The [standalone runner](sim/README.md) covers standing, straight walks, starts and stops, and 14 directional tasks. It also includes eight skills, a loaded seated start and four-way recovery. Continuous joystick stress tests and the full `robotd` service remain separate. Windows x64 matched 11/11 trajectory hashes and verdicts, including two falls. WSL Ubuntu 24.04 matched 9/11 verdicts and 0/11 hashes, reproducing neither fall.
 
 The optional comparison requires your own authorized [velstand model](assets.lock.json). The runner checks its hash and runs it in separate episodes.
 
 ```sh
-uv run --project repro --locked --extra baseline python -m repro --case r000000 --model /path/to/policy.onnx
+uv run --project sim --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
 ```
 
 ## Watch individual skills and recovery
 
 ```sh
-uv run --project repro --locked python -m repro --list
-uv run --project repro --locked python -m repro --task kick_left --view --rate 0.5
-uv run --project repro --locked python -m repro --task rise_right --view
-uv run --project repro --locked --extra video python -m repro.gallery
-uv run --project repro --locked python -m repro.action_check --exact
+uv run --project sim --locked python -m sim --list
+uv run --project sim --locked python -m sim --task kick_left --view --rate 0.5
+uv run --project sim --locked python -m sim --task rise_right --view
+uv run --project sim --locked --extra video python -m sim.gallery
+uv run --project sim --locked python -m sim.action_check --exact
 ```
 
-The [action guide](repro/ACTIONS.md) includes the complete command list. Choose `sitstand`, `crouch`, `idle_chest`, `ground_pick` (reach only), `kick_left`, `kick_right`, `hop_stable`, `roulade`, or `from_seated`. For recovery, choose `rise_front`, `rise_back`, `rise_left` or `rise_right`. Use `--mode block` to test a withheld clearance signal. Recovery requires both physical stability and controller confirmation. Omit `--view` to run without a desktop.
+The [action guide](sim/ACTIONS.md) includes the complete command list. Choose `sitstand`, `crouch`, `idle_chest`, `ground_pick` (reach only), `kick_left`, `kick_right`, `hop_stable`, `roulade`, or `from_seated`. For recovery, choose `rise_front`, `rise_back`, `rise_left` or `rise_right`. Use `--mode block` to test a withheld clearance signal. Recovery requires both physical stability and controller confirmation. Omit `--view` to run without a desktop.
 
-The gallery command renders new simulations with MuJoCo and prints the path to a local HTML page. Open it to select clips, slow down playback and inspect the JSON results. Video rendering needs OpenGL. With EGL available on a Linux server, set `MUJOCO_GL=egl`. Use `--extra video` with `python -m repro --task hop_stable --video runs/hop.mp4` to render one file.
+The gallery command renders new simulations with MuJoCo and prints the path to a local HTML page. Open it to select clips, slow down playback and inspect the JSON results. Video rendering needs OpenGL. With EGL available on a Linux server, set `MUJOCO_GL=egl`. Use `--extra video` with `python -m sim --task hop_stable --video runs/hop.mp4` to render one file.
 
-On Windows the nominal forward roll stopped at about 272 degrees and failed. The gallery also includes a completed roll from a separate case, `r023296`. All 19,456 Windows skill and recovery trajectories, verdicts and shared metrics matched the archive, including failures. On WSL Ubuntu 24.04, the 24 sampled verdicts matched but the trajectories differed at the byte level. Use `repro.action_check` without `--exact` to compare verdicts only. The optional velstand model is restricted to walk trials.
+On Windows the nominal forward roll stopped at about 272 degrees and failed. The gallery also includes a completed roll from a separate case, `r023296`. All 19,456 Windows skill and recovery trajectories, verdicts and shared metrics matched the archive, including failures. On WSL Ubuntu 24.04, the 24 sampled verdicts matched but the trajectories differed at the byte level. Use `sim.action_check` without `--exact` to compare verdicts only. The optional velstand model is restricted to walk trials.
 
 ## What passed in Round 1?
 

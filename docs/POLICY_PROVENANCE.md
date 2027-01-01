@@ -29,12 +29,12 @@
 ## 如何从文件复查
 
 1. **查装配。** [生成器](../experiment01/frozen.py)的 `assemble` 按清单合并行走、恢复和八个技能槽。[统一入口](../experiment01/unified.py)连接直行、转向与起身。冻结包读取 61 维接口，以 50 Hz 输出 14 轴目标，另接收健康、许可等标志。`duck_step` 处理行走与恢复，`duck_action` 处理技能。
-2. **查行走反馈。** [原版动作与扰动采样](../experiment01/omni_data.py)进入[全向辨识](../experiment01/omni_fit.py)，再用[局部正则化最小二乘](../experiment01/fit2.py)拟合工作点附近的映射。停止反馈还用到[延迟观测采样](../experiment01/rescue_data.py)和[增益辨识](../experiment01/rescue_fit.py)。运行时用传感器与历史选择和计算反馈，没有直接复制网络权重。开发阶段使用过 GPU，CPU 即可运行的结论限[独立仿真](../repro/README.md)。
+2. **查行走反馈。** [原版动作与扰动采样](../experiment01/omni_data.py)进入[全向辨识](../experiment01/omni_fit.py)，再用[局部正则化最小二乘](../experiment01/fit2.py)拟合工作点附近的映射。停止反馈还用到[延迟观测采样](../experiment01/rescue_data.py)和[增益辨识](../experiment01/rescue_fit.py)。运行时用传感器与历史选择和计算反馈，没有直接复制网络权重。开发阶段使用过 GPU，CPU 即可运行的结论限[独立仿真](../sim/README.md)。
 3. **查坐立和翻滚。** [技能辨识](../experiment01/skill_identify.py)向相应模型查询原始和扰动观测的动作，再由[技能表](../experiment01/skill_table.py)加载。沿[参数选择](../experiment01/extra_panels.py)追查 `load0-2` 和 `tumble.base(1)`。在冻结常量中，两项技能槽内相对索引 `p[20]` 分别为 1 和 3，触达槽为 0。保留实验分支的源码不能单独证明该分支已启用。
 4. **查两侧踢球。** [踢球入口](../experiment01/warm_strike.py)沿用 `ball01_84`，再沿 `place01_80:8:4` 进入[收尾拼接](../experiment01/catch.py)。`rescue_tune.extra` 读取[平衡反馈表](../experiment01/rescue_tune.py)。两侧槽内 `p[29] = 0`、`p[30] > 0`、`p[31] = 134`，对应冻结源码 `skill_tick` 的后段混合分支。[延长退出逻辑](../experiment01/kick_exit.py)也在装配中启用。这个证据指向共享的行走反馈，无法据此推断整段踢腿来自专用踢球网络。
 
 ## 复现到哪一步
 
-- [独立包校验](../experiment01/REPRODUCE.md)可确认源码、常量和冻结输入的身份。[独立仿真](../repro/README.md)可从物理初态重新计算步态轨迹。两者都不能单独证明参数从零生成时未用过教师。
+- [独立包校验](../experiment01/REPRODUCE.md)可确认源码、常量和冻结输入的身份。[独立仿真](../sim/README.md)可从物理初态重新计算步态轨迹。两者都不能单独证明参数从零生成时未用过教师。
 - [实验登记表](../experiment01/EXPERIMENT_REGISTRY.csv)保留 222 个批次，其中 113 个缺确切启动提交。历史中有本地留存、仅摘要和可解压归档三种证据。独立包未分发原版模型，也未收录全部中间拟合数据。不能承诺只凭 Git 就能重新生成每一项历史增益。
 - 若按[最终目标](PRINCIPLES.md)重新研发，需从允许的输入重建教师相关模块，逐一核查共享入口、控制参数与交接逻辑。原版只在冻结后的独立回合参加比较。对照存在与否不影响动作自身的物理验收。

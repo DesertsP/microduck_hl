@@ -1,0 +1,39 @@
+{
+  "id": "night01_main",
+  "spec": {
+    "walk": "11-1:3+4",
+    "back": "land06_54",
+    "skills": {
+      "sitstand": "step0_3_1",
+      "crouch": "low02_37",
+      "idle_chest": "idle02_37",
+      "ground_pick": "beak02_64",
+      "kick_left": "warmkick01_68",
+      "kick_right": "warmkick01_68",
+      "hop_stable": "jump06_109",
+      "roulade": "somer01_51"
+    },
+    "reserve_mrad": 20,
+    "idle": "quiet03_75",
+    "braking": 30,
+    "extend": 7,
+    "reversal": 10,
+    "portable": true
+  },
+  "slots": [
+    "sitstand",
+    "crouch",
+    "idle_chest",
+    "ground_pick",
+    "kick_left",
+    "kick_right",
+    "hop_stable",
+    "roulade"
+  ],
+  "format": "float64-le",
+  "doubles": 3837565,
+  "sha256": {
+    "controller.c": "4cc819712985a3ea84643a7994125f91cbec22a689bbee071594f30eab151cf0",
+    "constants.bin": "3e701ad5608849635a665de130975db33573feb67e2eaabb2c196a6f5af3d437"
+  }
+}

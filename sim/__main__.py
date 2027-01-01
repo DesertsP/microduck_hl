@@ -201,7 +201,7 @@ def main():
             parser.error("--video requires a new .mp4 path")
         from importlib.util import find_spec
         if not find_spec("imageio_ffmpeg") or not find_spec("PIL"):
-            parser.error("Install the renderer with uv run --project repro --locked --extra video python -m repro ...")
+            parser.error("Install the renderer with uv run --project sim --locked --extra video python -m sim ...")
     rt = Runtime(args.model)
     preview = [] if show else None
     rows = evaluate(rt, case, preview)

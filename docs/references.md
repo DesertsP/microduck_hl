@@ -10,7 +10,7 @@
 
 ## 本机实验输入与核对依据
 
-- [microduck-replica](https://github.com/fanhao375/microduck-replica/tree/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training) 的 HD1910 齿隙场景和引用的 STL。首轮实验使用本地副本。独立入口按[原始许可](../repro/robot/UPSTREAM-LICENSE)和[署名](../NOTICE)收录经摘要核对的两个 XML 和 38 个网格。
+- [microduck-replica](https://github.com/fanhao375/microduck-replica/tree/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training) 的 HD1910 齿隙场景和引用的 STL。首轮实验使用本地副本。独立入口按[原始许可](../sim/robot/UPSTREAM-LICENSE)和[署名](../NOTICE)收录经摘要核对的两个 XML 和 38 个网格。
 - 同级 `microduck-agent/run/hd1910` 里缓存的 walk 包。来源记录见该项目 `rua/README.md`。原始 ONNX、导出契约、清单、执行及配置快照留在本地。[资产清单](../assets.lock.json)锁定文件，XML 对 CRLF 统一为 LF 后计算 SHA-256。velstand 导出与执行链模拟分别统计，历史倍率只作补充，见[配置差异](sim2real.md)。
 - [robotd 控制链参考快照](https://github.com/pollen-robotics/microduck/blob/40f02ee9a4d21d5dd97a4194ff83a688341cf137/robotd/src/control.rs) 只用于理解接口。具体板端构建和生效参数待核对。
 - 本地 `microduck-agent/rua/pitch.py` 给出了 [Rhoban BAM](https://github.com/Rhoban/bam/tree/62bd8ce) M6 在 CPU 上的参考计算。核心步态环境独立实现传感器、评测和策略。技能扩展另建全身碰撞与球接触评测，踢球参考同一文件中的球体物理。保留 [BAM 许可](../third_party/BAM-LICENSE.txt)。不复用原项目的运行环境或网络入口。

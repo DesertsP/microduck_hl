@@ -5,10 +5,10 @@
 在仓库根目录运行。经过验证的环境为 Windows x64、CPython 3.12.9、uv 0.8.3、MuJoCo 4.2.0、NumPy 2.5.5。第一次运行需要联网安装锁定的依赖。仿真只用 CPU，不需要 GPU、真实机器人、设备密码、本地模型包或其他仓库。
 
 ```sh
-uv run --project repro --locked python -m repro --require-pass
-uv run --project repro --locked python -m repro --task left --seed 73 --family 1
-uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3
-uv run --project repro --locked python -m repro --task pivot --view
+uv run --project sim --locked python -m sim --require-pass
+uv run --project sim --locked python -m sim --task left --seed 73 --family 1
+uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3
+uv run --project sim --locked python -m sim --task pivot --view
 ```
 
 第一条是 7 秒短测。机器人先静止 1 秒，以 0.20 m/s 的机身速度指令行走 4 秒，再用 2 秒收步。输出 JSON 中 `dx`、`dy`、`stop`、`slip` 单位为米，`tilt`、`yaw` 为度，`ticks` 每帧 20 ms。`errors` 为任务失败，`hard` 为硬失败。状态为失败时默认仍输出证据、正常退出。要将纯代码未过任务视为非零退出码，请加 `--require-pass`。
@@ -26,14 +26,14 @@ uv run --project repro --locked python -m repro --task pivot --view
 | `--seed 0` | 标称机器。核心任务仍使用原脚本的确定性传感噪声 |
 | `--seed N --family F` | 正整数种子。F 为 0 常规、1 不对称、2 载荷供电、3 地面时延。所有输入由本地确定性生成器产生 |
 
-运行 `uv run --project repro --locked python -m repro --help` 可列出开关。用 `--list` 列出全部 31 个任务名。上表以外的[技能和四向起身](ACTIONS.md)也能在同一入口逐项模拟。手柄连续压力测试和完整 robotd 不在此入口中。
+运行 `uv run --project sim --locked python -m sim --help` 可列出开关。用 `--list` 列出全部 31 个任务名。上表以外的[技能和四向起身](ACTIONS.md)也能在同一入口逐项模拟。手柄连续压力测试和完整 robotd 不在此入口中。
 
 ## 重算指定场景
 
 ```sh
-uv run --project repro --locked python -m repro --case r000000 --require-exact
-uv run --project repro --locked python -m repro --case r004852 --require-exact
-uv run --project repro --locked python -m repro.check --extended --exact
+uv run --project sim --locked python -m sim --case r000000 --require-exact
+uv run --project sim --locked python -m sim --case r004852 --require-exact
+uv run --project sim --locked python -m sim.check --extended --exact
 ```
 
 使用随仓库提供的正式 design.json.gz 重建场景。控制器每帧只能读取机载观测和指令。仿真结束后才从 stats.jsonl.gz 读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据用 [原修订程序](../experiment01/revision.py) 分别计分。
@@ -47,19 +47,19 @@ uv run --project repro --locked python -m repro.check --extended --exact
 默认不安装 ONNX Runtime。若你已有合法取得的原始 velstand，指定模型路径即可同时评估导出设置和执行设置。必须与 [资产锁](../assets.lock.json) 中 model/policy.onnx 的 SHA-256 一致，程序先验摘要再加载。不得将模型放进版本控制。
 
 ```sh
-uv run --project repro --locked --extra baseline python -m repro --case r000000 --model /path/to/policy.onnx
-uv run --project repro --locked --extra baseline python -m repro.check --model /path/to/policy.onnx --exact
+uv run --project sim --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
+uv run --project sim --locked --extra baseline python -m sim.check --model /path/to/policy.onnx --exact
 ```
 
 倍率都为 1。导出设置头腿滤波为 1/1，执行设置 0.5/0.7。三组分别重置到同一随机化个体。基准只单独跑对照，没有接管纯代码控制。未持有模型时可以直接查 [逐项对照表](../experiment01/evidence/official01_walk.md)。
 
 ## 从哪里来的
 
-- [环境同步脚本](sync.py) 从原 lab/world.py、experiment01/simulator.py 和 experiment01/omni.py 取出环境构造、随机化与全向评分函数，改用仓库内的物理参数、可移植编译器和独立回合。原研究调度器及其截止保护保持原样。运行 `uv run --project repro --locked python repro/sync.py` 检查生成文件。只有维护者需要 `--write`。
-- [驱动与接触](../experiment01/engine.c)、[冻结策略](../experiment01/release/night01_main/controller.c)、[常量](../experiment01/release/night01_main/manifest.json) 和 [计分](../experiment01/score.py) 直接使用已登记版本。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
+- [环境同步脚本](sync.py) 从原 lab/world.py、experiment01/simulator.py 和 experiment01/omni.py 取出环境构造、随机化与全向评分函数，改用仓库内的物理参数、可移植编译器和独立回合。原研究调度器及其截止保护保持原样。运行 `uv run --project sim --locked python sim/sync.py` 检查生成文件。只有维护者需要 `--write`。
+- [驱动与接触](../experiment01/engine.c)、[共享策略](../policies/night01_main/controller.c)、[常量清单](../policies/night01_main/manifest.json) 和 [计分](../experiment01/score.py) 直接使用已登记版本。仿真从 `policies/night01_main/` 加载策略，使用 [首轮冻结记录](../experiment01/FROZEN.json) 中的摘要核对清单，再校验控制器源码和常量。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
 - [资产导出工具](export_assets.py) 只用于维护。它核对锁定的上游目录和原合约摘要，复制 38 个网格及 2 个 XML，提取关节顺序、home、限位、刚体惯量和驱动数值。完整合约与原模型不随仓库分发。上游来源与限制见 [NOTICE](../NOTICE)。
 - Windows 通过锁定的 triton-windows 软件包取得 TinyCC，只执行其中的 CPU 编译工具。tcc.exe 必须与首轮实验冻结清单摘要一致。Linux 使用 Zig 0.14.1，见下方 Ubuntu 对照。macOS 尚未验证。编译器与平台的浮点差异可能改变哈希，长回合甚至可能改变结局。跨平台先检查 `same_verdict`，不得将不同轨迹称为逐字节一致。
-- 首次安装后可以加 `--offline`，例如 `uv run --project repro --locked --offline python -m repro`。本地缓存位于 repro/.venv 和 repro/.build。若缺少已归档的设计和统计文件，请用完整检出。只看默认仿真不需要下载历史轨迹。
+- 首次安装后可以加 `--offline`，例如 `uv run --project sim --locked --offline python -m sim`。本地缓存位于 sim/.venv 和 sim/.build。若缺少已归档的设计和统计文件，请用完整检出。只看默认仿真不需要下载历史轨迹。
 
 ## 复现验证记录
 
@@ -73,6 +73,6 @@ uv run --project repro --locked --extra baseline python -m repro.check --model /
 
 在 Ubuntu 上，r004852 跑到 4,108 帧，因航向和横偏未过，未复现 Windows 第 241 帧的跌倒。r004806 在 Ubuntu 通过，在 Windows 到达后跌倒。操作系统、编译器、数学库和求解器构建同时变化，尚未分离各因素的贡献。不能把跨平台差异算作策略改进。Ubuntu 复核用系统 Python 覆盖了默认的 3.12.9 补丁版本。
 
-`repro.check` 检查同一进程内重复复位、生成代码与源文件的一致性、参考结果和判据。任何判定或失败原因不同均返回非零。`--exact` 还要求轨迹摘要一致。图形预览用的姿态采集在成功与跌倒样本均核对过，不影响模拟输出；已实测 Windows 的起身交互窗口，Linux 验证了 EGL 离屏导出。
+`sim.check` 检查同一进程内重复复位、生成代码与源文件的一致性、参考结果和判据。任何判定或失败原因不同均返回非零。`--exact` 还要求轨迹摘要一致。图形预览用的姿态采集在成功与跌倒样本均核对过，不影响模拟输出；已实测 Windows 的起身交互窗口，Linux 验证了 EGL 离屏导出。
 
 本入口不写入正式成果目录，也不连接设备。硬件接口与真机验证不在范围内。

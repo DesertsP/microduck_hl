@@ -10,7 +10,8 @@
 |---|---|
 | 试验前约定了什么 | [预注册](PROTOCOL.md) · [时间线与淘汰原因](PROGRESS.md) |
 | 降速是否足够 | [调速、步幅、回到硬地的配对分析](speed_review/README.md) |
-| AI 改动了哪些控制算法 | [A 预测与制动](a/README.md) · [B 支撑与落脚](b/README.md) · [组合方式](pairing.py) |
+| AI 改动了哪些控制算法 | [策略与演变](ROUTES.md) · [A 预测与制动](a/README.md) · [B 支撑与落脚](b/README.md) · [组合方式](either.py) |
+| 哪些候选在换机器后失效 | [384 台机器配对对比](CROSS.md) · [B 路审计](b/AUDIT.md) · [资格核对](qualification_review/README.md) |
 | 救回后为什么仍然不合格 | [连续承重滑移复盘](slip/README.md) · [承重切换的计分方式](../experiment01/score.py) |
 | 时延、供电、掉帧怎么影响反摆 | [同机专项和曲线](reversal/README.md) |
 | 其他动作会退化吗 | [后退与坐起回归](regress/README.md) |

@@ -34,11 +34,41 @@ def check_screen(path):
     assert not keys and c["sha256"]==buf.hexdigest()
     return d,c
 
+def check_replay(path):
+    d=json.loads((path/"design.json").read_bytes())
+    c=json.loads((path/"complete.json").read_bytes())
+    assert sha((path/"design.json").read_bytes())==c["design_sha256"]
+    assert sha((path/"source.c").read_bytes())==d["controller"]
+    keys=set()
+    buf=hashlib.sha256()
+    base=set()
+    for bank,digest in d["banks"].items():
+        folder=path.parent/bank
+        result=json.loads((folder/"complete.json").read_bytes())
+        assert result["sha256"]==digest
+        for k in json.loads((folder/"design.json").read_bytes())["cases"]:
+            assert tuple(k) not in base
+            base.add(tuple(k))
+    assert len(base)==d["cases"]
+    with (gzip.open(path/"stats.jsonl.gz","rb") if (path/"stats.jsonl.gz").exists() else (path/"stats.jsonl").open("rb")) as f:
+        for line in f:
+            buf.update(line)
+            r=json.loads(line)
+            key=tuple(r[k] for k in KEY)
+            assert key in base and r["actor"] in d["variants"]
+            assert (key,r["actor"]) not in keys and -1<=r["replay_at"]<r["calls"]
+            keys.add((key,r["actor"]))
+    assert len(keys)==c["n"] and c["sha256"]==buf.hexdigest()
+    return d,c
+
 def describe(path):
     plan=json.loads((path/"design.json").read_bytes())
     if plan.get("stage")=="dev_interventions":
         d,e=check_screen(path)
         return d,e,e["n"],d["cases"],"screened intervention"
+    if plan.get("stage")=="development_replay":
+        d,e=check_replay(path)
+        return d,e,e["n"],d["cases"],"causal replay"
     d,g,e=read(path)
     return d,e,len(g)*len(d["variants"]),len(g),"full"
 

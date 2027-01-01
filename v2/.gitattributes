@@ -3,4 +3,8 @@ evidence/**/design.json -text
 evidence/**/complete.json -text
 evidence/**/source.c -text
 regress/evidence/** -text
+b/evidence/** -text
+a/evidence/** -text
+speed_review/results/** -text
+near.json -text
 *.gz -text

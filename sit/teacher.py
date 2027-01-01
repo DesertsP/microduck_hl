@@ -58,7 +58,7 @@ def one(k):
     v["limit_peak"]=b.bench.seat.sim.state[1000:1014].tolist()
     v["limit_ticks"]=b.bench.seat.sim.state[1014:1028].tolist()
     return key,v
-def launch_nn(label,keys,parent):
+def launch_nn(label,keys,parent,workers=10):
     folder=HERE/label
     folder.mkdir(exist_ok=False)
     audit=sm.audit('sitstand')
@@ -67,7 +67,7 @@ def launch_nn(label,keys,parent):
               parent=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
     (folder/'plan.json').write_bytes(json.dumps(info).encode())
     digest=hashlib.sha256()
-    with ProcessPoolExecutor(10,initializer=init,initargs=(parent,)) as pool,gzip.open(folder/'stats.gz','xb') as f:
+    with ProcessPoolExecutor(workers,initializer=init,initargs=(parent,)) as pool,gzip.open(folder/'stats.gz','xb') as f:
         for i,row in enumerate(pool.map(one,keys),1):
             data=json.dumps(row,separators=(',',':')).encode()+b'\n'
             digest.update(data);f.write(data)

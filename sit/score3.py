@@ -3,7 +3,7 @@ import numpy as np
 def verify(f):
     p,rows=read(f)
     names=['nndev','nnconfirm'] if f in ('combined','tight3','fuse','pilot3') else ['nnextra' if f=='mass6' else 'nn'+f]
-    if f=='stop7':names=['nndev','nnconfirm','nnextra']
+    if f in ('stop7','dev5'):names=['nndev','nnconfirm','nnextra']
     lookup={}
     for name in names:
         h,data=nn(name)

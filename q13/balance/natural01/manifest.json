@@ -1,0 +1,17 @@
+{
+ "audit.json": [
+  "9927dc7c40bb825611a8e6941b732cea8cc48a5adaa0a54493bc080c2c5496bb",
+  124,
+  true
+ ],
+ "end.json": [
+  "85909dc32fc7f1520b7470fe787f4449c781ab0ab3fe048f1d57338dffe92f65",
+  85,
+  true
+ ],
+ "rows.gz": [
+  "3e8d43c13959369862f09f94a3687dbbbf26f32a34816de1e8ecd8f8626ba98d",
+  100404,
+  true
+ ]
+}

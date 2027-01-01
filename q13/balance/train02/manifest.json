@@ -1,0 +1,37 @@
+{
+ "end.json": [
+  "cb85a3419f155c1694363359e6225517ad8ecceb0e4682f5edab47f6713c3589",
+  326,
+  true
+ ],
+ "obs.npy": [
+  "6afacd8053afed01d1f002c7c28ae2d3b0b112c6fce21851a44b75906f8a94be",
+  174182528,
+  false
+ ],
+ "plan.json": [
+  "843cf30f61917588eb1049bc7ce032c3e5a34d513bf0883aea1f9882c10bb176",
+  117253,
+  true
+ ],
+ "schedule0.0002.npy": [
+  "0f4c67df9442d1f8cd917f8536ce2a3208f76e9ae08a56a6e449606f373ca29d",
+  2083328,
+  false
+ ],
+ "schedule0.002.npy": [
+  "2d1c071bed0b84ab7fd5b3faccb890bf5ec1d6166084533038877a8cb99ad8e5",
+  2083328,
+  false
+ ],
+ "schedule0.02.npy": [
+  "0162dd741c1ca2db989401184186bdf35bb37852a2421f9871aa01c302949c9f",
+  2083328,
+  false
+ ],
+ "stats.gz": [
+  "4526b91c2259766c267307d26632e8ddf37a7b88abcf0bb85e5bf11384cdabe4",
+  488714,
+  true
+ ]
+}

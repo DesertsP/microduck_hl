@@ -1,0 +1,22 @@
+{
+ "end.json": [
+  "58c99d41fb0bd2429efbec6f9304ee6c21aa7d37a3295aa348dee8b1735b0729",
+  116,
+  true
+ ],
+ "plan.json": [
+  "b5b9bcb5264a14ac8702208cc2080219a61c35d2147ba973baf28f8492760c37",
+  37869,
+  true
+ ],
+ "stats.gz": [
+  "2d71808470b5821e03a3c81e27997e9dc6de328aeecff2c2d39f2b49fe76d1a8",
+  397845,
+  true
+ ],
+ "student.c": [
+  "8cc4cef391e50f0ef216ae666afe6063841554b3f97014a0cb30b68815cf5df4",
+  7190,
+  true
+ ]
+}

@@ -9,6 +9,9 @@ FROZEN=DIR/'frozen'
 RESULT=DIR/'evidence'
 EXPECT='e23c16488c7e8bf7abdcf885962c689b1de6b8322741f95c8d587a1b2929f5d0'
 FILES=['study.py','evaluate.py','mission.py','delivery.py','reward.py','motion.py','gate.py']
+DEPENDENCIES=['experiment01/score.py','experiment01/omni.py','sim/frozen_env.py',
+              'sim/native.py','terrain/reference.py','terrain/contact.py','terrain/bench.py',
+              'rise/lab.py','v2/regress/harness.py']
 def fingerprint(src):
     meta=metadata(src)
     cases=plan()
@@ -18,7 +21,8 @@ def fingerprint(src):
     meta.update(design=EXPECT,workflow=[92100000,1296],legacy=[92200000,32],
         service_driver=sha(arena_mock(src).encode()),mission_engine=sha(stream_base().encode()),
         cc=sha(tool.read_bytes()),library=sha((tool.parent/'libtcc.dll').read_bytes()),
-        scoring={f:sha((DIR/f).read_bytes().replace(b'\r\n',b'\n')) for f in FILES})
+        scoring={f:sha((DIR/f).read_bytes().replace(b'\r\n',b'\n')) for f in FILES},
+        dependencies={f:sha((ROOT/f).read_bytes().replace(b'\r\n',b'\n')) for f in DEPENDENCIES})
     return meta
 def freeze(name):
     stage=STORE/'stage'/name

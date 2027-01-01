@@ -82,8 +82,15 @@ def cancel(job):
     replay=int((log[end:,3]>.001).sum())
     assert not replay
     pos=np.linalg.norm(y[end:,:2]-y[end-1,:2],axis=1)
+    drift=foot=None
+    if flat>=0:
+        k=end+flat+24
+        drift=round(float(np.linalg.norm(y[k:,:2]-y[k,:2],axis=1).max()*1000),3)
+        feet=z[k:,-1,12:16].reshape(-1,2,2)
+        foot=round(float(np.linalg.norm(feet-feet[0],axis=2).max()*1000),3)
     return c,shift,bit,dict(phase=phase,fall=fall>=0,pre=0<=fall<end,flat=flat,
         steps=int(switches(support_trace[end-1:])),after=int(switches(support_trace[end+flat+25:])) if flat>=0 else None,
+        after_mm=drift,after_foot_mm=foot,
         max_mm=round(float(pos.max()*1000),3),active=int((log[:end,3]>.001).sum()),replay=replay,
         tilt=round(float(tilt[-1]),3),hash=sha(y.tobytes()))
 def batch(folder,jobs,fn,pool,src):

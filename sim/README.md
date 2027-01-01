@@ -1,6 +1,6 @@
 # 独立 MuJoCo 仿真
 
-[仿真动图](../README.md#仿真可视化) · [重建动图](ACTIONS.md#重建首页动图) · [动作和视频回放](ACTIONS.md) · [项目首页](../README.md)
+[仿真动图](../README.md#仿真可视化) · [重建动图](ACTIONS.md#重建首页动图) · [动作和视频回放](ACTIONS.md) · [项目首页](../README.md) · [复现与核对](../docs/REPRODUCE.md)
 
 在仓库根目录运行。经过验证的环境为 Windows x64、CPython 3.12.9、uv 0.8.3、MuJoCo 4.2.0、NumPy 2.5.5。第一次运行需要联网安装锁定的依赖。仿真只用 CPU，不需要 GPU、真实机器人、设备密码、本地模型包或其他仓库。
 

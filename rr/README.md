@@ -1,6 +1,6 @@
 # Microduck 后退与坐起优化
 
-**保留 RR01 后退作为离线候选，坐起沿用 q09。** [独立测试协议](PROTOCOL.md)按模块判定。以冻结的 q09 为基线，未合入 V2、未连接或修改真机。所有数据均为配对仿真。最终[独立后退包](evidence/standalone/source.c)使用 V2 仿真回调接口，须配合[参数](evidence/standalone/knobs.json)及原常量，入口为 adaptive。直接调用原 control 仍为 q09。
+**独立研究阶段**仅保留 RR01 后退，坐起沿用 q09。后续[与 G37 的联合验证](../v2/g37/README.md)另行评测。 [独立测试协议](PROTOCOL.md)按模块判定。以冻结的 q09 为基线，本阶段独立于 V2，未连接或修改真机。所有数据均为配对仿真。最终[独立后退包](evidence/standalone/source.c)使用 V2 仿真回调接口，须配合[参数](evidence/standalone/knobs.json)及原常量，入口为 adaptive。直接调用原 control 仍为 q09。
 
 ## 结果
 

@@ -1,25 +1,18 @@
-# Microduck-HL — Code Is the Policy
+# Microduck-HL · Code Is the Policy
 
-[中文](README.md) · [Run a simulation](sim/README.md) · [Skills and recovery](sim/ACTIONS.md) · [Policy provenance](docs/POLICY_PROVENANCE.md) · [Acceptance criteria](docs/acceptance.current.md) · [Full report](experiment01/REPORT.md)
+[中文](README.md) · **English**　 | 　[Simulation](sim/README.md) · [Controller](policies/README.md) · [Hardware integration](real/README.md) · [Results](experiment01/REPORT.md)
 
-**Can we make Microduck walk more reliably than its original neural controller just by writing code?**
+Can a small biped walk, turn and get back on its feet using C alone? In this project, a coding agent finds failures in simulation, changes the control code and checks the result on fresh virtual robots. The Microduck HD1910 controller runs every 20 ms without a neural network.
 
-When Microduck gets a stop command, one foot might still be in the air. Should it pull that foot back or take another half step? The controller runs at 50 Hz. Every 20 ms, a local C program reads 61 inputs including body orientation, joint state and motion commands, then computes the next targets for 14 joints. **That program is the policy.**
+**Is it ready to replace the original policy?** No. The code passed **3,072 of 3,072** short walks, but fell **9 times** across seven core tasks that also included long walks and repeated stops. Both configurations of the original policy had **zero falls** in those tasks. We retained the original and published [all nine scenarios and verdicts](experiment01/FAILURES.md). Seven include recorded frame-by-frame poses.
 
-- **Goal · 0 NN, 0 RL.** Have a coding agent use feedback from physics simulations to improve the policy directly, match or surpass the original controller and create new motions without demonstrations.
-- **Round 1 · Code-only execution, neural assistance during development.** The frozen `night01_main` policy runs [C code](experiment01/release/night01_main/controller.c) with a [table of constants](experiment01/release/night01_main/constants.bin). Some gains were fitted to offline outputs from the original ONNX models. All 3,072 short walks passed, but the controller fell 9 times across seven core tasks. **The full replacement failed acceptance. Keep the original controller.**
+![The same C controller on two virtual robots. One walks ahead while the other reverses and loses balance.](docs/walk.gif)
 
-## Why would stopping make the robot fall?
+*The first 4.82 seconds of two simulated 10 m walks at a commanded 0.16 m/s. The x readout measures forward displacement from the start. Left, `r004096` went on to finish 10 m. Right, `r004852` moved forward, reversed and crossed the fall threshold. Both views are [rendered from fresh MuJoCo runs](sim/preview.py).*
 
-In [several development failures](experiment01/SEVEN.md), both feet were back on the ground, yet the body kept pitching farther back and forth. Sensing and actuation take time. By the time the joints respond, the robot may be leaning even farther. Could the gyroscope tell us which way it was about to tip?
+## Run a simulation
 
-We added a [bounded orientation forecast](experiment01/predict.c) and compared variants on the same 512 simulated robots. Across [4,608 trials per variant](experiment01/PROGRESS.md#1-月-1-日-0239), looking 15 ms ahead cut falls from 48 to 27 and raised passes from 4,412 to 4,466. Letting the gait continue a little longer reduced falls to 24, but missed the braking criterion 355 times. The frozen omnidirectional controller ultimately used a 12 ms forecast parameter.
-
-Our approach to **Heuristic Learning** draws on Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/). Study a failure, propose an explanation, change the policy code, replay the same conditions and then test on fresh machines. These numbers come from development runs on a controller that already used teacher-derived gains.
-
-## Try it on a simulated Microduck HD1910
-
-Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The reference setup uses Windows x64, Python 3.12.9 and MuJoCo 4.2.0. The first run downloads pinned dependencies and compiles the C sources. The default simulation runs on CPU without a robot, GPU, ONNX model or sibling project.
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles the C controller. The default simulation needs only a CPU. It requires no robot, GPU, model files or other repositories.
 
 ```sh
 git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
@@ -27,72 +20,104 @@ cd microduck_hl
 uv run --project sim --locked python -m sim --require-pass
 ```
 
-The nominal robot stands for 1 second, walks under a 0.20 m/s command for 4 seconds and gets 2 seconds to stop. The Windows x64 reference gives `results.code.success = true`, 350 ticks, about 49.9 cm of travel and 12.8 mm of braking displacement. Commanded and measured speed differ.
+The command prints JSON. The robot stands for one second, receives a 0.20 m/s command for four seconds and has two seconds to settle. On the reference Windows x64 system, expect `passed: true`, 350 control frames, `results.code.dx` around 0.499 m and `stop` around 0.0128 m.
 
-| Try from the repository root | Command |
-|---|---|
-| Watch a pivot reversal on a graphical desktop | `uv run --project sim --locked python -m sim --task pivot --view` |
-| Walk 10 m with floor and latency variation | `uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3` |
-| Recompute a recorded simulated fall | `uv run --project sim --locked python -m sim --case r004852` |
-| Check 11 successes and failures for exact agreement | `uv run --project sim --locked python -m sim.check --extended --exact` |
+**Watch a motion.** On a graphical desktop, `--view` replays the simulation you just ran. Close each window before running the next command. Omit `--view` and `--rate` for numerical output alone.
 
-The [standalone runner](sim/README.md) covers standing, straight walks, starts and stops, and 14 directional tasks. It also includes eight skills, a loaded seated start and four-way recovery. Continuous joystick stress tests and the full `robotd` service remain separate. Windows x64 matched 11/11 trajectory hashes and verdicts, including two falls. WSL Ubuntu 24.04 matched 9/11 verdicts and 0/11 hashes, reproducing neither fall.
+```sh
+uv run --project sim --locked python -m sim --task pivot --view
+uv run --project sim --locked python -m sim --task kick_left --view --rate 0.5
+uv run --project sim --locked python -m sim --task rise_front --view
+```
 
-The optional comparison requires your own authorized [velstand model](assets.lock.json). The runner checks its hash and runs it in separate episodes.
+**Reproduce the two cases above.** Both commands should exit successfully on the reference platform. The left case returns `passed: true`. The right returns `passed: false` with `fall` in `results.code.hard`. The `--require-exact` flag checks the trajectory digest and verdict against the archive. Use `--require-pass` to require a successful motion.
+
+```sh
+uv run --project sim --locked python -m sim --case r004096 --require-exact
+uv run --project sim --locked python -m sim --case r004852 --require-exact
+```
+
+<details>
+<summary>More commands · 31 tasks, offline gallery, video export and batch checks</summary>
+
+Run from the repository root. Video output requires OpenGL and a new file path. The gallery includes 13 nominal demonstrations and a second roll for comparison. Open the generated `index.html` locally. The README animation generator, `sim.preview`, also requires both trajectory digests and verdicts to match the Windows reference. If they differ, use `--case r004852 --view` to inspect your local run.
+
+```sh
+uv run --project sim --locked python -m sim --list
+uv run --project sim --locked python -m sim --task long --speed 0.16 --seed 73 --family 3
+uv run --project sim --locked --extra video python -m sim.gallery
+uv run --project sim --locked --extra video python -m sim --task rise_left --video runs/rise_left.mp4
+uv run --project sim --locked --extra video python -m sim.preview walk.gif
+```
+
+These commands check 11 locomotion cases, 148 action and recovery cases, and all 19,456 action and recovery cases, respectively. The default action sample is 24 cases. Each action check also runs 13 nominal preflights. The full check takes substantially longer.
+
+```sh
+uv run --project sim --locked python -m sim.check --extended --exact
+uv run --project sim --locked python -m sim.action_check --extended --exact
+uv run --project sim --locked python -m sim.action_check --all --exact
+```
+
+The reference platform is Windows x64, CPython 3.12.9 and MuJoCo 4.2.0. All 11 locomotion trajectories and verdicts matched there, including two falls. The [previous full check](sim/ACTIONS.md) also matched the original 9,216 skill and 10,240 recovery cases, including failures. WSL Ubuntu 24.04 matched 9/11 locomotion verdicts and 0/11 trajectory digests. Neither fall reproduced there. For cross-platform comparisons, inspect `same_trajectory` and `same_verdict` in `results.code.reference`.
+
+**Optional ONNX comparison.** Only the [velstand digest](assets.lock.json) is included. With an authorized model, `--model` verifies its digest before running both original configurations separately. This option works for locomotion without a viewer or video output.
 
 ```sh
 uv run --project sim --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
 ```
 
-## Watch individual skills and recovery
+</details>
 
-```sh
-uv run --project sim --locked python -m sim --list
-uv run --project sim --locked python -m sim --task kick_left --view --rate 0.5
-uv run --project sim --locked python -m sim --task rise_right --view
-uv run --project sim --locked --extra video python -m sim.gallery
-uv run --project sim --locked python -m sim.action_check --exact
-```
+## How the controller works
 
-The [action guide](sim/ACTIONS.md) includes the complete command list. Choose `sitstand`, `crouch`, `idle_chest`, `ground_pick` (reach only), `kick_left`, `kick_right`, `hop_stable`, `roulade`, or `from_seated`. For recovery, choose `rise_front`, `rise_back`, `rise_left` or `rise_right`. Use `--mode block` to test a withheld clearance signal. Recovery requires both physical stability and controller confirmation. Omit `--view` to run without a desktop.
+The [C walking controller](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](experiment01/engine.c#L105-L145) applies scaling, filtering and joint limits. The controller has no access to simulator contact states or injected delays.
 
-The gallery command renders new simulations with MuJoCo and prints the path to a local HTML page. Open it to select clips, slow down playback and inspect the JSON results. Video rendering needs OpenGL. With EGL available on a Linux server, set `MUJOCO_GL=egl`. Use `--extra video` with `python -m sim --task hop_stable --video runs/hop.mp4` to render one file.
+Consider a stop request that arrives mid-stride. In [development failures](experiment01/SEVEN.md), some robots had both feet on the ground while the torso rocked further with each swing. We used angular velocity to [predict posture](policies/night01_main/controller.c#L653-L681) a few milliseconds ahead and compared this with extending the step.
 
-On Windows the nominal forward roll stopped at about 272 degrees and failed. The gallery also includes a completed roll from a separate case, `r023296`. All 19,456 Windows skill and recovery trajectories, verdicts and shared metrics matched the archive, including failures. On WSL Ubuntu 24.04, the 24 sampled verdicts matched but the trajectories differed at the byte level. Use `sim.action_check` without `--exact` to compare verdicts only. The optional velstand model is restricted to walk trials.
+Each variant faced [4,608 starts and stops](experiment01/PROGRESS.md#1-月-1-日-0239) on the same 512 virtual robots. A 15 ms prediction reduced falls from 48 to 27 and increased passes from 4,412 to 4,466. Extending the step gave just 24 falls, but missed the braking criterion 355 times. A good stop must keep the robot upright and within the allowed distance. These were development comparisons. Only the frozen controller counts toward the official result.
 
-## What passed in Round 1?
+Our approach to heuristic learning draws on Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/). Our long-term goal is **0 NN, 0 RL** across design, parameter generation and selection. Round 1 runs entirely in code. During development we fitted feedback for walking, sitting and standing, and rolling from ONNX demonstrations. Both kicks reused teacher-derived balance feedback. The full development history has yet to receive a separate 0 RL audit. [Policy provenance](docs/POLICY_PROVENANCE.md) · [Research principles](docs/PRINCIPLES.md)
 
-The [12-hour experiment](docs/night-01.md) froze one controller. The V1 blind evaluation covered 95 groups and 37,376 scenarios, with 89,600 policy runs including baselines. Each primary speed and endurance task required **≥99% overall, ≥98% per family and zero hard failures**. The table counts strict passes. Early terminations stay in the denominator.
+## Round 1 blind evaluation
 
-| 1,024 trials per task and policy | Code | velstand export | velstand execution |
-|---|---:|---:|---:|
-| Short 0.12 m/s (supplementary) | 1,024 | 217 | 327 |
-| Short 0.16 m/s | 1,024 | 118 | 454 |
-| Short 0.20 m/s | 1,024 | 36 | 274 |
-| Stand under disturbances for 600 s | 819 | 24 | 35 |
-| 10 m · 0.16 m/s | 848 | 0 | 0 |
-| 10 m · 0.20 m/s | 891 | 0 | 0 |
-| 50 consecutive starts and stops | 304 | 0 | 2 |
+The [12-hour challenge](docs/night-01.md) froze one candidate, `night01_main`. The official V1 evaluation covered 95 groups, 37,376 scenarios and 89,600 policy runs including comparisons. These seven core tasks used 1,024 runs per policy per row with matched robots and conditions. Early terminations count in the denominator.
 
-- **Short walks passed. All four endurance tasks failed.** The minimum short-walk distance was 40% of integrated commanded speed. At the two primary speeds, P95 braking displacement fell by 15.37% and 15.15% versus export, below the 20% improvement target. The formal 10 m limit was 50 cm of peak absolute lateral deviation. At the 30 cm stretch target, 597 and 646 trials passed.
-- **Falls and task failures measure different things.** In 7,168 trials per policy, code fell 9 times and each original profile fell 0 times. The originals still failed on target limits, distance and other criteria. Both used the same model at scale 1, with head/leg filters of 1/1 and 0.5/0.7 respectively. See [paired statistics](experiment01/evidence/official01_walk.md) and [failures](experiment01/FAILURES.md).
-- **8/14 directional tasks passed and 3,048/3,072 get-ups from four lying positions succeeded.** Recovery requires external clearance and permission. Of eight additional skills, only `crouch` and `idle_chest` met their own simulation criteria. Neither had a matching original baseline. `ground_pick` tested reach only. Grasping remains unverified. See [per-skill origins and results](docs/POLICY_PROVENANCE.md).
-- **No hardware success rate is available for the frozen build.** [Earlier hardware observations](experiment01/P0.md) involved another version. [V2](experiment01/V2_COMPARISON.md) rescored existing trials. [Post-blind variant 8](experiment01/RESCUE.md) fell 57 times versus 52 for the frozen version on 192 fresh machines and was rejected. V1 stands. [Transfer evidence](docs/sim2real.md) is insufficient for a hardware trial.
+| Task | Code passes | Code falls | ONNX export passes | ONNX execution passes |
+|---|---:|---:|---:|---:|
+| Short 0.12 m/s (supplementary) | 1,024 | 0 | 217 | 327 |
+| Short 0.16 m/s | 1,024 | 0 | 118 | 454 |
+| Short 0.20 m/s | 1,024 | 0 | 36 | 274 |
+| Disturbed stance, 600 s | 819 | 0 | 24 | 35 |
+| 10 m at 0.16 m/s | 848 | 2 | 0 | 0 |
+| 10 m at 0.20 m/s | 891 | 2 | 0 | 0 |
+| 50 start–stop cycles | 304 | 5 | 0 | 2 |
 
-## What would count as success?
+**Reading the table.** Both ONNX columns simulate the same velstand at scale 1, with head/leg filters of 1/1 for export and 0.5/0.7 for execution. Out-of-range requests, insufficient travel, heading errors or poor stops can fail a run even when the robot stays upright. Neither original configuration passed a 10 m trial. Export fell short of the distance in 984 and 1,007 runs at the two speeds. [Failure counts and confidence intervals](experiment01/evidence/official01_walk.md)
 
-| Principle | How we check it |
+Each main speed and endurance task requires ≥99% overall, ≥98% in every condition family and zero hard failures. **Both main short walks passed. All four endurance tasks fell short.**
+
+- **Walking.** Short walks require effective foot alternation, direction control, a stable stop and at least 40% of integrated commanded travel. At 0.20 m/s, median speed over four seconds including startup was 0.126 m/s. The official 10 m peak lateral limit is 50 cm. At the advanced 30 cm limit, 597 and 646 runs passed in speed order.
+- **Stance and stopping.** No falls occurred in stance, but 203 trials exceeded cumulative slip limits. In 719 repeated-stop trials, the within-trial 95th percentile stopping distance exceeded 30 mm. Of [nine falls in 7,168 runs](experiment01/FAILURES.md), eight showed instability during stopping. The ninth is the startup failure on the right above.
+- **Directions and skills.** Eight of 14 directional tasks met their targets. Get-ups from four lying orientations succeeded in 3,048 of 3,072 trials with external permission and clearance. Of eight other skills, `crouch` and `idle_chest` met their own criteria. Neither had a matched original baseline. `ground_pick` tested reach only. Grasping remains unverified. [Action guide](sim/ACTIONS.md)
+
+[V2](experiment01/V2_COMPARISON.md) explored scoring sensitivity on the same data. The official V1 scores stand. [Post-blind variant 8](experiment01/RESCUE.md) fell 57 times on 192 new robots versus 52 for the frozen version. We rejected it.
+
+## From simulation to hardware
+
+Simulation captures some failure modes. We still lack a success rate for this robot. [Transfer tests](experiment01/TRANSFER.md) varied mass distribution, centers of mass, mounting offsets, servo asymmetry, voltage, thermal derating, floors and delays. Some ranges were exploratory and still need [physical calibration](docs/sim2real.md).
+
+| Directory | Purpose |
 |---|---|
-| **Code-only policy** | Trace source and constants from sensors to joint targets, including SDK logic, estimation, transitions and protection. The controller must work without models or inference libraries. |
-| **0 NN · Zero neural networks** | Keep design, parameter generation, selection and execution independent of neural policies. Exclude teacher demonstrations, distillation, inherited fitted tables and neural fallback. LLMs assist development only and never supply frame-by-frame actions. |
-| **0 RL · Zero reinforcement learning** | Use no online or offline reinforcement learning to train a policy or value function. Tune explicit gains, timing and trajectories with documented objectives and update rules. |
-| **Heuristic Learning** | Record failures, hypotheses, code changes, paired results and checks on fresh machines. Explain why changes were kept or rejected. |
+| [sim/](sim/README.md) | Standalone simulation, replay and verification. Replace `repro` with `sim` in both the project path and the Python module name |
+| [policies/](policies/README.md) | C source, constants and manifest shared by simulation and hardware integration. Verify the frozen copy with `python -I -S policies/verify.py` |
+| [real/](real/README.md) | control.69 adapter and q01–q08 history. q08 passed eight simulated bus tests on a Linux host. Default builds refuse real hardware |
+| [experiment01/](experiment01/REPORT.md) | Round 1 research, frozen candidate, original scoring and failure records. The original ID `night01_main` is retained |
 
-Our [project principles](docs/PRINCIPLES.md) call for independent development and a policy freeze before any isolated comparison with the original. For new motions without a matching ONNX baseline, define observable effects, failure criteria and recovery requirements in advance and report them separately. For example, a variable-strength kick would need to produce two distinct ball speeds from the same ball position on the same robot and stay balanced after both kicks. Round 1 used teacher outputs for walking, sit-to-stand and rolling. Both kicks also reused teacher-derived balance feedback. Round 1 falls short of the full goal.
+[Earlier hardware observations](experiment01/P0.md) involved a different controller. The history in `real/` identifies source revisions. It cannot establish the active version on a device. Mock tests leave real loads and the Bluetooth link unverified. Round 1 establishes no hardware success rate for the frozen release.
 
 ## Audit and license
 
 - [Round 1 scope](CHALLENGE.current.md) · [Research plan](docs/plan.md) · [Scoring](docs/acceptance.current.md) · [LLM use](docs/LLM_USAGE.md)
 - [Early experiments](docs/references.md#m0-开发记录) · [Development controller](docs/controller.md) · [Progress](experiment01/PROGRESS.md) · [Milestones](experiment01/MILESTONES.md) · [Registry](experiment01/EXPERIMENT_REGISTRY.csv) · [Iteration log](experiment01/OPTIMIZATION_LOG.md) · [Lineage](experiment01/CONTROLLER_EVOLUTION.md) · [Offline viewer](experiment01/REVIEW.html)
-- The [original brief](CHALLENGE.md) and [original criteria](docs/acceptance.md) retain their frozen wording. Branch `experiment/night01`, candidate `331cdb0`, [freeze](experiment01/FROZEN.json) tag `night01/frozen` (`04378a3`), official results `fd575d4`. For the shallow clone above, run `git fetch --unshallow --tags` before the [historical audit](experiment01/REPRODUCE.md). Git contains selected replays. Bulk raw traces remain local.
+- The [original brief](CHALLENGE.md) and [original criteria](docs/acceptance.md) retain their frozen wording. Branch `experiment/night01`, candidate `331cdb0`, [freeze](experiment01/FROZEN.json) tag `night01/frozen` (`04378a3`), official results `fd575d4`. For the shallow clone above, run `git fetch --unshallow --tags` before the [historical audit](experiment01/REPRODUCE.md). Git contains selected replays and summaries. Some large files remain local.
 - Original contributions use [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), a source-available license that excludes specified parties. Third-party code and robot geometry have separate terms. See [NOTICE](NOTICE) and [references](docs/references.md).

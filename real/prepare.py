@@ -21,9 +21,9 @@ out.mkdir(exist_ok=True)
 bundle=work.parent/'slots'
 bundle.mkdir()
 names=['walk']+json.loads(read(frozen/'manifest.json'))['slots']
+assert names==['walk','sitstand','crouch','idle_chest','ground_pick','kick_left','kick_right','hop_stable','roulade']
 meta={'id':'zero-shadow-01','files':{},'reference':{'frames':0},'slots':{}}
 for i,(name,n) in enumerate(zip(names,[0,350,325,350,290,175,175,210,200],strict=True)):
-    assert names==['walk','sitstand','crouch','idle_chest','ground_pick','kick_left','kick_right','hop_stable','roulade']
     filename=name+('.mdwalk' if i==0 else '.mdskill')
     # Compact slot references. All point to the same hash-checked frozen table.
     f=bundle/filename

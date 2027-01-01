@@ -56,7 +56,8 @@ def restore(upstream, output, contract):
     workspace = tomllib.loads(git(upstream, "show", f"{REV}:Cargo.toml").decode())
     # Keep Cargo workspace source, without bundled media or model assets.
     raw = git(upstream, "archive", "--format=tar", REV, "--", ".cargo", "Cargo.toml",
-              "Cargo.lock", "LICENSE", *workspace["workspace"]["members"])
+              "Cargo.lock", "LICENSE", *workspace["workspace"]["members"],
+              ":(exclude)**/*.mid", ":(exclude)**/*.duckscore", ":(exclude)**/*.onnx")
     output.mkdir(mode=0o700)
     base = output / "runtime69"
     base.mkdir()

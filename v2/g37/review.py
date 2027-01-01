@@ -81,7 +81,7 @@ def score(allrows,combined):
     exceptions=[]
     for panel,key,g,extra in allrows:
         target="merged" if combined else "joint"
-        pairs=[("code",n) for n in g if n!="code"]+[(n,target) for n in (["joint"] if combined else ["G37","P37"])]
+        pairs=[("code",n) for n in g if n!="code"]+[(n,target) for n in ([NAMES[1]] if combined else ["G37","P37"])]
         for parent,name in pairs:
             a,b=g[parent],g[name]
             delta=check.pair(a,b)
@@ -90,9 +90,9 @@ def score(allrows,combined):
                 _,flags=audit.pair_summary((a,b))
                 fresh.update(set(flags)-{"wood_changed"})
             if delta["new_jump"]:fresh.add("jump")
-            if combined and parent=="joint" and (not extra or panel=="rise"):
+            if combined and parent==NAMES[1] and (not extra or panel=="rise"):
                 require(not delta["changed"],"unrelated path changed "+str(key))
-            elif combined and parent=="joint" and not b.get("reverse_ticks",0):
+            elif combined and parent==NAMES[1] and not b.get("reverse_ticks",0):
                 require(not delta["changed"],"uncommanded change "+str(key))
             protected=a["kind"]=="wood" and a["success"]
             delta.update(wood=int(protected),wood_fall=int(a["kind"]=="wood" and b["fall"]),

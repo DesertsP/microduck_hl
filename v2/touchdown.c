@@ -1,7 +1,7 @@
 /* Predict horizontal swing-foot travel over the next two nominal frames.
    Only the commanded and measured joint angles, rates and body gravity
    enter this estimate. Units in foot_b are millimetres. */
-static void landing(double*a,const double*o,double*u,double gain,double lead){
+static void soften_swing_v2(double*a,const double*o,double*u,double gain,double lead){
     if(gain==0.)return;
     double v[51];
     memcpy(v,o,sizeof(v));

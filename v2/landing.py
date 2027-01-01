@@ -15,7 +15,7 @@ def source():
     if(allocate(u))return lockout(s,10);'''
     rep='''        u[i]=z;
     }
-    landing(a,o,u,k[3],.42);
+    soften_swing_v2(a,o,u,k[3],.42);
     for(int i=0;i<14;i++)u[i]=o[34+i]+clip1(u[i]-o[34+i],.39);
     if(allocate(u))return lockout(s,10);'''
     assert src.count(marker)==1 and src.count('int ready=recent')==1

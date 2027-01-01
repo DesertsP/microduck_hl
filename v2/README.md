@@ -12,6 +12,7 @@ S29H 在独立测试的 9,720 对工况中少跌 61 次，没引入新跌倒，�
 
 | 问题 | 可复核材料 |
 |---|---|
+| 防跌优先后哪些版本重新进入评测 | [追加研究](rescue/README.md) · [逐版对照](rescue/OVERVIEW.md) · [风险清单](rescue/risks.csv) |
 | 独立验证的分母与保护 | [三面板统计](result/REPORT.md) · [含后退坐起的审计](independent_audit/REPORT.md) · [锁定控制器](final/) |
 | 滑移影响了哪些判断 | [独立同数据分级](slip/scenario/FROZEN.md) · [六版开发对照](slip/scenario/README.md) · [曾淘汰版本](rescue/history/README.md) · [A/B 历史](rescue/ab_history/README.md) |
 | 试验前约定了什么 | [预注册](PROTOCOL.md) · [时间线与淘汰原因](PROGRESS.md) |

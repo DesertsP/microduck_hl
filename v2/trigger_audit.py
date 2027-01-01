@@ -6,8 +6,13 @@ from collections import Counter,defaultdict
 def lookup(q):
     return tuple(q[k] for k in check.KEY)
 def audit(bank,batch,actor):
+    import ctypes as ct
     src=[elastic.source(),rise.source()]
-    reads=[np.memmap(quick.cache_file(s,bank),mode='r',dtype='d').reshape(-1,6) for s in src]
+    dlls=[ct.CDLL(str(trial.compile_text("qscan",s+quick.FAST))) for s in src]
+    for lib in dlls:
+        lib.signals.argtypes=[ct.c_void_p,ct.c_int,ct.c_void_p]
+        lib.signals.restype=None
+    buf=np.memmap(trial.OUT/bank/'obs.bin',mode='r',dtype='<f4').reshape(-1,75)
     def rows(p):return map(json.loads,(trial.OUT/p/'stats.jsonl').open())
     base={lookup(r):r for r in rows(bank)}
     groups=defaultdict(list)
@@ -15,8 +20,14 @@ def audit(bank,batch,actor):
         if r['actor']!=actor or lookup(r) not in base:continue
         q=base[lookup(r)]
         a=check.pair(q,r)
-        i=r['replay_at']+q['offset']
-        w,y=[z[i-2:i+1].mean(axis=0) for z in reads]
+        n=r['replay_at']+1
+        if n<3:continue
+        z=buf[q['offset']:q['offset']+q['calls']]
+        assert trial.sha(z.tobytes())==q['obs_sha']
+        v=np.empty((2,n,6),dtype='d')
+        for i,lib in enumerate(dlls):
+            lib.signals(z.ctypes.data,n,v[i].ctypes.data)
+        w,y=v[:,-3:,:].mean(axis=1)
         metrics=[r['replay_at'],w[1],w[2],w[3],y[0],y[2],y[3],w[4],w[5]]
         if a['new_hard'] or a['lost']:
             print('hard' if a['new_hard'] else 'lost',q['kind'],q['task'],np.round(metrics,3))

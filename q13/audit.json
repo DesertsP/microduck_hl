@@ -1,0 +1,42 @@
+{
+  "q12": {
+    "first": null,
+    "peak_deg": 0.0,
+    "v6_trigger": false
+  },
+  "v5": {
+    "first": 17,
+    "peak_deg": 119.70806910134684,
+    "v6_trigger": false
+  },
+  "q13": {
+    "first": 17,
+    "peak_deg": 119.70806910134684,
+    "v6_trigger": false
+  },
+  "onnx": {
+    "first": -116,
+    "peak_deg": 206.36580775482528,
+    "v6_trigger": false
+  },
+  "parity_calls": {
+    "0": 150,
+    "2": 150,
+    "3": 150,
+    "4": 150,
+    "5": 150,
+    "6": 150,
+    "7": 150,
+    "8": 150,
+    "9": 150
+  },
+  "field": "23a8f4b16298b00ddeb87424b20d08119972c7d048b4a936a4085309e9491f1c",
+  "q13_source": "46061d570d56ec4b6032f1ae1f98321a92c5e8fd32f6462382377cd29156a987",
+  "private_scripts": {
+    "q12_rise.py": "7b3b00244bab40507d3450833731ea96bac84fc9db00eb9919d90544d338398e",
+    "q12_gap.py": "115ca9a6c8af64c2e210b6439064f4c8424c3e87a4c7d51cbafb48a11071ae63",
+    "gap01.py": "87a89237f96f25a0b035d9899482d52da908142cd2228e13971bca4d8f9bf00b",
+    "replay.py": "0e87e40d027bbd4af338af80f7d70d30c6a10e3677bc80a8bcc151061289eb04",
+    "plant.c": "09182b6a2ecbed0cc43f2b7ea424abb8d6821dae71e9f14cc2bad80ed881223d"
+  }
+}

@@ -18,10 +18,11 @@ API void accumulate(const unsigned char *b,int n,const float *g,const float *w,
     }
 }
 """
-def learn(name,tag,n=260000,rounds=112,depth=5,augment=None,horizon=22):
-    ix,x,fall,eta=signals(name)
+def learn(name,tag,n=260000,rounds=112,depth=5,augment=None,horizon=22,reader=signals,split=True):
+    ix,x,fall,eta=reader(name)
     # Every episode uses a whole set of impulses. Reserve every fifth machine.
     train=(ix[:,0]%30<24)&(x[:,0]<2.4)&((ix[:,1]<81)|(eta<15))
+    if not split:train=np.ones(len(x),bool)
     rng=np.random.default_rng(97)
     ii=np.flatnonzero(train)
     sel=np.sort(rng.choice(ii,min(len(ii),n),replace=False))
@@ -106,5 +107,6 @@ API void vet(const float*x,int n,float*y){
     return y
 if __name__=='__main__':
     learn('margin','trees')
+
 
 

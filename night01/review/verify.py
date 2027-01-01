@@ -28,12 +28,21 @@ def inputs():
     lock = read(ROOT / "FROZEN.json")
     public = read(ROOT / "DISCLOSED.json")
     check(sha((ROOT / "FROZEN.json").read_bytes()) == public["lock"], "lock")
+    eol = read(ROOT / "evidence/frozen_eol.json")
     normalized = []
     for name, expected in lock["inputs"].items():
         data = Path(name).read_bytes()
         if sha(data) != expected:
-            check(name in lock["lf_inputs"] and
-                  sha(data.replace(b"\r\n", b"\n")) == lock["lf_inputs"][name], name)
+            # Reconstruct the original mixed CRLF/LF bytes in memory. Never
+            # accept on the strength of the sidecar or a normalized hash alone.
+            check(name in eol, name)
+            lf = data.replace(b"\r\n", b"\n")
+            if name in lock["lf_inputs"]:
+                check(sha(lf) == lock["lf_inputs"][name], name)
+            parts = lf.split(b"\n")
+            for i in eol[name]:
+                parts[i] += b"\r"
+            check(sha(b"\n".join(parts)) == expected, name)
             normalized.append(name)
     package = ROOT / "release" / lock["id"]
     manifest = read(package / "manifest.json")

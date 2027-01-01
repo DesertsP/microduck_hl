@@ -1,0 +1,15 @@
+{
+  "version": "q01",
+  "source_sha256": {
+    "adapt.py": "7a128711953511dd53417ab31dd5fdd90ad1490cdb92053770d83c998bf2a5c5",
+    "trial.rs": "f10b77508e45436d6443459e788e64a8531c969ee9605c19105212f595506350",
+    "fixture.py": "6dd51804dc1a1f70253fb5bb1dae6904530774f8c2d6e8efafa49f31cc322123",
+    "entry.rs": "f3d0456f4761af0729a89f183cf95c9a5c48db77b38f648047fb5443c55ec5e9",
+    "rpc.rs": "691fa2118dadb249ecf5087a3b7a56040cd5bcdaac674aed7467f189a5e9581a",
+    "start.rs": "1429d9c4416fbbd68f9e3c09bae59989a5bfcd1d3d0762055447b978b79b73c1",
+    "trial.conf": "d32a4152d6dcbfd15c9865a7c17bf02e5961a51e760c4f79b75590ea7125a934"
+  },
+  "policy": "night01_main",
+  "origin": "local control.69 experiment",
+  "inputs": "pre-migration files, before path and identity changes"
+}

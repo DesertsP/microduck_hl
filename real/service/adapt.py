@@ -1,0 +1,125 @@
+"""Generate the trial daemon in the disposable pinned cache only."""
+from pathlib import Path
+import sys,subprocess
+here=Path(__file__).resolve().parent
+work=Path(sys.argv[1]).resolve()
+assert work.name=='src' and (work/'.private-md69-build').is_file()
+subprocess.run([sys.executable,"-I","-B",here.parent/"profile_build.py",work],check=True)
+def read(p):return p.read_text(encoding='utf8')
+src=work/'robotd/src'
+dc=work/'duck-control/src'
+io=dc/'io.rs'
+text=read(work.parent/'input/runtime69/duck-control/src/io.rs')
+mark='impl RobotIo for FakeIo {'
+assert text.count(mark)==1
+io.write_text(text.replace(mark,mark+'''
+    // Test double only. Real Feetech feedback and torque state remain untouched.
+    fn feetech_control_status(&self)->Option<crate::feetech::FeetechControlStatus>{
+       Some(crate::feetech::FeetechControlStatus{all_joints_fresh:!std::path::Path::new("fixture-stale").exists(),imu_mount_verified:true,imu_ready:self.imu_ready,
+            torque_state_confirmed:Some(self.torque.unwrap_or(false)),joints_held:false})
+    }
+''').replace("io.sensors.positions = positions;","io.sensors.positions = positions;io.sensors.imu.gravity=[0.,0.,-1.];").replace(
+   "self.writes += 1;",'if std::path::Path::new("fixture-bus-error").exists(){return Err(IoError::Simulated)}self.writes += 1;'))
+pol=dc/'policy.rs'
+t=read(pol)
+a=t.index("pub(crate) fn ensure_runtime()")
+b=t.index("\n}",a)
+t=t[:a]+'''pub(crate) fn ensure_runtime() -> Result<(),PolicyError>{
+    Err(PolicyError::Inference("no ONNX runtime in this service".into()))'''+t[b:]
+a=t.index('    open_from_bytes(path, &bytes)\n}')
+b=t.index('#[cfg(test)]',a)
+t=t[:a]+'''    Err(PolicyError::Inference("native only".into()))
+}
+fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
+    Err(PolicyError::Inference("external networks disabled".into()))
+}
+''' + t[b:]
+assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q01'))
+check=src/'native_check.rs'
+s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
+assert s.count('pub(super) fn resolve_code(')==1
+check.write_text(s)
+(src/'trial.rs').write_text(read(here/'trial.rs'))
+main=src/'main.rs'
+s=read(main)
+def change(a,b):
+ global s
+ assert s.count(a)==1,(a,s.count(a))
+ s=s.replace(a,b)
+def before(k,b):change(k,b+'\n'+k)
+def after(k,b):change(k,k+'\n'+b)
+after("mod md_gate;","mod trial;")
+a=s.index("    if !matches!(&args.command,Some(Command::CheckWalk")
+b=s.index("    if let Some(Command::CheckWalk",a)
+s=s[:a]+'''    if let Err(reason)=zero_args(&args){eprintln!("zero trial refused: {reason}");return ExitCode::FAILURE;}
+''' +s[b:]
+a=s.index('    if let Some(user) = params::user_layer_for(&params_path)')
+b=s.index('    let mut params = match Params::load(',a)
+s=s[:a]+s[b:]
+before('    if let Some(port) = args.port.clone() {','''
+    let dir=params_path.parent().unwrap();
+    let path=dir.join("walk.mdwalk");
+    if params.control.hz!=50||params.bus.protocol!=params::BusProtocol::Feetech||params.safety.limp_fall||
+        native_check::resolve_code(&params,&path).is_err(){eprintln!("inactive or mismatched native profile");return ExitCode::FAILURE}
+    params.audio.enabled=false;
+''')
+# Do not emit any LED commands or write bookkeeping in fixture mode.
+change('let leds = tokio::spawn(leds::run(Arc::clone(&state)));','let leds = {let st=Arc::clone(&state);tokio::spawn(async move {if !trial::BENCH.load(Ordering::SeqCst){leds::run(st).await;}})};')
+change('''    let mut policy_cfg = resolve_runtime_policy(
+        policy_params.resolved(),
+        mode_code(policy_params.mode),
+        feetech,
+    );''','''    let Ok(mut policy_cfg)=native_check::resolve_code(&params,&params_path.with_file_name("walk.mdwalk")) else {
+        tracing::error!("invalid native service profile");return
+    };''')
+before('    if let Some(reason) = state.policy_error.load_full() {\n        state.startup_step(3,','''    if !controller.as_ref().is_some_and(Controller::md_native)|| !trial::clean(){
+        tracing::error!("controller load failed or runtime contamination");return
+    }''')
+after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("no protected lease socket");return};''')
+before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs'))
+before('        if request.method == proto::method::ROBOT_RAW_SUBSCRIBE {',read(here/'rpc.rs'))
+change('        let power_request = intents.take_power_request();','''        let power_request=match intents.take_power_request(){
+            Some(intents::PowerRequest::Relax)=>Some(intents::PowerRequest::Relax),
+            Some(intents::PowerRequest::Init) if trial.allowed()&&matches!(trial.phase(),1|3)=>Some(intents::PowerRequest::Init),
+            Some(_)=>{trial.revoke();Some(intents::PowerRequest::Relax)}
+            None=>None
+        };''')
+after('                    tracing::warn!("robot.relax: torque off");','                    trial.cut=false;')
+change('        if !powered_off\n            && let (Bringup::Limp, true, true, Some(sensors)) = (','        if trial.allowed() && trial.phase()==1 && !powered_off\n            && let (Bringup::Limp, true, true, Some(sensors)) = (')
+# No other torque-on paths, including automatic fall recovery or re-enable.
+assert s.count('safety.set_torque(true)')==3
+s=s.replace('safety.set_torque(true)','if trial.allowed() && trial.phase()==1 {safety.set_torque(true)}else{safety.set_torque(false).and_then(|_|Err(duck_control::io::IoError::Bus("trial denied torque".into()))) }')
+change('                    let flags=md_gate.flags(tick_start,phase,valid);','''                    let flags=if trial.allowed()&&trial.phase()==2&&phase==0&&valid&&
+                         adapted.twist==[0.;3]&&!snapshot.pose.active&&adapted.head.iter().all(|a|*a==0.){
+                         md_gate.flags(tick_start,phase,valid)&31
+                    }else{0};''')
+change('                            if md_gate.recovering && phase==0 {md_gate.locked=true;md_skip=true;}','''                            if phase!=0||!controller.md_state().is_some_and(|(k,_,status,_)|k==0&&status==0) {
+                              md_gate.locked=true;md_skip=true;trial.revoke();
+                            }''')
+change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_off && shutdown_rest.is_none()) {','''        if trial.armed&&(!trial.allowed()||md_skip||md_gate.locked||tick_start.elapsed()>=Duration::from_millis(20)||
+           !targets.iter().all(|x|x.is_finite())||!snapshot.command.twist.iter().all(|v|*v==0.)||
+           trial.phase()==2&&(!driving||!md_wrote)||safety.fallen()||powered_off||
+           !safety.feetech_control_status().is_some_and(|v|v.all_joints_fresh&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
+              trial.revoke();
+        }
+        if startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
+change('if md_active && driving {md_gate.locked=true;}','if md_active {md_gate.locked=true;trial.revoke();}')
+change('Ok(applied) => limits.extend(applied.limits),','''Ok(applied) => {
+                    if !applied.limits.is_empty(){trial.revoke();}
+                    if driving&&md_wrote{
+                       trial::WRITES.fetch_add(1,Ordering::SeqCst);
+                       trial::MAX_US.fetch_max(tick_start.elapsed().as_micros() as u64,Ordering::SeqCst);
+                    }
+                    if tick_start.elapsed()>=Duration::from_millis(20)||!trial.allowed(){trial.revoke();}
+                    limits.extend(applied.limits)
+                },''')
+before('        state.laser_on.store(laser.active(), Ordering::Relaxed);','''        if trial.cut{
+             intents.stop();intents.set_enabled(false);
+             if safety.set_torque(false).is_ok(){
+                trial.cut=false;bringup=Bringup::Limp;was_driving=false;
+             }else{tracing::error!("unable to confirm torque off after trial fault")}
+        }''')
+before("    // The last second's counting, waiting for the book this once:",'''    if trial.cut||trial.armed||bringup!=Bringup::Limp {cut_torque_before_poweroff(&mut safety);}''')
+s+='\n'+read(work.parent/'start.rs')
+main.write_text(s)

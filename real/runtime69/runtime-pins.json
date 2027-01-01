@@ -1,0 +1,10 @@
+{
+  "duck-control/src/policy.rs": "f05b47bd77ab4b8409e2e1e562de6b553c9a492d621e259eafd0953c54cb2217",
+  "duck-control/src/lib.rs": "c6f427db8a5eb368c67a23c2374d76be4b12b32f3251f950709c088a6b5cdbb8",
+  "duck-control/build.rs": "1cee0685376139aae1257258044e94238a2bd0b691fae0e310d987a216efcb22",
+  "robotd/src/main.rs": "c3a2ad15c57d53c7cc17f7f8b02d0198336a27f6dcd995c8584253ef5bbd7343",
+  "robotd/src/control.rs": "d6946f7724c1dafbc431629fd48726b93e26bb8008468df0e8076161c0f7f99e",
+  "robotd/src/native_check.rs": "c2cfdef3caf2cc00e642f09d714f35d5ca9e72be025361a5f7ba444fc0672b0a",
+  "Cargo.toml": "2f489b837e217bac7526cb8e64855daf25a13d06039c4a93f130992254942880",
+  "Cargo.lock": "5944e687565188d7b5307cc664ba31dff7abf7d5da07253a85f1eeb3173a515e"
+}

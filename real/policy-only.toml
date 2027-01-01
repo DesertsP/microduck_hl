@@ -1,0 +1,68 @@
+# Offline profile for the paired zero-runtime validator only.
+[policy]
+custom_only = true
+enabled = true
+mode = "walk"
+walk = "/nonexistent/md-fixture/walk.mdwalk"
+stand = "none"
+sitstand = "/nonexistent/md-fixture/sitstand.mdskill"
+ground_pick = "/nonexistent/md-fixture/ground_pick.mdskill"
+kick_left = "/nonexistent/md-fixture/kick_left.mdskill"
+kick_right = "/nonexistent/md-fixture/kick_right.mdskill"
+roulade = "/nonexistent/md-fixture/roulade.mdskill"
+gain = 5
+action_scale = 1.0
+head_lowpass = 1.0
+legs_lowpass = 1.0
+standing_action_scale = 1.0
+ground_pick_period = 5.8
+ground_pick_action_scale = 1.0
+ground_pick_gain_ratio = 1.0
+
+[[policy.skill]]
+name = "crouch"
+path = "/nonexistent/md-fixture/crouch.mdskill"
+duration = 6.5
+chain = false
+
+[[policy.skill]]
+name = "idle_chest"
+path = "/nonexistent/md-fixture/idle_chest.mdskill"
+duration = 7.0
+chain = false
+
+[[policy.skill]]
+name = "kick_left"
+path = "/nonexistent/md-fixture/kick_left.mdskill"
+duration = 3.5
+chain = false
+
+[[policy.skill]]
+name = "kick_right"
+path = "/nonexistent/md-fixture/kick_right.mdskill"
+duration = 3.5
+chain = false
+
+[[policy.skill]]
+name = "hop_stable"
+path = "/nonexistent/md-fixture/hop_stable.mdskill"
+duration = 4.2
+chain = false
+
+[[policy.skill]]
+name = "roulade"
+path = "/nonexistent/md-fixture/roulade.mdskill"
+duration = 4.0
+chain = false
+
+[[policy.skill]]
+name = "roller_stand"
+path = "none"
+duration = 1.0
+chain = false
+
+[[policy.skill]]
+name = "handstand"
+path = "none"
+duration = 1.0
+chain = false

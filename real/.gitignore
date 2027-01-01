@@ -1,0 +1,16 @@
+/out/
+/target/
+/slots/
+*.jsonl
+*.log
+*.mdwalk
+*.mdskill
+*.bin
+*.onnx
+*.so
+*.dll
+*.exe
+robotd-zero*
+deployment-contract.json
+/private/
+/cache/

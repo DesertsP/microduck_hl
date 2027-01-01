@@ -1,0 +1,81 @@
+diff --git a/duck-control/src/lib.rs b/duck-control/src/lib.rs
+index 0f38e59..996bbc3 100644
+--- a/duck-control/src/lib.rs
++++ b/duck-control/src/lib.rs
+@@ -25,0 +26 @@ pub mod model;
++mod native_walk;
+diff --git a/duck-control/src/policy.rs b/duck-control/src/policy.rs
+index 902592b..e78270e 100644
+--- a/duck-control/src/policy.rs
++++ b/duck-control/src/policy.rs
+@@ -272 +272,3 @@ impl Policy {
+-        ensure_runtime()?;
++        if paths.stand.iter().chain(paths.sitstand.iter()).chain(paths.ground_pick.iter()).chain(paths.skills.iter()).any(|p| crate::native_walk::selected(p)) {
++            return Err(PolicyError::Inference("native walk is reserved for the walk slot".into()));
++        }
+@@ -314 +316 @@ impl Policy {
+-                    recurrent = network.state.is_some(),
++                    recurrent = network.state.is_some() || matches!(network.backend, Backend::Native(_)),
+@@ -497,0 +500,3 @@ impl Policy {
++            if let (Backend::Native(dst), Backend::Native(src)) = (&mut target.backend, &source.backend) {
++                dst.copy_state(src);
++            }
+@@ -553 +557,0 @@ pub fn validate(path: &Path) -> Result<(), PolicyError> {
+-    ensure_runtime()?;
+@@ -559 +562,0 @@ pub fn validate_and_warm(path: &Path) -> Result<(), PolicyError> {
+-    ensure_runtime()?;
+@@ -567,0 +571,4 @@ pub fn validate_and_warm(path: &Path) -> Result<(), PolicyError> {
++enum Backend {
++    Onnx(Session),
++    Native(crate::native_walk::Native),
++}
+@@ -570 +577 @@ struct Network {
+-    session: Session,
++    backend: Backend,
+@@ -587,0 +595 @@ impl Network {
++        if let Backend::Native(controller) = &mut self.backend { controller.reset(); }
+@@ -607,0 +616,4 @@ impl Network {
++        let session = match &mut self.backend {
++            Backend::Native(controller) => return controller.run(observation),
++            Backend::Onnx(session) => session,
++        };
+@@ -614 +626 @@ impl Network {
+-            Some(state) => self.session.run(ort::inputs![
++            Some(state) => session.run(ort::inputs![
+@@ -617 +629 @@ impl Network {
+-            None => self.session.run(ort::inputs!["obs" => &input]),
++            None => session.run(ort::inputs!["obs" => &input]),
+@@ -753,0 +766 @@ fn open(path: &Path) -> Result<Network, PolicyError> {
++    if !crate::native_walk::selected(path) {ensure_runtime()?;}
+@@ -757,0 +771,12 @@ fn open(path: &Path) -> Result<Network, PolicyError> {
++    if crate::native_walk::selected(path) {
++        let (controller,contract) = crate::native_walk::Native::load(path,&bytes)?;
++        let digest:[u8;32]=Sha256::digest(&bytes).into();
++        let loaded_model=LoadedModel {
++            path:path.to_owned(),
++            sha256:digest.iter().map(|b|format!("{b:02x}")).collect(),
++            task:Some("native-hd1910-0-0.01-2".to_string()),
++            runtime_execution_profile:None,
++        };
++        return Ok(Network{contract:Some(contract),backend:Backend::Native(controller),family:Family::Legacy,
++            state:None,action_name:String::new(),loaded_model,digest});
++    }
+@@ -888 +913 @@ fn open_from_bytes(path: &Path, bytes: &[u8]) -> Result<Network, PolicyError> {
+-        session,
++        backend: Backend::Onnx(session),
+diff --git a/robotd/src/main.rs b/robotd/src/main.rs
+index 46df608..2bd86bb 100644
+--- a/robotd/src/main.rs
++++ b/robotd/src/main.rs
+@@ -452,0 +453 @@ struct Args {
++mod native_check;
+@@ -454,0 +456,2 @@ enum Command {
++    /// Offline replay and optional ONNX/native/ONNX checks. Never opens the motor bus or daemon socket.
++    CheckWalk { path: PathBuf, vectors: PathBuf },
+@@ -1448,0 +1452,6 @@ async fn main() -> ExitCode {
++    if let Some(Command::CheckWalk { path, vectors }) = &args.command {
++        return match native_check::check(path, vectors, args.params.as_deref()) {
++            Ok(report) => { println!("{report}"); ExitCode::SUCCESS }
++            Err(e) => { eprintln!("walk check failed: {e}"); ExitCode::FAILURE }
++        }
++    }

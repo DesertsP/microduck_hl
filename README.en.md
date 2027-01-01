@@ -1,64 +1,57 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　 | 　[Simulation gallery](#simulation-gallery) · [Quick start](#run-a-simulation) · [Controller](policies/README.md) · [Hardware integration](real/README.md) · [Results](experiment01/REPORT.md)
+[中文](README.md) · **English**　 | 　[Simulation gallery](#simulation-gallery) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Blind evaluation](#round-1-blind-evaluation) · [Hardware integration](real/README.md)
 
-Can a small biped walk, turn and get back on its feet using C alone? In this project, a coding agent finds failures in simulation, changes the control code and checks the result on fresh virtual robots. The Microduck HD1910 controller runs every 20 ms without a neural network.
+Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). We applied the article’s idea of heuristic learning to a biped, letting an AI coding agent rewrite the motion policy in response to simulation feedback. **Could a pure C controller match or beat Microduck’s original reinforcement learning policy on walking stability?**
 
-**Is it ready to replace the original policy?** No. The code passed **3,072 of 3,072** short walks, but fell **9 times** across seven core tasks that also included long walks and repeated stops. Both configurations of the original policy had **zero falls** in those tasks. We retained the original and published [all nine scenarios and verdicts](experiment01/FAILURES.md). Seven include recorded frame-by-frame poses.
+We gave the agent [12 hours](docs/night-01.md) to study how an 820 g Microduck HD1910 takes a step, turns and stops in MuJoCo. It revised the controller autonomously and tested its changes on fresh virtual robots. The resulting policy computes an action every 20 ms using [C code](policies/night01_main/controller.c) and a [table of constants](policies/README.md). **It runs without neural networks, ONNX Runtime or cloud services.**
 
-![The same C controller on two virtual robots. One walks ahead while the other reverses and loses balance.](docs/walk.gif)
+These highlights from the [first blind simulation evaluation](experiment01/REPORT.md) all come from one frozen controller, `night01_main`.
 
-*The first 4.82 seconds of two simulated 10 m walks at a commanded 0.16 m/s. The x readout measures forward displacement from the start. Left, `r004096` went on to finish 10 m. Right, `r004852` moved forward, reversed and crossed the fall threshold. Both views are [rendered from fresh MuJoCo runs](sim/preview.py).*
+| Task | Result | What we tested |
+|---|---:|---|
+| Short walks | **3,072 / 3,072** | Starts, foot alternation, direction and stopping across three commanded speeds, 1,024 runs each |
+| Get-ups from four orientations | **3,048 / 3,072** | With external clearance and permission, the robot recovered in 99.22% of runs from its front, back or either side |
+| Crouch and chest motion | **768 / 768 each** | Depth and hold time for the crouch, pitch range and cycles for chest motion, and balance for both |
 
 ## Simulation gallery
 
-These 18 MuJoCo runs use the same C controller, `night01_main`. All use the nominal robot (seed 0) except the right-hand roll, `r023296`. Each tile shows the task name on the left and a measurement from the run on the right. Shorter clips hold their final pose until the group finishes.
-
-### Kicks, ground reach and a short hop
-
-![Left and right kicks above a ground reach and a two-foot hop](docs/sim/skills.gif)
-
-The left and right kicks produced peak horizontal ball speeds of **0.63 and 0.65 m/s**. The beak came within 29.9 mm of the floor in a reach-only test. Both feet left the ground for **60 ms** during the hop. Use the slow-motion command below to inspect the landing.
-
-<details>
-<summary><strong>Directional control</strong> · Reverse, sidestep, turn in place and follow an arc</summary>
-
 ![Four fixed cameras show a backward walk, a left sidestep, a counterclockwise turn and a left arc](docs/sim/steering.gif)
 
-Each robot starts at rest, follows a command for four seconds, then stops. The top row reports displacement integrated along the body’s forward and left axes during the command. The bottom row reports heading change over the same interval.
+*The top row shows a backward walk and a left sidestep. The bottom row shows a left turn in place and a left arc. Each fixed camera shows a four-second command and the stop that follows. The readouts show displacement along the robot’s own axes or heading change during the command.*
 
-</details>
-
-<details>
-<summary><strong>Posture control</strong> · Sit and stand, loaded-seat start, crouch and chest motion</summary>
-
-![A complete sit and stand beside a rise from a loaded seat, with crouching and chest motion below](docs/sim/posture.gif)
-
-Top left tests the complete sequence. Top right uses a separate preparation motion to sit. The seat carried load for all 25 frames before the controller took over at frame 151. The bottom row reports crouch depth and pitch range.
-
-</details>
+All 16 demonstrations in this section use the nominal robot (seed 0). Each tile shows an independent simulation, with the task name on the left and a measurement on the right. Shorter clips hold their final pose until the group finishes.
 
 <details>
 <summary><strong>Four get-ups</strong> · Prone, supine, left side and right side</summary>
 
 ![Four simulated robots changing support and returning to their feet from four lying positions](docs/sim/recovery.gif)
 
-Each run begins on the floor with external clearance and permission to rise. The readouts show peak tilt over the final second. All four passed confirmation, which also checks support on both feet, drift and safety state.
+The robot starts on the floor and has 10 seconds to recover. Throughout the final second it must stand on both feet without other support, stay below 8° of tilt and drift less than 15 mm horizontally. The readouts show peak tilt during that second.
 
 </details>
 
 <details>
-<summary><strong>Forward roll</strong> · Two landings with the same controller</summary>
+<summary><strong>Kicks, ground reach and a short hop</strong> · Ball contact, takeoff and landing</summary>
 
-![The nominal robot ends on its back after 271.6 degrees, while the other stands after 360.1 degrees](docs/sim/roll.gif)
+![Left and right kicks above a ground reach and a two-foot hop](docs/sim/skills.gif)
 
-The nominal robot on the left rolled 271.6° and ended on its back, missing the rotation and final balance criteria. Archived case `r023296` on the right rotated 360.1° and stood up. One successful example cannot establish a pass rate.
+Peak horizontal ball speed reached **0.63 m/s on the left kick and 0.65 m/s on the right**. The beak came within 29.9 mm of the floor in the reach test. Both feet left the ground for **60 ms** in the hop. Try the slow-motion command below to inspect the landing.
+
+</details>
+
+<details>
+<summary><strong>Posture control</strong> · Sit and stand, rise from a loaded seat, crouch and chest motion</summary>
+
+![A complete sit and stand beside a rise from a loaded seat, with crouching and chest motion below](docs/sim/posture.gif)
+
+Top left shows the full sit-and-stand sequence. Top right uses a separate motion to prepare a seated posture. The seat carried load for all 25 frames before the controller took over at frame 151. The bottom row reports crouch depth and pitch range.
 
 </details>
 
 ## Run a simulation
 
-Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles the C controller. The default simulation needs only a CPU. It requires no robot, GPU, model files or other repositories.
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles the C controller. The default simulation needs only a CPU. No robot, GPU or model files are required.
 
 ```sh
 git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
@@ -66,7 +59,7 @@ cd microduck_hl
 uv run --project sim --locked python -m sim --require-pass
 ```
 
-The command prints JSON. The robot stands for one second, receives a 0.20 m/s command for four seconds and has two seconds to settle. On the reference Windows x64 system, expect `passed: true`, 350 control frames, `results.code.dx` around 0.499 m and `stop` around 0.0128 m.
+The command prints JSON. The robot stands for one second, receives a 0.20 m/s command for four seconds and has two seconds to settle. On the reference Windows x64 system, expect `passed: true` and 350 frames. Forward travel (`results.code.dx`) is about 0.499 m and stopping distance (`results.code.stop`) about 0.0128 m.
 
 **Watch a motion.** On a graphical desktop, `--view` replays the simulation you just ran. Close each window before running the next command. Omit `--view` and `--rate` for numerical output alone.
 
@@ -77,17 +70,10 @@ uv run --project sim --locked python -m sim --task rise_front --view
 uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 ```
 
-**Reproduce the two walks at the top of this page.** Both commands should exit successfully on the reference platform. The left case returns `passed: true`. The right returns `passed: false` with `fall` in `results.code.hard`. The `--require-exact` flag checks the trajectory digest and verdict against the archive. Use `--require-pass` to require a successful motion.
-
-```sh
-uv run --project sim --locked python -m sim --case r004096 --require-exact
-uv run --project sim --locked python -m sim --case r004852 --require-exact
-```
-
 <details>
-<summary>More commands · 31 tasks, offline gallery, video export and batch checks</summary>
+<summary>List all 31 tasks, build an offline gallery or export video</summary>
 
-Run from the repository root. Video output requires OpenGL and a new file path. The gallery includes 13 nominal demonstrations and a second roll for comparison. Open the generated `index.html` locally. `sim.montage` renders the five groups above and `sim.preview` renders the opening pair of walks. Both verify trajectory digests and verdicts for the archived cases they use. See the [rendering notes](sim/ACTIONS.md#重建首页动图) and [simulator options](sim/README.md). If an archived trajectory differs locally, use `--case r004852 --view` to inspect your local run.
+Run from the repository root. Video output requires OpenGL and a new output path. The gallery includes 13 nominal demonstrations and a second roll for comparison. Open the generated `index.html` locally. Use `sim.montage` for the five motion panels and `sim.preview` for the two walks compared below. See the [rendering notes](sim/ACTIONS.md#重建首页动图) and [simulator options](sim/README.md).
 
 ```sh
 uv run --project sim --locked python -m sim --list
@@ -98,37 +84,23 @@ uv run --project sim --locked --extra video python -m sim.montage runs/panels
 uv run --project sim --locked --extra video python -m sim.preview walk.gif
 ```
 
-These commands check 11 locomotion cases, 148 action and recovery cases, and all 19,456 action and recovery cases, respectively. The default action sample is 24 cases. Each action check also runs 13 nominal preflights. The full check takes substantially longer.
-
-```sh
-uv run --project sim --locked python -m sim.check --extended --exact
-uv run --project sim --locked python -m sim.action_check --extended --exact
-uv run --project sim --locked python -m sim.action_check --all --exact
-```
-
-The reference platform is Windows x64, CPython 3.12.9 and MuJoCo 4.2.0. All 11 locomotion trajectories and verdicts matched there, including two falls. The [previous full check](sim/ACTIONS.md) also matched the original 9,216 skill and 10,240 recovery cases, including failures. WSL Ubuntu 24.04 matched 9/11 locomotion verdicts and 0/11 trajectory digests. Neither fall reproduced there. For cross-platform comparisons, inspect `same_trajectory` and `same_verdict` in `results.code.reference`.
-
-**Optional ONNX comparison.** Only the [velstand digest](assets.lock.json) is included. With an authorized model, `--model` verifies its digest before running both original configurations separately. This option works for locomotion without a viewer or video output.
-
-```sh
-uv run --project sim --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
-```
-
 </details>
 
 ## How the controller works
 
-The [C walking controller](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](experiment01/engine.c#L105-L145) applies scaling, filtering and joint limits. The controller has no access to simulator contact states or injected delays.
+The [walking controller](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](experiment01/engine.c#L105-L145) applies scaling, filtering and joint limits. Only onboard observations and commands reach the controller. The simulator keeps true contact states and injected delays for evaluation.
 
-Consider a stop request that arrives mid-stride. In [development failures](experiment01/SEVEN.md), some robots had both feet on the ground while the torso rocked further with each swing. We used angular velocity to [predict posture](policies/night01_main/controller.c#L653-L681) a few milliseconds ahead and compared this with extending the step.
+### How the agent improved stopping
 
-Each variant faced [4,608 starts and stops](experiment01/PROGRESS.md#1-月-1-日-0239) on the same 512 virtual robots. A 15 ms prediction reduced falls from 48 to 27 and increased passes from 4,412 to 4,466. Extending the step gave just 24 falls, but missed the braking criterion 355 times. A good stop must keep the robot upright and within the allowed distance. These were development comparisons. Only the frozen controller counts toward the official result.
+A stop command can arrive mid-stride. In [development replays](experiment01/SEVEN.md), some robots had both feet on the ground while the torso rocked further with each swing. The agent used gyro readings to [predict posture a few milliseconds ahead](policies/night01_main/controller.c#L653-L681) and compared the result with extending the step.
 
-Our approach to heuristic learning draws on Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/). Our long-term goal is **0 NN, 0 RL** across design, parameter generation and selection. Round 1 runs entirely in code. During development we fitted feedback for walking, sitting and standing, and rolling from ONNX demonstrations. Both kicks reused teacher-derived balance feedback. The full development history has yet to receive a separate 0 RL audit. [Policy provenance](docs/POLICY_PROVENANCE.md) · [Research principles](docs/PRINCIPLES.md)
+Each variant faced [4,608 trials](experiment01/PROGRESS.md#1-月-1-日-0239) on the same 512 virtual robots. A 15 ms prediction **reduced falls from 48 to 27 and raised passes from 4,412 to 4,466**. Extending the step gave just 24 falls but missed the braking criterion 355 times. Picking a controller required checking both balance and stopping distance.
+
+The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](experiment01/CONTROLLER_EVOLUTION.md) trace these decisions. These figures describe development runs. Only one candidate entered the blind evaluation, frozen before disclosure.
 
 ## Round 1 blind evaluation
 
-The [12-hour challenge](docs/night-01.md) froze one candidate, `night01_main`. The official V1 evaluation covered 95 groups, 37,376 scenarios and 89,600 policy runs including comparisons. These seven core tasks used 1,024 runs per policy per row with matched robots and conditions. Early terminations count in the denominator.
+The official V1 evaluation covered **95 groups, 37,376 scenarios and 89,600 policy runs** including comparisons. Each row below represents 1,024 runs per policy with matched virtual robots, surfaces, disturbances and commands. Early terminations count in the denominator.
 
 | Task | Code passes | Code falls | ONNX export passes | ONNX execution passes |
 |---|---:|---:|---:|---:|
@@ -140,19 +112,71 @@ The [12-hour challenge](docs/night-01.md) froze one candidate, `night01_main`. T
 | 10 m at 0.20 m/s | 891 | 2 | 0 | 0 |
 | 50 start–stop cycles | 304 | 5 | 0 | 2 |
 
-**Reading the table.** Both ONNX columns simulate the same velstand at scale 1, with head/leg filters of 1/1 for export and 0.5/0.7 for execution. Out-of-range requests, insufficient travel, heading errors or poor stops can fail a run even when the robot stays upright. Neither original configuration passed a 10 m trial. Export fell short of the distance in 984 and 1,007 runs at the two speeds. [Failure counts and confidence intervals](experiment01/evidence/official01_walk.md)
+The two ONNX columns simulate the same velstand model at scale 1. Head and leg filters are 1 / 1 for export and 0.5 / 0.7 for execution. Strict scoring checks both task performance and hard failures. Out-of-range requests, insufficient travel, heading errors or poor stops can all fail a run. [Failure counts and confidence intervals](experiment01/evidence/official01_walk.md)
 
-Each main speed and endurance task requires ≥99% overall, ≥98% in every condition family and zero hard failures. **Both main short walks passed. All four endurance tasks fell short.**
+At the two main short-walk speeds of 0.16 and 0.20 m/s, the C controller’s 95th percentile stopping distances were **30.61 and 31.99 mm**, reductions of 15.37% and 15.15% from the ONNX export configuration. Eight of 14 separate directional tasks met their targets, including forward and backward walking, right sidesteps, turns in either direction, both arcs and reversing a turn in place. [Full report](experiment01/REPORT.md)
 
-- **Walking.** Short walks require effective foot alternation, direction control, a stable stop and at least 40% of integrated commanded travel. At 0.20 m/s, median speed over four seconds including startup was 0.126 m/s. The official 10 m peak lateral limit is 50 cm. At the advanced 30 cm limit, 597 and 646 runs passed in speed order.
-- **Stance and stopping.** No falls occurred in stance, but 203 trials exceeded cumulative slip limits. In 719 repeated-stop trials, the within-trial 95th percentile stopping distance exceeded 30 mm. Of [nine falls in 7,168 runs](experiment01/FAILURES.md), eight showed instability during stopping. The ninth is the startup failure on the right above.
-- **Directions and skills.** Eight of 14 directional tasks met their targets. Get-ups from four lying orientations succeeded in 3,048 of 3,072 trials with external permission and clearance. Of eight other skills, `crouch` and `idle_chest` met their own criteria. Neither had a matched original baseline. `ground_pick` tested reach only. Grasping remains unverified. [Action guide](sim/ACTIONS.md)
+## Current limitations
+
+**Both main short walks passed. All four endurance tasks fell short. We recommend keeping the original policy in service.** The [acceptance criteria](docs/acceptance.current.md) require ≥99% overall, ≥98% in every condition family and zero hard failures for each main task.
+
+- **Walking accuracy.** The minimum travel for a short walk is 40% of integrated commanded distance. At 0.20 m/s, median speed over the four seconds including startup was 0.126 m/s. The official peak lateral limit over 10 m is 50 cm. At the advanced 30 cm limit, 597 and 646 runs passed in speed order.
+- **Stance and stopping.** Across 1,024 ten-minute disturbed stance trials, the robot never fell but exceeded cumulative slip limits 203 times. In 719 repeated-stop trials, the within-trial 95th percentile stopping distance exceeded 30 mm. Across the seven core tasks, the C controller fell 9 times in 7,168 trials. Neither original configuration fell. The separate directional tests recorded 4 more falls for the C controller.
+- **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched original baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. In 24 trials, the controller did not confirm stability in time. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
+- **Policy origins.** Our long-term goal is [0 NN, 0 RL](docs/PRINCIPLES.md). The controller runs independently of neural networks. During development we fitted some feedback for walking, sitting and standing, and rolling from ONNX demonstrations. Both kicks reused teacher-derived balance feedback. The full development history has yet to receive a separate 0 RL audit.
+
+### Two walks with the same policy
+
+![Two virtual robots receive the same 0.16 m/s command. One walks ahead while the other reverses and loses balance.](docs/walk.gif)
+
+*The first 4.82 seconds of two simulated 10 m walks at a commanded 0.16 m/s. The x readout measures forward displacement from the start. Left, `r004096` went on to finish 10 m. Right, `r004852` moved forward, reversed and crossed the fall threshold.*
+
+Eight of the [nine core falls](experiment01/FAILURES.md) showed instability during stopping. The remaining case was the startup failure on the right. All nine scenarios and verdicts are available. Seven include recorded frame-by-frame poses.
+
+<details>
+<summary><strong>Forward roll</strong> · Two landings from the same camera angle</summary>
+
+![The nominal robot ends on its back after 271.6 degrees, while the other stands after 360.1 degrees](docs/sim/roll.gif)
+
+The nominal robot on the left rolled 271.6° and ended on its back. Archived case `r023296` on the right rotated 360.1° and stood up. Of 768 standard trials, 523 completed the rotation and 312 passed the full test including a stable recovery.
+
+</details>
 
 [V2](experiment01/V2_COMPARISON.md) explored scoring sensitivity on the same data. The official V1 scores stand. [Post-blind variant 8](experiment01/RESCUE.md) fell 57 times on 192 new robots versus 52 for the frozen version. We rejected it.
 
-## From simulation to hardware
+### From simulation to hardware
 
-Simulation captures some failure modes. We still lack a success rate for this robot. [Transfer tests](experiment01/TRANSFER.md) varied mass distribution, centers of mass, mounting offsets, servo asymmetry, voltage, thermal derating, floors and delays. Some ranges were exploratory and still need [physical calibration](docs/sim2real.md).
+[Transfer tests](experiment01/TRANSFER.md) varied mass distribution, centers of mass, mounting offsets, servo asymmetry, voltage, thermal derating, floors and delays. Some ranges were exploratory and still need [physical calibration](docs/sim2real.md). [Earlier hardware observations](experiment01/P0.md) involved a different controller. Mock bus tests leave real loads and Bluetooth unverified. Round 1 establishes no hardware success rate for the frozen release. The evidence does not support direct deployment.
+
+## Reproduce the results
+
+These commands repeat the two runs in the [walk comparison](#two-walks-with-the-same-policy). The [renderer](sim/preview.py) uses the same case IDs. Both should exit successfully on the reference platform. The left case returns `passed: true`. The right returns `passed: false` with `fall` in `results.code.hard`. The `--require-exact` flag checks trajectory digest and verdict against the archive. Use `--require-pass` to require a successful motion.
+
+```sh
+uv run --project sim --locked python -m sim --case r004096 --require-exact
+uv run --project sim --locked python -m sim --case r004852 --require-exact
+```
+
+<details>
+<summary>Batch checks, platform differences and optional ONNX comparison</summary>
+
+These commands check 11 locomotion cases, 148 action and recovery cases, and all 19,456 action and recovery cases, respectively. The default action sample is 24 cases. Every action check also runs 13 nominal preflights.
+
+```sh
+uv run --project sim --locked python -m sim.check --extended --exact
+uv run --project sim --locked python -m sim.action_check --extended --exact
+uv run --project sim --locked python -m sim.action_check --all --exact
+```
+
+The reference platform is Windows x64, CPython 3.12.9 and MuJoCo 4.2.0. All 11 locomotion trajectories and verdicts matched there, including two falls. The [previous full check](sim/ACTIONS.md) also matched all 9,216 skill and 10,240 recovery cases, including failures. WSL Ubuntu 24.04 matched 9/11 locomotion verdicts and 0/11 trajectory digests. Neither fall reproduced there. For cross-platform comparisons, inspect `same_trajectory` and `same_verdict` in `results.code.reference`.
+
+Only the [velstand digest](assets.lock.json) is included. With an authorized model, `--model` verifies its digest before running both original configurations separately. This option works for locomotion without a viewer or video output.
+
+```sh
+uv run --project sim --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
+```
+
+</details>
 
 | Directory | Purpose |
 |---|---|
@@ -160,8 +184,6 @@ Simulation captures some failure modes. We still lack a success rate for this ro
 | [policies/](policies/README.md) | C source, constants and manifest shared by simulation and hardware integration. Verify the frozen copy with `python -I -S policies/verify.py` |
 | [real/](real/README.md) | control.69 adapter and q01–q08 history. q08 passed eight simulated bus tests on a Linux host. Default builds refuse real hardware |
 | [experiment01/](experiment01/REPORT.md) | Round 1 research, frozen candidate, original scoring and failure records. The original ID `night01_main` is retained |
-
-[Earlier hardware observations](experiment01/P0.md) involved a different controller. The history in `real/` identifies source revisions. It cannot establish the active version on a device. Mock tests leave real loads and the Bluetooth link unverified. Round 1 establishes no hardware success rate for the frozen release.
 
 ## Audit and license
 

@@ -1,6 +1,6 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　|　[Simulation gallery](#simulation-gallery) · [Blind evaluation](#round-1-blind-evaluation) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
+[中文](README.md) · **English**　|　[Simulation gallery](#simulation-gallery) · [Comparison](#pure-code-vs-reinforcement-learning) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
 
 Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). We applied the article’s idea of heuristic learning to a biped, letting an AI coding agent rewrite the motion policy in response to simulation feedback. **Could a pure C controller match or beat Microduck’s original reinforcement learning policy on walking stability?**
 
@@ -41,25 +41,26 @@ Top left shows the full sit-and-stand sequence. Top right uses a separate motion
 
 </details>
 
-## Round 1 blind evaluation
+## Pure code vs reinforcement learning
 
-The same frozen policy passed **all 3,072 short walks** and completed **3,048 of 3,072 get-ups** from four orientations with external clearance and permission.
+**The C controller tracked a straighter path and stopped sooner on short walks. The original ONNX policy fell less often across seven core tasks.** In 7,168 runs per policy, ONNX recorded **zero falls**. The C controller recorded **nine**, four on 10 m walks and five during repeated starts and stops.
 
-The official V1 evaluation covered **95 groups, 37,376 scenarios and 89,600 policy runs** including comparisons. Each row below represents 1,024 runs per policy with matched virtual robots, surfaces, disturbances and commands. Early terminations count in the denominator.
+The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared the frozen `night01_main` controller with velstand ONNX at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
 
-| Task | Code passes | Code falls | ONNX export passes | ONNX execution passes |
-|---|---:|---:|---:|---:|
-| Short 0.12 m/s (supplementary) | 1,024 | 0 | 217 | 327 |
-| Short 0.16 m/s | 1,024 | 0 | 118 | 454 |
-| Short 0.20 m/s | 1,024 | 0 | 36 | 274 |
-| Disturbed stance, 600 s | 819 | 0 | 24 | 35 |
-| 10 m at 0.16 m/s | 848 | 2 | 0 | 0 |
-| 10 m at 0.20 m/s | 891 | 2 | 0 | 0 |
-| 50 start–stop cycles | 304 | 5 | 0 | 2 |
+| Dimension | Metric | Pure C | Original ONNX |
+|---|---|---:|---:|
+| Capability | Basic walking completed | 1,024 / 1,024 | 1,017 / 1,024 |
+| Capability | Median forward distance in 4 s | 503.7 mm | 460.2 mm |
+| Capability | Median average forward speed including startup | 0.126 m/s | 0.115 m/s |
+| Motion quality | P95 absolute lateral drift at the end | 48.5 mm | 224.2 mm |
+| Motion quality | P95 absolute heading change | 5.89° | 52.03° |
+| Motion quality | P95 stopping distance | 32.0 mm | 44.1 mm |
+| Control requests | Runs with out-of-range requests before clipping | 0 / 1,024 | 51 / 1,024 |
+| Control requests | P95 peak frame-to-frame joint target change after clipping | 22.35° | 21.91° |
 
-The two ONNX columns simulate the same velstand model at scale 1. Head and leg filters are 1 / 1 for export and 0.5 / 0.7 for execution. Strict scoring checks both task performance and hard failures. Out-of-range requests, insufficient travel, heading errors or poor stops can all fail a run. [Failure counts and confidence intervals](experiment01/evidence/official01_walk.md)
+Basic walking requires a timely start, at least four effective foot alternations, at least 0.32 m of forward travel and a stable stop. Drift and heading are reported separately. P95 means the 95th percentile. For target changes we take the largest absolute change across joints and adjacent frames per run, then compute P95 across runs. [Control targets](experiment01/engine.c#L125-L144) do not measure physical joint motion or hardware loads.
 
-At the two main short-walk speeds of 0.16 and 0.20 m/s, the C controller’s 95th percentile stopping distances were **30.61 and 31.99 mm**, reductions of 15.37% and 15.15% from the ONNX export configuration. Eight of 14 separate directional tasks met their targets, including forward and backward walking, right sidesteps, turns in either direction, both arcs and reversing a turn in place. [Full report](experiment01/REPORT.md)
+[Official V1 scoring](experiment01/evidence/official01_walk.md) combined direction, stopping and request compliance. The table separates them using the [post-hoc V2 analysis](experiment01/V2_COMPARISON.md), with speed and target changes calculated from the same [archived runs](experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz). No new blind trials were run and the original scores stand.
 
 ## Hardware progress
 
@@ -115,7 +116,7 @@ Relative to q09, the combined walking policy still had [two new falls](v2/g37/or
 
 ## Current limitations
 
-Both main short walks passed. All four endurance tasks missed the [formal criteria](docs/acceptance.current.md). Across seven core tasks the code policy fell nine times and neither ONNX configuration fell. At a command of 0.20 m/s, the median speed over the four-second window was 0.126 m/s.
+In the [first-round report](experiment01/REPORT.md), both main short walks passed and all four endurance tasks missed the [formal criteria](docs/acceptance.current.md).
 
 - **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched original baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. In 24 trials, the controller did not confirm stability in time. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
 - **Policy origins.** Our long-term goal is [0 NN, 0 RL](docs/PRINCIPLES.md). The controller runs independently of neural networks. During development we fitted some feedback for walking, sitting and standing, and rolling from ONNX demonstrations. Both kicks reused teacher-derived balance feedback. The full development history has yet to receive a separate 0 RL audit.

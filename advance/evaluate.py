@@ -1,6 +1,7 @@
 """Detailed, signed-by-hash per-episode records, identical scoring for all actors."""
 from .delivery import *
 from .reward import augment
+from .motion import recovery_time
 import platform
 def init_world(src,actors,modes):
     global lab
@@ -23,6 +24,8 @@ def measure(c,d):
     t=np.arange(1,before+1)[:,None]
     r['sat_run']=int((t-np.maximum.accumulate(np.where(active,0,t),axis=0)).max(initial=0))
     if z is not None:
+        recovery_time(c,d,r)
+        r.update(raw_over=int(s[3270]),raw_max=round(float(s[3271]),6),shaping=round(float(s[3272]),6))
         zz=z.reshape(-1,16)
         r['impact100']=[round(float(zz[r['impact']:r['impact']+20,i].sum()*.005),6) if r['impact']>=0 else 0. for i in range(4)]
         r['load_head']=float(r['peaks'][0])
@@ -67,4 +70,3 @@ def verify_trials(base,name,configs,workers=5):
 def audit():
     return [('b10',get('move2',10)),('b40',get('move2',40)),('a31',get('adapt1',31)),('b51',get('move2',51)),('c0',joint()),('b20',get('move2',20))]
 if __name__=='__main__':verify_trials(91060000,'audit',audit(),5)
-

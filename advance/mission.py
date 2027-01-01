@@ -26,8 +26,17 @@ def recover(job):
     for actor in ('base','test'):
         r,d=entry(c,kind,condition,actor,world)
         y,z,log,x=d
-        a=r['walk'];b=r['halt'] if r['halt']>=0 else len(y)-1
-        r['served']=bool(a>=0 and r['relapse']<0 and r['upright'] and success(y,a,b-1,x[349,:3]))
+        a=r['walk'];b=r['halt'] if r['halt']>=0 else len(y)
+        v=x[349,:3]
+        r['progress']=motion(y,a,b-1,v) if a>=0 else None
+        r['primary']=bool(r['up']>=0 and a>=r['up'] and r['relapse']<0 and r['upright']
+                          and r['failure']<0 and success(y,a,b-1,v))
+        # The replanned path is a forward arc. Correct yaw alone does
+        # not demonstrate progress along this path.
+        r['served']=r['primary']
+        if kind==2 and r['primary']:
+            m=r['progress']
+            r['served']=bool(m['actual'][0]>max(.04,m['slip'],v[0]*.12*.02*(b-a-1)))
         r['active']=int((log[:,3]>0.).sum()) if actor=='test' else None
         r['actual_frames']=max(0,b-a) if a>=0 else 0
         rec[actor]=r

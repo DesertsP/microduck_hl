@@ -167,7 +167,7 @@ class Bench:
         self.sim.lib.set_lab.restype=None
         self.policies=dict(self.rt.policies)
         if adaptive:
-            code=(PKG/"controller.c").read_text(encoding="utf8")+"\n"+(HERE/"adaptive.c").read_text(encoding="utf8")
+            code=(PKG/"controller.c").read_text(encoding="utf8")+"\n"+(HERE/"response.c").read_text(encoding="utf8")
             self.ctrl=ct.CDLL(str(compile_text("terrain_policy",code)))
             self.ctrl.tune.argtypes=[ct.c_void_p]
             self.ctrl.tune.restype=None

@@ -5,7 +5,7 @@ def check(code='trial'):
     p,rows=read(code)
     q,nrows=nn(net)
     assert p['params']['candidate']==d['params']
-    assert hashlib.sha256((root/'trial/assist.c').read_text().encode()).hexdigest()==d['sha']
+    assert hashlib.sha256((root/code/'assist.c').read_text().encode()).hexdigest()==d['sha']
     assert p['keys']==q['keys'] and p['walk_parent']==q['walk_parent']=='unified'
     ids={k[0] for k,g in rows}
     assert ids==set(range(d['start'],d['start']+d['count'])) and len(rows)==28*len(ids)
@@ -18,7 +18,7 @@ def check(code='trial'):
     if code=="second":
         print("vs early",report([(k,{"stock":g["early"],"candidate":g["candidate"]}) for k,g in rows]))
     for k,g in rows:
-        a,b=g.values()
+        a,b=g['stock'],g['candidate']
         if (b['fall'] and not a['fall']) or (effect(a) and not effect(b)):
             print('lost',k,b['on'],b['fall_tick'],b['fall_pitch'],b['errors'])
     for name in ('stock','candidate'):

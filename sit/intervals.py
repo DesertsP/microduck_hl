@@ -18,4 +18,4 @@ def intervals(net,code):
         d=z[:,:2]/28*100
         boot=d[rng.integers(len(z),size=(20000,len(z)))].mean(axis=1)
         print(reference,'fall/completion',d.mean(0).round(3),'95%',np.percentile(boot,[2.5,97.5],axis=0).round(3))
-if __name__=='__main__':intervals('nntrial','trial')
+if __name__=='__main__':intervals(*sys.argv[1:]) if len(sys.argv)>1 else intervals('nntrial','trial')

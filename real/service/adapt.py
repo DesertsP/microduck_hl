@@ -24,6 +24,27 @@ io.write_text(text.replace(mark,mark+'''
 k="self.torque_writes += 1;"
 assert read(io).count(k)==1
 io.write_text(read(io).replace(k,k+'if on && let Ok(n)=std::fs::read_to_string("fixture-arm-ms"){std::thread::sleep(std::time::Duration::from_millis(n.trim().parse().unwrap()));}'))
+t=read(io)
+k='        if self.fail_next_read {'
+assert t.count(k)==1
+t=t.replace(k,"""
+        // Fake only. Inject actual read errors for an exact count and record any illegal write.
+        let stopped=std::path::Path::new("fixture-no-write");
+        if stopped.exists(){let _=std::fs::remove_file(stopped);}
+        static COUNT:std::sync::atomic::AtomicUsize=std::sync::atomic::AtomicUsize::new(0);
+        if let Ok(n)=std::fs::read_to_string("fixture-drop"){
+           let i=COUNT.fetch_add(1,std::sync::atomic::Ordering::SeqCst);
+           if i<n.trim().parse::<usize>().unwrap(){
+              std::fs::write(stopped,b"1").unwrap();
+              return Err(IoError::Bus(if std::path::Path::new("fixture-imu").exists(){
+                "Feetech Sync Read checksum error; missing IDs [200]".into()
+              }else{"Feetech Sync Read checksum error; missing IDs [11]".into()}))
+           }
+        }
+"""+k)
+k='if std::path::Path::new("fixture-bus-error").exists()'
+assert t.count(k)==1
+io.write_text(t.replace(k,'if std::path::Path::new("fixture-no-write").exists(){std::fs::write("fixture-illegal",b"1").unwrap();return Err(IoError::Simulated)}'+k))
 pol=dc/'policy.rs'
 t=read(pol)
 a=t.index("pub(crate) fn ensure_runtime()")
@@ -39,7 +60,7 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q05'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q06'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1
@@ -82,7 +103,7 @@ before('    if let Some(reason) = state.policy_error.load_full() {\n        stat
         tracing::error!("controller load failed or runtime contamination");return
     }''')
 after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("pad trial unavailable");return};''')
-before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false;')
+before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false; let mut gap_count=0u32; let mut last_good_write:Option<Instant>=None;')
 before('        for ((ema, target), accel) in twist_ema','        if !trial.allowed()||trial.phase()!=2{twist_ema=[0.;3];}')
 before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs')+'''
         // Never use pre-enable positions for a post-enable trajectory.
@@ -110,6 +131,15 @@ change('        if !powered_off\n            && let (Bringup::Limp, true, true, 
 # No other torque-on paths, including automatic fall recovery or re-enable.
 assert s.count('safety.set_torque(true)')==3
 s=s.replace('safety.set_torque(true)','if trial.allowed() && trial.phase()==1 {safety.set_torque(true)}else{safety.set_torque(false).and_then(|_|Err(duck_control::io::IoError::Bus("trial denied torque".into()))) }')
+change('if md_active && snapshot.enabled && was_driving && (!imu_warm || fresh.is_none()) {','if md_active && snapshot.enabled && was_driving && (!imu_warm || (fresh.is_none()&&!gap)) {')
+before('            (true, _) if md_skip =>',"""
+            (true, _) if gap&&!md_skip => {
+                // Account for this control tick, never mark the sensor bits valid.
+                if md_gate.flags(tick_start,0,false)&24!=24{trial.revoke();}
+                (last_targets,policy_cfg.gain,false,"read_hold".into())
+            }
+""")
+before('        if md_wrote && tick_start.elapsed() >= Duration::from_millis(20) {','        if gap {targets=last_targets;}')
 change('                    let flags=md_gate.flags(tick_start,phase,valid);','''                    let flags=if trial.allowed()&&trial.phase()==2&&phase==0&&valid&&
                          trial::bounded(adapted.twist)&&!snapshot.pose.active&&adapted.head.iter().all(|a|*a==0.){
                          md_gate.flags(tick_start,phase,valid)&31
@@ -119,14 +149,14 @@ change('                            if md_gate.recovering && phase==0 {md_gate.l
                             }''')
 change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_off && shutdown_rest.is_none()) {','''        if trial.armed&&(!trial.allowed()||md_skip||md_gate.locked||tick_start.elapsed()>=Duration::from_millis(if setup_frame {60}else{20})||
            !targets.iter().all(|x|x.is_finite())||!trial::bounded(snapshot.command.twist)||(trial.phase()!=2&&snapshot.command.twist!=[0.;3])||
-           trial.phase()==2&&(!driving||!md_wrote)||safety.fallen()||powered_off||
-           !safety.feetech_control_status().is_some_and(|v|v.all_joints_fresh&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
+           trial.phase()==2&&(!driving||(!md_wrote&&!gap))||safety.fallen()||powered_off||
+           !safety.feetech_control_status().is_some_and(|v|(v.all_joints_fresh||gap)&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
               trial.revoke();
         }
-        if !setup_frame && startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
+        if !gap && !setup_frame && startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
 change('if md_active && driving {md_gate.locked=true;}','if md_active {md_gate.locked=true;trial.revoke();}')
 change('Ok(applied) => limits.extend(applied.limits),','''Ok(applied) => {
-                    if !applied.limits.is_empty(){trial.revoke();}
+                    if !applied.limits.is_empty(){trial.revoke();}else{last_good_write=Some(tick_start);}
                     if driving&&md_wrote{
                        trial::WRITES.fetch_add(1,Ordering::SeqCst);
                        trial::MAX_US.fetch_max(tick_start.elapsed().as_micros() as u64,Ordering::SeqCst);

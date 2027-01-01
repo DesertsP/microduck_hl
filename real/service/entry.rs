@@ -10,9 +10,27 @@ let native_status=safety.feetech_control_status();
         let feedback=native_status.as_ref().is_some_and(|n|n.imu_ready&&n.all_joints_fresh&&n.imu_mount_verified&&!n.joints_held
              &&n.torque_state_confirmed==Some(trial.armed));
         let low=bringup==Bringup::Limp;
-        let safe=controller.as_ref().is_some_and(Controller::md_native)&&valid_input&&feedback&&safety.imu_ready()&&!safety.fallen()&&
+        let full_safe=controller.as_ref().is_some_and(Controller::md_native)&&valid_input&&feedback&&safety.imu_ready()&&!safety.fallen()&&
                 !powered_off&&!md_gate.locked&&state.policy_error.load().is_none()&&state.deployment_error.load().is_none()&&
                 state.consecutive_errors.load(Ordering::Relaxed)==0&&state.torque_on_failure.load().is_none();
+        // A short loss on the servo telemetry read only. Never infer, send a target,
+        // enable torque, or cross a mode boundary using the previous sample.
+        let incomplete=fresh.is_some() && valid_input && native_status.as_ref().is_some_and(|n|!n.all_joints_fresh);
+        let lost=fresh.is_none() && trial::joint_drop(read_error.as_deref());
+        let gap=trial.armed && !need_rebase && (incomplete||lost) && sensors.is_some() &&
+            last_good_write.is_some_and(|t:Instant| t.elapsed()<=Duration::from_millis(80)) &&
+            gap_count<COAST_TICKS && safety.imu_ready() && !safety.fallen() && !powered_off &&
+            !md_gate.locked && state.policy_error.load().is_none() && state.deployment_error.load().is_none() &&
+            native_status.as_ref().is_some_and(|n|n.imu_ready&&n.imu_mount_verified&&!n.joints_held&&n.torque_state_confirmed==Some(true)) &&
+            state.torque_on_failure.load().is_none() && controller.as_ref().is_some_and(Controller::md_native) &&
+            (trial.phase()==1 || (trial.phase()==2&&was_driving));
+        let safe=full_safe||gap;
+        if gap {
+           gap_count+=1;
+           trial::PAUSED.fetch_add(1,Ordering::Relaxed);
+           trial::LONGEST.fetch_max(gap_count as u64,Ordering::Relaxed);
+           if let Bringup::Homing{ref mut since,..}=bringup{*since=(*since+period).min(tick_start);}
+        }else if full_safe{gap_count=0}
         if trial.armed&&!safe{
            let ok=[fresh.is_some(),valid_input,feedback,safety.imu_ready(),!safety.fallen(),!powered_off,
              !md_gate.locked,state.policy_error.load().is_none(),state.deployment_error.load().is_none(),
@@ -22,7 +40,7 @@ let native_status=safety.feetech_control_status();
            for (i,v) in ok.iter().enumerate(){if !*v{why|=1<<i;}}
            trial::GUARD_MASK.store(why,Ordering::SeqCst);
         }
-        let home=upright&&bringup==Bringup::Ready&&state.home_start.load_full().is_some_and(|r|r.refusal(tick_start).is_none());
+        let home=full_safe&&upright&&bringup==Bringup::Ready&&state.home_start.load_full().is_some_and(|r|r.refusal(tick_start).is_none());
         match trial.tick(tick_start,safe,low,home){
           1=>{intents.stop();intents.set_enabled(false);intents.request_init();}
           2=>{intents.stop();intents.set_enabled(true);}

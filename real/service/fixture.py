@@ -126,6 +126,20 @@ def run(binary,folder,params,mode):
       elif mode=='idle_loss':
        pulse(.2)
        time.sleep(.24)
+      elif mode in ('drop1','drop3','drop4','imu'):
+       n=int(mode[-1]) if mode!='imu' else 1
+       if mode=='imu':(d/'fixture-imu').touch()
+       (d/'count.tmp').write_text(str(n))
+       (d/'count.tmp').rename(d/'fixture-drop')
+       pulse(.28,(.06,0.,0.),.018)
+       rc=step()
+       check(not (d/'fixture-illegal').exists(),'write on missing frame')
+       check(rc['held_ticks']==(0 if mode=='imu' else min(n,3)),rc)
+       if mode in ('drop1','drop3'):
+        check(rc['armed'] and rc['phase']==2 and rc['walk_frames']>st['walk_frames']+4 and rc['longest_gap']==n,rc)
+        check(sample()['move']['applied'][0]>.01,'no return to walk')
+        rpc(d,'robot.relax')
+       else:check(rc['aborted'] and rc['cut_code']==1 and rc['confirmed_off'],rc)
       elif mode=='continuous':
        pulse(5.1,(.16,0.,0.),.018)
        check(sample()['move']['requested'][0]>.119,'premature speed reset')
@@ -140,7 +154,7 @@ def run(binary,folder,params,mode):
       elif mode in ('feedback','write'):
        marker=d/('fixture-stale' if mode=='feedback' else 'fixture-bus-error')
        marker.touch()
-       time.sleep(.051)
+       pulse(.14,(.06,0.,0.),.018) if mode=='feedback' else time.sleep(.051)
        marker.unlink()
       else:raise ValueError(mode)
     time.sleep(.19)
@@ -148,6 +162,7 @@ def run(binary,folder,params,mode):
     check(not stop['armed'] and stop['aborted'] and stop['phase']==9 and stop['confirmed_off'],stop)
     check(stop['walk_frames']==0 if mode in ('inclined','arm_timeout') else stop['walk_frames']>=20,stop)
     if mode=='feedback':check(stop['guard_mask']&4,stop)
+    if mode=='feedback':check(stop['held_ticks']>=1,stop)
     if mode in ('feedback','write'):check(stop['cut_code']!=3,stop)
     pulse(.2)
     check(not press(True),'rearm')
@@ -155,7 +170,7 @@ def run(binary,folder,params,mode):
     for i in range(4):
      v=sample()
      check(v["safety"]["limp"] and v['policy']=='held' and v['move']['applied']==[0,0,0],(v['move'],v['policy'],v['safety']['limp']))
-    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],mask=stop['guard_mask'],max_walk_write_us=stop['max_walk_write_us'])
+    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],mask=stop['guard_mask'],held=stop['held_ticks'],gap=stop['longest_gap'],max_walk_write_us=stop['max_walk_write_us'])
    except BaseException:
     print((d/'test.log').read_text()[-1450:],file=sys.stderr)
     raise

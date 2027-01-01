@@ -27,6 +27,22 @@ The viewer needs a local desktop. It displays the computed poses in memory. The 
 
 The runner covers standing, straight walking, randomized starts and stops and 14 directional tasks. To run a paired comparison with your own authorized original model, add `--extra baseline` before `python` and `--model /path/to/policy.onnx` after `-m repro`. Only the recorded model hash is accepted. The original network is not included.
 
+## Watch individual skills and recovery
+
+```sh
+uv run --project repro --locked python -m repro --list
+uv run --project repro --locked python -m repro --task kick_left --view --rate 0.5
+uv run --project repro --locked python -m repro --task rise_right --view
+uv run --project repro --locked --extra video python -m repro.gallery
+uv run --project repro --locked python -m repro.action_check --exact
+```
+
+The [action guide](repro/ACTIONS.md) includes the complete command list. Choose `sitstand`, `crouch`, `idle_chest`, `ground_pick` (reach only), `kick_left`, `kick_right`, `hop_stable`, `roulade`, or `from_seated`. For recovery, choose `rise_front`, `rise_back`, `rise_left` or `rise_right`. Use `--mode block` to test a withheld clearance signal. Recovery requires both physical stability and controller confirmation. Omit `--view` to run without a desktop.
+
+The gallery command renders new simulations with MuJoCo and prints the path to a local HTML page. Open it to select clips, slow down playback and inspect the JSON results. Video rendering needs OpenGL. With EGL available on a Linux server, set `MUJOCO_GL=egl`. Use `--extra video` with `python -m repro --task hop_stable --video runs/hop.mp4` to render one file.
+
+On Windows the nominal forward roll stopped at about 272 degrees and failed. The gallery also includes a completed roll from a separate case, `r023296`. All 19,456 Windows skill and recovery trajectories, verdicts and shared metrics matched the archive, including failures. On WSL Ubuntu 24.04, the 24 sampled verdicts matched but the trajectories differed at the byte level. Use `repro.action_check` without `--exact` to compare verdicts only. The optional velstand model is restricted to walk trials.
+
 ## Result and limits
 
 The frozen controller passed 3,072 short trials and fell in 9 of 7,168 core trials. The two velstand profiles had zero falls across those core trials but failed other criteria. The [later intervention](night01/RESCUE.md) did not justify replacing the frozen controller. Simulation results do not establish real-world readiness. No autonomous hardware test or hardware success rate is claimed for this version.

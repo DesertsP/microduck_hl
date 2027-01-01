@@ -1,6 +1,6 @@
 # Microduck-HL — 0 NN, 0 RL and Code only as Policy
 
-[English](README.en.md) · [独立仿真](repro/README.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [许可](LICENSE)
+[English](README.en.md) · [独立仿真](repro/README.md) · [动作与起身](repro/ACTIONS.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [许可](LICENSE)
 
 我们的目标是让 Microduck 仅靠可读的控制程序学会站稳、行走、受扰后恢复平衡，并能完成没有现成示范的新动作。AI 负责写代码、分析失败和改进算法。机器人每一帧的动作都由本地程序根据机载观测、指令和自身状态计算。
 
@@ -22,12 +22,17 @@ uv run --project repro --locked python -m repro --require-pass
 
 | 接下来可以做什么 | 在仓库根目录执行 |
 |---|---|
+| 在浏览器逐个看 13 项标称演示及翻滚对照 | `uv run --project repro --locked --extra video python -m repro.gallery`，打开输出的 `index.html` |
+| 半速观看左脚踢球 | `uv run --project repro --locked python -m repro --task kick_left --view --rate 0.5` |
+| 观看前倒自主起身 | `uv run --project repro --locked python -m repro --task rise_front --view` |
 | 在图形桌面看原地换向 | `uv run --project repro --locked python -m repro --task pivot --view` |
 | 在地面与时延扰动下走 10 米 | `uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3` |
 | 重算一个真实记录过的仿真跌倒 | `uv run --project repro --locked python -m repro --case r004852` |
 | 在参考环境复核 11 个成功和失败案例 | `uv run --project repro --locked python -m repro.check --extended --exact` |
 
-**精确对照使用 Windows x64。** Linux 已验证可以运行默认仿真，跨平台轨迹和任务结局会有差异。验证范围、参数、可选 ONNX 基准与平台实测见[独立运行说明](repro/README.md)。本入口覆盖核心步态和 14 类全向指令。其他技能、起身及手柄压力测试见研究报告，不在这个入口中。
+**精确对照使用 Windows x64。** Linux 已验证可以运行默认仿真，跨平台轨迹和任务结局会有差异。验证范围、参数、可选 ONNX 基准与平台实测见[独立运行说明](repro/README.md)。本入口覆盖核心步态、14 类全向指令、[八个技能、承重坐姿起立及四向起身](repro/ACTIONS.md)。用 `--list` 查看任务名。手柄连续压力测试和完整部署程序另见研究报告。
+
+**动作演示与复验。** Windows 标称机上 13 项演示中有 12 项通过。前滚翻约 272° 后没能站稳，回放页另列同一版本在指定工况 `r023296` 完成约 360° 的片段。对 9,216 个技能试验和 10,240 个起身试验逐例复算，轨迹摘要、判定和可比指标均与原记录一致，其中包含原始失败。
 
 ## 许可与复核范围
 

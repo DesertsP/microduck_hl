@@ -39,7 +39,7 @@ def verify():
         if name.startswith("robot/"):
             checked(HERE / name, sha)
     physics = json.loads(checked(HERE / "physics.json", PHYSICS))
-    manifest = json.loads((PKG / "manifest.json").read_bytes())
+    manifest = json.loads(checked(PKG / "manifest.json", inputs["night01/release/night01_main/manifest.json"]))
     for name in ("controller.c", "constants.bin"):
         checked(PKG / name, manifest["sha256"][name])
     return physics, manifest, assets
@@ -56,7 +56,8 @@ def shared_library():
     return files.pop()
 
 
-def build(src):
+def build(src, headers_needed=False):
+    headers_needed = headers_needed or src == ENGINE
     folder = Path(mj.__file__).parent
     headers = folder / "include"
     if os.name == "nt":
@@ -65,7 +66,7 @@ def build(src):
         expected = json.loads((TRIAL / "FROZEN.json").read_bytes())["compiler_sha256"]
         checked(compiler, expected)
         flags = ["-shared"]
-        if src == ENGINE:
+        if headers_needed:
             flags += ["-I" + str(headers)]
     else:
         compiler = Path(distribution("ziglang").locate_file("ziglang/zig"))
@@ -76,7 +77,7 @@ def build(src):
     fingerprint.update(str(compiler.stat().st_size).encode())
     if os.name == "nt":
         fingerprint.update((compiler.parent / "libtcc.dll").read_bytes())
-    if src == ENGINE:
+    if headers_needed:
         for header in sorted((headers / "mujoco").glob("*.h")):
             fingerprint.update(header.read_bytes())
     cache = HERE / ".build"
@@ -96,11 +97,24 @@ def build(src):
     return dest
 
 
+def compile_text(name, code, headers_needed=False):
+    # Compile only internally composed sources. build() fingerprints the text,
+    # compiler and headers and keeps built libraries under the ignored cache.
+    cache = HERE / ".build"
+    cache.mkdir(exist_ok=True)
+    with tempfile.TemporaryDirectory(dir=cache) as directory:
+        src = Path(directory) / (name + ".c")
+        src.write_bytes(code.encode("utf8"))
+        return build(src, headers_needed)
+
+
 class Runtime:
     def __init__(self, model=None):
         if sys.byteorder != "little" or ct.sizeof(ct.c_void_p) != 8:
             raise RuntimeError("Requires a 64-bit little-endian Python")
         physics, self.manifest, assets = verify()
+        self.physics = physics
+        self.actions = None
         self.sim = Sim(physics, build(ENGINE), shared_library())
         self.lib = ct.CDLL(str(build(PKG / "controller.c")))
         self.params = np.fromfile(PKG / "constants.bin", dtype="<f8")

@@ -1,2 +1,3 @@
 *.stl binary
 *.xml text eol=lf
+*.bin binary

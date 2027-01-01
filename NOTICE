@@ -31,6 +31,7 @@ restriction is asserted over separately licensed upstream material.
   package, credentials, original neural networks and SDK are not bundled.
   The project does not grant any rights to third-party policies or hardware.
 * Python, MuJoCo, NumPy, Zig, TinyCC and other dependencies are installed
-  separately under their respective licenses. See repro/uv.lock.
+  separately under their respective licenses. Optional video output uses
+  Pillow and imageio-ffmpeg with its own FFmpeg distribution. See repro/uv.lock.
 
 This independent research project is not endorsed by the upstream authors.

@@ -1,7 +1,7 @@
-//! One supervised DualSense trial, no remote motion lease.
+//! Read-only instrumentation for the stock control.69 power and input loop.
 use super::proto;
-use std::{sync::atomic::{AtomicBool,AtomicU64,Ordering::*},time::{Instant,Duration},path::Path};
-pub static ABORT:AtomicBool=AtomicBool::new(false);
+use std::{sync::atomic::{AtomicBool,AtomicU64,Ordering::*},path::Path};
+
 pub static CYCLES:AtomicU64=AtomicU64::new(0);
 pub static READY:AtomicBool=AtomicBool::new(false);
 pub static BENCH:AtomicBool=AtomicBool::new(false);
@@ -10,29 +10,43 @@ pub static ARMED:AtomicBool=AtomicBool::new(false);
 pub static WRITES:AtomicU64=AtomicU64::new(0);
 pub static OFF:AtomicBool=AtomicBool::new(false);
 pub static MAX_US:AtomicU64=AtomicU64::new(0);
-pub const ROOT:&str="/opt/robot/mdzero69-q07";
+pub const ROOT:&str="/opt/robot/mdzero69-q08";
 fn clock()->u64{proto::clock::monotonic_ns()}
 pub fn clean()->bool{std::fs::read_to_string("/proc/self/maps").is_ok_and(|s|!s.to_ascii_lowercase().contains("libonnxruntime"))}
 pub fn public(method:&str)->bool{matches!(method,"hello"|"robot.mode"|"robot.health"|"robot.policies"|"robot.subscribe"|"robot.busStatus"|"robot.startupSubscribe"|"robot.safeToRestart"|"robot.status"|"robot.features"|"robot.info")}
-pub fn status()->serde_json::Value{
- serde_json::json!({"build":"mdzero69-q07","fixture":BENCH.load(SeqCst),"cycles":CYCLES.load(SeqCst),
- "qualified":READY.load(SeqCst),"phase":PHASE.load(SeqCst),"armed":ARMED.load(SeqCst),"aborted":ABORT.load(SeqCst),
- "ort_absent":clean(),"allowed":"physical-pad-only","home_ok":HOME_OK.load(SeqCst),"input_frames":SENT.load(SeqCst),"cut_code":REASON.load(SeqCst),"guard_mask":GUARD_MASK.load(SeqCst),"walk_timer":false,"home_pauses":PAUSES.load(SeqCst),"held_ticks":PAUSED.load(SeqCst),"longest_gap":LONGEST.load(SeqCst),
- "pad_alive":PAD.lock().unwrap().alive(clock()),"disabled":["roller_stand","handstand"],
- "walk_frames":WRITES.load(SeqCst),"max_walk_write_us":MAX_US.load(SeqCst),"confirmed_off":OFF.load(SeqCst)})
-}
 pub fn protected(path:&Path,dir:bool)->bool{
  use std::os::unix::fs::MetadataExt;
  std::fs::symlink_metadata(path).is_ok_and(|m|m.uid()==0&&m.mode()&0o022==0&&if dir{m.is_dir()}else{m.is_file()})
 }
-include!("pad.rs");
 
-pub static PAUSES:AtomicU64=AtomicU64::new(0);
-pub static PAUSED:AtomicU64=AtomicU64::new(0);
-pub static LONGEST:AtomicU64=AtomicU64::new(0);
-pub fn joint_drop(e:Option<&str>)->bool{
-    let Some(t)=e.and_then(|s|s.strip_prefix("bus transaction failed: Feetech Sync Read ")) else{return false};
-    let Some((reason,ids))=t.split_once("; missing IDs [") else{return false};
-    matches!(reason,"checksum error"|"timeout") && ids.strip_suffix(']').is_some_and(|list|
-        list.split(',').all(|x|matches!(x.trim().parse::<u8>(),Ok(10..=14|20..=24|30..=34))))
+pub fn device(uid:u32,pid:Option<i32>)->Option<u64>{
+ use std::os::unix::fs::MetadataExt;
+ if BENCH.load(SeqCst){return Path::new("fixture-pad").is_file().then_some(1)}
+ if uid!=985{return None}
+ let dir=Path::new("/proc").join(pid?.to_string());
+ if std::fs::read_link(dir.join("exe")).ok()?!=Path::new("/opt/robot/feetech-ft5-r5/padd")
+  || !std::fs::read_to_string(dir.join("cgroup")).ok()?.lines().any(|x|x=="0::/system.slice/padd.service"){return None}
+ let js=Path::new("/sys/class/input/js0/device");
+ if Path::new("/dev/input/js1").exists() ||
+ std::fs::read_to_string(js.join("name")).ok()?.trim()!="DualSense Wireless Controller"||
+ std::fs::read_to_string(js.join("id/bustype")).ok()?.trim()!="0005"{return None}
+ Some(std::fs::metadata("/dev/input/js0").ok()?.ino())
+}
+
+pub static INPUT:AtomicU64=AtomicU64::new(0);
+pub static LAST_PAD:AtomicU64=AtomicU64::new(0);
+pub static HOME:AtomicBool=AtomicBool::new(false);
+pub static GAPS:AtomicU64=AtomicU64::new(0);
+pub static SKIPPED:AtomicU64=AtomicU64::new(0);
+pub static PEAK:AtomicU64=AtomicU64::new(0);
+pub fn pad_seen(){LAST_PAD.store(clock(),Relaxed)}
+pub fn checks()->bool{clean()}
+pub fn status()->serde_json::Value{
+ let last=LAST_PAD.load(Relaxed);
+ serde_json::json!({"build":"mdzero69-q08","fixture":BENCH.load(Relaxed),"cycles":CYCLES.load(Relaxed),
+ "qualified":READY.load(Relaxed),"phase":PHASE.load(Relaxed),"armed":ARMED.load(Relaxed),
+ "ort_absent":clean(),"allowed":"control.69-pad","home_ok":HOME.load(Relaxed),"input_frames":INPUT.load(Relaxed),
+ "walk_timer":false,"held_ticks":GAPS.load(Relaxed),"longest_gap":PEAK.load(Relaxed),"native_no_write":SKIPPED.load(Relaxed),
+ "pad_alive":last!=0&&clock().saturating_sub(last)<300000000,"disabled":["roller_stand","handstand"],
+ "walk_frames":WRITES.load(Relaxed),"max_walk_write_us":MAX_US.load(Relaxed),"confirmed_off":OFF.load(Relaxed)})
 }

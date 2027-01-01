@@ -64,12 +64,12 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q07'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q08'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1
 check.write_text(s)
-(src/'pad.rs').write_text(read(here/'pad.rs'))
+
 (src/'trial.rs').write_text(read(here/'trial.rs'))
 main=src/'main.rs'
 s=read(main)
@@ -106,74 +106,36 @@ change('''    let mut policy_cfg = resolve_runtime_policy(
 before('    if let Some(reason) = state.policy_error.load_full() {\n        state.startup_step(3,','''    if !controller.as_ref().is_some_and(Controller::md_native)|| !trial::clean(){
         tracing::error!("controller load failed or runtime contamination");return
     }''')
-after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("pad trial unavailable");return};''')
-before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false; let mut settle=0u8; let mut gap_count=0u32; let mut last_good_write:Option<Instant>=None;')
-before('        for ((ema, target), accel) in twist_ema','        if !trial.allowed()||trial.phase()!=2{twist_ema=[0.;3];}')
-before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs')+'''
-        // Never use pre-enable positions for a post-enable trajectory.
-        if std::mem::take(&mut need_rebase) {
-            if let Some(measured)=fresh.as_ref() && safe && trial.allowed() && trial.phase()==1 {
-                bringup=Bringup::Homing{from:measured.positions,since:tick_start,to:duck_control::deployment::home()};
-            } else {trial.revoke();intents.request_relax();}
-        }
-        let mut setup_frame=false;
-''')
-before('                            tracing::warn!(\n                                ?HOME_RAMP,\n                                "robot.init: torque on, ramping to selected pose"', '''
-                            setup_frame=true;
-                            need_rebase=true;
-                            trial.initialized();
-''')
+
+# Take the upstream input, power, safety, walk toggle and feedback loop verbatim.
+original=read(work.parent/'input/runtime69/robotd/src/main.rs')
+a='    let mut was_driving = false;'
+b='        state.laser_on.store(laser.active(), Ordering::Relaxed);'
+assert s.count(a)==s.count(b)==original.count(a)==original.count(b)==1
+s=s[:s.index('    let mut md_gate=md_gate::Gate::new();')]+original[original.index(a):original.index(b)]+s[s.index(b):]
 before('        if request.method == proto::method::ROBOT_RAW_SUBSCRIBE {',read(here/'rpc.rs'))
-change('        let power_request = intents.take_power_request();','''        let power_request=match intents.take_power_request(){
-            Some(intents::PowerRequest::Relax)=>Some(intents::PowerRequest::Relax),
-            Some(intents::PowerRequest::Init) if trial.allowed()&&matches!(trial.phase(),1|3)=>Some(intents::PowerRequest::Init),
-            Some(_)=>{trial.revoke();Some(intents::PowerRequest::Relax)}
-            None=>None
-        };''')
-after('                    tracing::warn!("robot.relax: torque off");','                    trial.cut=false;')
-change('        if !powered_off\n            && let (Bringup::Limp, true, true, Some(sensors)) = (','        if trial.allowed() && trial.phase()==1 && !powered_off\n            && let (Bringup::Limp, true, true, Some(sensors)) = (')
-# No other torque-on paths, including automatic fall recovery or re-enable.
-assert s.count('safety.set_torque(true)')==3
-s=s.replace('safety.set_torque(true)','if trial.allowed() && trial.phase()==1 {safety.set_torque(true)}else{safety.set_torque(false).and_then(|_|Err(duck_control::io::IoError::Bus("trial denied torque".into()))) }')
-change('if md_active && snapshot.enabled && was_driving && (!imu_warm || fresh.is_none()) {','if md_active && snapshot.enabled && was_driving && (!imu_warm || (fresh.is_none()&&!gap)) {')
-before('            (true, _) if md_skip =>',"""
-            (true, _) if gap&&!md_skip => {
-                // Account for this control tick, never mark the sensor bits valid.
-                if md_gate.flags(tick_start,0,false)&24!=24{trial.revoke();}
-                (last_targets,policy_cfg.gain,false,"read_hold".into())
-            }
-""")
-before('        if md_wrote && tick_start.elapsed() >= Duration::from_millis(20) {','        if gap||pause_home {targets=last_targets;}')
-change('                    let flags=md_gate.flags(tick_start,phase,valid);','''                    let flags=if trial.allowed()&&trial.phase()==2&&phase==0&&valid&&
-                         trial::bounded(adapted.twist)&&!snapshot.pose.active&&adapted.head.iter().all(|a|*a==0.){
-                         md_gate.flags(tick_start,phase,valid)&31
-                    }else{0};''')
-change('                            if md_gate.recovering && phase==0 {md_gate.locked=true;md_skip=true;}','''                            if phase!=0||!controller.md_state().is_some_and(|(k,_,status,_)|k==0&&status==0) {
-                              md_gate.locked=true;md_skip=true;trial.revoke();
-                            }''')
-change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_off && shutdown_rest.is_none()) {','''        if trial.armed&&(!trial.allowed()||md_skip||md_gate.locked||tick_start.elapsed()>=Duration::from_millis(if setup_frame {60}else{20})||
-           !targets.iter().all(|x|x.is_finite())||!trial::bounded(snapshot.command.twist)||(trial.phase()!=2&&snapshot.command.twist!=[0.;3])||
-           trial.phase()==2&&(!driving||(!md_wrote&&!gap))||safety.fallen()||powered_off||
-           !safety.feetech_control_status().is_some_and(|v|(v.all_joints_fresh||gap)&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
-              trial.revoke();
-        }
-        if !pause_home && !gap && !setup_frame && startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
-change('if md_active && driving {md_gate.locked=true;}','if md_active {md_gate.locked=true;trial.revoke();}')
+before('    let mut was_driving = false;', '    let mut md_gate=md_gate::Gate::new();')
+before('        let driving = snapshot.enabled\n            && bringup == Bringup::Ready',read(here/'entry.rs'))
+before('            (true, Some(sensors)) => {','''            (true, _) if skip_native => (last_targets,policy_cfg.gain,false,"read_hold".into()),''')
+before('                match controller.step(sensors, &adapted, snapshot.pose.active, dt, scale_mult) {','''                if native {controller.md_prepare(flags);}''')
+before('                        policy_mouth = step.drives_mouth;', '''                        native_result=native;''')
+before('                        tracing::warn!(error = %e, "inference failed; holding");','''                        if native {skip_native=true;}''')
+change('        if startup_pose_ready {\n            last_targets = targets;', '''        // A native no-write result is not a torque request. Original motor
+        // handling remains in charge on stop, power transition and loss of feedback.
+        if startup_pose_ready && !(driving && skip_native) {
+            last_targets = targets;''')
 change('Ok(applied) => limits.extend(applied.limits),','''Ok(applied) => {
-                    if !applied.limits.is_empty(){trial.revoke();}else{last_good_write=Some(tick_start);}
-                    if driving&&md_wrote{
-                       trial::WRITES.fetch_add(1,Ordering::SeqCst);
-                       trial::MAX_US.fetch_max(tick_start.elapsed().as_micros() as u64,Ordering::SeqCst);
+                    if native_result {
+                      trial::WRITES.fetch_add(1,Ordering::Relaxed);
+                      trial::MAX_US.fetch_max(tick_start.elapsed().as_micros() as u64,Ordering::Relaxed);
+                      if command.twist.iter().any(|v|v.abs()>0.001){trial::INPUT.fetch_add(1,Ordering::Relaxed);}
                     }
-                    if tick_start.elapsed()>=Duration::from_millis(20)||!trial.allowed(){trial.revoke();}
                     limits.extend(applied.limits)
                 },''')
-before('        state.laser_on.store(laser.active(), Ordering::Relaxed);','''        if trial.cut{
-             intents.stop();intents.set_enabled(false);
-             if safety.set_torque(false).is_ok(){
-                trial.cut=false;bringup=Bringup::Limp;was_driving=false;
-             }else{tracing::error!("unable to confirm torque off after trial fault")}
-        }''')
-before("    // The last second's counting, waiting for the book this once:",'''    if trial.cut||trial.armed||bringup!=Bringup::Limp {cut_torque_before_poweroff(&mut safety);}''')
+before('        state.laser_on.store(laser.active(), Ordering::Relaxed);', read(here/'observe.rs'))
 s+='\n'+read(work.parent/'start.rs')
+assert 'trial.revoke' not in s and 'trial.allowed' not in s and 'md_gate.locked=true' not in s
+for start,end in [('        let power_request = intents.take_power_request();','        // Laser tracking takes'),('        // The ramp finishing is what makes','        // Drive with a fresh sample'),('        proto::Call::RobotEnable(p) => {','        proto::Call::RobotRest =>')]:
+ if start in original and end in original[original.index(start):]:
+  assert original[original.index(start):original.index(end,original.index(start))] in s
 main.write_text(s)

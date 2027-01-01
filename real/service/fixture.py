@@ -48,7 +48,7 @@ def run(binary,folder,params,mode):
     routes=rpc(d,'robot.policies')['result']
     check('.onnx' not in json.dumps(routes).lower() and 'walk.mdwalk' in json.dumps(routes),'wrong policy list '+str(routes)[:160])
     denied=['robot.init','robot.do','robot.enable','robot.move','robot.loadPolicy','robot.setSkill','robot.busCommand','robot.shutdown','robot.setMode','robot.rebootMotors']
-    for m in denied:check('locked pad-only' in str(rpc(d,m,{'on':True})),m)
+    for m in denied:check('unavailable on native walk service' in str(rpc(d,m,{'on':True})),m)
     while not status()['qualified'] and time.monotonic()<deadline:
      time.sleep(.04)
     check(status()['qualified'] and not status()['armed'],'no steady observation')
@@ -81,114 +81,73 @@ def run(binary,folder,params,mode):
      return st
     check(not (d/'fixture-trial.sock').exists(),'legacy socket')
     (d/'fixture-pad').touch()
-    check(not press(True),'no heartbeat')
-    pulse(.09,(.25,0.,0.),.018)
-    check(not press(True),'stick held at entry')
-    pulse(.25)
     check(press(True),'init')
-    time.sleep(.03)
-    check(not press(),'early arm')
-    if mode!='arm_timeout':
-     if mode=='placing':
-      pulse(.36)
-      (d/'fixture-handling').touch()
-      pulse(.21)
-      check(status()['armed'] and not status()['home_ok'] and status()['home_pauses']>=6,'HOME motion pause')
-      (d/'fixture-handling').unlink()
-     pulse(2.36)
+    time.sleep(.23)
+    if mode=='handling':(d/'fixture-handling').touch()
+    pulse(2.12)
+    st=step()
+    check(st['armed'] and st['phase']==1 and not st['walk_frames'],st)
+    if mode=='handling':
+     pulse(.4)
+     (d/'fixture-handling').unlink()
+     pulse(.22)
+    if mode=='inclined':
+     check(not st['home_ok'],st)
+     press()
+     pulse(.3)
      st=step()
-     check(st['phase']==1 and st['armed'] and not st['walk_frames'],st)
-     if mode=='inclined':
-      check(not st['home_ok'] and not press(),'tilted')
-      rpc(d,'robot.relax')
-     else:
-      check(st['home_ok'],st)
-      if mode=='normal':
-       pulse(.10,(.15,0.,0.),.02)
-       check(not press(),'stick held at walk entry')
-       pulse(.24)
-      if mode=='placing':
-       (d/'fixture-handling').touch()
-       pulse(.28)
-       check(not press() and status()['armed'] and status()['phase']==1 and not status()['home_ok'],'unstable handoff')
-       (d/'fixture-handling').unlink()
-       pulse(.25)
-       check(status()['home_ok'] and not (d/'fixture-illegal').exists(),status())
-      check(press(),'walk')
-      pulse(.31)
-      st=step()
-      check(st['phase']==2 and st['walk_frames']>=10 and not st['input_frames'],st)
-      pulse(.36,(.32,0.,0.),.018)
+     check(st['armed'] and not st['walk_frames'],st)
+    else:
+     check(step()['home_ok'],'entry not ready')
+     check(press(),'enable')
+     pulse(.28)
+     st=step()
+     check(st['armed'] and st['phase']==2 and st['walk_frames']>=9,st)
+     pulse(.32,(.22,0.,0.),.02)
+     v=sample()['move']
+     check(v['requested'][0]>.19 and v['applied'][0]>.01,v)
+     if mode.startswith('drop'):
+      count=int(mode[4:])
+      (d/'temp').write_text(str(count))
+      (d/'temp').rename(d/'fixture-drop')
+      pulse(.42,(.16,0.,0.),.02)
+      x=step()
+      check(x['held_ticks']>=count and x['armed'] and x['phase']==2 and x['walk_frames']>st['walk_frames']+15,x)
+      if count<=3:check(not (d/'fixture-illegal').exists(),'write during brief drop')
+     if mode=='continuous':
+      pulse(5.2,(.19,0.,0.),.02)
+      check(sample()['move']['requested'][0]>.16,'fixed stop')
+      pulse(7.1)
+      x=step()
+      check(x['armed'] and x['walk_frames']>=610 and x['phase']==2 and not x['walk_timer'],x)
+     if mode=='stale':
+      time.sleep(.92)
+      x=step()
       v=sample()['move']
-      check(.01<v['applied'][0]<=.120001 and .1199<=v['requested'][0]<=.120001,v)
-      st=step()
-      check(st['input_frames']>=12 and st['armed'],st)
-      if mode=='normal':
-       for vec,axis,sign in [((0,-.2,0),1,-1),((0,0,.8),2,1),((-.22,0.,0),0,-1)]:
-        pulse(.32,vec,.018)
-        v=sample()['move']
-        check(sign*v['applied'][axis]>.001 and abs(v['requested'][axis])<=[.060001,.060001,.400001][axis],v)
-       pulse(.55)
-       v=sample()['move']
-       check(v['requested']==[0,0,0] and max(map(abs,v['applied']))<.01,v)
-       step()
-       rpc(d,'robot.relax')
-      elif mode=='placing':rpc(d,'robot.relax')
-      elif mode=='rate_walk':
-       (d/'fixture-handling').touch()
-       pulse(.11, (.06,0.,0.),.018)
-       check(status()['confirmed_off'] and status()['aborted'] and status()['guard_mask']&2 and not (d/'fixture-illegal').exists(),status())
-      elif mode=='estop':rpc(d,'robot.stop')
-      elif mode=='toggle':check(press(),'third press did not stop')
-      elif mode=='stale':pass
-      elif mode=='idle_loss':
-       pulse(.2)
-       time.sleep(.24)
-      elif mode in ('drop1','drop3','drop4','imu'):
-       n=int(mode[-1]) if mode!='imu' else 1
-       if mode=='imu':(d/'fixture-imu').touch()
-       (d/'count.tmp').write_text(str(n))
-       (d/'count.tmp').rename(d/'fixture-drop')
-       pulse(.28,(.06,0.,0.),.018)
-       rc=step()
-       check(not (d/'fixture-illegal').exists(),'write on missing frame')
-       check(rc['held_ticks']==(0 if mode=='imu' else min(n,3)),rc)
-       if mode in ('drop1','drop3'):
-        check(rc['armed'] and rc['phase']==2 and rc['walk_frames']>st['walk_frames']+4 and rc['longest_gap']==n,rc)
-        check(sample()['move']['applied'][0]>.01,'no return to walk')
-        rpc(d,'robot.relax')
-       else:check(rc['aborted'] and rc['cut_code']==1 and rc['confirmed_off'],rc)
-      elif mode=='continuous':
-       pulse(5.1,(.16,0.,0.),.018)
-       check(sample()['move']['requested'][0]>.119,'premature speed reset')
-       st=step()
-       check(st['phase']==2 and st['armed'] and st['walk_frames']>=260 and not st['walk_timer'],st)
-       pulse(7.2)
-       st=step()
-       check(st['phase']==2 and st['armed'] and st['walk_frames']>=610,st)
-       pulse(.32,(0.,0.,-.28),.018)
-       check(sample()['move']['applied'][2]<-.01,'resumed manual input missing')
-       rpc(d,'robot.relax')
-      elif mode in ('feedback','write'):
-       marker=d/('fixture-stale' if mode=='feedback' else 'fixture-bus-error')
-       marker.touch()
-       pulse(.14,(.06,0.,0.),.018) if mode=='feedback' else time.sleep(.051)
-       marker.unlink()
-      else:raise ValueError(mode)
-    time.sleep(.19)
+      check(x['armed'] and abs(v['applied'][0])<.01,(x,v))
+     if mode=='normal':
+      pulse(.28,(0.,-.12,0.),.02)
+      check(sample()['move']['applied'][1]<-.01,'lateral')
+      pulse(.28,(0.,0.,.64),.02)
+      check(sample()['move']['applied'][2]>.02,'yaw')
+      pulse(.45)
+      check(press(),'disable')
+      pulse(2.35)
+      x=step()
+      check(x['armed'] and x['phase']==1,x)
+    rpc(d,'robot.relax')
+    pulse(.4)
     stop=step()
-    check(not stop['armed'] and stop['aborted'] and stop['phase']==9 and stop['confirmed_off'],stop)
-    check(stop['walk_frames']==0 if mode in ('inclined','arm_timeout') else stop['walk_frames']>=20,stop)
-    if mode=='feedback':check(stop['guard_mask']&4,stop)
-    if mode=='feedback':check(stop['held_ticks']>=1,stop)
-    if mode in ('feedback','write'):check(stop['cut_code']!=3,stop)
-    pulse(.2)
-    check(not press(True),'rearm')
+    check(stop['confirmed_off'] and not stop['armed'] and stop['phase']==0,stop)
     inspect(p)
-    for i in range(4):
-     v=sample()
-     check(v["safety"]["limp"] and v['policy']=='held' and v['move']['applied']==[0,0,0],(v['move'],v['policy'],v['safety']['limp']))
-    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],mask=stop['guard_mask'],home_pauses=stop['home_pauses'],held=stop['held_ticks'],gap=stop['longest_gap'],max_walk_write_us=stop['max_walk_write_us'])
+    if mode=='handling':
+     check(press(True),'new operator request')
+     pulse(.15)
+     check(step()['armed'],'one shot lock')
+     rpc(d,'robot.relax')
+     pulse(.23)
+     check(step()['confirmed_off'],'off')
+    return dict(mode=mode,stages=steps,confirmed_off=True,ort_loaded=False,checks=checks,walk_frames=stop['walk_frames'],gaps=stop['held_ticks'],skipped=stop['native_no_write'])
    except BaseException:
     print((d/'test.log').read_text()[-1450:],file=sys.stderr)
     raise

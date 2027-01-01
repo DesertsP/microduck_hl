@@ -13,6 +13,21 @@ from experiment01.score import angles
 HERE=Path(__file__).parent
 BASE=[0]*6
 
+def toggle(wait,repeat=True):
+    """Scripted, quantized operator requests. Held and rising are distinct."""
+    if not isinstance(wait,int) or wait<0:raise ValueError(wait)
+    requests={0,150+wait}
+    if repeat:requests.add(148 if wait==77 else 44)
+    active=False
+    rejected=[]
+    flags=[]
+    for t in range(150+wait+200):
+        if t in requests:
+            if 0<t<150:rejected.append(t)
+            else:active=not active
+        flags.append(float(active))
+    return flags,rejected
+
 def engine():
     code=source()
     for a,b in [
@@ -67,9 +82,8 @@ class Lab:
         if prior:x[50:150,0]=.16
         x[prefix:begin+200,3]=1
         x[begin+200:,3]=2
-        x[prefix:begin,0]=1
-        # A repeated early DOWN is refused by the host. There is no trajectory
-        # advance or restart. A normal 'up' at begin resumes C frame 100.
+        flags,rejected=toggle(wait)
+        x[prefix:begin+200,0]=flags
         cfg=contact.profile(kind,seed)
         z=np.zeros(14)
         if stress in ("zero","combo"):
@@ -117,6 +131,7 @@ class Lab:
             load600=y[early,7:9].tolist(),seat_load=y[j,7:9].tolist(),other600=y[early,94],
             tilt=float(tilt.max()),end_tilt=float(tilt[-25:].max()),height=1000*(y[-20:,2].mean()-seat),
             jump=float(np.abs(np.diff(y[:,64:78],axis=0)).max()),active=int(b.state[984]),
-            start_hash=hashlib.sha256(y[:begin]).hexdigest(),traj=hashlib.sha256(y).hexdigest())
+            rejected_buttons=rejected,start_hash=hashlib.sha256(y[:begin]).hexdigest(),
+            traj=hashlib.sha256(y).hexdigest())
         return v,y
 

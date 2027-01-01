@@ -73,4 +73,11 @@ if __name__=="__main__":
         cases=[c for i in range(9800200,9800264) for c in panel(i)]
         trial(name,cases,dict(q09=BASE,k36=[0,.036,0,0,-1,.038],k72=[0,.072,0,0,-1,.038],
                 k54=[0,.054,0,0,-1,.038]))
+    if name=="check":
+        cases=[]
+        for i in range(9805000,9805096):
+            cases.extend(panel(i))
+            cases.extend([[i,109,False,stress,"wood"] for stress in ("base","weak","zero","drop","combo")])
+            cases.append([i,109,False,"base","split"])
+        trial(name,cases,json.loads((HERE/"candidate.json").read_text()))
 

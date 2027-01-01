@@ -18,6 +18,9 @@ if __name__=="__main__":
     p.add_argument("--start",type=int,default=9610000)
     p.add_argument("--count",type=int,default=48)
     p.add_argument("--workers",type=int,default=5)
+    p.add_argument("--only-cap",action="store_true")
     a=p.parse_args()
-    begin(a.batch,cases("main",a.start,a.count),dict(code=None,**SPEED),source(),
-          a.workers,args=["v2.speed",a.batch,"--start",a.start,"--count",a.count,"--workers",a.workers])
+    subset={"cap14":SPEED["cap14"]} if a.only_cap else SPEED
+    begin(a.batch,cases("main",a.start,a.count),dict(code=None,**subset),source(),
+          a.workers,args=["v2.speed",a.batch,"--start",a.start,"--count",a.count,"--workers",a.workers]
+                         +(["--only-cap"] if a.only_cap else []))

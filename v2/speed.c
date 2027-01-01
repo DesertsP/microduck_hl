@@ -34,14 +34,16 @@ API int adaptive(const double*p,double*s,const double*o,double*u){
     if(!check_input(o,HEALTH)||s[0]!=NORMAL)return control(p,s,o,u);
     int mode=(int)k[0];
     double amount=speed_risk(a,o,k);
-    if(mode==0)amount=o[48]>k[2]?1.:0.;
+    /* The input ABI promotes float32. Do not perturb already equal inputs. */
+    double cap=(double)(float)k[2];
+    if(mode==0)amount=o[48]>cap?1.:0.;
     if(o[48]<=.055)amount=0.;
     a[0]=amount;a[19]+=1.;
     if(amount==0.)return control(p,s,o,u);
     if(a[20]==0.)a[21]=a[19];
     a[20]+=1.;
     double v[61];memcpy(v,o,sizeof(v));
-    double rate=mode==0?k[2]:bound(o[48]*(1.-amount*k[2]),.056,o[48]);
+    double rate=mode==0?cap:bound(o[48]*(1.-amount*k[2]),.056,o[48]);
     if(mode!=2)v[48]=rate;
     int ret=control(p,s,v,u);
     if(ret||s[0]!=NORMAL)return ret;

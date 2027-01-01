@@ -3,6 +3,10 @@ def subset_report(name):
     p,x=nn("nndev")
     q,y=read(name)
     net={tuple(k):v for k,v in x}
+    if name in ("settle","select"):
+        q2,x2=nn("nnconfirm")
+        assert q2["walk_parent"]==p["walk_parent"]
+        net.update({tuple(k):v for k,v in x2})
     assert p["walk_parent"]==q["walk_parent"] and all(tuple(k) in net for k,g in y)
     print("arm n falls complete saved new lost")
     for arm in ['ONNX',*q['params']]:

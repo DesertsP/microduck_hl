@@ -4,7 +4,7 @@ from .lab import r,np,ct,select,HERE,json,hashlib,SYS
 import itertools,sys
 mj=r.mj
 arms=['q12','v5','q13','onnx']
-def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False,push=None):
+def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False,push=None,observer=None):
     select(actor)
     i0=r.T+start
     c=r.b.init(i0,mode)
@@ -29,7 +29,10 @@ def run(actor,par,start,fr=.8,imu=0,mode='diff',own=False,push=None):
         if imu:a[14:]=prev[14:]
         speed=d.qvel[6::2]+d.qvel[7::2]
         if t<200:
+            prev_u=u
             u,rc=L.act(h,t,a,speed,u)
+            if observer is not None:
+                u=observer(t,a,speed,prev_u,u,rc,h,m,d,c)
             if t==199:complete=not fault and (actor=='onnx' or bool(h[902]))
         elif fault is None:
             obs=np.r_[a[17:],a[14:17],a[:14]-r.home,speed,u,np.zeros(13)].astype('f').astype('d')

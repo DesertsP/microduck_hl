@@ -151,7 +151,8 @@ def audit(path):
             changes.append(dict(case=key, originally_passed=a["success"], trigger=b["trigger"],
                                 **compare(a, b)))
     return dict(batch=design["batch"], sha256=digest, candidate=name, params=design["variants"][name],
-                adaptive_sha256=design["source"]["adaptive.c"], wood_equal=not changes, counts=total,
+                adaptive_sha256=design["source"].get("response.c") or design["source"]["adaptive.c"],
+                wood_equal=not changes, counts=total,
                 by_stress=stress, by_family=families, changes=changes)
 
 

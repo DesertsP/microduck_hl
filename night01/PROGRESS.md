@@ -2,7 +2,7 @@
 
 [首夜验收报告](REPORT.md) · [交互复核](REVIEW.html) · 唯一冻结包 night01_main（04378a3），短程通过，整套未通过。以下记录按各自时间解读。
 
-**已冻结并揭盲，正式批次已结束，专项核验中。全程离线，无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
+**正式验收与独立专项均已结束。研究版 8 因新增跌倒淘汰。全程离线，无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
 
 ## 长期索引
 
@@ -54,6 +54,12 @@
 | 34-native | 9852c03 | [独立向量](checkpoints/native01/manifest.json)、[h29](checkpoints/h29/manifest.json) |
 | 换行复核 | 7046b64 | 按冻结摘要核对混合换行 |
 | 35-comparison | 0fd7e89 | [V2](V2_COMPARISON.md)、[h30](checkpoints/h30/manifest.json)、[h31](checkpoints/h31/manifest.json) |
+| 36-rescue-study | 7ad3f2b | 先行固定[研究版 8](review/rescue_choice.json)，独立于正式包 |
+| 现行任务 | 3449588 | [任务修订](../CHALLENGE.current.md)、[验收汇总](../docs/acceptance.current.md)，保留原校验输入 |
+| 37-rescue-results | 91d94f4 | [h37](checkpoints/h37/manifest.json)，独立留出 29,952 条，拒绝替换 |
+| 合并 | 4231a79 | 保留 research/night01-rescue 分支和原提交，正式包不变 |
+| 38-review | night01/38-review | 更新[主报告](REPORT.md)及七份现行文档，准备干净归档复核 |
+| final | night01/final | 交付索引、干净复核与整机采样。用 git rev-parse night01/final 查询提交 |
 
 ## 状态快照
 
@@ -298,3 +304,7 @@
 ### 1 月 1 日 10:10
 
 独立研究留出 192 台全部完成，研究版 8 不采纳。原时延 50 周期新增 2 次跌倒，手柄多 4 次。见 [h37](checkpoints/h37/manifest.json) 和 [分组表](evidence/rescue.csv)。
+
+### 1 月 1 日 10:15
+
+4231a79 合回研究与修订任务，保留 3449588。现行[任务](../CHALLENGE.current.md)与[验收](../docs/acceptance.current.md)同步 91d94f4 的研究结论。222 批含开跑前 4 批，主记录 221 批可恢复。统计边界与缺口见[报告](REPORT.md)。

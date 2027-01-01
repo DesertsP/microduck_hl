@@ -25,3 +25,7 @@
 | [冻结清单](../night01/FROZEN.json)、[复现步骤](../night01/REPRODUCE.md)与[实验索引](../night01/EXPERIMENT_REGISTRY.csv) | 用于核对正式源码、常量、规则、依赖与归档。原任务书和验收条文保留冻结时的内容，历次修订见[现行任务书](../CHALLENGE.current.md) |
 
 参考模型只用于独立基准、离线采样和诊断。纯代码受测路径不加载 ONNX。完整 robotd 可能仍装载其他技能，控制器依赖审计仅覆盖相应交付包。
+
+## 揭盲后独立研究资料
+
+[教师查询与干预来源](../night01/RESCUE.md)区分已有侧线程的九例内存诊断和本项目在新开发个体上的离线辨识。复核时按[复现说明](../night01/REPRODUCE.md)使用 [h33](../night01/checkpoints/h33/manifest.json) 的统计量、[研究版本锁定记录](../night01/review/rescue_choice.json)及 [h37](../night01/checkpoints/h37/manifest.json) 的留出记录。8 号未被采纳，原版 ONNX 保留。

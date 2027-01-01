@@ -21,7 +21,9 @@ def fit(tag='train02',lam=.01):
     dst=TMP/tag/('schedule'+str(lam)+'.npy')
     a=np.stack(rows)
     assert a.shape==(300,62*14) and np.isfinite(a).all()
-    with dst.open('xb') as f:np.save(f,a)
+    if dst.exists():assert np.array_equal(np.load(dst),a)
+    else:
+        with dst.open('xb') as f:np.save(f,a)
     return dst
 if __name__=='__main__':
     cfg={}
@@ -31,4 +33,4 @@ if __name__=='__main__':
                         ('early',[1,1,1,1,0,.8,300]),('down',[1,1,1,0,0,.8,300])]:
             cfg[label+str(lam)]=(k,w)
     cfg['open']=([1,0,1,1,1,.8,300],w)
-    launch('affine01',design(12101000,32),cfg,(HERE/'schedule.c').read_text(),workers=9)
+    launch('affine02',design(12101000,32),cfg,(HERE/'schedule.c').read_text(),workers=9)

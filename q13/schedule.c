@@ -1,7 +1,7 @@
 /* Offline-fitted affine gain schedule. No simulation or inference calls.
    Params: raw blend, ridge gain scale, down/up mix, coast, max delta, fade. */
 static int student(const double*p,double*s,const double*o,double*u,int flags,int slot){
-    int t=(int)s[901];
+    int t=s[900]?(int)s[901]:-50;
     int rc=duck_action(p,s,o,u,flags,slot);
     if(rc || slot!=SITSTAND || t<0 || t>=300 || !s[900])return rc;
     const double *q=p+(int)p[(int)p[5]];

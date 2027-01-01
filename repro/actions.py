@@ -15,7 +15,7 @@ MODES = ("floor", "lift", "push1", "push3", "push5", "push7", "block", "release"
          "missing", "interrupted", "stale", "write", "checksum", "deadline")
 WORLDS = tuple(env.cases())
 SEAT_SHA = "5d30faa7edc28ccd8a0d91940a8e29b84015541c7710f8182db22858b9bd13de"
-# Match night01/seating.py::build's tick offset. This tiny driver uses the
+# Match seating.py::build's tick offset. This tiny driver uses the
 # same skill_tick logic with the load3-2 initial condition, for 150 ticks only.
 PRELUDE = """
 API int make_seat(const double*p,double*s,const double*o,double*u){

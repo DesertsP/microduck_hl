@@ -9,6 +9,8 @@ from pathlib import Path
 
 import numpy as np
 
+from .native import PKG
+
 HERE = Path(__file__).resolve().parent
 GAIN_SHA = "78dc5bf34db8aade1b72f16b538832c8e6f4e91ec8e27b961c1475b121aa19ce"
 
@@ -18,8 +20,7 @@ def export(archive):
         raise ValueError("Expected the original gains01sitstand/m3.npz")
     # step0_3_1 shares the base, hold01_35 and load*-2 gains configuration.
     # Reset its three transition parameters before installing the m3 table.
-    package = HERE.parent / "night01" / "release" / "night01_main"
-    p = np.fromfile(package / "constants.bin", dtype="<f8")
+    p = np.fromfile(PKG / "constants.bin", dtype="<f8")
     start = int(p[int(p[5])])
     base = p[start:start + 64].copy()
     base[29:32] = 0.0

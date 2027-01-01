@@ -73,12 +73,17 @@ def run(i,pars,actor='q12',last=0,mode='diff',extra=False):
     h,u,_=r.prime(start);walk=np.zeros(4096)
     seq=np.empty((last-start+8,14));seq[:8]=b.cmd[idx-8:idx]+off
     state=[];fault=None;prev=r.real[idx].copy();tmp=np.empty(22)
+    fir=a.get('fir')
+    history=list(x['q'][idx-6:idx])
     low=np.array(c.low[:]);high=np.array(c.high[:])
     for step,t in enumerate(range(start,last)):
         y=r.measure();y[:14]-=off;y[14:17]=rot@y[14:17];y[17:]=rot@y[17:];state.append(y)
         obs=y.copy()
         if a['imu']:obs[14:]=prev[14:]
         vel=d.qvel[6::2]+d.qvel[7::2]
+        if fir is not None:
+            history.append(y[:14].copy())
+            vel=50.*np.asarray(fir)@np.diff(np.asarray(history[-6:]),axis=0)[::-1]
         if fault is None:
             if t<200:u,rc=L.act(h,t,obs,vel,u)
             else:

@@ -8,3 +8,9 @@ evidence/*/source.c
 evidence/transfer/
 evidence/dry*/
 !evidence/blind/traces/*.npz
+# The second run is identical and retained locally. See blind/replication.json.
+evidence/repeat01/
+evidence/repeat01_*/
+!evidence/blind_task/*.npz
+!evidence/sensitivity/counterexample.npz
+!evidence/sensitivity_task/sentinels/*.npz

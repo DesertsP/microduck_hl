@@ -21,10 +21,10 @@ def extend(item):
         out[name]=dict(fall=stop>=0,at=stop,late=stop>=350,settled=settled,slip=round(sliding(y)*1000,3),
             hash=sha(y.tobytes()),prefix=b['hash'],refusal=first(y[:,15].astype(int)&16))
     return c,out
-def execute_extension():
+def execute_extension(original='blind',output='extended'):
     src=restore()
-    folder=OUT/'extended';folder.mkdir(exist_ok=False)
-    rows=combined('blind')
+    folder=OUT/output;folder.mkdir(exist_ok=False)
+    rows=combined(original)
     (folder/'design.json').write_text(dump(dict(source=sha(src.encode()),start=now(),cases=len(rows),length=500,method='all three actors, exact prefix plus 3 s rest')))
     t=time.time();results=[]
     with ProcessPoolExecutor(8,initializer=setup,initargs=(src,)) as p,gzip.open(folder/'pairs.jsonl.gz','xb',compresslevel=3) as f:
@@ -40,4 +40,4 @@ def execute_extension():
           new=sum(not r['base']['fall'] and r[k]['fall'] for c,r in results))
     meta=dict(episodes=len(results)*3,summary=summary,sha256=sha((folder/'pairs.jsonl.gz').read_bytes()),end=now())
     (folder/'end.json').write_text(dump(meta));print(meta)
-if __name__=='__main__':execute_extension()
+if __name__=='__main__':execute_extension(*sys.argv[1:])

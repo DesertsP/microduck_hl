@@ -6,6 +6,18 @@
 - 提交 85ba5d3 的 `impulse.c` 为 6,461,379 字节，SHA256 为 `6432de7fb28091ea052fed072787d78f232ae82f9b672eaf8ce325c86d860dfe`。只做纯 C 运行时声明，研发使用了 RL 示范和 MuJoCo 反馈。没有随仓库分发 ONNX、真机日志或设备凭据。
 - 验收先看冻结报告。常规轨原判、全身轨、回归以及联锁必须分开读。有否决项时只归档研究分支，不能把全身续算改成常规原判或用净收益抵消新增跌倒。未核对真机服务、板载预算或有效安全区域，不批准上线。
 
+## 只读快检
+
+在工作树根目录或交付压缩包解开后的根目录运行。前两项只依赖 Python 3.10 以上的标准库，不启动仿真。最后一项用 Node.js 遍历界面筛选、案例与逐帧显示逻辑。它不检查实际浏览器排版。归档内仅含 impulse 专项目录，完整仿真和重新编译仍需 123fc74 工作树中的其他源文件、对应运行环境与外部授权模型。
+
+```powershell
+python -B impulse/audit.py
+python -B impulse/audit_extra.py
+node impulse/panel_test.js impulse/evidence/blind/review.html
+```
+
+第一项显示 evidence integrity OK 和 zero-new-fall gate FAILED，分别表示证据核对一致和冻结候选被否决。第二项核对延时、加密冲量、邻域、连续服务、二次受推及关键反例文件。不能用退出码成功代替控制器验收。
+
 ## 离线命令
 
 在此工作树根目录执行 PowerShell。使用现有锁定仿真环境。带 execution 的验收要求在同级的 `microduck_heuristic/local/model/policy.onnx` 提供已授权模型。脚本在加载前校验摘要，seed-v5 不兼容此锁定身份。脚本不连接设备。
@@ -31,4 +43,3 @@ $env:PYTHONUTF8 = "1"
 ## 可复查实现
 
 [步态估计](danger.c)、[脚部运动](lead.c)、[方向反馈](predict.c)、[落点与支撑](stride.c)、[保护](shield.c)、[起身末段](rise_step.c) 及 [任务状态机模板](rejoin.c) 经构建器生成，审查实际行为以冻结 C 为准。生成入口是 [seal.selected](seal.py)，可离线重新生成并比对哈希。源模板内有研发参数，只有 [delivery](delivery.py) 和 [seal](seal.py) 确定最终包含和剔除的分支。早期实验快照目录以其设计和源摘要为准，不用后续模板回推当时的精确行为。
-

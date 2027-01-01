@@ -81,6 +81,9 @@ PURPOSE={
   'a66':'independent windows for direct reversal and crest cue',
   'a67':'A59 direct-only diagnostic on newly observed A64 crest failure',
   'a68':'A59 direct-only diagnostic on all A64 activations',
+  'a69':'knee separation and tracking lag before low-speed reversal',
+  'x10':'new family-balanced low-speed stop development bank',
+  'a70':'A69 first-cue recovery on X10 with full trigger audit',
   'x01':'q09 fresh development controls',
 }
 

@@ -16,7 +16,9 @@ These highlights from the [first blind simulation evaluation](experiment01/REPOR
 
 **Hardware progress.** [q08](real/Q08.md) completed a gamepad walking trial on one HD1910. [q09](real/Q09.md) adds eight gamepad actions. The operator subsequently [reported](terrain/FIELD.md) steady forward walking on wood, frequent falls on a cushioned mat and instability when getting up from sitting or starting to reverse on wood. [Separate paired simulations](terrain/README.md) examine these observations and forward jump distance. The field controller, original blind results and button mapping remain unchanged.
 
-**Soft-ground stability challenge**　[Three-hour report](v2/REPORT.md) · [Offline comparison](v2/dashboard/index.html). The frozen S29H controller prevented 61 falls with no new falls in 9,720 paired simulation cases. Falls on the standard mat dropped 23.4%, short of the 30% target. A [separate timing and filter study](v2/interaction/README.md) exposed three new falls. The [follow-up review](v2/rescue/RULES.md) prioritizes fall prevention and reports slip severity separately. The frozen results are unchanged.
+**Soft-ground stability challenge**　[Three-hour report](v2/REPORT.md) · [Offline comparison](v2/dashboard/index.html). The frozen S29H controller prevented 61 falls with no new falls in 9,720 paired simulation cases. Falls on the standard mat dropped 23.4%, short of the 30% target. A [separate timing and filter study](v2/interaction/README.md) exposed three new falls.
+
+**[Fall prevention first](v2/rescue/OVERVIEW.md)**　We graded slip by severity and re-evaluated 19 pure-code controllers on development cases. Across five panels with 22,864 matched cases, P37 reduced falls from 1,876 to 1,478. It introduced no falls relative to q09 and preserved all 3,008 previously passing wood-floor trajectories. G37 prevented more falls but introduced one in a joystick sequence and one on a long walk. Both need independent validation. Neither was deployed.
 
 ## Simulation gallery
 

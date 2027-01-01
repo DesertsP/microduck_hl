@@ -28,14 +28,15 @@ def select(name):
     global actor
     actor=name
 original=r.act
+teacher_start=-116
 def act(h,t,y,speed,u):
     if h[3999]:return u.copy(),1
-    if actor!='onnx' or t< -116:
+    if actor!='onnx' or t<teacher_start:
         a,rc=original(h,t,y,speed,u)
         if rc:h[3999]=1
         return a,rc
     # Common first 50 frames. Then independent teacher raw history, no code assist.
-    last=h[3900:3914] if t> -116 else u
+    last=h[3900:3914] if t>teacher_start else u
     o=np.r_[y[17:],y[14:17],y[:14]-r.home,speed,last,np.zeros(13)].astype('f')
     o[48]=float(t<0)
     raw=net(o)

@@ -1,6 +1,14 @@
 # Microduck Heuristic · HD1910 纯代码运动控制
 
-**首夜挑战进行中。** 2026-12-31 22:22:26 至 2027-01-01 10:22:26（UTC+8），全程离线。见 [阶段进度、版本和复现](night01/PROGRESS.md)、[10 m 修订门槛](night01/REVISION-01.md) 和 [优先级](night01/PRIORITIES.md)。
+**首夜正式验收已结束。纯代码短程直行通过，整包不建议替换原版。** 2026-12-31 22:22:26 至 2027-01-01 10:22:26（UTC+8），全程离线。见 [阶段进度、版本和复现](night01/PROGRESS.md)、[10 m 修订门槛](night01/REVISION-01.md) 和 [优先级](night01/PRIORITIES.md)。
+
+## 首夜交付
+
+[正式验收报告](night01/REPORT.md) · [V2 独立复算](night01/V2_COMPARISON.md) · [离线交互页](night01/REVIEW.html) · [复现与运行](night01/REPRODUCE.md)
+
+- 分支 `experiment/night01`，唯一冻结标签 `night01/frozen`，提交 `04378a3`。[控制器](night01/release/night01_main/controller.c) 和 [常量](night01/release/night01_main/constants.bin) 运行时不依赖神经网络，部分反馈系数通过离线参考原版动作辨识。
+- 3,072 条短测全部通过。两档 10 m 分别通过 848/1,024 和 891/1,024。七项核心任务共 9 次跌倒，原版两种配置均无跌倒。按原标准保留失败，V2 为同一批数据的事后敏感性分析。
+- [里程碑](night01/MILESTONES.md) · [实验登记](night01/EXPERIMENT_REGISTRY.csv) · [优化与失败记录](night01/OPTIMIZATION_LOG.md) · [控制器谱系](night01/CONTROLLER_EVOLUTION.md)。以下问题与历史试验保留开跑前语境。
 
 ## 从这里开始
 

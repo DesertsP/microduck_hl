@@ -53,6 +53,7 @@
 | 33-archive | 6a6c6d8 | [历史补存](checkpoints/retro02/manifest.json) |
 | 34-native | 9852c03 | [独立向量](checkpoints/native01/manifest.json)、[h29](checkpoints/h29/manifest.json) |
 | 换行复核 | 7046b64 | 按冻结摘要核对混合换行 |
+| 35-comparison | 0fd7e89 | [V2](V2_COMPARISON.md)、[h30](checkpoints/h30/manifest.json)、[h31](checkpoints/h31/manifest.json) |
 
 ## 状态快照
 

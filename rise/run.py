@@ -69,4 +69,8 @@ if __name__=="__main__":
                     g[axis]=.072*sign
                     variants[f'b{onset}{axis}{sign}']=g
         trial(name,cases,variants)
+    if name=="cross":
+        cases=[c for i in range(9800200,9800264) for c in panel(i)]
+        trial(name,cases,dict(q09=BASE,k36=[0,.036,0,0,-1,.038],k72=[0,.072,0,0,-1,.038],
+                k54=[0,.054,0,0,-1,.038]))
 

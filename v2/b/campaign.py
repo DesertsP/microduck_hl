@@ -15,7 +15,8 @@ def generate(gain='gain.h',forecast='prognosis.h',veto='inertia.h',controller='b
         control=(h/controller).read_text(encoding='utf8')
         text=text[:text.index('/* Route B.')]+control.replace('API int screen_b(', (h/veto).read_text(encoding='utf8')+'\nAPI int screen_b(')
     if adjunct:
-        text=text.replace('static double kb[12];',(h/adjunct).read_text(encoding='utf8')+'\nstatic double kb[12];')
+        extra='\n'.join((h/f).read_text(encoding='utf8') for f in adjunct.split(','))
+        text=text.replace('static double kb[12];',extra+'\nstatic double kb[12];')
     return text
 
 if __name__=='__main__':

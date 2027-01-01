@@ -42,6 +42,13 @@ def reduce(label):
         cmd='python -m v2.b.'+module+' COPY --archived v2/b/evidence/'+label+' --base '+d['baseline']
         if d['match']:cmd+=' --match '+d['match']
         if d['full']:cmd+=' --full'
+    elif d.get('teacher'):
+        mode='teacher'
+        src=OUT/d['baseline']/'manifest.json'
+        loc=Path(json.loads(src.read_text())['source'])
+        assert sha((loc/'stats.jsonl').read_bytes())==d['baseline_hash']
+        bases={key(r):r for r in data(loc)}
+        cmd=f"python -m v2.b.teacher COPY {d['batch']} {d['baseline']} {d['actor']} local/model/policy.onnx {d['workers']}"
     elif mode=='probe':
         bases={key(r):r for r in data()}
         assert sha((TRAIN/'stats.jsonl').read_bytes())==d['baseline']

@@ -5,11 +5,11 @@ are re-simulated. Always retain original simulator scores and additional flags.
 from .screen import *
 from v2 import trial as t, check
 def bankcache(label):
-    if label not in ('bank_pressure','bank_pressure2','bank_forward','bank_stress2'):
+    if label not in ('bank_pressure','bank_novel','bank_endurance'):
         raise ValueError('expected development pressure bank')
     root=t.OUT/label
     d,g,e=check.read(root)
-    assert d['extended'] and min(k[0] for k in g)>=9640000 and max(k[0] for k in g)<9670000
+    assert min(k[0] for k in g)>=9640000 and max(k[0] for k in g)<9670000
     return root,d,g,e
 def signals(root,g):
     mm=np.memmap(root/'obs.bin',dtype='<f4',mode='r').reshape(-1,75)
@@ -30,8 +30,8 @@ def examine(root,g,src,cfg,full):
         hits=list(zip(cfg,times.tolist()))
         if not full and not r['refused']:hits=[item for item in hits if item[1]>=0]
         if hits:yield r,hits
-def worker(src,cfg):
-    t.initialize(src,cfg,None,True)
+def worker(src,cfg,extended):
+    t.initialize(src,cfg,None,extended)
 def act(item):
     base,variants=item
     rows=[]
@@ -46,19 +46,19 @@ def act(item):
         rows.append(r)
     return rows
 def run_bank(name,bank,src,cfg,workers,full):
-    root,_,g,e=bankcache(bank)
+    root,d,g,e=bankcache(bank)
     assert 1<=workers<=5
     path=OUT/name
     path.mkdir(exist_ok=False)
     design=dict(launched_at=time.time(),baseline=bank,baseline_hash=e['sha256'],workers=workers,full=full,
                 head=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),
                 driver=t.sha(Path(t.__file__).read_bytes()),source=digest(src.encode()),
-                script=digest(Path(__file__).read_bytes()),variants=cfg,match='',pressure=True)
+                script=digest(Path(__file__).read_bytes()),variants=cfg,match='',pressure=True,extended=d['extended'])
     (path/'design.json').write_text(json.dumps(design,indent=1))
     (path/'program.c.gz').write_bytes(gzip.compress(src.encode(),mtime=0))
     t.compile_text('v2ctrl',src)
     rows=[]
-    with mp.get_context('spawn').Pool(workers,worker,(src,cfg)) as pool,(path/'stats.jsonl').open('x') as f:
+    with mp.get_context('spawn').Pool(workers,worker,(src,cfg,d['extended'])) as pool,(path/'stats.jsonl').open('x') as f:
         for group in pool.imap_unordered(act,examine(root,g,src,cfg,full),chunksize=1):
             for r in group:
                 f.write(json.dumps(r,separators=(',',':'),allow_nan=False)+'\n')

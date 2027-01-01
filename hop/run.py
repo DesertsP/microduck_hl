@@ -1,0 +1,57 @@
+"""Offline H01, at most two workers. Never overwrite a batch."""
+from .lab import Lab,HERE,np,hashlib
+import json,gzip,time,subprocess,sys
+from pathlib import Path
+import multiprocessing as mp
+def init():
+    global b
+    b=Lab()
+def rollout(job):
+    (seed,kind),(name,g)=job
+    return dict(b.run(seed,kind,g),actor=name)
+def run(tag,cases,variants):
+    dest=HERE/"evidence"/tag
+    dest.mkdir(parents=True,exist_ok=False)
+    design=dict(unix=time.time(),cases=cases,variants=variants,commit=subprocess.check_output(
+        ["git","rev-parse","HEAD"],text=True).strip(),sources={p.name:hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in HERE.iterdir() if p.suffix in (".py",".c")})
+    (dest/"design.json").write_text(json.dumps(design,indent=1)+"\n")
+    seq=[(c,v) for c in cases for v in variants.items()]
+    with mp.get_context("spawn").Pool(2,init) as pool:
+        with gzip.open(dest/"stats.jsonl.gz","xt",encoding="ascii") as f:
+            for r in pool.imap(rollout,seq,chunksize=4):
+                f.write(json.dumps(r,allow_nan=False)+"\n")
+    end=dict(n=len(seq),elapsed=time.time()-design["unix"],
+        sha256=hashlib.sha256((dest/"stats.jsonl.gz").read_bytes()).hexdigest())
+    (dest/"complete.json").write_text(json.dumps(end,indent=1)+"\n")
+    report(tag)
+def read(tag):
+    d=HERE/"evidence"/tag
+    info=json.loads((d/"complete.json").read_text())
+    assert info["sha256"]==hashlib.sha256((d/"stats.jsonl.gz").read_bytes()).hexdigest()
+    plan=json.loads((d/"design.json").read_text())
+    data=[json.loads(l) for l in gzip.open(d/"stats.jsonl.gz","rt")]
+    assert len(data)==info["n"]
+    assert [(r["seed"],r["kind"],r["actor"]) for r in data]==[(i,k,a) for i,k in plan["cases"] for a in plan["variants"]]
+    return data,plan["variants"]
+def report(tag):
+    data,v=read(tag)
+    for a in v:
+        rows=[r for r in data if r["actor"]==a]
+        print(a,len(rows),*(sum(r[k] for r in rows) for k in ('fall','ok','valid')),
+              *(round(np.mean([r[k] for r in rows]),2) for k in ("credit","com","gap","force","effort")),
+              sum(r['credit']>=15 for r in rows))
+def cases(start,n,kinds):
+    return [(9950000+start+i,k) for i in range(n) for k in kinds.split()]
+def screening():
+    v=dict(q09=None)
+    for i in range(12):
+        for sign in [-1,1]:
+            z=np.zeros(12);z[i]=sign*.075
+            v[f"{i}_{sign}"]=z.tolist()
+    return v
+if __name__=="__main__":
+    name=sys.argv[1]
+    if name=="screen":run(name,cases(0,16,"wood")+cases(0,4,"mat"),screening())
+    else:report(name)
+

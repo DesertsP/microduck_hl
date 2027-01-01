@@ -55,4 +55,3 @@ API int adaptive(const double*p,double*s,const double*o,double*u){
     inside(s,u,1.);
     return APPLIED;
 }
-

@@ -134,4 +134,3 @@ class Lab:
             rejected_buttons=rejected,start_hash=hashlib.sha256(y[:begin]).hexdigest(),
             traj=hashlib.sha256(y).hexdigest())
         return v,y
-

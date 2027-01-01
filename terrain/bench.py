@@ -212,4 +212,3 @@ class Bench:
             lag=int(c.lag*5),imu=int(c.imu_lag*20),surface=cfg.tolist(),
             trigger=int(sim.state[3820]),first_trigger=int(sim.state[3821])-1,alpha_end=float(sim.state[3800]))
         return (row,y,aux[:len(y)]) if trace else row
-

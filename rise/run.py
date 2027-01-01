@@ -83,4 +83,3 @@ if __name__=="__main__":
             cases.extend([[i,109,False,stress,"wood"] for stress in ("base","weak","zero","drop","combo")])
             cases.append([i,109,False,"base","split"])
         trial(name,cases,json.loads((HERE/"candidate.json").read_text()))
-

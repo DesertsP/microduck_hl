@@ -32,4 +32,3 @@ def screen():
 
 if __name__=="__main__":
     batch("terms01",triggered(),screen(),9)
-

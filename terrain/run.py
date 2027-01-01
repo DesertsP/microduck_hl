@@ -80,4 +80,3 @@ if __name__=="__main__":
     if opt.model:variants.update(export=None,execution=None)
     batch(opt.name,itertools.product(range(opt.start,opt.start+opt.count),opt.tasks,opt.kinds,opt.stress),
           variants,opt.workers,opt.model,opt.save)
-

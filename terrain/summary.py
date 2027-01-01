@@ -106,4 +106,3 @@ if __name__=="__main__":
     p.add_argument("--json",action="store_true")
     a=p.parse_args()
     print(json.dumps({f.name:table(f) for f in a.folders},ensure_ascii=False,indent=1) if a.json else report(a.folders),end="")
-

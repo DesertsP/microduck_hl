@@ -86,4 +86,3 @@ if __name__=="__main__":
         v.update(export=None,execution=None)
         run.batch("bounded" if cmd=="bounded" else "teachtest",cases,v,8,sys.argv[3])
     else:raise ValueError(cmd)
-

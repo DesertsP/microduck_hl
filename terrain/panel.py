@@ -121,4 +121,3 @@ if __name__=="__main__":
     if a.feedback:cases=((s+10000,t,k,f) for s,t,k,f in cases)
     if a.bounded:cases=((s+20000,t,k,f) for s,t,k,f in cases)
     run.batch(a.batch,cases,variants,a.workers)
-

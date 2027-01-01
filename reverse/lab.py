@@ -36,4 +36,3 @@ def install(bench,name):
     lib=ct.CDLL(str(compile_text("rev_"+name,source(name))))
     bench.policies[name]=lib.control
     return lib
-

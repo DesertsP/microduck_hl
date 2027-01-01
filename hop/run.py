@@ -96,4 +96,3 @@ if __name__=="__main__":
     elif name=="landing":run(name,cases(100,24,"wood")+cases(100,8,"mat"),cautious())
     elif name=="hold":run(name,cases(1000,48,"wood mat late weak sag zero"),{"q09":None,"d12":cautious()["d12"]})
     else:report(name)
-

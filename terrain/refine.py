@@ -24,4 +24,3 @@ def settings():
 
 if __name__=="__main__":
     batch("refine01",triggered(),settings(),10)
-

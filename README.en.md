@@ -14,7 +14,7 @@ These highlights from the [first blind simulation evaluation](experiment01/REPOR
 | Get-ups from four orientations | **3,048 / 3,072** | With external clearance and permission, the robot recovered in 99.22% of runs from its front, back or either side |
 | Crouch and chest motion | **768 / 768 each** | Depth and hold time for the crouch, pitch range and cycles for chest motion, and balance for both |
 
-**Hardware progress.** [q08](real/Q08.md) completed a gamepad walking trial on one HD1910. [q09](real/Q09.md) adds eight gamepad actions to the same service. It has passed host tests and awaits hardware validation.
+**Hardware progress.** [q08](real/Q08.md) completed a gamepad walking trial on one HD1910. [q09](real/Q09.md) adds eight gamepad actions. The operator subsequently [reported](terrain/FIELD.md) steady forward walking on wood, frequent falls on a cushioned mat and instability when getting up from sitting or starting to reverse on wood. [Separate paired simulations](terrain/README.md) examine these observations and forward jump distance. The field controller, original blind results and button mapping remain unchanged.
 
 ## Simulation gallery
 
@@ -125,7 +125,7 @@ At the two main short-walk speeds of 0.16 and 0.20 m/s, the C controller’s 95t
 | Version | Test environment | Result |
 |---|---|---|
 | [q08 gamepad walking](real/Q08.md) | One physical HD1910 | The robot responded to forward, reverse, lateral and turning commands in both directions. Three control intervals produced **5,961 walk frames**. Torque was confirmed off at the end |
-| [q09 gamepad actions](real/Q09.md) | Mock bus on a Linux host | 20 scenarios including a single process running all eight actions and returning to walk after each. The ARM64 candidate is packaged. No on-device test is documented |
+| [q09 gamepad actions](real/Q09.md) | Mock bus on a Linux host | 20 scenarios including a single process running all eight actions and returning to walk after each. [Later field observations](terrain/PROTOCOL.md) lack per-episode floor labels and external tracking |
 
 q08 spent about 188 seconds under torque, including HOME and waiting. Stationary samples after stick release showed roughly 0.64° of tilt. Peak forward and turn commands were about 0.298 m/s and 1.50 rad/s. No external measurement of speed or distance was available. The operator reported a positive experience. A matched hardware comparison with ONNX is still missing.
 

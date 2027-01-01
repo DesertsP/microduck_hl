@@ -127,3 +127,7 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 ### 09:56 · 7ad3f2b
 
 原包 + [六阶段系数与纯 C 修正](review/rescue_study.c) → test8。已核对编译后的 4,368 个 double 与原系数完全一致。原版唯一正式身份不变。
+
+### 10:10 · 不合入运行方案
+
+research/night01-rescue 的 test8 仅留研究档，停止期有界全轴反馈没有降低整体跌倒。见 [独立留出](RESCUE.md)。合并记录只为复核证据，发布目录仍指向 04378a3。

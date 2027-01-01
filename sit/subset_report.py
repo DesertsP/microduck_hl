@@ -1,6 +1,6 @@
 from .north import *
 def subset_report(name):
-    p,x=nn("nndev")
+    p,x=nn("nnextra" if name.startswith("stop") else "nndev")
     q,y=read(name)
     net={tuple(k):v for k,v in x}
     if name in ("settle","select","mapped","mapped2","stopmap","posemap","extra","damp","damp2","syn","pilot","front","front2","combined","tight3","fuse","pilot3","mass4","mass5","mass6"):

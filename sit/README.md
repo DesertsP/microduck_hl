@@ -55,3 +55,5 @@
 ## 复核
 
 仓库根目录使用项目仿真 Python 运行 `python -m sit.review` 校验七批数据并输出配对变化，`python -m sit.sanity` 对两套原宿主各核对 16 条关闭补偿的轨迹。复现实验用独立工作树检出 sit-balance-hold-v1 后运行 `python -m sit.validate`，输出目录须为空缺。现场工具只在本地持有授权记录时使用，`python -m sit.field DIR1 DIR2` 或 `python -m sit.anchored DIR1 DIR2`。提交仅含代码、摘要及仿真数据。
+
+后续见 [q12 校准、连续反例与独立验证](Q12.md)。

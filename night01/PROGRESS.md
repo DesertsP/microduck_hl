@@ -42,6 +42,8 @@
 | 登记脚本修正 | 331cdb0 | 只改仓库相对路径，控制器和判据无变化 |
 | frozen | 04378a3 | [预登记](FROZEN.json) · [披露记录](DISCLOSED.json) |
 | 27-disclosure | f3efd92 | 三份启动回执，评测用同一冻结提交 |
+| 28-mass | 0ebfce9 | [h26](checkpoints/h26/manifest.json) · 固定质量 |
+| 29-drive | e1c3378 | [h27](checkpoints/h27/manifest.json) · 驱动与迁移 |
 
 ## 状态快照
 
@@ -234,3 +236,7 @@
 ### 1 月 1 日 08:21
 
 [驱动结果](DRIVE.md) 和 [交接](HANDOFF.md) 更新至冻结包。独立启动测试常规通过 254/256，右侧复合边界组 34 次跌倒。[h27](checkpoints/h27/manifest.json) 保留原始统计。
+
+### 1 月 1 日 08:31
+
+[九例失败](FAILURES.md) 已逐项核查。 [h28](checkpoints/h28/manifest.json) 归档连续操作和两批 IMU 试验，保留原始输出。

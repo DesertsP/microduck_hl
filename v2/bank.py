@@ -41,8 +41,8 @@ def item(job):
     r=ORIG(job)[0]
     return r,raw
 
-def cache(name,which,base,size,workers):
-    jobs=list(t.cases(which,base,size))
+def cache(name,which,base,size,workers,generate=t.cases):
+    jobs=list(generate(which,base,size))
     if any(not 9640000<=s<9670000 for s,*_ in jobs):
         raise ValueError("development only")
     path=t.OUT/name
@@ -51,7 +51,10 @@ def cache(name,which,base,size,workers):
                 version=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),
                 source={q.name:t.sha(q.read_bytes()) for q in [Path(__file__),Path(t.__file__)]},
                 controller=None,reference=False,extended=which!="main",workers=workers,
-                args=["v2.bank",name,which,base,size,workers])
+                args=(["v2.bank",name,which,base,size,workers] if generate is t.cases
+                      else ["v2.loads",name,base,size,workers]))
+    if generate is not t.cases:
+        design["source"]["loads.py"]=t.sha(Path(generate.__code__.co_filename).read_bytes())
     t.put(path/"design.json",design)
     count=Counter()
     offset=0

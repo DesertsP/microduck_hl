@@ -52,7 +52,8 @@ def screen(src,variants,rs,x,dir):
     coords=[(x[r["offset"]:].ctypes.data,r["ticks"],scores[r["offset"]:].ctypes.data) for r in rs]
     cache={}
     for name,k in variants.items():
-        key=tuple(k[i] for i in (0,1,3,5,10))
+        # Additional gate coefficients may change the first intervention.
+        key=tuple(k[i] for i in (0,1,3,5,9,10,11))
         if key not in cache:
             gains=np.array(k,dtype="d")
             lib.tune(gains.ctypes.data)

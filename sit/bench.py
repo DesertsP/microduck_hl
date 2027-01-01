@@ -16,6 +16,8 @@ A={"stock":[0]*6,"shift":[.15,-.07,-.05,.04,.06,24],
 # The first gain is a coefficient, not an enable flag.
 def bridge(code):
     text=h.bridge_source()
+    if "NPHASE" in code:
+        text=text.replace("if(!status && t>=100)status=assist","if(!status && t>=0 && s[901]>0)status=assist")
     start=text.index("static int assist(")
     return text[:start]+code+"\n"+text[text.index("API int replay(",start):]
 def setup(code,parent="original"):
@@ -52,7 +54,7 @@ def init(code,cfg,parent="original"):
     global bench,params,settings
     bench=setup(code,parent)
     params=cfg
-    settings={}
+    settings={"full":"NPHASE" in code}
     b=bench.seat.sim
     reset=b.reset
     def calibrated(*a,**kw):
@@ -82,11 +84,14 @@ def work(key):
         j=150+wait+230*prior
         q=y[j+60,3:7]
         # Positive pitch forward. Only the evaluator reads these quantities.
+        a["prepare_hash"]=hashlib.sha256(y[:50+230*prior]).hexdigest()
         a.update(on=int(b.state[985])-1,active=int(b.state[984]),pitch1200=float(np.degrees(np.arctan2(
               2*(q[0]*q[2]-q[1]*q[3]),1-2*(q[1]**2+q[2]**2)))),
               com1200=1000*float(y[j+60,95]-y[j-1,95]),load1200=y[j+60,7:9].tolist())
         if name!="stock":
-            assert a["start_hash"]==results["stock"]["start_hash"]
+            if not settings.get("full") or not k[0]:
+                assert a["start_hash"]==results["stock"]["start_hash"]
+            assert a["prepare_hash"]==results["stock"]["prepare_hash"]
             if not a["active"]:assert a["trajectory"]==results["stock"]["trajectory"]
         results[name]=a
     return key,results

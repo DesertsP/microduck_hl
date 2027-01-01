@@ -43,7 +43,7 @@ def check_replay(path):
     buf=hashlib.sha256()
     base=set()
     for bank,digest in d["banks"].items():
-        folder=path.parent/bank
+        folder=directory(bank) if path.parent==OUT else path.parent/bank
         result=json.loads((folder/"complete.json").read_bytes())
         assert result["sha256"]==digest
         for k in json.loads((folder/"design.json").read_bytes())["cases"]:

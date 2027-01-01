@@ -12,7 +12,7 @@ We gave the agent [12 hours](docs/night-01.md) to study how an 820 g Microduck H
 
 *The top row shows a backward walk and a left sidestep. The bottom row shows a left turn in place and a left arc. Each fixed camera shows a four-second command and the stop that follows. The readouts show displacement along the robot’s own axes or heading change during the command.*
 
-All 16 demonstrations in this section use the nominal robot (seed 0). Each tile shows an independent simulation, with the task name on the left and a measurement on the right. Shorter clips hold their final pose until the group finishes.
+All 16 demonstrations of the first-round policy use the nominal robot (seed 0). Each tile shows an independent simulation, with the task name on the left and a measurement on the right. Shorter clips hold their final pose until the group finishes.
 
 <details>
 <summary><strong>Four get-ups</strong> · Prone, supine, left side and right side</summary>
@@ -38,6 +38,17 @@ Peak horizontal ball speed reached **0.63 m/s on the left kick and 0.65 m/s on t
 ![A complete sit and stand beside a rise from a loaded seat, with crouching and chest motion below](docs/sim/posture.gif)
 
 Top left shows the full sit-and-stand sequence. Top right uses a separate motion to prepare a seated posture. The seat carried load for all 25 frames before the controller took over at frame 151. The bottom row reports crouch depth and pitch range.
+
+</details>
+
+<details>
+<summary><strong>Flamingo</strong> · Brief lift and sustained single-leg balance in a separate simulation study</summary>
+
+![V2 briefly lifts the right foot on the left. V3 holds it about 3 cm above the ground on the right.](docs/sim/flamingo.gif)
+
+On the same nominal robot, the longest continuous hold at 25–35 mm of right-foot clearance increased from **0.135 s** with V2 to **2.535 s** with V3. Of 48 fresh virtual robots, 43 completed the two-second hold and settled on both feet. V3 fell five times and V2 fell once. Four V3 completions included a small excursion beyond the simulated left hip roll limit. This skill is for offline research only.
+
+[Reproduction and source](flamingo/README.md) · [Paired results and joint margins](flamingo/REPORT.md)
 
 </details>
 

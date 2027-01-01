@@ -32,6 +32,7 @@
 | 后退 | [B01 轻拨](../reverse/README.md) · [RR01 独立研究](../rr/README.md) | [G37 + RR01 联合验收](../v2/g37/README.md) · [逐例对比](../v2/g37/original/comparison.csv) |
 | 坐姿站起 | [R01 承重转移](../rise/README.md) · [轨迹蒸馏](../sit/TRANSFER.md) | [V5](../sit/V5.md) · [V6](../sit/V6.md) · [批次与决策](../sit/PROGRESS.md) |
 | 离地与落稳 | [动作评测](../sim/ACTIONS.md) | [前跳距离专项](../hop/README.md) |
+| 单脚平衡 | [Flamingo V1–V3](../flamingo/README.md) | [配对结果和髋部余量](../flamingo/REPORT.md) · [开发记录](../flamingo/PROGRESS.md) |
 
 ## 首轮档案
 

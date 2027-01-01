@@ -46,7 +46,7 @@ def main():
     print(f"Matching verdicts {ok}/{count}, exact trajectories {exact}/{count}")
     if not rows["r000000"]["code"]["success"] or "fall" not in rows["r004852"]["code"]["hard"]:
         return 1
-    return int(args.exact and (exact != count or ok != count))
+    return int(ok != count or (args.exact and exact != count))
 
 
 if __name__ == "__main__":

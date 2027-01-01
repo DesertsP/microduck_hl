@@ -1,0 +1,16 @@
+track,turn,started_at,completed_at,status_at_capture,thread_model_at_capture,thread_effort_at_capture,per_turn_model,task_summary
+main,1,2026-12-31T21:20:44+08:00,2026-12-31T21:23:37+08:00,completed,gpt-6.3-astra,ultra,unknown,评估纯代码步态可行性
+main,2,2026-12-31T21:30:20+08:00,2026-12-31T21:38:40+08:00,completed,gpt-6.3-astra,ultra,unknown,建立独立仓库并整理参考项目
+main,3,2026-12-31T21:45:02+08:00,2026-12-31T21:47:20+08:00,completed,gpt-6.3-astra,ultra,unknown,确定自主迭代、12 小时预算和迁移目标
+main,4,2026-12-31T22:10:13+08:00,2026-12-31T22:11:48+08:00,completed,gpt-6.3-astra,ultra,unknown,提高任务难度并放开回合与计算资源分配
+main,5,2026-12-31T22:13:12+08:00,2026-12-31T22:14:10+08:00,completed,gpt-6.3-astra,ultra,unknown,扩展挑战和并行搜索范围
+main,6,2026-12-31T22:16:03+08:00,2026-12-31T22:19:17+08:00,completed,gpt-6.3-astra,ultra,unknown,锁定挑战与验收计划
+main,7,2026-12-31T22:22:16+08:00,,inProgress,gpt-6.3-astra,ultra,unknown,首夜开发、冻结、验收和后续独立验证
+prep,1,2027-01-01T08:55:10+08:00,2027-01-01T08:57:01+08:00,completed,gpt-6.3-astra,ultra,unknown,核对挑战条款与进度
+prep,2,2027-01-01T09:02:59+08:00,2027-01-01T09:04:02+08:00,completed,gpt-6.3-astra,ultra,unknown,对照 NN 与纯代码仿真指标
+prep,3,2027-01-01T09:04:38+08:00,2027-01-01T09:05:58+08:00,completed,gpt-6.3-astra,ultra,unknown,复核评价指标
+prep,4,2027-01-01T09:07:51+08:00,2027-01-01T09:11:52+08:00,completed,gpt-6.3-astra,ultra,unknown,保留正式成绩并要求独立 V2 对照
+prep,5,2027-01-01T09:20:38+08:00,2027-01-01T09:31:30+08:00,completed,gpt-6.3-astra,ultra,unknown,九例跌倒的同状态接管诊断
+prep,6,2027-01-01T09:31:55+08:00,2027-01-01T09:32:29+08:00,completed,gpt-6.3-astra,ultra,unknown,同步诊断结果与独立泛化要求
+prep,7,2027-01-01T09:42:57+08:00,2027-01-01T10:01:37+08:00,completed,gpt-6.3-astra,ultra,unknown,核对资料、建立私有库和归档索引
+prep,8,2027-01-01T10:02:01+08:00,,inProgress,gpt-6.3-astra,ultra,unknown,补充可复现仿真、README、许可与模型使用记录

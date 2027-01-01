@@ -34,7 +34,7 @@ uv run --project repro --locked python -m repro --case r004852 --require-exact
 uv run --project repro --locked python -m repro.check --extended --exact
 ```
 
-使用随仓库提供的正式 design.json.gz 重建场景。控制器每帧只能读取机载观测和指令。仿真结束后才从 stats.jsonl.gz 读取参考结果。第一个案例应成功，第二个应在第 241 帧结束并记录 fall。二者均可精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据用 [原修订程序](../night01/revision.py) 分别计分。
+使用随仓库提供的正式 design.json.gz 重建场景。控制器每帧只能读取机载观测和指令。仿真结束后才从 stats.jsonl.gz 读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据用 [原修订程序](../night01/revision.py) 分别计分。
 
 短验证选择 6 个案例，扩展验证增加长站、两档直行、连续起停和一次到达后跌倒，共 11 个案例。覆盖到的场景可以复核本地构建。全部正式 walk 输入共有 17,920 个，编号从 r000000 到 r017919。扩展验证没有重跑全部 17,920 个场景，不改变正式成绩。
 
@@ -54,7 +54,21 @@ uv run --project repro --locked --extra baseline python -m repro.check --model /
 - [环境同步脚本](sync.py) 从原 lab/world.py、night01/simulator.py 和 night01/omni.py 取出环境构造、随机化与全向评分函数，改用仓库内的物理参数、可移植编译器和独立回合。原研究调度器及其截止保护保持原样。运行 `uv run --project repro --locked python repro/sync.py` 检查生成文件。只有维护者需要 `--write`。
 - [驱动与接触](../night01/engine.c)、[冻结策略](../night01/release/night01_main/controller.c)、[常量](../night01/release/night01_main/manifest.json) 和 [计分](../night01/score.py) 直接使用已登记版本。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
 - [资产导出工具](export_assets.py) 只用于维护。它核对锁定的上游目录和原合约摘要，复制 38 个网格及 2 个 XML，提取关节顺序、home、限位、刚体惯量和驱动数值。完整合约与原模型不随仓库分发。上游来源与限制见 [NOTICE](../NOTICE)。
-- Windows 通过锁定的 triton-windows 软件包取得 TinyCC，只执行其中的 CPU 编译工具。tcc.exe 必须与首夜冻结清单摘要一致。其他平台尝试 Zig 0.14.1，尚未在本次环境验证。编译器与平台的浮点差异可能改变哈希，长回合甚至可能改变结局。跨平台先检查 `same_verdict`，不得将不同轨迹称为逐字节一致。
+- Windows 通过锁定的 triton-windows 软件包取得 TinyCC，只执行其中的 CPU 编译工具。tcc.exe 必须与首夜冻结清单摘要一致。Linux 使用 Zig 0.14.1，见下方 Ubuntu 对照。macOS 尚未验证。编译器与平台的浮点差异可能改变哈希，长回合甚至可能改变结局。跨平台先检查 `same_verdict`，不得将不同轨迹称为逐字节一致。
 - 首次安装后可以加 `--offline`，例如 `uv run --project repro --locked --offline python -m repro`。本地缓存位于 repro/.venv 和 repro/.build。若缺少已归档的设计和统计文件，请用完整检出。只看默认仿真不需要下载历史轨迹。
+
+## 复现验证记录
+
+2027-01-01 的验证使用 `2129781` 引入的入口和 `04378a3` 冻结策略。除非注明，使用 CPU、默认浮点设置和打包的 40 个机器人文件。选择案例覆盖已知成败，不可将表中的一致数解读为控制器成功数。
+
+| 环境 | 验证 | 结果 |
+|---|---|---|
+| Windows x64、Python 3.12.9、MuJoCo 4.2.0、TinyCC | 从私有 GitHub 做新克隆。禁用包缓存安装，再用离线模式跑默认短测和扩展验证 | 默认短测通过。11/11 条完整矩阵摘要一致，11/11 条判定及原因一致。两个预期跌倒也被复现 |
+| 同一 Windows 环境，另一个开发副本 | 传入本地有权使用的原模型。6 个案例分别跑纯代码、导出和执行配置 | 共 18/18 条完整矩阵摘要和判定一致 |
+| WSL Ubuntu 24.04 x86_64、系统 Python 3.12.3、MuJoCo 4.2.0、Zig 0.14.1 | 独立临时环境运行默认短测和相同的 11 例 | 默认短测通过。9/11 条判定及原因一致，0/11 条摘要一致，严格验证失败 |
+
+在 Ubuntu 上，r004852 跑到 4,108 帧，因航向和横偏未过，未复现 Windows 第 241 帧的跌倒。r004806 在 Ubuntu 通过，在 Windows 到达后跌倒。操作系统、编译器、数学库和求解器构建同时变化，尚未分离各因素的贡献。不能把跨平台差异算作策略改进。Ubuntu 复核用系统 Python 覆盖了默认的 3.12.9 补丁版本。
+
+`repro.check` 检查同一进程内重复复位、生成代码与源文件的一致性、参考结果和判据。任何判定或失败原因不同均返回非零。`--exact` 还要求轨迹摘要一致。图形预览用的姿态采集在成功与跌倒样本均核对过，不影响模拟输出；没有对各平台的交互窗口做实测。
 
 本入口不写入正式成果目录，也不连接设备。硬件接口与真机验证不在范围内。

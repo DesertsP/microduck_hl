@@ -1,4 +1,35 @@
-# Microduck-HL — 0 NN, Zero RL
+# Microduck-HL — 0 NN, 0 RL and Code only as Policy
+
+[English](README.en.md) · [独立仿真](repro/README.md) · [LLM 使用记录](docs/LLM_USAGE.md) · [挑战核对表](docs/RELEASE_CHECKLIST.md) · [许可](LICENSE)
+
+Microduck HD1910 的双足步态实验。冻结策略每 20 ms 读取 61 维观测，用 C 代码和参数表生成 14 个关节目标。标题中的 0 NN、0 RL 指受测策略的运行路径。研发时曾离线查询 velstand 并辨识局部反馈，也将它作为独立基准。完整部署程序不在这项运行时结论的范围内。
+
+## 从 GitHub 跑第一次仿真
+
+准备 [Git](https://git-scm.com/downloads) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)。仓库仍为私有，克隆需要有读取权限的 GitHub 账号。以下命令从仓库根目录启动，不需要本地模型包、机器人、显卡或其他项目。
+
+```sh
+git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
+cd microduck_hl
+uv run --project repro --locked python -m repro --require-pass
+```
+
+首次运行会安装依赖并编译 C 源码。默认在 CPU 上重新计算 7 秒 MuJoCo 仿真。标称机在 1 秒准备后按 0.20 m/s 指令走 4 秒，再用 2 秒收步。成功时 JSON 的 `results.code.success` 为 `true`。Windows 参考运行得到 350 帧、前移约 49.9 cm、停距约 12.8 mm。这里的前移量是实际计算值，指令速度不等于实测速度。
+
+| 接下来可以做什么 | 在仓库根目录执行 |
+|---|---|
+| 在图形桌面看原地换向 | `uv run --project repro --locked python -m repro --task pivot --view` |
+| 在地面与时延扰动下走 10 米 | `uv run --project repro --locked python -m repro --task long --speed 0.16 --seed 73 --family 3` |
+| 重算一个真实记录过的仿真跌倒 | `uv run --project repro --locked python -m repro --case r004852` |
+| 在参考环境复核 11 个成功和失败案例 | `uv run --project repro --locked python -m repro.check --extended --exact` |
+
+**精确对照使用 Windows x64。** Linux 已验证可以运行默认仿真，跨平台轨迹和任务结局会有差异。验证范围、参数、可选 ONNX 基准与平台实测见[独立运行说明](repro/README.md)。本入口覆盖核心步态和 14 类全向指令。其他技能、起身及手柄压力测试见研究报告，不在这个入口中。
+
+## 许可与复核范围
+
+原创内容使用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)。此许可排除特定使用主体，按源码可见项目说明。机器人几何和第三方代码分别保留原许可，详见 [NOTICE](NOTICE) 和[资产来源](docs/references.md)。完整历史包含归档和少量回放样本。全部额外原始轨迹留在本地。查看首夜提交与标签时请使用完整 Git 历史。
+
+## 研究状态
 
 **首夜正式验收已结束。纯代码短程直行通过，整套替换未通过。** 本轮覆盖全向 walk、跌倒保护与四向起身，以及另外八项动作。优先解决跌倒、起停与跨机器泛化。保留原版，冻结包未获真机准入。
 

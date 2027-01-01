@@ -74,6 +74,9 @@ def init(model,conf,save):
     run.variants=conf
     run.folder=None
     run.bench=Panel(next((n[4:] for n in conf if n.startswith("rev_")),None))
+    if any(n.startswith('f') for n in conf):
+        from .teacher import install
+        install(run.bench)
 
 def suite(panel):
     def group(start,n,tasks,kinds="wood",stress="base"):
@@ -97,14 +100,20 @@ if __name__=="__main__":
     p.add_argument("batch")
     p.add_argument("panel",choices=["forward","stresses","reverse"])
     p.add_argument("--reverse")
+    p.add_argument("--feedback",action="store_true")
     p.add_argument("--workers",type=int,default=6)
     a=p.parse_args()
     assert bool(a.reverse)==(a.panel=="reverse")
-    if a.reverse:
+    if a.feedback:
+        assert not a.reverse
+        variants=json.loads((HERE/"t02.json").read_text())
+    elif a.reverse:
         from reverse.lab import KNOBS
         variants={"code":None,"rev_"+a.reverse:KNOBS[a.reverse]}
     else:
         variants=json.loads((HERE/"candidate.json").read_text())
     run.init=init
-    run.batch(a.batch,suite(a.panel),variants,a.workers)
+    cases=suite(a.panel)
+    if a.feedback:cases=((s+10000,t,k,f) for s,t,k,f in cases)
+    run.batch(a.batch,cases,variants,a.workers)
 

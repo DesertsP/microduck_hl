@@ -32,6 +32,9 @@ SCRIPTS = {
                "batch('terms02', triggered(), screen(), 10)\"",
     "refine01": "python -m terrain.refine",
     "sweep01": "python -m terrain.search",
+    "teachdev": "python -m terrain.teacher screen",
+    "teachcross": "python -m terrain.teacher cross f00 f06 f07",
+    "teachtest": "python -m terrain.teacher test --model local/model/policy.onnx",
 }
 NOTES = {
     "dev01": "q09 exploration. Ignore vx_err/vy_err/turn_err (pre-unit fix).",
@@ -101,7 +104,7 @@ def inspect(folder):
     return dict(batch=name, status="aborted_prefix" if partial else "complete",
                 utc_start=datetime.fromtimestamp(m["start"], timezone.utc).isoformat(timespec="milliseconds"),
                 elapsed_s=end.get("elapsed_s", ""), launch_head=m["version"], command=command(m),
-                prerequisite=("refine01" if name == "sweep01" else
+                prerequisite=("refine01" if name in ("sweep01","teachdev") else
                               "dev01 with --save" if name in SCRIPTS else ""),
                 seed_min=min(seeds), seed_max=max(seeds), planned_machines=len(seeds),
                 tasks=" ".join(sorted({c[1] for c in cases})), kinds=" ".join(sorted({c[2] for c in cases})),

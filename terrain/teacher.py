@@ -47,10 +47,13 @@ def fit(model):
         f.write("};\n")
 
 def init(model,conf,save):
-    assert not model and not save
-    run.bench=b=bench.Bench(adaptive=False)
+    assert not save
+    run.bench=b=bench.Bench(model=model,adaptive=False)
     run.variants=conf
     run.folder=None
+    install(b)
+
+def install(b):
     src="\n".join(p.read_text(encoding='utf8') for p in [PKG/'controller.c',HERE/'feedback.h',HERE/'feedback.c'])
     b.ctrl=ct.CDLL(str(bench.compile_text('t02',src)))
     b.ctrl.tune.argtypes=[ct.c_void_p]
@@ -77,6 +80,9 @@ if __name__=="__main__":
     elif cmd=="test":
         cases=itertools.product(range(9710000,9710064),["short14","short20","short30","turnL","turnR"],
                             ["wood","mat","enter","exit","patch","split","splitR"],["base"])
-        run.batch("teachtest",cases,json.loads((HERE/"t02.json").read_text()),7)
+        assert sys.argv[2]=="--model"
+        v=json.loads((HERE/"t02.json").read_text())
+        v.update(export=None,execution=None)
+        run.batch("teachtest",cases,v,8,sys.argv[3])
     else:raise ValueError(cmd)
 

@@ -1,6 +1,7 @@
 """Single locked payload, separate translation unit. No controller parameters in bridge."""
 from . import arena as A,panel as D,delivery as E,challenge as C
 from .arena import *
+from . import motion as M
 EXT="""
 typedef int (*Payload)(const double*,double*,const double*,double*,int,int);
 static Payload tested_action;
@@ -17,11 +18,20 @@ def setup(profile,code):
     A.obj.bridge.load_payload.restype=None
     A.obj.bridge.load_payload(tested.duck_action)
     # Same post-sit candidate in both DLLs. Execution identity checked in walktest.
+def measured(job):
+    k,names=job
+    D.P.push=(150+k[1]+k[7],k[8]) if len(k)>7 else None
+    _,g=M.measure(k[:7],names)
+    assert g['q12']['prefix']==g['onnx']['prefix']
+    assert g['joint']['prefix']==g['student']['prefix']==g['teacher_joint']['prefix']
+    return k,g
 def smoke():
     setup('original',source())
     for k in list(design(12158000,1))+list(C.disturbances(12158000,1)):
         a,g=D.one((k,BASES+['teacher_joint','student']))
         assert g['joint']==g['student']
+        _,z=measured((k,BASES+['teacher_joint','student']))
+        assert all(g[n][v]==z[n][v] for n in g for v in g[n])
     print('24 parent replays exact',flush=True)
 def plan(n):
     return [('original',design(12900000,n)),('fir',design(12920000,n//2)),
@@ -41,7 +51,7 @@ def launch(group,keys,workers):
     (d/'plan.json').write_text(json.dumps(info))
     start=time.time()
     with ProcessPoolExecutor(workers,initializer=setup,initargs=(profile,None)) as pool,gzip.open(d/'stats.gz','xt',compresslevel=3) as f:
-        for i,row in enumerate(pool.map(D.one,((k,names) for k in keys),chunksize=3),1):
+        for i,row in enumerate(pool.map(measured,((k,names) for k in keys),chunksize=3),1):
             assert list(keys[i-1])==list(row[0])
             f.write(json.dumps(row,allow_nan=False)+'\n')
             if not i%500:print(tag,i,len(keys),round(time.time()-start),flush=True)

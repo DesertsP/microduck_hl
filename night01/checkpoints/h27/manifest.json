@@ -1,0 +1,61 @@
+{
+ "branch": "experiment/night01",
+ "commit": "0ebfce9451277fb91eb1d72ce9009f0a5f6b3377",
+ "files": {
+  "drive_code/design.json": "7c5c2bc1d7a1e112d5fe64c88027d8aceda929b6af7485172a821a6552eab4d9",
+  "drive_code/stats.jsonl": "e6914bb1ade92580d72fc77b8b9ab08dd0912b25d369dcbc238ea88734d1cbb7",
+  "drive_pair/effects.csv": "5e6d1e4775e45e80a505540b4a9a1992febf30eb5544e9ba7ddfb3de07f3cdf8",
+  "drive_pair/zero.json": "302034447c6db6dd87c9c24547ce0bcdef1a73ffd5ee75fb09e008d537141576",
+  "routeFinal/design.json": "9d1e6a990316d4c449c9e7846c369a433461a75236bf155b051923ae0f337c1f",
+  "routeFinal/stats.jsonl": "e15f7b9f040ae78307a23513f7b7b9e185a67ba7093e239dc4dc0f080e173e64",
+  "routeFinal/summary.json": "9c99c93ce8ff4a9f6b384fd57160372632a7084adeaa3321898d88191c18e001",
+  "startupFinal/design.json": "4b1278e07258c9d2617dd4fb5d11db33bf436fd355f7f36da8a0a2662373fdb1",
+  "startupFinal/stats.jsonl": "805fe2beae57a6e4b5c71f4f1ff2d38a33134066a07a7926259a7d48cf31bb90",
+  "startupFinal/summary.json": "0ad1445e7e0b80c45b7d0c1ebc35d896337fd94901bf22bf74c324cf64ea16ea"
+ },
+ "runs": {
+  "drive_code": {
+   "design.json": {
+    "bytes": 11315,
+    "sha256": "7c5c2bc1d7a1e112d5fe64c88027d8aceda929b6af7485172a821a6552eab4d9"
+   },
+   "stats.jsonl": {
+    "bytes": 13853765,
+    "rows": 10989,
+    "sha256": "e6914bb1ade92580d72fc77b8b9ab08dd0912b25d369dcbc238ea88734d1cbb7"
+   }
+  },
+  "drive_pair": {},
+  "routeFinal": {
+   "design.json": {
+    "bytes": 44215,
+    "sha256": "9d1e6a990316d4c449c9e7846c369a433461a75236bf155b051923ae0f337c1f"
+   },
+   "stats.jsonl": {
+    "bytes": 12797897,
+    "rows": 7680,
+    "sha256": "e15f7b9f040ae78307a23513f7b7b9e185a67ba7093e239dc4dc0f080e173e64"
+   },
+   "summary.json": {
+    "bytes": 3559,
+    "sha256": "9c99c93ce8ff4a9f6b384fd57160372632a7084adeaa3321898d88191c18e001"
+   }
+  },
+  "startupFinal": {
+   "design.json": {
+    "bytes": 47418,
+    "sha256": "4b1278e07258c9d2617dd4fb5d11db33bf436fd355f7f36da8a0a2662373fdb1"
+   },
+   "stats.jsonl": {
+    "bytes": 5114705,
+    "rows": 6144,
+    "sha256": "805fe2beae57a6e4b5c71f4f1ff2d38a33134066a07a7926259a7d48cf31bb90"
+   },
+   "summary.json": {
+    "bytes": 4520,
+    "sha256": "0ad1445e7e0b80c45b7d0c1ebc35d896337fd94901bf22bf74c324cf64ea16ea"
+   }
+  }
+ },
+ "time": "2027-01-01T08:17:04+08:00"
+}

@@ -1,0 +1,46 @@
+{
+ "batches": 236,
+ "index_sha256_lf": "e92e849c209bcc1ee7a4075bcb8c791668d96e7c32c0fe7ffb7c3e74ca205981",
+ "stats_rows": 217408,
+ "batches_by_stage": {
+  "probe": 2,
+  "screen": 122,
+  "expand": 6,
+  "pressure": 89,
+  "teacher": 2,
+  "cases": 15
+ },
+ "rows_by_stage": {
+  "probe": 6090,
+  "screen": 140128,
+  "expand": 35840,
+  "pressure": 34496,
+  "teacher": 654,
+  "cases": 200
+ },
+ "unknown_launch_commit": [
+  "b00",
+  "b01",
+  "bx",
+  "by"
+ ],
+ "all_pairs_recomputed": {
+  "y39": 6720,
+  "z44": 6720,
+  "w45": 6720,
+  "v50": 4480,
+  "u76": 4480
+ },
+ "screening_and_pressure_only": {
+  "candidate_case_pairs": 4739056,
+  "controller_programs": 48,
+  "variants_with_repetitions": 840,
+  "not_resimulated": 4564432,
+  "resimulated": 174624
+ },
+ "fitting_observations": {
+  "targets": 187046,
+  "hx": 72289
+ },
+ "separate_hx_replays": 825
+}

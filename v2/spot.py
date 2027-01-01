@@ -7,6 +7,9 @@ def main(dest,pick,*names):
     d,g,c=check.read(bank)
     assert d['stage']=='development' and not d['extended']
     key=(9665665,'short20','patch','base')
+    if names and names[0]=='--mat':
+        key=(9665508,'short20','mat','base')
+        names=names[1:]
     reference=g[key]['code']
     rows={}
     for name in names:

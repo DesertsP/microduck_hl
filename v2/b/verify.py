@@ -35,6 +35,15 @@ def verify(local=False):
             assert (ROOT/label/'design.json').read_text('utf8')==(folder/'design.json').read_text('utf8'),label
     from .windows import check as windows_check
     windows_check()
+    for label in ('long1','patch2'):
+        pack=HERE/'evidence'/label
+        matched={x['actor']:x for x in map(json.loads,gzip.decompress((pack/'matched.jsonl.gz').read_bytes()).splitlines())}
+        for part in json.loads((pack/'critical.json').read_bytes())['parts'].values():
+            row=matched[part['actor']]
+            assert part['case']==[row[k] for k in ('seed','task','kind','stress')]
+            assert part['full_sha256']==row['trajectory']
+            if part['start']==0 and part['end_exclusive']==part['n_total']:
+                assert part['sha256']==part['full_sha256']
     for label in ['targets','hx']:
         data=(HERE/'evidence'/(label+'.json')).read_bytes()
         if local:assert json.loads((ROOT/label/'complete.json').read_bytes())==json.loads(data),label
@@ -48,8 +57,9 @@ def verify(local=False):
     for x in HERE.glob('b[0-9][0-9].py'):
         api=import_module('.'+x.stem,__package__)
         assert sha(api.source().encode())==api.C_SHA256 and len(api.variants())==1,x
-    for link in re.findall(r'\]\(([^)]+)\)',(HERE/'README.md').read_text('utf8')):
-        if not link.startswith(('http','#')):assert (HERE/link).is_file(),link
+    for doc in ['README.md','AUDIT.md']:
+        for link in re.findall(r'\]\(([^)]+)\)',(HERE/doc).read_text('utf8')):
+            if not link.startswith(('http','#')):assert (HERE/link.partition('#')[0]).is_file(),link
     if local:
         labels={r['batch'] for r in rr}
         unlisted=[x.parent.name for x in ROOT.glob('*/complete.json') if x.parent.name not in labels and (x.parent/'stats.jsonl').is_file()]

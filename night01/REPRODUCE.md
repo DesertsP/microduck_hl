@@ -65,3 +65,7 @@ python -I -S night01/review/replay_walk.py $dll
 ~~~
 
 [脚本](review/replay_walk.py) 先验诊断原文件摘要和常量，逐帧只重放当时传感器和当时已生效的指令，上一帧 raw 用新构建自己的输出，检查引擎 float32 接口的 14 轴和最终状态、原因。默认只读仓库可恢复的 22 条 walk 记录。原主机加 `--local` 读取全部 262 条，合计 1,066,598 帧。两者都是已留存的诊断子集，不能据此补算缺失的状态轨迹。见 [本地结果](evidence/native_walk_replay.json)。
+
+## 5. 交互页
+
+从当前版本直接打开 [REVIEW.html](REVIEW.html)，页面不需要网络或本地服务。四个页签分别提供逐任务对照、动作与恢复、配重和驱动比较、末段姿态与脚底载荷。恢复 formal01 后可在独立副本运行 `python -m night01.review.dashboard` 由已归档的七份诊断和提交的统计文件重建页面。该命令只生成副本中的 REVIEW.html，不启动物理回合。

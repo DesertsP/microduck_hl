@@ -61,19 +61,19 @@ Microduck 是 Pollen Robotics 的商业产品，硬件**部分开源**：
 | `assets/hw/radxa-zero3w-official.webp` | [Radxa ZERO 3 官方文档](https://docs.radxa.com/en/zero/zero3)，Radxa Computer (Shenzhen) Co., Ltd. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
 | `assets/hw/rpi-robot-hat-official.png` | [Pollen Robotics 官方 HAT 仓库](https://github.com/pollen-robotics/elec_RPI_Robot_HAT)，Pollen Robotics | [Apache-2.0](https://github.com/pollen-robotics/elec_RPI_Robot_HAT/blob/main/LICENSE) |
 
-原图地址、固定版本和校验值见[图片来源记录](assets/hw/official-board-images.md)。
+原图地址、固定版本和校验值见[图片来源记录](https://github.com/fanhao375/microduck-replica/blob/f5580d52964ac5ea716a5486422b6d19205a75d1/assets/hw/official-board-images.md)。
 
 ## 内置训练工程
 
-[`software/training/`](software/training/) 完整收录训练工程，让复刻者一次下载即可获得
-代码、参数和仿真模型。导入固定版本与变更范围见 [UPSTREAM.md](software/training/UPSTREAM.md)。
+[`software/training/`](https://github.com/fanhao375/microduck-replica/tree/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training/) 完整收录训练工程，让复刻者一次下载即可获得
+代码、参数和仿真模型。导入固定版本与变更范围见 [UPSTREAM.md](https://github.com/fanhao375/microduck-replica/blob/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training/UPSTREAM.md)。
 
 - Pollen Robotics 的训练代码、工具和原文档保留 **Apache-2.0**；本目录新增的 HD1910
   任务、初始化适配、测试和说明也采用 Apache-2.0。许可证全文在
-  [`software/training/LICENSE`](software/training/LICENSE)。
+  [`software/training/LICENSE`](https://github.com/fanhao375/microduck-replica/blob/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training/LICENSE)。
 - 训练目录内的 **3D 模型和网格保留上游 CC BY-NC-SA 声明**，不受代码的 Apache 许可覆盖。
 - LuwuDynamics 的 `1910_m6.json` 原样保留，固定来源、校验值和许可证副本放在
-  [`software/training/src/mjlab_microduck/robot/hd1910/`](software/training/src/mjlab_microduck/robot/hd1910/)。
+  [`software/training/src/mjlab_microduck/robot/hd1910/`](https://github.com/fanhao375/microduck-replica/tree/f5580d52964ac5ea716a5486422b6d19205a75d1/software/training/src/mjlab_microduck/robot/hd1910/)。
   本项目没有自行辨识这份参数；以后用它训练策略，仍保留参数引用。
 - Rhoban/BAM 通过锁定版本的依赖安装，保留其来源与许可。
 

@@ -1,0 +1,7 @@
+# Generated development snapshots stay local. Commit the final frozen candidate.
+evidence/probe_*/source.c
+evidence/*/source.c
+!evidence/*/risk.npz
+!evidence/*/gains.npy
+!evidence/*/regions.bin
+

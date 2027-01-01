@@ -25,6 +25,13 @@ def run():
             if key.endswith("Exposure"):
                 r[13]="night01_main / export / execution"
                 r[20]="night01/review/exposure.py night01/OPTIMIZATION_LOG.md"
+        if key=="local01":
+            r[20]+=" night01/evidence/local01.jsonl.gz"
+            r[23]="local01.jsonl"
+            r[25]=""
+        if key=="phaseFinal":
+            r[13]="night01_main / export / execution"
+            r[18]="同机相位重复，按延迟及支撑分层，见 night01/PHASE.md"
         if key=="official01":
             r[14]="锁定的95个任务组、四族，见 runs/official01/design.json"
             r[13]="night01_main / 配对对照见设计"

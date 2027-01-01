@@ -262,3 +262,7 @@
 ### 1 月 1 日 08:51
 
 [交互页](REVIEW.html) 收录七项核心、十四项全向、八项技能与坐姿入口，支持 173 个压力条件比较及七条有姿态记录的失败逐帧查看。脚本离线检查全部数据选项，Markdown 本地链接核对无缺失。
+
+### 1 月 1 日 08:54
+
+[retro02](checkpoints/retro02/manifest.json) 与 [local01](evidence/local01.jsonl.gz) 补齐早期主记录。仍未确认结束的 teach-30000 没有原始回合数，不能用 NPY 大小推测。

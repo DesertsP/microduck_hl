@@ -105,3 +105,5 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 31-formal 对应 fd575d4。phaseFinal 只改仿真外部时序，未改交付源码、常量和正式结果。
 
 [保存的观测独立核验](evidence/native_walk_replay.json) 覆盖唯一候选 262 个轨迹。对照只验证编译和重放一致性，未改变任何常量。
+
+开跑前和早期专项参数见 [retro02](checkpoints/retro02/manifest.json)，保留旧版和作废分支，不能用于替换 04378a3。

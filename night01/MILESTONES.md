@@ -104,3 +104,7 @@ M6 开发版独立一致性覆盖九个动作入口及行走、恢复和异常�
 08:21 · [h27](checkpoints/h27/manifest.json) 归档驱动、冻结后技能交接和独立迁移启动序列。边界失稳，未放行实机。
 
 08:31 · [h28](checkpoints/h28/manifest.json) · 额外 IMU 与真实时长的连续操纵压力完成。[迁移](TRANSFER.md) 仍存在俯仰安装、长时反转及低电热耦合风险。
+
+### 08:38 · 正式批次完成
+
+M6 已执行，整体验收未达标。正式 [formal01](checkpoints/formal01/manifest.json) 保留设计、统计及选定逐帧反例，完整请求与保护后矩阵在本地， [89,600 条验算](evidence/traces_official01.json) 通过。M7 进行独立运行与复核。

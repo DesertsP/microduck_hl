@@ -1,6 +1,6 @@
 # Microduck 首夜进度与复现索引
 
-**已冻结并揭盲，正式验收运行中。全程离线，无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
+**已冻结并揭盲，正式批次已结束，专项核验中。全程离线，无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
 
 ## 长期索引
 
@@ -44,6 +44,7 @@
 | 27-disclosure | f3efd92 | 三份启动回执，评测用同一冻结提交 |
 | 28-mass | 0ebfce9 | [h26](checkpoints/h26/manifest.json) · 固定质量 |
 | 29-drive | e1c3378 | [h27](checkpoints/h27/manifest.json) · 驱动与迁移 |
+| 30-transfer | 2185ad6 | [h28](checkpoints/h28/manifest.json) · 手柄、姿态与失败诊断 |
 
 ## 状态快照
 
@@ -240,3 +241,7 @@
 ### 1 月 1 日 08:31
 
 [九例失败](FAILURES.md) 已逐项核查。 [h28](checkpoints/h28/manifest.json) 归档连续操作和两批 IMU 试验，保留原始输出。
+
+### 1 月 1 日 08:38
+
+正式批次 07:03–08:34 已结束。206 个输入、89,600 条评测的配对和全部目标摘要通过验证，1,038 个完整诊断已核验。见 [步态](evidence/official01_walk.md)、[动作](evidence/official01_actions.md)、[失败](FAILURES.md) 与 [正式归档](checkpoints/formal01/manifest.json)。

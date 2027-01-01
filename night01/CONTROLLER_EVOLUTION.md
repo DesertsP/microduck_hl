@@ -93,3 +93,7 @@ eebd396 评测 [suite.py](suite.py) 与公开 [开发清单生成器](plan.py)�
 07:02 · 07 → 08（浮点实参修正）→ 11（reversal=10）→ **17（braking=30）→ night01_main**。完整参数见 [manifest](release/night01_main/manifest.json)。18 合成压力跌倒少但常规低速起步失败，淘汰出主候选。19/20 反转参数 13 也出现常规硬失败。不互换任何子模块成绩。
 
 07:03 · 唯一冻结版本见 [FROZEN.json](FROZEN.json) 和标签 night01/frozen（04378a3）。原神经网络在仿真对照中单独调用；控制器不进行模型回退。
+
+### 正式评测
+
+冻结提交 04378a3，唯一主包未改。正式结果已封存 [formal01](checkpoints/formal01/manifest.json)，短测优势没有扩展到全部长时任务。无替补、无合并、无第二次揭盲，旧技能与原模型仍保留。

@@ -48,7 +48,7 @@ def run(binary,folder,params,mode):
     routes=rpc(d,'robot.policies')['result']
     check('.onnx' not in json.dumps(routes).lower() and 'walk.mdwalk' in json.dumps(routes),'wrong policy list '+str(routes)[:160])
     denied=['robot.init','robot.do','robot.enable','robot.move','robot.loadPolicy','robot.setSkill','robot.busCommand','robot.shutdown','robot.setMode','robot.rebootMotors']
-    for m in denied:check('unavailable on native walk service' in str(rpc(d,m,{'on':True})),m)
+    for m in denied:check('unavailable on native service' in str(rpc(d,m,{'on':True})),m)
     while not status()['qualified'] and time.monotonic()<deadline:
      time.sleep(.04)
     check(status()['qualified'] and not status()['armed'],'no steady observation')
@@ -81,6 +81,13 @@ def run(binary,folder,params,mode):
      return st
     check(not (d/'fixture-trial.sock').exists(),'legacy socket')
     (d/'fixture-pad').touch()
+    def skill(name):
+     return rpc(d,'robot.do',{'skill':name})
+    names=['walk','sit_toggle','crouch','idle_chest','ground_pick','kick_left','kick_right','hop_stable','roulade']
+    check(status()['actions']['names']==names,'route map')
+    for bad in ['handstand','roller_stand','stand_test','invalid']:
+     check('error' in skill(bad),'bad action '+bad)
+    check(not skill('kick_left')['result']['accepted'],'started while limp')
     check(press(True),'init')
     time.sleep(.23)
     if mode=='handling':(d/'fixture-handling').touch()
@@ -106,7 +113,52 @@ def run(binary,folder,params,mode):
      pulse(.32,(.22,0.,0.),.02)
      v=sample()['move']
      check(v['requested'][0]>.19 and v['applied'][0]>.01,v)
-     if mode.startswith('drop'):
+     if mode in names[1:] or mode in ('cancel','padlost','drop_action','overlap','chain09'):
+      for name in (names[1:] if mode=='chain09' else [mode if mode in names else 'crouch']):
+       k=names.index(name)
+       count=[0,350,325,350,290,175,175,210,200][k]
+       pulse(.45)
+       pre=status()['actions']['frames']
+       resp=skill(name)
+       check(resp.get('result',{}).get('accepted'),(name,resp))
+       pulse(.26)
+       a=status()['actions']
+       check(a['current']==k and a['frames'][k]>pre[k],(name,'not running',a))
+       if mode=='cancel':
+        rpc(d,'robot.relax')
+        pulse(.2)
+        check(status()['confirmed_off'] and status()['actions']['current']==0,'cancel')
+        break
+       if mode=='padlost':
+        (d/'fixture-pad').unlink()
+        time.sleep(.88)
+        x=status()['actions']
+        check(x['revoked'] and x['current']==0,x)
+        f=x['frames']
+        (d/'fixture-pad').touch()
+        pulse(.25)
+        check(status()['actions']['frames'][k]==f[k],'unexpected auto resume')
+        break
+       if mode=='drop_action':
+        (d/'fixture-drop').write_text('1')
+       if mode=='overlap':
+        skill('kick_right')
+       if k==1:
+        pulse(3.02)
+        st=step()
+        check(st['actions']['current']==1 and sample()['policy']=='sit',st)
+        check(skill(name)['result']['accepted'],'rise')
+       deadline=time.monotonic()+count*.02+2
+       while time.monotonic()<deadline:
+        pulse(.12)
+        x=status()['actions']
+        if x['current']==0:break
+       pulse(.18)
+       st=step(); x=st['actions']
+       check(not x['failed'] and not x['revoked'] and x['current']==0 and sample()['policy']=='walk',(name,st))
+       check(x['frames'][k]-pre[k]>=count if k==1 else x['frames'][k]-pre[k]==count,(name,x))
+       check(all(x['frames'][i]==pre[i] for i in range(1,9) if i!=k),'cross-slot output')
+     if mode.startswith('drop') and mode!='drop_action':
       count=int(mode[4:])
       (d/'temp').write_text(str(count))
       (d/'temp').rename(d/'fixture-drop')
@@ -147,7 +199,7 @@ def run(binary,folder,params,mode):
      rpc(d,'robot.relax')
      pulse(.23)
      check(step()['confirmed_off'],'off')
-    return dict(mode=mode,stages=steps,confirmed_off=True,ort_loaded=False,checks=checks,walk_frames=stop['walk_frames'],gaps=stop['held_ticks'],skipped=stop['native_no_write'])
+    return dict(mode=mode,actions=stop["actions"],stages=steps,confirmed_off=True,ort_loaded=False,checks=checks,walk_frames=stop['walk_frames'],gaps=stop['held_ticks'],skipped=stop['native_no_write'])
    except BaseException:
     print((d/'test.log').read_text()[-1450:],file=sys.stderr)
     raise

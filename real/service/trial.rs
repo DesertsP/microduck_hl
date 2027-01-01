@@ -10,10 +10,10 @@ pub static ARMED:AtomicBool=AtomicBool::new(false);
 pub static WRITES:AtomicU64=AtomicU64::new(0);
 pub static OFF:AtomicBool=AtomicBool::new(false);
 pub static MAX_US:AtomicU64=AtomicU64::new(0);
-pub const ROOT:&str="/opt/robot/mdzero69-q08";
+pub const ROOT:&str="/opt/robot/mdzero69-q09";
 fn clock()->u64{proto::clock::monotonic_ns()}
 pub fn clean()->bool{std::fs::read_to_string("/proc/self/maps").is_ok_and(|s|!s.to_ascii_lowercase().contains("libonnxruntime"))}
-pub fn public(method:&str)->bool{matches!(method,"hello"|"robot.mode"|"robot.health"|"robot.policies"|"robot.subscribe"|"robot.busStatus"|"robot.startupSubscribe"|"robot.safeToRestart"|"robot.status"|"robot.features"|"robot.info")}
+pub fn public(method:&str)->bool{matches!(method,"hello"|"robot.skills"|"robot.mode"|"robot.health"|"robot.policies"|"robot.subscribe"|"robot.busStatus"|"robot.startupSubscribe"|"robot.safeToRestart"|"robot.status"|"robot.features"|"robot.info")}
 pub fn protected(path:&Path,dir:bool)->bool{
  use std::os::unix::fs::MetadataExt;
  std::fs::symlink_metadata(path).is_ok_and(|m|m.uid()==0&&m.mode()&0o022==0&&if dir{m.is_dir()}else{m.is_file()})
@@ -43,9 +43,9 @@ pub fn pad_seen(){LAST_PAD.store(clock(),Relaxed)}
 pub fn checks()->bool{clean()}
 pub fn status()->serde_json::Value{
  let last=LAST_PAD.load(Relaxed);
- serde_json::json!({"build":"mdzero69-q08","fixture":BENCH.load(Relaxed),"cycles":CYCLES.load(Relaxed),
+ serde_json::json!({"build":"mdzero69-q09","fixture":BENCH.load(Relaxed),"cycles":CYCLES.load(Relaxed),
  "qualified":READY.load(Relaxed),"phase":PHASE.load(Relaxed),"armed":ARMED.load(Relaxed),
- "ort_absent":clean(),"allowed":"control.69-pad","home_ok":HOME.load(Relaxed),"input_frames":INPUT.load(Relaxed),
+ "ort_absent":clean(),"allowed":"control.69-actions","actions":super::action::report(),"home_ok":HOME.load(Relaxed),"input_frames":INPUT.load(Relaxed),
  "walk_timer":false,"held_ticks":GAPS.load(Relaxed),"longest_gap":PEAK.load(Relaxed),"native_no_write":SKIPPED.load(Relaxed),
  "pad_alive":last!=0&&clock().saturating_sub(last)<300000000,"disabled":["roller_stand","handstand"],
  "walk_frames":WRITES.load(Relaxed),"max_walk_write_us":MAX_US.load(Relaxed),"confirmed_off":OFF.load(Relaxed)})

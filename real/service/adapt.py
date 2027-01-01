@@ -64,7 +64,7 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q08'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q09'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1
@@ -138,4 +138,5 @@ assert 'trial.revoke' not in s and 'trial.allowed' not in s and 'md_gate.locked=
 for start,end in [('        let power_request = intents.take_power_request();','        // Laser tracking takes'),('        // The ramp finishing is what makes','        // Drive with a fresh sample'),('        proto::Call::RobotEnable(p) => {','        proto::Call::RobotRest =>')]:
  if start in original and end in original[original.index(start):]:
   assert original[original.index(start):original.index(end,original.index(start))] in s
+exec(compile(read(here/'handlers.py'),'handlers.py','exec'))
 main.write_text(s)

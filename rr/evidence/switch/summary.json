@@ -1,0 +1,50 @@
+{
+  "totals": {
+    "reverse": {
+      "n": 576,
+      "changed": 45,
+      "protected": 69,
+      "qpass": 69,
+      "passed": 85,
+      "qfall": 20,
+      "fall": 20,
+      "gained": 16,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    },
+    "reverse/wood": {
+      "n": 288,
+      "changed": 45,
+      "protected": 69,
+      "qpass": 69,
+      "passed": 85,
+      "qfall": 0,
+      "fall": 0,
+      "gained": 16,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    },
+    "reverse/mat": {
+      "n": 288,
+      "changed": 0,
+      "protected": 0,
+      "qpass": 0,
+      "passed": 0,
+      "qfall": 20,
+      "fall": 20,
+      "gained": 0,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    }
+  },
+  "veto": []
+}

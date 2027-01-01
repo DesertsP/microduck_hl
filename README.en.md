@@ -16,6 +16,8 @@ These highlights from the [first blind simulation evaluation](experiment01/REPOR
 
 **Hardware progress.** [q08](real/Q08.md) completed a gamepad walking trial on one HD1910. [q09](real/Q09.md) adds eight gamepad actions. The operator subsequently [reported](terrain/FIELD.md) steady forward walking on wood, frequent falls on a cushioned mat and instability when getting up from sitting or starting to reverse on wood. [Separate paired simulations](terrain/README.md) examine these observations and forward jump distance. The field controller, original blind results and button mapping remain unchanged.
 
+**Soft-ground stability challenge**　The [three-hour offline campaign](v2/README.md) examines foot clearance, weight transfer, straight walking and braking after turns. Every candidate must preserve each previously successful q09 trajectory on simulated wood. See the [speed comparison](v2/speed_review/README.md) and [paired latency tests](v2/reversal/README.md).
+
 ## Simulation gallery
 
 ![Four fixed cameras show a backward walk, a left sidestep, a counterclockwise turn and a left arc](docs/sim/steering.gif)

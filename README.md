@@ -16,7 +16,7 @@ Microduck-HL 的灵感来自 Jiayi Weng 的文章 [《Beating Neural Nets with C
 
 **真机进展**　[q08](real/Q08.md) 已在一台 HD1910 上用手柄完成试走。[q09](real/Q09.md) 接入八项动作后也有了[现场反馈](terrain/FIELD.md)。用户观察到木地板前进稳定，爬爬垫易摔，木地板上坐起和后退起步也曾失稳。后续[离线配对实验](terrain/README.md)单独检查这些问题及前跳距离。实走版、首轮盲测和原按键映射保持不变。
 
-**软地面稳定性挑战**　[三小时离线研发记录](v2/README.md) 分别检查抬脚、承重、直行和转向收步。每个候选都要保住 q09 原本通过的木地仿真轨迹。可查看[调速对照](v2/speed_review/README.md)和[同机时延实验](v2/reversal/README.md)。
+**软地面稳定性挑战**　[三小时实验报告](v2/REPORT.md) · [离线交互对照](v2/dashboard/index.html)。冻结的 S29H 在 9,720 对独立仿真中少跌 61 次，未新增跌倒。标准垫跌倒降幅 23.4%，低于 30% 目标。另做的[滤波与时延压力测试](v2/interaction/README.md)暴露 3 次新增跌倒。后续[防跌优先复评](v2/rescue/RULES.md)单列滑移质量，不更改冻结成绩。
 
 ## 仿真可视化
 

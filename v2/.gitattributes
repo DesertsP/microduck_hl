@@ -14,6 +14,10 @@ rise16/advance.h -text
 *.gz -text
 reversal/evidence/** -text
 reversal/results/** -text
+reversal/locked/** -text
+result/** -text
+actual_speed/** -text
+independent_audit/** -text
 slip/results/** -text
 slip/shadow/** -text
 slip/persistence/** -text

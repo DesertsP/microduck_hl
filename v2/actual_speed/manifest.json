@@ -1,0 +1,14 @@
+{
+  "input": {
+    "final_main": {
+      "cases": 4480,
+      "complete_sha256": "8f49c9c106de6f862fa5c663950ba3f01e28efede7920e5d16ab659101ddb20b",
+      "design_sha256": "648cd01d56be6317d7bb4e792c20fe473a4016f3c6d37a662827220fc7b4225a",
+      "source_sha256": "90231804d53871fb8cc052133bf4a87e198b47e65ec5b7323edf9f33a56bbf21",
+      "stats_sha256": "afd19029a77025530955e9421e1e355030a3790c0c486af0bfee2a7f6fa6f24b"
+    }
+  },
+  "output": {
+    "paired.csv": "c30275d831343e153361c4252902c257ab0780271b8dac2edd88724be29b4057"
+  }
+}

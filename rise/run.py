@@ -45,4 +45,16 @@ if __name__=="__main__":
     name=sys.argv[1]
     if name=="dev":
         trial(name,[c for i in range(9800000,9800064) for c in panel(i)],dict(q09=BASE))
+    if name=="search":
+        d=[json.loads(line) for line in (OUT/'dev/stats.jsonl').read_text().splitlines()]
+        cases=[[r[k] for k in ('seed','wait','prior','stress','kind')] for j,r in enumerate(d)
+            if not r['ok'] or r['pitch600']<.55 or j%13==0]
+        variants=dict(q09=BASE)
+        for axis in range(3):
+            for sign in [-1,1]:
+                g=[0.,0.,0.,16,1.,.065]
+                g[axis]=.055*sign
+                variants[f'a{axis}{sign}']=g
+        variants.update(bend=[-.025,.042,-.025,15,1,.05],lean=[-.06,.0,-.04,13,1,.075])
+        trial(name,cases,variants)
 

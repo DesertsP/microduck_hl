@@ -51,4 +51,4 @@ ONNX 使用 1c94934c…，共同前导 50 帧后独立维护 raw 历史，头腿
 
 ## 坐起与动态平衡
 
-[独立配对报告](REPORT.md) · [五版交互对照](COMPARISON.html) · [补偿步逐帧图](DYNAMICS.html) · [真实后仰与仿真误差](CALIBRATION.md) · [版本和实验索引](PROGRESS.md)
+[独立配对报告](REPORT.md) · [五版交互对照](COMPARISON.html) · [坐起全程](COURSE.html) · [补偿步逐帧图](DYNAMICS.html) · [真实后仰与仿真误差](CALIBRATION.md) · [版本和实验索引](PROGRESS.md) · [复现说明](REPRODUCE.md)

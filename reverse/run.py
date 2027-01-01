@@ -18,6 +18,9 @@ def plan(batch):
     if batch=="dev":
         yield from panel(9900000,10,(25,34,36,41,80,160,"jitter","push","mixL","return"),("wood","mat"))
         yield from panel(9900010,6,(34,36,80,160,"jitter","return"),("wood",),("combo",))
+    elif batch=="refine":
+        yield from panel(9900100,16,(25,34,36,41,80,160,"jitter","push","mixR","return"),("wood","mat"))
+        yield from panel(9900116,8,(34,36,80,"jitter","return"),("wood",),("combo",))
     elif batch=="test":
         yield from panel(9901000,32,(*SPEEDS,*SPECIAL),("wood",))
         yield from panel(9901000,24,CORE,("mat","enter"))
@@ -96,7 +99,6 @@ def rollout(seed,task,kind,stress,actor):
     back=dist(i,j)
     post=dist(j,j+125) if task=="return" else None
     first=peak(abs(y[i,64:78]-y[i-1,64:78])) if n>i else None
-    ready=(n>=i and (i==50 or n>=175))
     uplift=bool(row["fall"] and n>i and len(swaps)<2 and n<=j)
     row.update(seed=seed,task=task,kind=kind,stress=stress,actor=actor,
         lag=int(c.lag*5),imu=int(c.imu_lag*20),start=i,commanded_m=float(x[i:j,0].sum()*.02),
@@ -121,7 +123,9 @@ def job(case):
 
 def main(batch,workers=4):
     dest=Path("runs/reverse")/batch
-    names=["code",*KNOBS] if batch=="dev" else ["code",json.loads((ROOT/"choice.json").read_text())["name"]]
+    if batch=="refine":names=["code","fast","short","micro","light"]
+    elif batch=="dev":raise ValueError("Historical dev requires the cc1f902 sources")
+    else:names=["code",json.loads((ROOT/"choice.json").read_text())["name"]]
     jobs=list(plan(batch))
     assert len(set(jobs))==len(jobs)
     dest.mkdir(parents=True,exist_ok=False)

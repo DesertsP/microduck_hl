@@ -142,3 +142,7 @@ M6 已完成。只在新开发区测试 [救险反馈](RESCUE.md)，不重开盲
 ### 09:54 · 两组研发反证
 
 [h34](checkpoints/h34/manifest.json) 和 [h35](checkpoints/h35/manifest.json) 各 30,720、760 条。只在独立留出确认，不挪用开发结果。
+
+### 09:56 · 研究分支取舍
+
+[单一研究版本 8](review/rescue_choice.json) 单列。核心运动、可靠性与风险仍以正式 04378a3 为准。

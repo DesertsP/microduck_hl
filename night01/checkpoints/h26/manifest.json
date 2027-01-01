@@ -1,0 +1,31 @@
+{
+ "branch": "experiment/night01",
+ "commit": "d9b2e2581bb0026e0d9e144994a9e0a478c2b382",
+ "files": {
+  "mass_pair/effects.csv": "2bc09a833db3a35188d7c466762e86ef03613ac35dda239c8ee1137802977def",
+  "mass_pair/zero.json": "4f0f185da7fa5fdc4ae27054aaa10ee5b8d23752d063d584233438cf533238c3",
+  "weights_code/audit.jsonl": "5959f7df77de978aad89c7e35b02756874a08afdfeeb6e9c4a66d67d602249be",
+  "weights_code/design.json": "af868d17add78cdd3501eba3321df99b10a05d8f720495247961f31cbc554959",
+  "weights_code/stats.jsonl": "bfaa9591beda6265a32e8c577e0ae2d7c3884cb4caa57f6ca488fe658056be77"
+ },
+ "runs": {
+  "mass_pair": {},
+  "weights_code": {
+   "audit.jsonl": {
+    "bytes": 7325804,
+    "rows": 2046,
+    "sha256": "5959f7df77de978aad89c7e35b02756874a08afdfeeb6e9c4a66d67d602249be"
+   },
+   "design.json": {
+    "bytes": 2758,
+    "sha256": "af868d17add78cdd3501eba3321df99b10a05d8f720495247961f31cbc554959"
+   },
+   "stats.jsonl": {
+    "bytes": 3450579,
+    "rows": 6138,
+    "sha256": "bfaa9591beda6265a32e8c577e0ae2d7c3884cb4caa57f6ca488fe658056be77"
+   }
+  }
+ },
+ "time": "2027-01-01T08:10:40+08:00"
+}

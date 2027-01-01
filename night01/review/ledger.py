@@ -1,0 +1,42 @@
+"""Extend the inventory for engineering diagnostics only. No scoring changes."""
+import csv
+from .. import registry
+
+PURPOSES = {
+    "routeFinal": "冻结包和原版前后切换、混接、联锁与末稳",
+    "stickExposure": "120 秒连续手柄，12 次变向与停步，8 类工况",
+    "imuExposure": "独立 IMU 单轴安装角，低速与两类变向",
+}
+
+
+def run():
+    registry.PURPOSES.update(PURPOSES)
+    registry.run(set())
+    path = registry.TARGET
+    with path.open(encoding="utf-8-sig",newline="") as f:
+        rows=list(csv.reader(f))
+    for r in rows[1:]:
+        key=r[0]
+        if key in PURPOSES:
+            r[2]="揭盲后专项"
+            if key.endswith("Exposure"):
+                r[13]="night01_main / export / execution"
+                r[20]="night01/review/exposure.py night01/OPTIMIZATION_LOG.md"
+        if key=="official01":
+            r[14]="锁定的95个任务组、四族，见 runs/official01/design.json"
+            r[13]="night01_main / 配对对照见设计"
+            r[18]="逐组独立判定，见 night01/REPORT.md。无跨任务总分"
+        if key in ["mass_pair","drive_pair"]:
+            r[20]="night01/evidence/"+key+"ed.csv night01/OPTIMIZATION_LOG.md"
+        if key in ("weights_code","weights_ref","drive_code","drive_ref"):
+            r[13]="night01_main" if key.endswith("code") else "velstand 导出"
+            r[18]="原始记录保留30 cm口径，50 cm正式及30 cm进阶见 " + (
+                "mass_pair" if key.startswith("weights") else "drive_pair")
+    tmp=path.with_suffix(".post")
+    with tmp.open("w",encoding="utf-8-sig",newline="") as f:
+        csv.writer(f,lineterminator="\n").writerows(rows)
+    tmp.replace(path)
+
+
+if __name__=="__main__":
+    run()

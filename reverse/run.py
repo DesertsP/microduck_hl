@@ -10,8 +10,8 @@ from terrain.bench import Bench,contact,physical,inputs,runscore
 from .lab import KNOBS,ROOT,install,source
 
 SPEEDS=(19,20,21,25,30,34,35,36,39,40,41,55,80,110,144,145,146,160,230)
-SPECIAL=("push","jitter","tap","mixL","mixR","return","L","R","sideL","sideR")
-CORE=(21,34,36,41,80,160,"jitter","push","mixL","mixR","return")
+SPECIAL=("push","jitter","tap","mixL","mixR","return","returnLight","L","R","sideL","sideR","wideL","wideR")
+CORE=(21,34,36,41,80,160,"jitter","push","mixL","mixR","return","returnLight")
 def plan(batch):
     def panel(start,n,tasks,kinds,stress=("base",)):
         return itertools.product(range(start,start+n),tasks,kinds,stress)
@@ -24,7 +24,7 @@ def plan(batch):
     elif batch=="test":
         yield from panel(9901000,32,(*SPEEDS,*SPECIAL),("wood",))
         yield from panel(9901000,24,CORE,("mat","enter"))
-        yield from panel(9901040,12,(34,36,80,160,"jitter","return"),("wood","mat"),
+        yield from panel(9901040,12,(34,36,80,160,"jitter","return","returnLight"),("wood","mat"),
                          ("base","bus","zero","weak","combo"))
     else:raise ValueError(batch)
 
@@ -36,8 +36,8 @@ def command(seed,task):
         pieces=[(200,(-task*.001,0.,0.))]
     elif task=="tap":
         pieces=[(40,(-.08,0.,0.))]
-    elif task=="return":
-        pieces=[(125,(-.12,0.,0.)),(125,(.16,0.,0.))]
+    elif task in ("return","returnLight"):
+        pieces=[(125,(-.12 if task=="return" else -.034,0.,0.)),(125,(.16,0.,0.))]
     elif task in ("mixL","mixR"):
         sign=1 if task=="mixL" else -1
         pieces=[(200,(-.08,.04*sign,.45*sign))]
@@ -45,8 +45,9 @@ def command(seed,task):
         # Preload the stance with a real lateral step; no resets.
         pieces=[(125,(0.,.12 if task=="L" else -.12,0.)),(125,(-.08,0.,0.))]
         start+=125
-    elif task in ("sideL","sideR"):
-        pieces=[(200,(-.036,.039 if task=="sideL" else -.041,0.))]
+    elif task in ("sideL","sideR","wideL","wideR"):
+        ay=.039 if task.startswith("side") else .041
+        pieces=[(200,(-.036,ay if task.endswith("L") else -ay,0.))]
     elif task not in ("jitter","push"):raise ValueError(task)
     x,_=inputs(seed,150+sum(t for t,v in pieces),0.,noise=True)
     spans=[]
@@ -97,7 +98,7 @@ def rollout(seed,task,kind,stress,actor):
     def peak(a):
         return float(a.max()) if a.size else None
     back=dist(i,j)
-    post=dist(j,j+125) if task=="return" else None
+    post=dist(j,j+125) if task in ("return","returnLight") else None
     first=peak(abs(y[i,64:78]-y[i-1,64:78])) if n>i else None
     uplift=bool(row["fall"] and n>i and len(swaps)<2 and n<=j)
     row.update(seed=seed,task=task,kind=kind,stress=stress,actor=actor,
@@ -107,7 +108,7 @@ def rollout(seed,task,kind,stress,actor):
         first_switch_s=float((swaps[0]+1)*.02) if swaps.size else None,
         second_switch_s=float((swaps[1]+1)*.02) if len(swaps)>1 else None,
         fall_first2=uplift,early_tilt=peak(tilt[i:min(i+75,j)]),first_jump=first,
-        post_tilt=peak(tilt[j:j+125]) if task=="return" else None,
+        post_tilt=peak(tilt[j:j+125]) if task in ("return","returnLight") else None,
         drop_schedule=np.flatnonzero(drops).tolist(),trajectory=hashlib.sha256(full).hexdigest(),
         surface=cfg.tolist())
     return row

@@ -18,8 +18,8 @@ def bridge(code):
     text=h.bridge_source()
     start=text.index("static int assist(")
     return text[:start]+code+"\n"+text[text.index("API int replay(",start):]
-def setup(code):
-    base=ROOT/'v2/g37/original'
+def setup(code,parent="original"):
+    base=ROOT/'v2/g37'/parent
     src=(base/'merged.c').read_text()
     sha,k=json.loads((base/'lock.json').read_bytes())['sources']['merged']
     assert hashlib.sha256(src.encode()).hexdigest()==sha
@@ -39,9 +39,9 @@ def apply(b,c,alpha):
     b.m.geom_solref[list(b.w.feet),0]*=mul('sole')
     c.compliance[:]=np.array(c.compliance)*mul('sole')
     c.lag=max(1,c.lag-round(alpha))
-def init(code,cfg):
+def init(code,cfg,parent="original"):
     global bench,params,settings
-    bench=setup(code)
+    bench=setup(code,parent)
     params=cfg
     settings={}
     b=bench.seat.sim
@@ -83,18 +83,18 @@ def design(start,n):
         yield (start+i,40,True,"drop","wood",.35,True)
         yield (start+i,150,False,"zero","wood",1.2,False)
 
-def launch(label,keys,cfg,code,workers=10):
+def launch(label,keys,cfg,code,workers=10,parent="original"):
     folder=HERE/label
     folder.mkdir(exist_ok=False)
     keys=list(keys)
     assert len(keys)==len(set(keys))
     (folder/"assist.c").write_text(code,encoding="utf8",newline="\n")
-    d=dict(start=time.time(),keys=keys,params=cfg,fit=FIT,driver=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
+    d=dict(walk_parent=parent,start=time.time(),keys=keys,params=cfg,fit=FIT,driver=hashlib.sha256(Path(__file__).read_bytes()).hexdigest(),
         parent=subprocess.check_output(["git","rev-parse","HEAD"],text=True).strip(),bridge=hashlib.sha256(bridge(code).encode()).hexdigest())
     (folder/"plan.json").write_bytes(json.dumps(d).encode())
-    setup(code)
+    setup(code,parent)
     hsh=hashlib.sha256()
-    with ProcessPoolExecutor(workers,initializer=init,initargs=(code,cfg)) as pool,gzip.open(folder/"stats.gz","xb",compresslevel=4) as f:
+    with ProcessPoolExecutor(workers,initializer=init,initargs=(code,cfg,parent)) as pool,gzip.open(folder/"stats.gz","xb",compresslevel=4) as f:
         for i,r in enumerate(pool.map(work,keys),1):
             data=json.dumps(r,separators=(",",":")).encode()+b"\n"
             f.write(data);hsh.update(data)

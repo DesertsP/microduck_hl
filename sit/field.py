@@ -43,7 +43,7 @@ def read(paths):
         print("phase",a,b,"tilt, gyro_y",round(tilt[y].mean(),2),round(gyro[y,1].mean(),2),
             "hip knee ankle neck head error RMS",np.sqrt(np.mean(err[:,[2,3,4,5,6]]**2,axis=0)).round(2),
             "neck head rms rate",np.sqrt(np.mean(axes("velocities")[y,5:7]**2,axis=0)).round(2))
-    return j,dict(q=q,g=g,u=u,gyro=gyro,tilt=tilt,V=np.interp(t,sorted(volts),[volts[v] for v in sorted(volts)]))
+    return j,dict(q=q,g=g,u=u,gyro=gyro,w=axes("velocities"),tilt=tilt,V=np.interp(t,sorted(volts),[volts[v] for v in sorted(volts)]))
 
 C="""
 API void measured(mjModel*m,mjData*d,Stepper step,Config*c,const double*u,
@@ -64,7 +64,7 @@ API void measured(mjModel*m,mjData*d,Stepper step,Config*c,const double*u,
     }
 }
 """
-def open_loop(j,x):
+def open_loop(j,x,feedback=None):
     lib=native.compile_text("measured",native.ENGINE.read_text()+C,True)
     s=Sim(native.verify()[0],lib,native.shared_library())
     lab.chair(s)
@@ -99,6 +99,9 @@ def open_loop(j,x):
             mj.mj_jac(m,d,jac,None,point,m.geom_bodyid[gid])
             d.qvel[:3]=np.clip(-(jac[:,3:]@d.qvel[3:]),-.6,.6)
             assert np.allclose(-d.xmat[1,6:9],g)
+            if feedback:
+                feedback(s,c,j,x,start,a)
+                continue
             n=91-start
             cmd=np.ascontiguousarray(np.clip(x["u"][t-8:t+n],c.low[:],c.high[:]))
             out=np.empty((n,15))

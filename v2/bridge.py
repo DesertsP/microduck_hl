@@ -22,14 +22,16 @@ API void score_all(const float*x,int n,double*p){
     double a[296]={0},v[66];
     for(int i=0;i<n;i++){
         for(int j=0;j<66;j++)v[j]=x[66*i+j];
-        p[i]=prediction(a,v,v+51);
+        p[i*4]=prediction(a,v,v+51);
+        for(int j=0;j<3;j++)p[i*4+1+j]=a[29+j];
     }
 }
 API int first_write(const float*x,int n,const double*p){
     double a[296]={0},v[51];
     for(int i=0;i<n;i++){
         for(int j=0;j<51;j++)v[j]=x[66*i+j];
-        if(update(a,v,p[i]))return i;
+        for(int j=0;j<3;j++)a[29+j]=p[4*i+j+1];
+        if(update(a,v,p[4*i]))return i;
     }
     return -1;
 }
@@ -42,13 +44,19 @@ def screen(src,variants,rs,x,dir):
     lib.tune.restype=None
     hits=[]
     store=OUT/("timing-"+sha((src[:src.index("static int eligible")]+PROBE+str(len(x))).encode())[:16]+".bin")
-    ready=store.is_file()
-    scores=np.memmap(store,mode="r" if ready else "w+",dtype="d",shape=(len(x),))
+    # An interrupted cache is never installed.
+    ready=store.is_file() and store.stat().st_size==32*len(x)
+    tmp=store.with_suffix("."+str(os.getpid())+".tmp")
+    scores=np.memmap(store if ready else tmp,mode="r" if ready else "w+",dtype="d",shape=(len(x),4))
     if not ready:
         for r in rs:
             i=r["offset"]
             lib.score_all(x[i:].ctypes.data,r["ticks"],scores[i:].ctypes.data)
         scores.flush()
+        del scores
+        if not store.exists():
+            tmp.rename(store)
+        scores=np.memmap(store,mode="r",dtype="d",shape=(len(x),4))
     coords=[(x[r["offset"]:].ctypes.data,r["ticks"],scores[r["offset"]:].ctypes.data) for r in rs]
     cache={}
     for name,k in variants.items():

@@ -5,7 +5,7 @@ from .arena import *
 from . import delivery as E,cross as C,uncertainty as U
 def run(n):
     tags=['distribution01','timing01','coupled02']
-    d=TMP/'history01'
+    d=TMP/sys.argv[2]
     d.mkdir(exist_ok=False)
     jobs=[]
     pre={}
@@ -25,8 +25,15 @@ def run(n):
     assert len(pre)==len(jobs)
     (d/'plan.json').write_text(json.dumps(dict(archives=hashes,model=MODEL,scale=1,filter=[.5,.7],hz=50,
         source=sha(E.payload()),script=fingerprint(__file__),n=len(jobs))))
-    with ProcessPoolExecutor(n,initializer=C.prepare,initargs=(True,)) as pool,gzip.open(d/'stats.gz','xt') as f:
-        for k,(key,v) in enumerate(pool.map(U.one,jobs,chunksize=3),1):
+    def trials():
+        if n==1:
+            C.prepare(True)
+            yield from map(U.one,jobs)
+        else:
+            with ProcessPoolExecutor(n,initializer=C.prepare,initargs=(True,)) as pool:
+                yield from pool.map(U.one,jobs,chunksize=3)
+    with gzip.open(d/'stats.gz','xt') as f:
+        for k,(key,v) in enumerate(trials(),1):
             i,(tag,j)=key
             assert pre[tag,i,j]=={n:v[n] for n in BASES},(tag,i,j)
             f.write(json.dumps([[tag,i,j],v],allow_nan=False)+'\n')

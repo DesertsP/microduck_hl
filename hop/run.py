@@ -76,10 +76,23 @@ def refine():
         a[3:12]*=.5
         v[key+"h"]=a.tolist()
     return v
+def cautious():
+    # Concentrate on landing. Do not change existing pre-compression.
+    v=dict(q09=None)
+    for i in range(24):
+        r=np.random.default_rng([911,i])
+        a=np.zeros(14)
+        a[4]=r.choice([.03,.06,.09])
+        a[7]=r.choice([-.075,-.035,0])
+        a[9:12]=r.uniform(-1.,1.,3)*[.06,.04,.03]
+        a[13]=r.choice([0,.04,.08])
+        v[f'd{i}']=np.round(a,4).tolist()
+    return v
 if __name__=="__main__":
     name=sys.argv[1]
     if name=="screen":run(name,cases(0,16,"wood")+cases(0,4,"mat"),screening())
     elif name=="joint":run(name,cases(0,16,"wood")+cases(0,4,"mat"),second())
     elif name=="refine":run(name,cases(100,24,"wood")+cases(100,8,"mat"),refine())
+    elif name=="landing":run(name,cases(100,24,"wood")+cases(100,8,"mat"),cautious())
     else:report(name)
 

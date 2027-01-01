@@ -91,9 +91,13 @@ def metrics(y,h,state):
 def adjust(q,k):
     # Mirror offsets about the sagittal plane. Preserve existing bounds.
     a=q[64:64+60*14].reshape(60,14)
-    for (lo,hi),d in zip([(9,22),(22,30),(30,36),(36,49)],np.array(k).reshape(4,3),strict=True):
+    for (lo,hi),d in zip([(9,22),(22,30),(30,36),(36,49)],np.array(k[:12]).reshape(4,3),strict=True):
         a[lo:hi,2:5]+=d
         a[lo:hi,11:14]-=d
+    if len(k)>12:
+        # Earlier reversal of knee torque, plus a small tuck during flight.
+        a[31,3]+=k[12];a[31,12]-=k[12]
+        a[34:39,3]+=k[13];a[34:39,12]-=k[13]
 
 class Lab:
     def __init__(self):

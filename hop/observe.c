@@ -11,6 +11,17 @@ static void capture(mjModel*m,mjData*d,Config*c,Force force,int t,int k){
         int g=(int)c->feet[j];
         int mesh=m->geom_dataid[g],n=m->mesh_vertnum[mesh];
         for(int a=0;a<3;a++)h[3+j*3+a]=d->geom_xpos[3*g+a];
+        /* Only the end of airborne control frames contributes to clearance.
+           Leave all force, CoM and footprint channels at 200 Hz. */
+        if(k!=3 || t<50 || t>=210)continue;
+        int active=0;
+        for(int i=0;i<d->ncon;i++){
+            mjContact *ct=d->contact+i;
+            if(ct->efc_address<0||(ct->geom[0]!=0&&ct->geom[1]!=0))continue;
+            double f[6];force(m,d,i,f);
+            if(f[0]>.2)active=1;
+        }
+        if(active)continue;
         double low=1.;
         for(int i=0;i<n;i++){
             double z=d->geom_xpos[3*g+2];

@@ -50,8 +50,18 @@ def screening():
             z=np.zeros(12);z[i]=sign*.075
             v[f"{i}_{sign}"]=z.tolist()
     return v
+def second():
+    v=dict(q09=None)
+    rng=np.random.default_rng(619)
+    for i in range(38):
+        a=np.array([0,0,0,0,.03,0,0,-.042,.015,-.03,.015,-.02,0.,0.])
+        a+=rng.uniform(-1,1,len(a))*[.055,.02,.018,.065,.07,.022,.1,.09,.08,.09,.075,.05,0,0]
+        a[12:]=rng.choice([0.,.1,.22,.36]),rng.choice([0.,.05,.14])
+        v[f"b{i}"]=np.round(a,4).tolist()
+    return v
 if __name__=="__main__":
     name=sys.argv[1]
     if name=="screen":run(name,cases(0,16,"wood")+cases(0,4,"mat"),screening())
+    elif name=="joint":run(name,cases(0,16,"wood")+cases(0,4,"mat"),second())
     else:report(name)
 

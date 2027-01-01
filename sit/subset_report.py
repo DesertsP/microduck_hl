@@ -3,7 +3,7 @@ def subset_report(name):
     p,x=nn("nndev")
     q,y=read(name)
     net={tuple(k):v for k,v in x}
-    if name in ("settle","select"):
+    if name in ("settle","select","mapped","mapped2","stopmap","posemap","extra"):
         q2,x2=nn("nnconfirm")
         assert q2["walk_parent"]==p["walk_parent"]
         net.update({tuple(k):v for k,v in x2})

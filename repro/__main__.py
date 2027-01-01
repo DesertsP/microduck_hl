@@ -11,7 +11,7 @@ for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import numpy as np
 
-from night01 import revision, score
+from experiment01 import revision, score
 from .frozen_env import MULTI, SINGLE, assess_motion, generate, inputs
 from .native import Runtime, TRIAL
 from .actions import Actions, MODES, RISES, SKILLS, WORLDS

@@ -1,19 +1,19 @@
 # Microduck-HL — Code Is the Policy
 
-[中文](README.md) · [Run a simulation](repro/README.md) · [Skills and recovery](repro/ACTIONS.md) · [Policy provenance](docs/POLICY_PROVENANCE.md) · [Acceptance criteria](docs/acceptance.current.md) · [Full report](night01/REPORT.md)
+[中文](README.md) · [Run a simulation](repro/README.md) · [Skills and recovery](repro/ACTIONS.md) · [Policy provenance](docs/POLICY_PROVENANCE.md) · [Acceptance criteria](docs/acceptance.current.md) · [Full report](experiment01/REPORT.md)
 
 **Can we make Microduck walk more reliably than its original neural controller just by writing code?**
 
 When Microduck gets a stop command, one foot might still be in the air. Should it pull that foot back or take another half step? The controller runs at 50 Hz. Every 20 ms, a local C program reads 61 inputs including body orientation, joint state and motion commands, then computes the next targets for 14 joints. **That program is the policy.**
 
 - **Goal · 0 NN, 0 RL.** Have a coding agent use feedback from physics simulations to improve the policy directly, match or surpass the original controller and create new motions without demonstrations.
-- **Round 1 · Code-only execution, neural assistance during development.** The frozen `night01_main` policy runs [C code](night01/release/night01_main/controller.c) with a [table of constants](night01/release/night01_main/constants.bin). Some gains were fitted to offline outputs from the original ONNX models. All 3,072 short walks passed, but the controller fell 9 times across seven core tasks. **The full replacement failed acceptance. Keep the original controller.**
+- **Round 1 · Code-only execution, neural assistance during development.** The frozen `night01_main` policy runs [C code](experiment01/release/night01_main/controller.c) with a [table of constants](experiment01/release/night01_main/constants.bin). Some gains were fitted to offline outputs from the original ONNX models. All 3,072 short walks passed, but the controller fell 9 times across seven core tasks. **The full replacement failed acceptance. Keep the original controller.**
 
 ## Why would stopping make the robot fall?
 
-In [several development failures](night01/SEVEN.md), both feet were back on the ground, yet the body kept pitching farther back and forth. Sensing and actuation take time. By the time the joints respond, the robot may be leaning even farther. Could the gyroscope tell us which way it was about to tip?
+In [several development failures](experiment01/SEVEN.md), both feet were back on the ground, yet the body kept pitching farther back and forth. Sensing and actuation take time. By the time the joints respond, the robot may be leaning even farther. Could the gyroscope tell us which way it was about to tip?
 
-We added a [bounded orientation forecast](night01/predict.c) and compared variants on the same 512 simulated robots. Across [4,608 trials per variant](night01/PROGRESS.md#1-月-1-日-0239), looking 15 ms ahead cut falls from 48 to 27 and raised passes from 4,412 to 4,466. Letting the gait continue a little longer reduced falls to 24, but missed the braking criterion 355 times. The frozen omnidirectional controller ultimately used a 12 ms forecast parameter.
+We added a [bounded orientation forecast](experiment01/predict.c) and compared variants on the same 512 simulated robots. Across [4,608 trials per variant](experiment01/PROGRESS.md#1-月-1-日-0239), looking 15 ms ahead cut falls from 48 to 27 and raised passes from 4,412 to 4,466. Letting the gait continue a little longer reduced falls to 24, but missed the braking criterion 355 times. The frozen omnidirectional controller ultimately used a 12 ms forecast parameter.
 
 Our approach to **Heuristic Learning** draws on Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/). Study a failure, propose an explanation, change the policy code, replay the same conditions and then test on fresh machines. These numbers come from development runs on a controller that already used teacher-derived gains.
 
@@ -75,9 +75,9 @@ The [12-hour experiment](docs/night-01.md) froze one controller. The V1 blind ev
 | 50 consecutive starts and stops | 304 | 0 | 2 |
 
 - **Short walks passed. All four endurance tasks failed.** The minimum short-walk distance was 40% of integrated commanded speed. At the two primary speeds, P95 braking displacement fell by 15.37% and 15.15% versus export, below the 20% improvement target. The formal 10 m limit was 50 cm of peak absolute lateral deviation. At the 30 cm stretch target, 597 and 646 trials passed.
-- **Falls and task failures measure different things.** In 7,168 trials per policy, code fell 9 times and each original profile fell 0 times. The originals still failed on target limits, distance and other criteria. Both used the same model at scale 1, with head/leg filters of 1/1 and 0.5/0.7 respectively. See [paired statistics](night01/evidence/official01_walk.md) and [failures](night01/FAILURES.md).
+- **Falls and task failures measure different things.** In 7,168 trials per policy, code fell 9 times and each original profile fell 0 times. The originals still failed on target limits, distance and other criteria. Both used the same model at scale 1, with head/leg filters of 1/1 and 0.5/0.7 respectively. See [paired statistics](experiment01/evidence/official01_walk.md) and [failures](experiment01/FAILURES.md).
 - **8/14 directional tasks passed and 3,048/3,072 get-ups from four lying positions succeeded.** Recovery requires external clearance and permission. Of eight additional skills, only `crouch` and `idle_chest` met their own simulation criteria. Neither had a matching original baseline. `ground_pick` tested reach only. Grasping remains unverified. See [per-skill origins and results](docs/POLICY_PROVENANCE.md).
-- **No hardware success rate is available for the frozen build.** [Earlier hardware observations](night01/P0.md) involved another version. [V2](night01/V2_COMPARISON.md) rescored existing trials. [Post-blind variant 8](night01/RESCUE.md) fell 57 times versus 52 for the frozen version on 192 fresh machines and was rejected. V1 stands. [Transfer evidence](docs/sim2real.md) is insufficient for a hardware trial.
+- **No hardware success rate is available for the frozen build.** [Earlier hardware observations](experiment01/P0.md) involved another version. [V2](experiment01/V2_COMPARISON.md) rescored existing trials. [Post-blind variant 8](experiment01/RESCUE.md) fell 57 times versus 52 for the frozen version on 192 fresh machines and was rejected. V1 stands. [Transfer evidence](docs/sim2real.md) is insufficient for a hardware trial.
 
 ## What would count as success?
 
@@ -93,6 +93,6 @@ Our [project principles](docs/PRINCIPLES.md) call for independent development an
 ## Audit and license
 
 - [Round 1 scope](CHALLENGE.current.md) · [Research plan](docs/plan.md) · [Scoring](docs/acceptance.current.md) · [LLM use](docs/LLM_USAGE.md)
-- [Early experiments](docs/references.md#m0-开发记录) · [Progress](night01/PROGRESS.md) · [Milestones](night01/MILESTONES.md) · [Registry](night01/EXPERIMENT_REGISTRY.csv) · [Iteration log](night01/OPTIMIZATION_LOG.md) · [Lineage](night01/CONTROLLER_EVOLUTION.md) · [Offline viewer](night01/REVIEW.html)
-- The [original brief](CHALLENGE.md) and [original criteria](docs/acceptance.md) retain their frozen wording. Branch `experiment/night01`, candidate `331cdb0`, [freeze](night01/FROZEN.json) tag `night01/frozen` (`04378a3`), official results `fd575d4`. For the shallow clone above, run `git fetch --unshallow --tags` before the [historical audit](night01/REPRODUCE.md). Git contains selected replays. Bulk raw traces remain local.
+- [Early experiments](docs/references.md#m0-开发记录) · [Development controller](docs/controller.md) · [Progress](experiment01/PROGRESS.md) · [Milestones](experiment01/MILESTONES.md) · [Registry](experiment01/EXPERIMENT_REGISTRY.csv) · [Iteration log](experiment01/OPTIMIZATION_LOG.md) · [Lineage](experiment01/CONTROLLER_EVOLUTION.md) · [Offline viewer](experiment01/REVIEW.html)
+- The [original brief](CHALLENGE.md) and [original criteria](docs/acceptance.md) retain their frozen wording. Branch `experiment/night01`, candidate `331cdb0`, [freeze](experiment01/FROZEN.json) tag `night01/frozen` (`04378a3`), official results `fd575d4`. For the shallow clone above, run `git fetch --unshallow --tags` before the [historical audit](experiment01/REPRODUCE.md). Git contains selected replays. Bulk raw traces remain local.
 - Original contributions use [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), a source-available license that excludes specified parties. Third-party code and robot geometry have separate terms. See [NOTICE](NOTICE) and [references](docs/references.md).

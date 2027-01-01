@@ -4,8 +4,8 @@ import numpy as np
 
 from lab.policy import PROFILES, Adapter, Onnx, load_bundle
 from lab.world import Case, World
-from night01.score import assess, sliding, support
-from night01.simulator import Sim, inputs
+from experiment01.score import assess, sliding, support
+from experiment01.simulator import Sim, inputs
 
 
 class NightTests(unittest.TestCase):

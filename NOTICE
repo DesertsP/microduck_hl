@@ -22,7 +22,7 @@ restriction is asserted over separately licensed upstream material.
   UPSTREAM-NOTICE.md and TRAINING-LICENSE for the upstream scope and credits.
   Those documents also describe upstream files outside this distribution.
   Relative links in UPSTREAM-NOTICE.md now point to that upstream revision.
-* The M6 drive equations in lab/world.py and night01/engine.c are adapted
+* The M6 drive equations in lab/world.py and experiment01/engine.c are adapted
   from Rhoban BAM via the local Microduck simulation, with changes to the
   actuator dynamics, stepping loop and evaluation. See third_party/BAM-LICENSE.txt
   (Apache-2.0), https://github.com/Rhoban/bam/tree/62bd8ce and docs/references.md.

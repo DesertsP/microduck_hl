@@ -3,8 +3,8 @@ import unittest
 
 import numpy as np
 
-from night01 import direction
-from night01.simulator import HERE
+from experiment01 import direction
+from experiment01.simulator import HERE
 
 
 class InertialFeedback(unittest.TestCase):

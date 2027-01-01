@@ -1,6 +1,6 @@
 import unittest
 
-from night01.revision import dual, grade
+from experiment01.revision import dual, grade
 
 
 class Revision(unittest.TestCase):

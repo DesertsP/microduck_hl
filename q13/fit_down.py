@@ -81,7 +81,11 @@ def run(i,pars,actor='q12',last=0,mode='diff',extra=False):
     for step,t in enumerate(range(start,last)):
         y=r.measure();y[:14]-=off;y[14:17]=rot@y[14:17];y[17:]=rot@y[17:];state.append(y)
         obs=y.copy()
-        if a['imu']:obs[14:]=prev[14:]
+        if 'gravity_delay' in a:
+            obs[14:17]+=a['gravity_delay']*(prev[14:17]-obs[14:17])
+            obs[14:17]/=np.linalg.norm(obs[14:17])
+            obs[17:]+=a['gyro_delay']*(prev[17:]-obs[17:])
+        elif a['imu']:obs[14:]=prev[14:]
         vel=d.qvel[6::2]+d.qvel[7::2]
         if fir is not None:
             history.append(y[:14].copy())

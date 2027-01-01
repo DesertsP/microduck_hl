@@ -1,6 +1,6 @@
 """Constrain both recordings to one common cause model. No later states or labels."""
-from . import timing as T
 from .arena import *
+from . import timing as T
 def evaluate(a):
     x,y=T.evaluate(a),T.evaluate(a,1)
     s=max(x[0],y[0])+.5*min(x[0],y[0])
@@ -14,7 +14,7 @@ def bounded(p):
         p[k]=float(np.clip(p[k],b-r,b+r))
     return p
 def train(workers):
-    d=TMP/'coupled01';d.mkdir(exist_ok=False)
+    d=TMP/'coupled02';d.mkdir(exist_ok=False)
     rng=np.random.default_rng(813562)
     initial=[T.F.prior]+list(T.U.make(72))
     (d/'plan.json').write_text(json.dumps(dict(source=fingerprint(__file__),timing=fingerprint(T.__file__),
@@ -38,4 +38,4 @@ def train(workers):
 if __name__=='__main__':
     workers=int(sys.argv[1])
     if len(sys.argv)==2:train(workers)
-    T.check('coupled01',workers,'post' in sys.argv)
+    T.check('coupled02',workers,'post' in sys.argv)

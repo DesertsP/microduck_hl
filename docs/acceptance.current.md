@@ -1,4 +1,4 @@
-# 首夜验收标准与判定（合并修订版）
+# 首轮实验验收标准与判定（合并修订版）
 
 [现行任务书](../CHALLENGE.current.md) · [V1 正式报告](../night01/REPORT.md) · [逐项原始统计](../night01/evidence/official01_walk.md) · [V2 独立复算](../night01/V2_COMPARISON.md)
 

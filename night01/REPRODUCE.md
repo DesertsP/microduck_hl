@@ -1,4 +1,4 @@
-# 首夜交付包与离线复核
+# 实验交付包与离线复核
 
 从仓库根目录操作，使用 Windows x64，CPython 3.12.9，保留 Git 的 LF。以下流程不需要机器人。先读 [验收计划](FINAL_PROTOCOL.md) 和 [冻结记录](FROZEN.json)。原挑战的绝对截止和写入保护保留，重放历史证据不启动新物理回合。保留原分支 `experiment/night01` 和 `night01/frozen`，从包含报告、测试向量和归档的新提交复核。
 

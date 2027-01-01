@@ -1,0 +1,85 @@
+"""Recoverable development ledger, never including wood/mat held-out records."""
+from .runner import *
+from datetime import datetime, timezone
+import csv
+import functools
+
+ROOT=Path(__file__).parent
+ARCH=ROOT/"evidence"
+PURPOSE={
+  'a01':'signed forecast with single affine gains',
+  'a02':'offline intervention timing probe with ONNX',
+  'a03':'offline expert shift and samples for fitting',
+  'a04':'quadratic feedback',
+  'a05':'local gain scheduling',
+  'a06':'moving and braking trigger ablation',
+  'a07':'forward gating and heading compensation',
+  'a08':'forward gating on separate development machines',
+  'x01':'q09 fresh development controls',
+}
+
+def csv_header():
+    return "batch purpose began_utc seconds workers launch_head candidate_source_sha256 variants machines cases simulations replay stats_sha256 design_sha256 evidence".split()
+
+@functools.lru_cache(maxsize=3)
+def baseline(name):
+    if name=='train':return {key(r):r for r in rows()}
+    return data(name)["code"]
+
+def source_group(name,design):
+    if "code" in design["variants"]:return name
+    for a in reversed(design['command'][1:]):
+        if a.startswith("x") and (OUT/a/"complete.json").exists():return a
+    return "train"
+
+def row_summary(name):
+    folder=OUT/name
+    summary=ARCH/(name+'.json')
+    if summary.exists():return json.loads(summary.read_text())['audit']
+    confirm=json.loads((folder/"complete.json").read_text())
+    assert seal(folder)==confirm["hash"]
+    design=json.loads((folder/'design.json').read_text())
+    ref=source_group(name,design)
+    params=design["variants"]
+    cases=design["cases"];keys={tuple(c) for c in cases}
+    assert all(9610000<=s<9610096 or 9620000<=s<9630000 for s,*_ in cases)
+    total=sum(confirm["n"].values())
+    assert total==len(cases)*len(params)
+    module=Path(design['command'][0]).stem
+    cmd="python -m v2.a."+module+" "+" ".join(design["command"][1:])
+    row=[name,PURPOSE.get(name,name),
+         datetime.fromtimestamp(design["start"],timezone.utc).isoformat(timespec="seconds"),round(confirm["elapsed"],3),
+         design["workers"],design["version"],design["source"],len(params),
+         len(set(c[0] for c in cases)),len(cases),total,cmd,confirm["hash"]["stats.jsonl"],confirm["hash"]["design.json"],
+         "evidence/"+name+".json"]
+    basis=baseline(ref)
+    records=data(name)
+    stat={};new={}
+    for variant,d in records.items():
+        assert keys==set(d)
+        by_surface={}
+        for k,r in d.items():
+            c=by_surface.setdefault(r['kind'],Counter())
+            c.update(dict(n=1,passed=int(r['success']),fell=int(r['fall'])))
+            if variant!='code':
+                c.update({x:y for x,y in compare(basis,{k:r}).items() if x not in ('fall','n')})
+        stat[variant]=by_surface
+        if variant!='code':
+            new[variant]=[list(k)+[sorted(set(r['hard'])-set(basis[k]['hard']))] for k,r in d.items()
+                if set(r['hard'])-set(basis[k]['hard'])]
+    info=dict(audit=row,baseline=ref,variants=params,files=design["files"],results=stat,
+              added_hard=new,local_snapshots="runs/v2/a/"+name)
+    with summary.open('x') as file:json.dump(info,file,separators=(',',':'))
+    return row
+
+def main():
+    ARCH.mkdir(exist_ok=True)
+    names=[p.parent.name for p in sorted(OUT.glob("*/complete.json"))]
+    history=sorted((row_summary(n) for n in names), key=lambda r:r[2])
+    with (ROOT/'index.csv').open('w',encoding='utf8',newline='') as f:
+        writer=csv.writer(f,lineterminator='\n')
+        writer.writerow(csv_header());writer.writerows(history)
+    print(len(history),'batches',sum(v[10] for v in history),'episodes')
+
+if __name__=="__main__":main()
+

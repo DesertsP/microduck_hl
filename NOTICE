@@ -22,9 +22,10 @@ restriction is asserted over separately licensed upstream material.
   UPSTREAM-NOTICE.md and TRAINING-LICENSE for the upstream scope and credits.
   Those documents also describe upstream files outside this distribution.
   Relative links in UPSTREAM-NOTICE.md now point to that upstream revision.
-* docs/walk.gif is a new MuJoCo rendering of the two simulated episodes
-  r004096 and r004852 using the robot geometry credited above. The rendering
-  is distributed under CC BY-NC-SA 4.0 with the same attribution.
+* docs/walk.gif and docs/sim/*.gif are new MuJoCo renderings of nominal
+  trials and archived cases r004096, r004852 and r023296, using the robot
+  geometry credited above. The renderings are distributed under CC BY-NC-SA
+  4.0 with the same attribution.
 * The M6 drive equations in lab/world.py and experiment01/engine.c are adapted
   from Rhoban BAM via the local Microduck simulation, with changes to the
   actuator dynamics, stepping loop and evaluation. See third_party/BAM-LICENSE.txt

@@ -82,6 +82,20 @@ def frames(runs):
             renderer.close()
 
 
+def encode(path, samples, width, height, stride):
+    cmd = [ffmpeg.get_ffmpeg_exe(), "-nostdin", "-loglevel", "error", "-n",
+           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{width}x{height}",
+           "-r", f"50/{stride}", "-i", "-", "-filter_complex_threads", "1", "-filter_complex",
+           "split[a][b];[a]palettegen=max_colors=192[p];[b][p]paletteuse=dither=none",
+           "-loop", "0", "-final_delay", "100", str(path)]
+    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
+        for pixels in samples:
+            encoder.stdin.write(pixels.tobytes())
+        encoder.stdin.close()
+        if encoder.wait():
+            raise SystemExit("GIF encoding failed")
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output", type=Path, help="A new .gif file")
@@ -89,17 +103,7 @@ def main():
     if path.exists() or path.suffix.lower() != ".gif":
         parser.error("Provide a new .gif path")
     runs = [simulate(Runtime(), key) for key in CASES]
-    cmd = [ffmpeg.get_ffmpeg_exe(), "-nostdin", "-loglevel", "error", "-n",
-           "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{2*WIDTH}x{HEIGHT+88}",
-           "-r", "25/2", "-i", "-", "-filter_complex_threads", "1", "-filter_complex",
-           "split[a][b];[a]palettegen=max_colors=192[p];[b][p]paletteuse=dither=none",
-           "-loop", "0", "-final_delay", "100", str(path)]
-    with subprocess.Popen(cmd, stdin=subprocess.PIPE) as encoder:
-        for pixels in frames(runs):
-            encoder.stdin.write(pixels.tobytes())
-        encoder.stdin.close()
-        if encoder.wait():
-            raise SystemExit("GIF encoding failed")
+    encode(path, frames(runs), 2*WIDTH, HEIGHT+88, 4)
 
 
 if __name__ == "__main__":

@@ -282,3 +282,7 @@
 ### 1 月 1 日 09:29
 
 [V2 独立报告](V2_COMPARISON.md) 和 [复算工具](review/v2_compare.py) 已收录，未替代 V1。[h30](checkpoints/h30/manifest.json) 和 [h31](checkpoints/h31/manifest.json) 封存时延和物理角专项。
+
+### 1 月 1 日 09:49
+
+[h32](checkpoints/h32/manifest.json) 存陀螺，用户追加 [救险分支](RESCUE.md) 的新样本系数和二阶矩在 [h33](checkpoints/h33/manifest.json)。

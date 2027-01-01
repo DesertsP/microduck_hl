@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Microduck · 独立仿真对照</title>
+<style>
+*{box-sizing:border-box}
+:root{--fg:#182b3e;--dim:#4e6376;--line:#d5e1e6;--a:#006960;--red:#a1372b;--gold:#b97423}
+body{margin:0;background:#f4f7f8;color:var(--fg);font:15px/1.6 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1130px,95%);margin:26px auto}
+section,header{background:white;border:1px solid var(--line);border-radius:16px;padding:22px 26px;margin-bottom:16px}
+header{color:#fff;background:#142c40;border:none;display:flex;justify-content:space-between;flex-wrap:wrap;gap:20px;align-items:center}
+h1,h2,p{margin:0}h1{font-size:clamp(24px,4vw,34px);letter-spacing:-.6px;margin:4px 0}h2{font-size:19px;margin:0 0 6px}
+header p,header small{color:#c1d6e3}header strong{font-size:25px;color:#83edcf}
+small,.sub,footer{font-size:13px;color:var(--dim)}.kicker{font-weight:bold;letter-spacing:2px;font-size:12px;color:#8fe7d7}
+#filters{display:flex;flex-wrap:wrap;gap:12px;align-items:end}
+label{font-size:13px;color:var(--dim);flex:1}
+select,button{padding:8px 12px;border:1px solid #b7c9d2;border-radius:7px;background:#fff;font:inherit;color:var(--fg);cursor:pointer;min-height:38px}
+select{display:block;font-size:14px;margin-top:3px;width:100%}
+button:focus-visible,select:focus-visible{outline:3px solid #1476bf;outline-offset:2px}
+button:hover{background:#e6f4f0}button.link{border:0;min-height:0;padding:2px;background:none;text-decoration:underline;text-underline-offset:3px;color:var(--a)}
+#count{color:var(--a);margin:14px 0 0;font-weight:600}
+.metrics{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:12px;padding:14px 18px}
+.card strong{display:block;font-size:clamp(19px,2.8vw,26px);color:var(--a)}.card span{font-size:13px;color:var(--dim)}
+.scroll{overflow:auto;margin:10px 0 5px}table{border-collapse:collapse;width:100%;white-space:nowrap;text-align:right;font-size:14px}
+th,td{padding:9px 12px;border-bottom:1px solid #e1e9ec}thead th{background:#eaf1f3;color:var(--dim);font-size:13px;position:sticky;top:0;z-index:1}
+th:first-child,td:first-child{text-align:left}tr:last-child td{border-bottom:0}
+tr.focus{background:#ecf8f4;font-weight:600}tr.warn{background:#fff4e7}
+.bars{min-width:125px}.bar{background:#e7eff1;height:7px;border-radius:5px;margin-top:5px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:inherit;background:var(--a)}
+.bad,.card .bad{color:var(--red)}.good{color:var(--a)}
+#detail{max-height:360px}.headrow{display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:8px}
+a{color:var(--a)}footer{padding:0 6px;overflow-wrap:anywhere}
+code{font-size:12px}#detail td:nth-child(5),#detail td:nth-child(6){text-align:left}
+@media(max-width:750px){main{margin:12px auto}.metrics{grid-template-columns:repeat(2,1fr);gap:8px}section,header{padding:16px}label{flex:1 1 135px}.card{padding:12px}.bars{min-width:110px}th,td{padding:8px}select{width:100%}}
+</style>
+</head>
+<body><main>
+<header>
+<div><div class="kicker">MICRODUCK / STABILITY 02</div><h1>换一块地面，谁更容易摔？</h1>
+<p>128 台虚拟机器 · 7 种地面 · 5 条指令 · 每版 4,480 个回合</p></div>
+<div><small>标准垫全样本 · q09 → S29H</small><br><strong id="baseline"></strong><br><small>未达 30% 目标，未上机</small></div>
+</header>
+<section>
+<div id="filters">
+<label>地面<select id="kind"></select></label>
+<label>运动指令<select id="task"></select></label>
+<label>机器族<select id="family"></select></label>
+<label>IMU 延迟<select id="imu"></select></label>
+<label>执行延迟<select id="lag"></select></label>
+<button id="reset" type="button">全部重置</button>
+</div>
+<p id="count" role="status"></p>
+<p class="sub">每一对共用虚拟机器、地面、指令与干扰。切换筛选项只改变下方统计。分组样本量有限，同机多个工况相关。</p>
+</section>
+<div class="metrics" id="cards"></div>
+<section>
+<h2>四个控制器，同一组工况</h2>
+<p class="sub">完整通过要求动作效果、收步与所有保护同时达标。跌倒和请求越界都计入硬失败，同一回合可同时出现多项。横条均以该组总数为分母。</p>
+<div class="scroll"><table><thead><tr><th>控制器</th><th>完整通过</th><th>物理跌倒</th><th>有硬失败</th><th>请求越界</th><th>完整穿越 / 过渡任务</th></tr></thead>
+<tbody id="actors"></tbody></table></div>
+<p class="sub">velstand 两版倍率均为 1。导出配置直通，执行配置头腿滤波为 0.5 / 0.7。越界统计为保护前请求有越界的回合数。穿越另需先后承重、过界后换脚且最后站在目标侧。</p>
+</section>
+<section>
+<div class="headrow"><h2 id="breaktitle">逐地面对照</h2><small>点击行首可筛选 · q09 → S29H</small></div>
+<div class="scroll"><table><thead><tr><th id="axis">地面</th><th>配对</th><th>跌倒</th><th>降幅</th><th>完整通过</th><th>新增 / 丢失通过</th><th>完整救回</th><th>新增硬失败</th></tr></thead><tbody id="split"></tbody></table></div>
+<p class="sub">“完整救回”要求原来跌倒且新版本完整通过。基线无跌倒时不计算降幅。地面和指令均选定后可按机器族查看。</p>
+</section>
+<section>
+<div class="headrow"><h2>哪些轨迹改变了？</h2><small id="diffcount"></small></div>
+<p class="sub">仅列 q09 与 S29H 完整轨迹哈希不同的工况，原通过转失败优先。保留原评分原因，时间以 50 Hz 控制帧表示。观察到滑移不代表它是跌倒原因。</p>
+<div class="scroll" id="detail"><table><thead><tr><th>虚拟个体</th><th>地面</th><th>指令</th><th>首次介入</th><th>q09</th><th>S29H</th><th>滑移 mm</th><th>有效换脚</th></tr></thead><tbody id="changes"></tbody></table></div>
+<p class="sub">fall 跌倒 · slide 连续承重滑移超限 · heading 航向 · lateral 横偏 · brake 制动 · distance 距离 · settle 收稳 · truncated 提前终止</p>
+</section>
+<footer>此页只含独立主面板，未合并压力、长测、后退或坐起。木地和软垫均为仿真代理，不能推出真机成功率。<a href="../REPORT.md">完整结论</a> · <a href="../independent_audit/REPORT.md">保护复核</a> · <a href="../result/REPORT.md">分项与区间</a>
+<br>主面板统计 SHA-256　<code id="source"></code></footer>
+<noscript>请在本地浏览器启用 JavaScript，或直接阅读上面的分项报告。</noscript>
+</main>
+<script>
+"use strict";
+const {rows,details,digest}=/*DATA*/;
+const $=id=>document.getElementById(id);
+const grounds=["木地代理","标准垫","硬转软","软转硬","左右异质","异质镜像","不均垫"];
+const tasks=["0.14 直行","0.20 直行","0.30 直行","减速左转","减速右转"];
+const actors=["q09","S29H","velstand 导出","velstand 执行"];
+const fields=["kind","task","family","imu","lag"];
+const fmt=n=>n.toLocaleString("zh-CN");
+const label=(i,v)=>i===1?grounds[v]:i===2?tasks[v]:i===3?"F"+v:v+" ms";
+const sum=(s,i)=>s.reduce((n,r)=>n+r[i],0);
+const uniq=(s,i)=>Array.from(new Set(s.map(r=>r[i]))).sort((a,b)=>a-b);
+const pct=(v,n)=>n?(100*v/n).toFixed(1)+"%":"—";
+const pair=(a,b)=>fmt(a)+" → "+fmt(b);
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");
+const bar=(n,total,color)=>'<td class="bars">'+fmt(n)+' · '+pct(n,total)+'<div class="bar"><i style="width:'+(total?100*n/total:0)+'%;background:'+color+'"></i></div></td>';
+const card=(title,number,hint,red=false)=>'<div class="card"><span>'+title+'</span><strong class="'+(red?'bad':'')+'">'+number+'</strong><span>'+hint+'</span></div>';
+function render(){
+  const s=rows.filter(r=>fields.every((id,j)=>$(id).value===""||r[j+1]===Number($(id).value)));
+  const n=s.length,t=i=>sum(s,i),cross=s.filter(r=>r[1]===2||r[1]===3).length;
+  $("count").textContent=fmt(n)+" 对 · "+uniq(s,0).length+" 台机器 · "+fmt(n*4)+" 个仿真回合";
+  if(!n){
+    $("cards").innerHTML="";$("count").textContent="没有匹配的机器，请调整筛选。";
+    for(const id of ["actors","split","changes","diffcount"])$(id).innerHTML="";
+    return;
+  }
+  $("cards").innerHTML=card("q09 → S29H 跌倒",pair(t(7),t(12)),"相对降幅 "+pct(t(7)-t(12),t(7)))+
+    card("原跌倒 → 免跌",t(26),"其中 "+t(27)+" 次完整救回")+
+    card("新增跌倒 / 新硬失败",t(28)+" / "+t(29),"新增突变 "+t(34)+" 次",t(28)+t(29)+t(34)>0)+
+    card("完整通过净变化",(t(30)>t(31)?"+":"")+(t(30)-t(31)),"新增 "+t(30)+" 次，丢失 "+t(31)+" 次",t(30)<t(31));
+  $("actors").innerHTML=actors.map((name,i)=>{
+    const c=6+5*i;
+    return '<tr class="'+(i===1?'focus':'')+'"><td>'+name+'</td>'+bar(t(c),n,"#087b70")+bar(t(c+1),n,"#ba4938")+
+      '<td>'+fmt(t(c+2))+'</td><td>'+fmt(t(c+3))+'</td><td>'+(cross?fmt(t(c+4))+' / '+fmt(cross):'—')+'</td></tr>';
+  }).join("");
+  const axis=$("kind").value===""?1:$("task").value===""?2:3;
+  $("axis").textContent=["","地面","指令","机器族"][axis];
+  $("breaktitle").textContent="按"+$("axis").textContent+"对照";
+  $("split").innerHTML=uniq(s,axis).map(v=>{
+    const g=s.filter(r=>r[axis]===v),z=i=>sum(g,i);
+    return '<tr class="'+(z(6)>z(11)||z(29)?'warn':'')+'"><td><button class="link" type="button" data-v="'+v+'">'+label(axis,v)+'</button></td><td>'+g.length+
+      '</td><td>'+pair(z(7),z(12))+'</td><td>'+pct(z(7)-z(12),z(7))+'</td><td>'+pair(z(6),z(11))+'</td><td>'+z(30)+' / '+z(31)+'</td><td>'+z(27)+'</td><td>'+z(29)+'</td></tr>';
+  }).join("");
+  $("split").querySelectorAll("button").forEach(b=>b.onclick=()=>{$(fields[axis-1]).value=b.dataset.v;render()});
+  const diff=s.filter(r=>r[35]>=0).sort((a,b)=>b[31]-a[31]||b[26]-a[26]||a[0]-b[0]);
+  $("diffcount").textContent=diff.length+" 对差异 · "+t(33)+" 对木地原通过轨迹改变";
+  $("changes").innerHTML=diff.map(r=>{
+    const [a,b,frame,before,after,left,right]=details[r[35]];
+    return '<tr class="'+(r[31]?'warn':'')+'"><td>'+r[0]+' · F'+r[3]+'</td><td>'+grounds[r[1]]+'</td><td>'+tasks[r[2]]+'</td><td>'+(frame<0?'—':frame)+
+      '</td><td>'+esc(a)+'</td><td>'+esc(b)+'</td><td>'+before+' → '+after+'</td><td>'+left+' → '+right+'</td></tr>';
+  }).join("")||'<tr><td colspan="8">本组两版所有轨迹哈希一致。</td></tr>';
+  $("detail").scrollTop=0;
+}
+fields.forEach((id,j)=>{
+  $(id).innerHTML='<option value="">全部</option>'+uniq(rows,j+1).map(v=>'<option value="'+v+'">'+label(j+1,v)+'</option>').join("");
+  $(id).onchange=render;
+});
+$("reset").onclick=()=>{fields.forEach(id=>$(id).value="");render()};
+const mat=rows.filter(r=>r[1]===1);
+$("baseline").textContent=pair(sum(mat,7),sum(mat,12))+" 跌 · 降 "+pct(sum(mat,7)-sum(mat,12),sum(mat,7));
+$("source").textContent=digest;
+render();
+</script></body></html>

@@ -30,7 +30,11 @@ assert t.count(k)==1
 t=t.replace(k,"""
         // Fake only. Inject actual read errors for an exact count and record any illegal write.
         let stopped=std::path::Path::new("fixture-no-write");
-        if stopped.exists(){let _=std::fs::remove_file(stopped);}
+        self.sensors.imu.gyro=if std::path::Path::new("fixture-handling").exists(){
+          std::fs::write(stopped,b"1").unwrap();
+          [2.15,0.,0.]
+        } else {[0.;3]};
+        if !std::path::Path::new("fixture-handling").exists()&&stopped.exists(){let _=std::fs::remove_file(stopped);}
         static COUNT:std::sync::atomic::AtomicUsize=std::sync::atomic::AtomicUsize::new(0);
         if let Ok(n)=std::fs::read_to_string("fixture-drop"){
            let i=COUNT.fetch_add(1,std::sync::atomic::Ordering::SeqCst);
@@ -60,7 +64,7 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q06'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q07'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1
@@ -103,7 +107,7 @@ before('    if let Some(reason) = state.policy_error.load_full() {\n        stat
         tracing::error!("controller load failed or runtime contamination");return
     }''')
 after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("pad trial unavailable");return};''')
-before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false; let mut gap_count=0u32; let mut last_good_write:Option<Instant>=None;')
+before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false; let mut settle=0u8; let mut gap_count=0u32; let mut last_good_write:Option<Instant>=None;')
 before('        for ((ema, target), accel) in twist_ema','        if !trial.allowed()||trial.phase()!=2{twist_ema=[0.;3];}')
 before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs')+'''
         // Never use pre-enable positions for a post-enable trajectory.
@@ -139,7 +143,7 @@ before('            (true, _) if md_skip =>',"""
                 (last_targets,policy_cfg.gain,false,"read_hold".into())
             }
 """)
-before('        if md_wrote && tick_start.elapsed() >= Duration::from_millis(20) {','        if gap {targets=last_targets;}')
+before('        if md_wrote && tick_start.elapsed() >= Duration::from_millis(20) {','        if gap||pause_home {targets=last_targets;}')
 change('                    let flags=md_gate.flags(tick_start,phase,valid);','''                    let flags=if trial.allowed()&&trial.phase()==2&&phase==0&&valid&&
                          trial::bounded(adapted.twist)&&!snapshot.pose.active&&adapted.head.iter().all(|a|*a==0.){
                          md_gate.flags(tick_start,phase,valid)&31
@@ -153,7 +157,7 @@ change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_
            !safety.feetech_control_status().is_some_and(|v|(v.all_joints_fresh||gap)&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
               trial.revoke();
         }
-        if !gap && !setup_frame && startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
+        if !pause_home && !gap && !setup_frame && startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
 change('if md_active && driving {md_gate.locked=true;}','if md_active {md_gate.locked=true;trial.revoke();}')
 change('Ok(applied) => limits.extend(applied.limits),','''Ok(applied) => {
                     if !applied.limits.is_empty(){trial.revoke();}else{last_good_write=Some(tick_start);}

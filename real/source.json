@@ -1,13 +1,13 @@
 {
-  "version": "q06",
+  "version": "q07",
   "source_sha256": {
-    "adapt.py": "081de5c610145643c24a7f41bf2b8c1e0af8972b20cfb1043662367cf284cab1",
-    "trial.rs": "c8ceb185fe8de63ea5aaa48fec3bf3fa6a531a065fca92421da0e4357f8b4f22",
-    "fixture.py": "268b3bb8dfbec72613bf0579f2efa721624c77fa5643eb45abb6d7e10838ecdd",
-    "entry.rs": "c24a6889fcec86008034f5dfafa16703b4b271ba3c1f16a414c08a6557cec00a",
+    "adapt.py": "d8d93ab3953b1088a9d52452e5ee41ec0d2a3303b46ef206b1f63c0bf3a88b57",
+    "trial.rs": "9ba6e5bf3ec4dab1e4c6cd86b7608e9e742607c71a3f1c639ca38b801ed92e0a",
+    "fixture.py": "89afa525462a1d6486a4398e1e7002b1e6cbe74e495ec30db91d2ff78de57e0c",
+    "entry.rs": "c65da2f30f29d5ba6f8bfac120e86e79263be9fdab9cc0f71528d9ffbb1a029f",
     "rpc.rs": "5c9ec93113912cc0d98f3ec4ac765356f30be499422580b6e0d738c10f718b1f",
-    "start.rs": "40725cc5b1d6a4ec5f39740505b3eca50c4bd48833651182040548f23408e65f",
-    "trial.conf": "f469fae3aa382e8cc1e17fb20d9a8188a582a129a709a6676521662ccc94fe0e",
+    "start.rs": "42df64d8040af6d9ab60714020655815751aeaccff39527c6459c735be0a7dd4",
+    "trial.conf": "9ecb95c3f330e7bd6b69091e27223cc05f05994ed3f014ef4308b8701008c11f",
     "pad.rs": "e36c5a5f1220bacad0714938972b05905343219096ae45d06e4c601341c8b66b"
   },
   "policy": "night01_main",

@@ -89,6 +89,12 @@ def run(binary,folder,params,mode):
     time.sleep(.03)
     check(not press(),'early arm')
     if mode!='arm_timeout':
+     if mode=='placing':
+      pulse(.36)
+      (d/'fixture-handling').touch()
+      pulse(.21)
+      check(status()['armed'] and not status()['home_ok'] and status()['home_pauses']>=6,'HOME motion pause')
+      (d/'fixture-handling').unlink()
      pulse(2.36)
      st=step()
      check(st['phase']==1 and st['armed'] and not st['walk_frames'],st)
@@ -101,6 +107,13 @@ def run(binary,folder,params,mode):
        pulse(.10,(.15,0.,0.),.02)
        check(not press(),'stick held at walk entry')
        pulse(.24)
+      if mode=='placing':
+       (d/'fixture-handling').touch()
+       pulse(.28)
+       check(not press() and status()['armed'] and status()['phase']==1 and not status()['home_ok'],'unstable handoff')
+       (d/'fixture-handling').unlink()
+       pulse(.25)
+       check(status()['home_ok'] and not (d/'fixture-illegal').exists(),status())
       check(press(),'walk')
       pulse(.31)
       st=step()
@@ -120,6 +133,11 @@ def run(binary,folder,params,mode):
        check(v['requested']==[0,0,0] and max(map(abs,v['applied']))<.01,v)
        step()
        rpc(d,'robot.relax')
+      elif mode=='placing':rpc(d,'robot.relax')
+      elif mode=='rate_walk':
+       (d/'fixture-handling').touch()
+       pulse(.11, (.06,0.,0.),.018)
+       check(status()['confirmed_off'] and status()['aborted'] and status()['guard_mask']&2 and not (d/'fixture-illegal').exists(),status())
       elif mode=='estop':rpc(d,'robot.stop')
       elif mode=='toggle':check(press(),'third press did not stop')
       elif mode=='stale':pass
@@ -170,7 +188,7 @@ def run(binary,folder,params,mode):
     for i in range(4):
      v=sample()
      check(v["safety"]["limp"] and v['policy']=='held' and v['move']['applied']==[0,0,0],(v['move'],v['policy'],v['safety']['limp']))
-    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],mask=stop['guard_mask'],held=stop['held_ticks'],gap=stop['longest_gap'],max_walk_write_us=stop['max_walk_write_us'])
+    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],mask=stop['guard_mask'],home_pauses=stop['home_pauses'],held=stop['held_ticks'],gap=stop['longest_gap'],max_walk_write_us=stop['max_walk_write_us'])
    except BaseException:
     print((d/'test.log').read_text()[-1450:],file=sys.stderr)
     raise

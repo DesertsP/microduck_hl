@@ -2,7 +2,7 @@ from .qpanel import *
 def render():
     w=json.loads((HERE/'linear.json').read_bytes())['coef']
     coeff=json.dumps(w).replace('[','{').replace(']','}')
-    return (HERE/'dual.c').read_text().replace('static int assist(', 'static int prior_assist(')+"""
+    return (HERE/'dual.c').read_text().replace('static int assist(', 'static int prior_assist(').replace('pitch < -gains[3]', 'pitch < -.029')+"""
 static int assist(const double*p,double*s,int t,const double*o,double*u){
     int rc=prior_assist(p,s,t,o,u),j=t-100;
     if(rc || gains[3]<1. || j<14 || j>64)return rc;
@@ -13,7 +13,7 @@ static int assist(const double*p,double*s,int t,const double*o,double*u){
     if(j>=55)gate=0.;
     for(int i=0;i<4;i++){
         double y=w[phase][0][i]+pitch*w[phase][1][i]+rate*w[phase][2][i];
-        double *v=s+1030+i;
+        double *v=s+970+i;
         *v+=clip1(gate*clip1(y*(gains[3]-1.),.085)-*v,.015);
         if(i==3)u[5]+=*v;
         else {u[2+i]+=*v;u[11+i]-=*v;}
@@ -25,7 +25,7 @@ static int assist(const double*p,double*s,int t,const double*o,double*u){
     inside(s,u,q[5]);
     return APPLIED;
 }
-""".replace('COEFF',coeff).replace('prior_assist(p,s,t,o,u)','prior_assist(p,s,t,o,u)')
+""".replace('COEFF',coeff)
 def cfg(values):
     d={'stock':[0]*6,'medium':[.2,-.1,-.08,.029,.12,16]}
     for value in values:
@@ -34,5 +34,6 @@ def cfg(values):
 if __name__=='__main__':
     from .teacher import launch_nn
     keys=list(panel(9950000,16))
-    launch_nn('nndev',keys,'unified')
-    launch('students',keys,cfg([.4,1,1.6]),render(),10,'unified')
+    from .compare import nn
+    assert nn('nndev')[0]['keys']==[list(k) for k in keys]
+    launch('student2',keys,cfg([.4,1,1.6]),render(),10,'unified')

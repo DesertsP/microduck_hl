@@ -13,6 +13,15 @@ let native_status=safety.feetech_control_status();
         let safe=controller.as_ref().is_some_and(Controller::md_native)&&valid_input&&feedback&&safety.imu_ready()&&!safety.fallen()&&
                 !powered_off&&!md_gate.locked&&state.policy_error.load().is_none()&&state.deployment_error.load().is_none()&&
                 state.consecutive_errors.load(Ordering::Relaxed)==0&&state.torque_on_failure.load().is_none();
+        if trial.armed&&!safe{
+           let ok=[fresh.is_some(),valid_input,feedback,safety.imu_ready(),!safety.fallen(),!powered_off,
+             !md_gate.locked,state.policy_error.load().is_none(),state.deployment_error.load().is_none(),
+             state.consecutive_errors.load(Ordering::Relaxed)==0,state.torque_on_failure.load().is_none(),
+             controller.as_ref().is_some_and(Controller::md_native),trial.phase()!=2||upright];
+           let mut why=0u64;
+           for (i,v) in ok.iter().enumerate(){if !*v{why|=1<<i;}}
+           trial::GUARD_MASK.store(why,Ordering::SeqCst);
+        }
         let home=upright&&bringup==Bringup::Ready&&state.home_start.load_full().is_some_and(|r|r.refusal(tick_start).is_none());
         match trial.tick(tick_start,safe,low,home){
           1=>{intents.stop();intents.set_enabled(false);intents.request_init();}

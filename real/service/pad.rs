@@ -1,8 +1,8 @@
 const IDLE_NS:u64=200_000_000;
 const MOVE_NS:u64=80_000_000;
-const HARD:u64=14_000_000_000;
-const WALK:u64=5_000_000_000;
-const COAST:u64=1_000_000_000;
+// HOME is a supervised transition. Walking renews only on real pad frames.
+const HOME_TIMEOUT:u64=14_000_000_000;
+pub static GUARD_MASK:AtomicU64=AtomicU64::new(0);
 static HOME_OK:AtomicBool=AtomicBool::new(false);
 static SENT:AtomicU64=AtomicU64::new(0);
 static REASON:AtomicU64=AtomicU64::new(0);
@@ -69,12 +69,12 @@ pub fn command(dev:u64,method:&str,args:Option<&serde_json::Value>,call:bool)->b
  p.edge=phase as u8+1;p.at=now;true
 }
 pub struct Trial{
- last_tick:Option<Instant>,stable:usize,phase:u8,start:u64,walk:u64,input:Pad,
+ last_tick:Option<Instant>,stable:usize,phase:u8,start:u64,input:Pad,
  pub armed:bool,pub cut:bool,pub twist:[f64;3]
 }
 impl Trial{
  pub fn new()->std::io::Result<Self>{
-   Ok(Self{last_tick:None,stable:0,phase:0,start:0,walk:0,input:Pad::default(),armed:false,cut:false,twist:[0.;3]})
+   Ok(Self{last_tick:None,stable:0,phase:0,start:0,input:Pad::default(),armed:false,cut:false,twist:[0.;3]})
  }
  pub fn revoke(&mut self){
    ABORT.store(true,SeqCst);READY.store(false,SeqCst);HOME_OK.store(false,SeqCst);PHASE.store(9,SeqCst);
@@ -83,7 +83,7 @@ impl Trial{
  }
  pub fn allowed(&self)->bool{
    let now=clock();
-   self.armed&&!ABORT.load(SeqCst)&&self.input.alive(now)&&now<self.start+HARD&&(self.phase!=2||now<self.walk+WALK)
+   self.armed&&!ABORT.load(SeqCst)&&self.input.alive(now)&&(self.phase==2||(self.phase==1&&now<self.start+HOME_TIMEOUT))
  }
  pub fn phase(&self)->u8{self.phase}
  pub fn initialized(&mut self){self.last_tick=Some(Instant::now());}
@@ -98,23 +98,23 @@ impl Trial{
    }
    let now=clock();
    if ABORT.load(SeqCst)||self.armed&&(!safe||!timed||!self.allowed()){
-     if self.armed{REASON.store(if !safe{1}else if !timed{2}else if !self.input.alive(now){3}else if ABORT.load(SeqCst){4}else{5},SeqCst)}
+     if self.armed{REASON.store(if !safe{1}else if !timed{2}else if ABORT.load(SeqCst){4}else if !self.input.alive(now){3}else{5},SeqCst)}
      self.revoke();return 0
    }
    if !self.armed{
      self.stable=if safe&&off&&timed{self.stable.saturating_add(1)}else{0};
      READY.store(self.stable>=50,SeqCst);
    }
-   HOME_OK.store(self.phase==1&&safe&&home&&now+WALK+100_000_000<self.start+HARD,SeqCst);
+   HOME_OK.store(self.phase==1&&safe&&home&&now+100_000_000<self.start+HOME_TIMEOUT,SeqCst);
    self.twist=[0.;3];
    if edge>0{
      if edge!=self.phase+1||!self.input.neutral(now)||now.saturating_sub(self.input.at)>MOVE_NS||
          (edge==1&&self.stable<50)||(edge==2&&!HOME_OK.load(SeqCst)){REASON.store(6,SeqCst);self.revoke();return 0}
-     if edge==1{self.start=now}else{self.walk=now}
+     if edge==1{self.start=now}
      self.phase=edge;self.armed=true;ARMED.store(true,SeqCst);READY.store(false,SeqCst);
      HOME_OK.store(false,SeqCst);PHASE.store(edge.into(),SeqCst);
    }
-   if self.phase==2&&now<self.walk+WALK-COAST{
+   if self.phase==2{
       self.twist=self.input.twist;
       if self.twist!=[0.;3]{SENT.fetch_add(1,Relaxed);}
    }

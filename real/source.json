@@ -1,20 +1,16 @@
 {
-  "version": "q04",
+  "version": "q05",
   "source_sha256": {
-    "adapt.py": "f0485b73900c66031fd5c2ca1f5b502e01e9f3aa5aff9b75782a194fa74a106a",
-    "trial.rs": "1910d5ef0a95da82331d4ddffd0e365883ec8861bdbdfbe04fff392d73377ee3",
-    "fixture.py": "95062b50978acb3cc6a8c7b2b12fe69fb7f811446d0347cf172a3159ee258e8b",
-    "entry.rs": "52b2319606983e4974cd4f3e42b430a17582f9e360300213d5a21a71da7959bb",
+    "adapt.py": "10cc0d79bc626162a1586fa520d2786da54fb09566186d2db7ad2d9a749397a6",
+    "trial.rs": "e1c0dd631768adfd502803b95d2055c3cbbada254633385e746cb38528b33902",
+    "fixture.py": "b98262dc95a9dbc8e1484b8916c71e2cd171c4d60f6c831b5a58ba9faf20d708",
+    "entry.rs": "7afb3947cad370a163cb6df807dce69db87316962354dc20cff1fb12e04857e0",
     "rpc.rs": "5c9ec93113912cc0d98f3ec4ac765356f30be499422580b6e0d738c10f718b1f",
-    "start.rs": "04204df2085b724dae57b0ec2cd231bd341c6627a3e72d78cd4209497a7df79d",
-    "trial.conf": "e0a18f143d4972027c7c471fe48b7cb77930ab26e62e9f5117e0f46c4c20413b",
-    "pad.rs": "74eeccbed063d6e608e9d1dd4875a623d8d2101bb9900ec492604260395b9f2f"
+    "start.rs": "5f0c5c200bd2d2001c93fe33340f4f92d23ccc0dd864372e11186f73aa2b163f",
+    "trial.conf": "14475d1df3b98124ca04f854cf15a8c2bf5f1306139cc5b6058351704c4c83fa",
+    "pad.rs": "e36c5a5f1220bacad0714938972b05905343219096ae45d06e4c601341c8b66b"
   },
   "policy": "night01_main",
   "origin": "local control.69 experiment",
-  "inputs": "pre-migration files, before path and identity changes",
-  "original_artifacts": {
-    "fixture-q04.py": "95062b50978acb3cc6a8c7b2b12fe69fb7f811446d0347cf172a3159ee258e8b",
-    "robotd-zero-q04": "de3f7d22e79a9339c7e81a9b39a4de2ac0091f76a5275579cffd8a61f6342ec3"
-  }
+  "inputs": "pre-migration files, before path and identity changes"
 }

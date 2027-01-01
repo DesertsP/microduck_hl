@@ -126,10 +126,17 @@ def run(binary,folder,params,mode):
       elif mode=='idle_loss':
        pulse(.2)
        time.sleep(.24)
-      elif mode=='timeout':
-       pulse(3.63,(.16,0.,0.),.018)
-       check(sample()['move']['requested']==[0,0,0],'last second coasting')
-       pulse(.91)
+      elif mode=='continuous':
+       pulse(5.1,(.16,0.,0.),.018)
+       check(sample()['move']['requested'][0]>.119,'premature speed reset')
+       st=step()
+       check(st['phase']==2 and st['armed'] and st['walk_frames']>=260 and not st['walk_timer'],st)
+       pulse(7.2)
+       st=step()
+       check(st['phase']==2 and st['armed'] and st['walk_frames']>=610,st)
+       pulse(.32,(0.,0.,-.28),.018)
+       check(sample()['move']['applied'][2]<-.01,'resumed manual input missing')
+       rpc(d,'robot.relax')
       elif mode in ('feedback','write'):
        marker=d/('fixture-stale' if mode=='feedback' else 'fixture-bus-error')
        marker.touch()
@@ -140,6 +147,7 @@ def run(binary,folder,params,mode):
     stop=step()
     check(not stop['armed'] and stop['aborted'] and stop['phase']==9 and stop['confirmed_off'],stop)
     check(stop['walk_frames']==0 if mode in ('inclined','arm_timeout') else stop['walk_frames']>=20,stop)
+    if mode=='feedback':check(stop['guard_mask']&4,stop)
     if mode in ('feedback','write'):check(stop['cut_code']!=3,stop)
     pulse(.2)
     check(not press(True),'rearm')
@@ -147,7 +155,7 @@ def run(binary,folder,params,mode):
     for i in range(4):
      v=sample()
      check(v["safety"]["limp"] and v['policy']=='held' and v['move']['applied']==[0,0,0],(v['move'],v['policy'],v['safety']['limp']))
-    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],max_walk_write_us=stop['max_walk_write_us'])
+    return dict(mode=mode,stages=steps,locked=True,limp_frames=4,denials=len(denied),checks=checks,cycles=stop['cycles'],ort_loaded=False,confirmed_off=stop['confirmed_off'],walk_frames=stop['walk_frames'],input_frames=stop['input_frames'],cut=stop['cut_code'],mask=stop['guard_mask'],max_walk_write_us=stop['max_walk_write_us'])
    except BaseException:
     print((d/'test.log').read_text()[-1450:],file=sys.stderr)
     raise

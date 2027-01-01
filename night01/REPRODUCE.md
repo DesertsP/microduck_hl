@@ -83,3 +83,15 @@ python -I -S night01/review/replay_walk.py $dll
 恢复 `h33` 至 `h37` 后，`python -m night01.review.rescue_report` 可以在没有旧文件 night01/evidence/rescue.csv 的独立副本重新生成该 CSV。h33 含 6×66×66 个 double 的二阶矩，行列依次为常数 1、51 个观测量、14 个教师输出。训练正则和 6×52×14 系数见 [辨识代码](review/rescue_fit.py)。本机复核过在源副本末尾追加仅供检查的表地址访问函数，用同一 TCC 编译后读回 34,944 字节，与 coeff.bin 逐字节一致。验证使用前已经完成研究版本选择。不得将新验证集作为新的调参面板。
 
 [实验总表](EXPERIMENT_REGISTRY.csv) 用 `python -I -S night01/review/index_check.py` 核对索引、回执和主记录归档关系，原主机加 `--local` 对照本地首要记录 SHA-256 和 Git 提交。使用第 3 节的 --archives 验证每个归档成员的实际内容。历史 local01 单独用 gzip 解压 [文件](evidence/local01.jsonl.gz)，核对登记表中解压后的摘要。
+
+## 8. 从归档核对两份补充分析
+
+在保留 LF 的项目副本根目录执行以下命令。仅依赖标准库，使用临时目录，不启动仿真，不需要本机 runs 目录。该检查与第 6 节编译控制器的检查彼此独立。
+
+~~~powershell
+python -I -S night01/review/delivery.py
+~~~
+
+[程序](review/delivery.py) 从 formal01 的压缩统计复算 [V2](V2_COMPARISON.md)，从 h34–h37 恢复研究记录，逐组核对测试个体、条件标识、时延、命令及配置覆盖，汇总跌倒，再重建[研究分组表](evidence/rescue.csv)。两份输出均按字节比对。只有在原主机另行运行 `python -I -S night01/review/index_check.py --local` 才会核对仅保存在本机的主记录。链接检查只查本地文件目标，不访问网络。
+
+[486d647 干净复核](evidence/clean_final.json) 从 Git 临时导出并校验 206 个输入、37,376 个场景、89,600 条策略记录与 1,027 个压缩成员。1,027 是清单逐项之和，允许不同检查点保留同一文件。交互页逐字节一致。22 条向量两遍共 27,236 次调用，最大误差 1.06×10⁻⁷ rad，P99 52.8 µs，最大 197.1 µs。另回放 80,430 帧存档观测，最大差 0。桌面结果保留第 6 节并发超时记录。

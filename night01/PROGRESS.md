@@ -58,7 +58,8 @@
 | 现行任务 | 3449588 | [任务修订](../CHALLENGE.current.md)、[验收汇总](../docs/acceptance.current.md)，保留原校验输入 |
 | 37-rescue-results | 91d94f4 | [h37](checkpoints/h37/manifest.json)，独立留出 29,952 条，拒绝替换 |
 | 合并 | 4231a79 | 保留 research/night01-rescue 分支和原提交，正式包不变 |
-| 38-review | night01/38-review | 更新[主报告](REPORT.md)及七份现行文档，准备干净归档复核 |
+| 38-review | 486d647 | 更新[主报告](REPORT.md)及七份现行文档，准备干净归档复核 |
+| 39-repro | night01/39-repro | [独立编译与回放](evidence/clean_final.json)、[V2 与研究复算](review/delivery.py) |
 | final | night01/final | 交付索引、干净复核与整机采样。用 git rev-parse night01/final 查询提交 |
 
 ## 状态快照
@@ -308,3 +309,7 @@
 ### 1 月 1 日 10:15
 
 4231a79 合回研究与修订任务，保留 3449588。现行[任务](../CHALLENGE.current.md)与[验收](../docs/acceptance.current.md)同步 91d94f4 的研究结论。222 批含开跑前 4 批，主记录 221 批可恢复。统计边界与缺口见[报告](REPORT.md)。
+
+### 1 月 1 日 10:17
+
+486d647 干净导出复核全部正式配对、1,027 个压缩成员与交互页。独立还原 80,430 帧步态一致。另用压缩统计复算 V2 与研究数据，见[复核说明](REPRODUCE.md)。

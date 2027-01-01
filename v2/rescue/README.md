@@ -47,6 +47,7 @@ $py = '.\sim\.venv\Scripts\python.exe'
 & $py -B -m v2.rescue.effects
 & $py -B -m v2.rescue.panels
 & $py -B -m v2.rescue.mat_interval
+& $py -B -m v2.rescue.slip_cases
 & $py -B -m unittest v2.rescue.test_repaired v2.rescue.ab_history.test_history v2.rescue.history.test_review
 ```
 

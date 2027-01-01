@@ -22,7 +22,7 @@ def select():
                 for x in result['errors']:keys[d['extended']].add(tuple(x['case']))
     return keys
 
-def test(folder,tag,subjects,workers):
+def test(folder,tag,subjects,workers,entry='v2.witness'):
     frozen=folder/'freeze.json'
     if frozen.exists():raise ValueError('no frozen controllers')
     source=(folder/'source.c').read_text('utf8')
@@ -33,7 +33,7 @@ def test(folder,tag,subjects,workers):
     for ext,bundle in subjects.items():
         name=tag+'_'+actor+('_extras' if ext else '_short')
         path=t.begin(name,sorted(bundle),dict(code=None,**k),source,workers,None,ext,
-            args=['v2.witness',tag,actor,'--workers',workers])
+            args=[entry,tag,actor]+(['--workers',workers] if entry=='v2.witness' else []))
         d,g,c=check.read(path)
         a=check.audit(g,actor)
         print(name,a['counts'],a['errors'],flush=True)

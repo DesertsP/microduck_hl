@@ -1,0 +1,3261 @@
+{
+ "actor": "B71",
+ "counters": {
+  "all": {
+   "active": 73,
+   "base_cross": 4262,
+   "base_fall": 2947,
+   "base_pass": 36846,
+   "cross": 4265,
+   "full_rescue": 10,
+   "gained": 13,
+   "lost": 0,
+   "n": 54064,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 4,
+   "protected": 0,
+   "rescued": 39
+  },
+  "ground-task/deep/short14": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 10,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/deep/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 3,
+   "base_pass": 7,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/deep/turnL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 4,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/deep/turnR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 2,
+   "base_pass": 6,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/enter/long16": {
+   "active": 0,
+   "base_cross": 1,
+   "base_fall": 2,
+   "base_pass": 1,
+   "cross": 1,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/enter/long20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 3,
+   "base_pass": 0,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/enter/short14": {
+   "active": 6,
+   "base_cross": 684,
+   "base_fall": 84,
+   "base_pass": 1417,
+   "cross": 685,
+   "full_rescue": 1,
+   "gained": 2,
+   "lost": 0,
+   "n": 1664,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 4
+  },
+  "ground-task/enter/short20": {
+   "active": 5,
+   "base_cross": 573,
+   "base_fall": 116,
+   "base_pass": 1249,
+   "cross": 573,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1568,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "ground-task/enter/short30": {
+   "active": 4,
+   "base_cross": 568,
+   "base_fall": 187,
+   "base_pass": 1179,
+   "cross": 570,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 1664,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 3
+  },
+  "ground-task/enter/stickL": {
+   "active": 1,
+   "base_cross": 5,
+   "base_fall": 39,
+   "base_pass": 5,
+   "cross": 5,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 112,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/enter/stickR": {
+   "active": 2,
+   "base_cross": 6,
+   "base_fall": 32,
+   "base_pass": 6,
+   "cross": 6,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 112,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/enter/turnL": {
+   "active": 0,
+   "base_cross": 23,
+   "base_fall": 29,
+   "base_pass": 673,
+   "cross": 23,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1472,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/enter/turnR": {
+   "active": 0,
+   "base_cross": 47,
+   "base_fall": 24,
+   "base_pass": 737,
+   "cross": 47,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1472,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/long16": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 0,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/long20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 0,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/short14": {
+   "active": 0,
+   "base_cross": 772,
+   "base_fall": 25,
+   "base_pass": 1618,
+   "cross": 772,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1664,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/short20": {
+   "active": 0,
+   "base_cross": 667,
+   "base_fall": 32,
+   "base_pass": 1497,
+   "cross": 667,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1568,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/short30": {
+   "active": 0,
+   "base_cross": 715,
+   "base_fall": 70,
+   "base_pass": 1507,
+   "cross": 715,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1664,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/stickL": {
+   "active": 0,
+   "base_cross": 9,
+   "base_fall": 1,
+   "base_pass": 9,
+   "cross": 9,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 112,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/stickR": {
+   "active": 0,
+   "base_cross": 6,
+   "base_fall": 1,
+   "base_pass": 6,
+   "cross": 6,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 112,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/turnL": {
+   "active": 0,
+   "base_cross": 69,
+   "base_fall": 45,
+   "base_pass": 544,
+   "cross": 69,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1472,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/exit/turnR": {
+   "active": 1,
+   "base_cross": 117,
+   "base_fall": 34,
+   "base_pass": 499,
+   "cross": 117,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1472,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/firm/short14": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 12,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/firm/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 11,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/firm/turnL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 8,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/firm/turnR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 6,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/mat/long16": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 0,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/mat/long20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 0,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/mat/short14": {
+   "active": 1,
+   "base_cross": 0,
+   "base_fall": 104,
+   "base_pass": 1365,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1676,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/mat/short20": {
+   "active": 4,
+   "base_cross": 0,
+   "base_fall": 160,
+   "base_pass": 1181,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 1568,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 2
+  },
+  "ground-task/mat/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 372,
+   "base_pass": 1010,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1676,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/mat/stickL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 37,
+   "base_pass": 4,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 112,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/mat/stickR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 38,
+   "base_pass": 5,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 112,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/mat/turnL": {
+   "active": 6,
+   "base_cross": 0,
+   "base_fall": 105,
+   "base_pass": 805,
+   "cross": 0,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 1484,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "ground-task/mat/turnR": {
+   "active": 2,
+   "base_cross": 0,
+   "base_fall": 69,
+   "base_pass": 702,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 1484,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/patch/short14": {
+   "active": 4,
+   "base_cross": 0,
+   "base_fall": 186,
+   "base_pass": 1202,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1568,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 4
+  },
+  "ground-task/patch/short20": {
+   "active": 5,
+   "base_cross": 0,
+   "base_fall": 218,
+   "base_pass": 1131,
+   "cross": 0,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 1568,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 3
+  },
+  "ground-task/patch/short30": {
+   "active": 8,
+   "base_cross": 0,
+   "base_fall": 308,
+   "base_pass": 961,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1568,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 4
+  },
+  "ground-task/patch/turnL": {
+   "active": 1,
+   "base_cross": 0,
+   "base_fall": 104,
+   "base_pass": 698,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/patch/turnR": {
+   "active": 4,
+   "base_cross": 0,
+   "base_fall": 86,
+   "base_pass": 660,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/shear/short14": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 12,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/shear/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 9,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/shear/turnL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 11,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/shear/turnR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 6,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/slick/short14": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 12,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/slick/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 12,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/slick/turnL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 4,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/slick/turnR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 7,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 12,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/split/short14": {
+   "active": 1,
+   "base_cross": 0,
+   "base_fall": 14,
+   "base_pass": 1334,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/split/short20": {
+   "active": 1,
+   "base_cross": 0,
+   "base_fall": 15,
+   "base_pass": 1339,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/split/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 20,
+   "base_pass": 1318,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/split/turnL": {
+   "active": 1,
+   "base_cross": 0,
+   "base_fall": 72,
+   "base_pass": 739,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/split/turnR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 609,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/splitR/short14": {
+   "active": 7,
+   "base_cross": 0,
+   "base_fall": 59,
+   "base_pass": 1171,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 3
+  },
+  "ground-task/splitR/short20": {
+   "active": 4,
+   "base_cross": 0,
+   "base_fall": 75,
+   "base_pass": 1102,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "ground-task/splitR/short30": {
+   "active": 3,
+   "base_cross": 0,
+   "base_fall": 93,
+   "base_pass": 936,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "ground-task/splitR/turnL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 4,
+   "base_pass": 380,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/splitR/turnR": {
+   "active": 2,
+   "base_cross": 0,
+   "base_fall": 60,
+   "base_pass": 637,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 1376,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "ground-task/wood/cycle": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 3,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/long16": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 14,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 16,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/long20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 14,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 16,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/short14": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 1724,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1724,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/short20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 1613,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1616,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/short30": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 2,
+   "base_pass": 1720,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1724,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/stand": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 4,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/stickL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 13,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 160,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/stickR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 14,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 160,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/turnL": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 598,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1484,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground-task/wood/turnR": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 6,
+   "base_pass": 756,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1484,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground/deep": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 7,
+   "base_pass": 27,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 48,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground/enter": {
+   "active": 18,
+   "base_cross": 1907,
+   "base_fall": 516,
+   "base_pass": 5267,
+   "cross": 1910,
+   "full_rescue": 3,
+   "gained": 4,
+   "lost": 0,
+   "n": 8072,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 2,
+   "protected": 0,
+   "rescued": 11
+  },
+  "ground/exit": {
+   "active": 1,
+   "base_cross": 2355,
+   "base_fall": 210,
+   "base_pass": 5680,
+   "cross": 2355,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 8072,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground/firm": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 1,
+   "base_pass": 37,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 48,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground/mat": {
+   "active": 13,
+   "base_cross": 0,
+   "base_fall": 887,
+   "base_pass": 5072,
+   "cross": 0,
+   "full_rescue": 3,
+   "gained": 4,
+   "lost": 0,
+   "n": 8120,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 6
+  },
+  "ground/patch": {
+   "active": 22,
+   "base_cross": 0,
+   "base_fall": 902,
+   "base_pass": 4652,
+   "cross": 0,
+   "full_rescue": 3,
+   "gained": 3,
+   "lost": 0,
+   "n": 7456,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 12
+  },
+  "ground/shear": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 2,
+   "base_pass": 38,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 48,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground/slick": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 35,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 48,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "ground/split": {
+   "active": 3,
+   "base_cross": 0,
+   "base_fall": 122,
+   "base_pass": 5339,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 6880,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "ground/splitR": {
+   "active": 16,
+   "base_cross": 0,
+   "base_fall": 291,
+   "base_pass": 4226,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 2,
+   "lost": 0,
+   "n": 6880,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 8
+  },
+  "ground/wood": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 9,
+   "base_pass": 6473,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 8392,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "load/all": {
+   "active": 3,
+   "base_cross": 248,
+   "base_fall": 168,
+   "base_pass": 665,
+   "cross": 249,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 1056,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 3
+  },
+  "load/base": {
+   "active": 62,
+   "base_cross": 2994,
+   "base_fall": 2358,
+   "base_pass": 33652,
+   "cross": 2995,
+   "full_rescue": 7,
+   "gained": 10,
+   "lost": 0,
+   "n": 48848,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 4,
+   "protected": 0,
+   "rescued": 31
+  },
+  "load/bus": {
+   "active": 0,
+   "base_cross": 44,
+   "base_fall": 14,
+   "base_pass": 113,
+   "cross": 44,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 192,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "load/combo": {
+   "active": 0,
+   "base_cross": 46,
+   "base_fall": 13,
+   "base_pass": 173,
+   "cross": 46,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 272,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "load/left": {
+   "active": 3,
+   "base_cross": 307,
+   "base_fall": 134,
+   "base_pass": 733,
+   "cross": 307,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1296,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "load/mass": {
+   "active": 2,
+   "base_cross": 289,
+   "base_fall": 87,
+   "base_pass": 686,
+   "cross": 289,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 912,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "load/right": {
+   "active": 3,
+   "base_cross": 292,
+   "base_fall": 158,
+   "base_pass": 707,
+   "cross": 293,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 1296,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "load/zero": {
+   "active": 0,
+   "base_cross": 42,
+   "base_fall": 15,
+   "base_pass": 117,
+   "cross": 42,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 192,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "mat/15+0": {
+   "active": 1,
+   "base_cross": 0,
+   "base_fall": 19,
+   "base_pass": 484,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 643,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "mat/15+20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 23,
+   "base_pass": 540,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 740,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "mat/20+0": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 9,
+   "base_pass": 499,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 621,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "mat/20+20": {
+   "active": 3,
+   "base_cross": 0,
+   "base_fall": 72,
+   "base_pass": 546,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 851,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "mat/25+0": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 59,
+   "base_pass": 895,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1233,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "mat/25+20": {
+   "active": 5,
+   "base_cross": 0,
+   "base_fall": 217,
+   "base_pass": 806,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 1495,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 2
+  },
+  "mat/30+0": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 167,
+   "base_pass": 814,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1321,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "mat/30+20": {
+   "active": 4,
+   "base_cross": 0,
+   "base_fall": 321,
+   "base_pass": 488,
+   "cross": 0,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 1216,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 3
+  },
+  "passed": {
+   "active": 4,
+   "base_cross": 4262,
+   "base_fall": 0,
+   "base_pass": 36846,
+   "cross": 4262,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 36846,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 4,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed-fast": {
+   "active": 0,
+   "base_cross": 719,
+   "base_fall": 0,
+   "base_pass": 6637,
+   "cross": 719,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 6637,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed-fast<8": {
+   "active": 0,
+   "base_cross": 692,
+   "base_fall": 0,
+   "base_pass": 6468,
+   "cross": 692,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 6468,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed-tilt/6-8": {
+   "active": 3,
+   "base_cross": 2057,
+   "base_fall": 0,
+   "base_pass": 17226,
+   "cross": 2057,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 17226,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 3,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed-tilt/8-10": {
+   "active": 0,
+   "base_cross": 393,
+   "base_fall": 0,
+   "base_pass": 2733,
+   "cross": 393,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2733,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed-tilt/<6": {
+   "active": 1,
+   "base_cross": 1752,
+   "base_fall": 0,
+   "base_pass": 16640,
+   "cross": 1752,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 16640,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed-tilt/>=10": {
+   "active": 0,
+   "base_cross": 60,
+   "base_fall": 0,
+   "base_pass": 247,
+   "cross": 60,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 247,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "passed<8": {
+   "active": 4,
+   "base_cross": 3809,
+   "base_fall": 0,
+   "base_pass": 33866,
+   "cross": 3809,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 33866,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 4,
+   "protected": 0,
+   "rescued": 0
+  },
+  "task/cycle": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 3,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "task/long16": {
+   "active": 0,
+   "base_cross": 1,
+   "base_fall": 4,
+   "base_pass": 15,
+   "cross": 1,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 28,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "task/long20": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 5,
+   "base_pass": 14,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 28,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "task/short14": {
+   "active": 19,
+   "base_cross": 1456,
+   "base_fall": 473,
+   "base_pass": 9877,
+   "cross": 1457,
+   "full_rescue": 1,
+   "gained": 2,
+   "lost": 0,
+   "n": 11096,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 2,
+   "protected": 0,
+   "rescued": 13
+  },
+  "task/short20": {
+   "active": 19,
+   "base_cross": 1240,
+   "base_fall": 616,
+   "base_pass": 9112,
+   "cross": 1240,
+   "full_rescue": 3,
+   "gained": 4,
+   "lost": 0,
+   "n": 10640,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 9
+  },
+  "task/short30": {
+   "active": 15,
+   "base_cross": 1283,
+   "base_fall": 1057,
+   "base_pass": 8670,
+   "cross": 1285,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 11096,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 8
+  },
+  "task/stand": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 0,
+   "base_pass": 4,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "task/stickL": {
+   "active": 1,
+   "base_cross": 14,
+   "base_fall": 77,
+   "base_pass": 31,
+   "cross": 14,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 496,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "task/stickR": {
+   "active": 2,
+   "base_cross": 12,
+   "base_fall": 72,
+   "base_pass": 31,
+   "cross": 12,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 496,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 1
+  },
+  "task/turnL": {
+   "active": 8,
+   "base_cross": 92,
+   "base_fall": 361,
+   "base_pass": 4464,
+   "cross": 92,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 10088,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 3
+  },
+  "task/turnR": {
+   "active": 9,
+   "base_cross": 164,
+   "base_fall": 282,
+   "base_pass": 4625,
+   "cross": 164,
+   "full_rescue": 2,
+   "gained": 3,
+   "lost": 0,
+   "n": 10088,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 4
+  },
+  "tilt/6-8": {
+   "active": 13,
+   "base_cross": 2057,
+   "base_fall": 0,
+   "base_pass": 17226,
+   "cross": 2057,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 23509,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 3,
+   "protected": 0,
+   "rescued": 0
+  },
+  "tilt/8-10": {
+   "active": 15,
+   "base_cross": 393,
+   "base_fall": 0,
+   "base_pass": 2733,
+   "cross": 393,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 5147,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "tilt/<6": {
+   "active": 1,
+   "base_cross": 1752,
+   "base_fall": 0,
+   "base_pass": 16640,
+   "cross": 1752,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 21336,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 0
+  },
+  "tilt/>=10": {
+   "active": 44,
+   "base_cross": 60,
+   "base_fall": 2947,
+   "base_pass": 247,
+   "cross": 63,
+   "full_rescue": 10,
+   "gained": 11,
+   "lost": 0,
+   "n": 4072,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 39
+  },
+  "timing-tilt/15+0/6-8": {
+   "active": 1,
+   "base_cross": 135,
+   "base_fall": 0,
+   "base_pass": 780,
+   "cross": 135,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 1004,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+0/8-10": {
+   "active": 0,
+   "base_cross": 21,
+   "base_fall": 0,
+   "base_pass": 89,
+   "cross": 21,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 155,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+0/<6": {
+   "active": 0,
+   "base_cross": 298,
+   "base_fall": 0,
+   "base_pass": 2453,
+   "cross": 298,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2975,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+0/>=10": {
+   "active": 0,
+   "base_cross": 2,
+   "base_fall": 56,
+   "base_pass": 2,
+   "cross": 2,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 67,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+20/6-8": {
+   "active": 1,
+   "base_cross": 203,
+   "base_fall": 0,
+   "base_pass": 1460,
+   "cross": 203,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2021,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+20/8-10": {
+   "active": 1,
+   "base_cross": 22,
+   "base_fall": 0,
+   "base_pass": 113,
+   "cross": 22,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 239,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+20/<6": {
+   "active": 0,
+   "base_cross": 185,
+   "base_fall": 0,
+   "base_pass": 1999,
+   "cross": 185,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2548,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/15+20/>=10": {
+   "active": 2,
+   "base_cross": 0,
+   "base_fall": 105,
+   "base_pass": 2,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 138,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "timing-tilt/20+0/6-8": {
+   "active": 0,
+   "base_cross": 55,
+   "base_fall": 0,
+   "base_pass": 908,
+   "cross": 55,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1189,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+0/8-10": {
+   "active": 0,
+   "base_cross": 4,
+   "base_fall": 0,
+   "base_pass": 75,
+   "cross": 4,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 125,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+0/<6": {
+   "active": 0,
+   "base_cross": 204,
+   "base_fall": 0,
+   "base_pass": 2327,
+   "cross": 204,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2929,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+0/>=10": {
+   "active": 0,
+   "base_cross": 0,
+   "base_fall": 40,
+   "base_pass": 3,
+   "cross": 0,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 54,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+20/6-8": {
+   "active": 4,
+   "base_cross": 336,
+   "base_fall": 0,
+   "base_pass": 2173,
+   "cross": 336,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2997,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+20/8-10": {
+   "active": 2,
+   "base_cross": 15,
+   "base_fall": 0,
+   "base_pass": 165,
+   "cross": 15,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 360,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+20/<6": {
+   "active": 0,
+   "base_cross": 173,
+   "base_fall": 0,
+   "base_pass": 1431,
+   "cross": 173,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1856,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/20+20/>=10": {
+   "active": 7,
+   "base_cross": 0,
+   "base_fall": 250,
+   "base_pass": 13,
+   "cross": 0,
+   "full_rescue": 1,
+   "gained": 2,
+   "lost": 0,
+   "n": 314,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 5
+  },
+  "timing-tilt/25+0/6-8": {
+   "active": 1,
+   "base_cross": 235,
+   "base_fall": 0,
+   "base_pass": 2107,
+   "cross": 235,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 2697,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/25+0/8-10": {
+   "active": 0,
+   "base_cross": 26,
+   "base_fall": 0,
+   "base_pass": 254,
+   "cross": 26,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 472,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/25+0/<6": {
+   "active": 0,
+   "base_cross": 470,
+   "base_fall": 0,
+   "base_pass": 3758,
+   "cross": 470,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4867,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/25+0/>=10": {
+   "active": 2,
+   "base_cross": 2,
+   "base_fall": 172,
+   "base_pass": 14,
+   "cross": 2,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 222,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "timing-tilt/25+20/6-8": {
+   "active": 3,
+   "base_cross": 489,
+   "base_fall": 0,
+   "base_pass": 4219,
+   "cross": 489,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 5882,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 2,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/25+20/8-10": {
+   "active": 4,
+   "base_cross": 84,
+   "base_fall": 0,
+   "base_pass": 552,
+   "cross": 84,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1129,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/25+20/<6": {
+   "active": 1,
+   "base_cross": 143,
+   "base_fall": 0,
+   "base_pass": 1349,
+   "cross": 143,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 1773,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/25+20/>=10": {
+   "active": 15,
+   "base_cross": 14,
+   "base_fall": 727,
+   "base_pass": 48,
+   "cross": 17,
+   "full_rescue": 4,
+   "gained": 4,
+   "lost": 0,
+   "n": 1041,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 15
+  },
+  "timing-tilt/30+0/6-8": {
+   "active": 2,
+   "base_cross": 294,
+   "base_fall": 0,
+   "base_pass": 2577,
+   "cross": 294,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 3589,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/30+0/8-10": {
+   "active": 2,
+   "base_cross": 50,
+   "base_fall": 0,
+   "base_pass": 468,
+   "cross": 50,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 869,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/30+0/<6": {
+   "active": 0,
+   "base_cross": 257,
+   "base_fall": 0,
+   "base_pass": 3059,
+   "cross": 257,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4038,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/30+0/>=10": {
+   "active": 10,
+   "base_cross": 7,
+   "base_fall": 474,
+   "base_pass": 26,
+   "cross": 7,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 588,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 10
+  },
+  "timing-tilt/30+20/6-8": {
+   "active": 1,
+   "base_cross": 310,
+   "base_fall": 0,
+   "base_pass": 3002,
+   "cross": 310,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4130,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/30+20/8-10": {
+   "active": 6,
+   "base_cross": 171,
+   "base_fall": 0,
+   "base_pass": 1017,
+   "cross": 171,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 1798,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/30+20/<6": {
+   "active": 0,
+   "base_cross": 22,
+   "base_fall": 0,
+   "base_pass": 264,
+   "cross": 22,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 350,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing-tilt/30+20/>=10": {
+   "active": 8,
+   "base_cross": 35,
+   "base_fall": 1123,
+   "base_pass": 139,
+   "cross": 35,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 1648,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 5
+  },
+  "timing/15+0": {
+   "active": 1,
+   "base_cross": 456,
+   "base_fall": 56,
+   "base_pass": 3324,
+   "cross": 456,
+   "full_rescue": 0,
+   "gained": 1,
+   "lost": 0,
+   "n": 4201,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing/15+20": {
+   "active": 4,
+   "base_cross": 410,
+   "base_fall": 105,
+   "base_pass": 3574,
+   "cross": 410,
+   "full_rescue": 1,
+   "gained": 1,
+   "lost": 0,
+   "n": 4946,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "timing/20+0": {
+   "active": 0,
+   "base_cross": 263,
+   "base_fall": 40,
+   "base_pass": 3313,
+   "cross": 263,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 4297,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 0
+  },
+  "timing/20+20": {
+   "active": 13,
+   "base_cross": 524,
+   "base_fall": 250,
+   "base_pass": 3782,
+   "cross": 524,
+   "full_rescue": 1,
+   "gained": 2,
+   "lost": 0,
+   "n": 5527,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 5
+  },
+  "timing/25+0": {
+   "active": 3,
+   "base_cross": 733,
+   "base_fall": 172,
+   "base_pass": 6133,
+   "cross": 733,
+   "full_rescue": 0,
+   "gained": 0,
+   "lost": 0,
+   "n": 8258,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 2
+  },
+  "timing/25+20": {
+   "active": 23,
+   "base_cross": 730,
+   "base_fall": 727,
+   "base_pass": 6168,
+   "cross": 733,
+   "full_rescue": 4,
+   "gained": 4,
+   "lost": 0,
+   "n": 9825,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 3,
+   "protected": 0,
+   "rescued": 15
+  },
+  "timing/30+0": {
+   "active": 14,
+   "base_cross": 608,
+   "base_fall": 474,
+   "base_pass": 6130,
+   "cross": 608,
+   "full_rescue": 2,
+   "gained": 2,
+   "lost": 0,
+   "n": 9084,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 1,
+   "protected": 0,
+   "rescued": 10
+  },
+  "timing/30+20": {
+   "active": 15,
+   "base_cross": 538,
+   "base_fall": 1123,
+   "base_pass": 4422,
+   "cross": 538,
+   "full_rescue": 2,
+   "gained": 3,
+   "lost": 0,
+   "n": 7926,
+   "new_fall": 0,
+   "new_hard": 0,
+   "on_success": 0,
+   "protected": 0,
+   "rescued": 5
+  }
+ },
+ "exceptions": [],
+ "loss_reasons": {},
+ "on_success_p50_p95_max_base_new_pairedDelta": {
+  "all": {
+   "jump": [
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ]
+   ],
+   "power_proxy": [
+    [
+     0.13348,
+     0.13269,
+     -0.00058
+    ],
+    [
+     0.15239,
+     0.15272,
+     0.00077
+    ],
+    [
+     0.15389,
+     0.15467,
+     0.00079
+    ]
+   ],
+   "slip_mm": [
+    [
+     34.65649,
+     34.65649,
+     0.0
+    ],
+    [
+     39.69683,
+     39.69683,
+     0.0
+    ],
+    [
+     40.10333,
+     40.10333,
+     0.0
+    ]
+   ],
+   "stop_mm": [
+    [
+     41.36923,
+     40.70762,
+     0.20309
+    ],
+    [
+     44.31605,
+     43.79847,
+     1.42188
+    ],
+    [
+     44.40978,
+     44.15161,
+     1.55557
+    ]
+   ],
+   "tilt": [
+    [
+     6.25947,
+     6.25947,
+     0.0
+    ],
+    [
+     7.27974,
+     7.27974,
+     0.0
+    ],
+    [
+     7.45425,
+     7.45425,
+     0.0
+    ]
+   ],
+   "turn_err": [
+    [
+     0.24707,
+     0.24707,
+     0.0
+    ],
+    [
+     0.56093,
+     0.56093,
+     0.0
+    ],
+    [
+     0.61355,
+     0.61355,
+     0.0
+    ]
+   ],
+   "vx_err": [
+    [
+     0.06473,
+     0.06473,
+     0.0
+    ],
+    [
+     0.12973,
+     0.12973,
+     0.0
+    ],
+    [
+     0.14019,
+     0.14019,
+     0.0
+    ]
+   ],
+   "vy_err": [
+    [
+     0.04218,
+     0.04218,
+     0.0
+    ],
+    [
+     0.05829,
+     0.05829,
+     0.0
+    ],
+    [
+     0.06049,
+     0.06049,
+     0.0
+    ]
+   ]
+  },
+  "passed": {
+   "jump": [
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ]
+   ],
+   "power_proxy": [
+    [
+     0.13348,
+     0.13269,
+     -0.00058
+    ],
+    [
+     0.15239,
+     0.15272,
+     0.00077
+    ],
+    [
+     0.15389,
+     0.15467,
+     0.00079
+    ]
+   ],
+   "slip_mm": [
+    [
+     34.65649,
+     34.65649,
+     0.0
+    ],
+    [
+     39.69683,
+     39.69683,
+     0.0
+    ],
+    [
+     40.10333,
+     40.10333,
+     0.0
+    ]
+   ],
+   "stop_mm": [
+    [
+     41.36923,
+     40.70762,
+     0.20309
+    ],
+    [
+     44.31605,
+     43.79847,
+     1.42188
+    ],
+    [
+     44.40978,
+     44.15161,
+     1.55557
+    ]
+   ],
+   "tilt": [
+    [
+     6.25947,
+     6.25947,
+     0.0
+    ],
+    [
+     7.27974,
+     7.27974,
+     0.0
+    ],
+    [
+     7.45425,
+     7.45425,
+     0.0
+    ]
+   ],
+   "turn_err": [
+    [
+     0.24707,
+     0.24707,
+     0.0
+    ],
+    [
+     0.56093,
+     0.56093,
+     0.0
+    ],
+    [
+     0.61355,
+     0.61355,
+     0.0
+    ]
+   ],
+   "vx_err": [
+    [
+     0.06473,
+     0.06473,
+     0.0
+    ],
+    [
+     0.12973,
+     0.12973,
+     0.0
+    ],
+    [
+     0.14019,
+     0.14019,
+     0.0
+    ]
+   ],
+   "vy_err": [
+    [
+     0.04218,
+     0.04218,
+     0.0
+    ],
+    [
+     0.05829,
+     0.05829,
+     0.0
+    ],
+    [
+     0.06049,
+     0.06049,
+     0.0
+    ]
+   ]
+  },
+  "passed<8": {
+   "jump": [
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ]
+   ],
+   "power_proxy": [
+    [
+     0.13348,
+     0.13269,
+     -0.00058
+    ],
+    [
+     0.15239,
+     0.15272,
+     0.00077
+    ],
+    [
+     0.15389,
+     0.15467,
+     0.00079
+    ]
+   ],
+   "slip_mm": [
+    [
+     34.65649,
+     34.65649,
+     0.0
+    ],
+    [
+     39.69683,
+     39.69683,
+     0.0
+    ],
+    [
+     40.10333,
+     40.10333,
+     0.0
+    ]
+   ],
+   "stop_mm": [
+    [
+     41.36923,
+     40.70762,
+     0.20309
+    ],
+    [
+     44.31605,
+     43.79847,
+     1.42188
+    ],
+    [
+     44.40978,
+     44.15161,
+     1.55557
+    ]
+   ],
+   "tilt": [
+    [
+     6.25947,
+     6.25947,
+     0.0
+    ],
+    [
+     7.27974,
+     7.27974,
+     0.0
+    ],
+    [
+     7.45425,
+     7.45425,
+     0.0
+    ]
+   ],
+   "turn_err": [
+    [
+     0.24707,
+     0.24707,
+     0.0
+    ],
+    [
+     0.56093,
+     0.56093,
+     0.0
+    ],
+    [
+     0.61355,
+     0.61355,
+     0.0
+    ]
+   ],
+   "vx_err": [
+    [
+     0.06473,
+     0.06473,
+     0.0
+    ],
+    [
+     0.12973,
+     0.12973,
+     0.0
+    ],
+    [
+     0.14019,
+     0.14019,
+     0.0
+    ]
+   ],
+   "vy_err": [
+    [
+     0.04218,
+     0.04218,
+     0.0
+    ],
+    [
+     0.05829,
+     0.05829,
+     0.0
+    ],
+    [
+     0.06049,
+     0.06049,
+     0.0
+    ]
+   ]
+  },
+  "timing/25+20": {
+   "jump": [
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ]
+   ],
+   "power_proxy": [
+    [
+     0.14388,
+     0.14164,
+     0.00067
+    ],
+    [
+     0.15289,
+     0.15337,
+     0.00078
+    ],
+    [
+     0.15389,
+     0.15467,
+     0.00079
+    ]
+   ],
+   "slip_mm": [
+    [
+     31.91965,
+     31.91965,
+     0.0
+    ],
+    [
+     39.28496,
+     39.28496,
+     0.0
+    ],
+    [
+     40.10333,
+     40.10333,
+     0.0
+    ]
+   ],
+   "stop_mm": [
+    [
+     38.95354,
+     39.61789,
+     0.66435
+    ],
+    [
+     43.30178,
+     41.57941,
+     1.46645
+    ],
+    [
+     43.78492,
+     41.79736,
+     1.55557
+    ]
+   ],
+   "tilt": [
+    [
+     6.29085,
+     6.29085,
+     0.0
+    ],
+    [
+     7.33791,
+     7.33791,
+     0.0
+    ],
+    [
+     7.45425,
+     7.45425,
+     0.0
+    ]
+   ],
+   "turn_err": [
+    [
+     0.26278,
+     0.26278,
+     0.0
+    ],
+    [
+     0.57847,
+     0.57847,
+     0.0
+    ],
+    [
+     0.61355,
+     0.61355,
+     0.0
+    ]
+   ],
+   "vx_err": [
+    [
+     0.07046,
+     0.07046,
+     0.0
+    ],
+    [
+     0.13322,
+     0.13322,
+     0.0
+    ],
+    [
+     0.14019,
+     0.14019,
+     0.0
+    ]
+   ],
+   "vy_err": [
+    [
+     0.0385,
+     0.0385,
+     0.0
+    ],
+    [
+     0.04512,
+     0.04512,
+     0.0
+    ],
+    [
+     0.04585,
+     0.04585,
+     0.0
+    ]
+   ]
+  },
+  "timing/30+0": {
+   "jump": [
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ],
+    [
+     0.39,
+     0.39,
+     0.0
+    ]
+   ],
+   "power_proxy": [
+    [
+     0.11795,
+     0.11612,
+     -0.00183
+    ],
+    [
+     0.11795,
+     0.11612,
+     -0.00183
+    ],
+    [
+     0.11795,
+     0.11612,
+     -0.00183
+    ]
+   ],
+   "slip_mm": [
+    [
+     37.39333,
+     37.39333,
+     0.0
+    ],
+    [
+     37.39333,
+     37.39333,
+     0.0
+    ],
+    [
+     37.39333,
+     37.39333,
+     0.0
+    ]
+   ],
+   "stop_mm": [
+    [
+     44.40978,
+     44.15161,
+     -0.25817
+    ],
+    [
+     44.40978,
+     44.15161,
+     -0.25817
+    ],
+    [
+     44.40978,
+     44.15161,
+     -0.25817
+    ]
+   ],
+   "tilt": [
+    [
+     6.22808,
+     6.22808,
+     0.0
+    ],
+    [
+     6.22808,
+     6.22808,
+     0.0
+    ],
+    [
+     6.22808,
+     6.22808,
+     0.0
+    ]
+   ],
+   "turn_err": [
+    [
+     0.23136,
+     0.23136,
+     0.0
+    ],
+    [
+     0.23136,
+     0.23136,
+     0.0
+    ],
+    [
+     0.23136,
+     0.23136,
+     0.0
+    ]
+   ],
+   "vx_err": [
+    [
+     0.0516,
+     0.0516,
+     0.0
+    ],
+    [
+     0.0516,
+     0.0516,
+     0.0
+    ],
+    [
+     0.0516,
+     0.0516,
+     0.0
+    ]
+   ],
+   "vy_err": [
+    [
+     0.06049,
+     0.06049,
+     0.0
+    ],
+    [
+     0.06049,
+     0.06049,
+     0.0
+    ],
+    [
+     0.06049,
+     0.06049,
+     0.0
+    ]
+   ]
+  }
+ },
+ "parent": "b71-development",
+ "sha256": "ac675f48e0aed90ce030792dbb49681f831c6de3aa16e6641b288ae7de334308"
+}

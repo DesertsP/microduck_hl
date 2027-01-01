@@ -27,12 +27,43 @@ GATE="""
     s[3499]=1.;
 """
 
-def build(name,family,actor,stop='m00'):
+def build(name,family,actor,stop='m00',support='B50'):
     folder=t.ROOT/'v2/evidence'/family
     d=json.loads((folder/'design.json').read_bytes())
     src=(folder/'source.c').read_text('utf8')
     assert d['controller']==t.sha(src.encode()) and d['stage']=='development_replay'
-    s=assemble.with_b30(src,b50)
+    reserve=support in ('G50','H50')
+    if support=='B76':
+        from .b import b76 as observer
+    else:
+        assert support in ('B50','G50','H50')
+        observer=b50
+    s=assemble.with_b30(src,observer)
+    if reserve:
+        arm='    if(post_wake_b(o,a))a[22]=218.+fabs(k[7]);'
+        assert s.count(arm)==1
+        s=s.replace(arm,"""    /* Budget at the first request for moving authority. The B regulator
+       clips its compensator at 0.80 rad/s. Preserve 30 percent of that
+       range and avoid driving the heading loop into cross-track drift.
+       These are onboard estimates only. Do not retry a rejected cue. */
+    double was=a[109];
+    int wake=post_wake_b(o,a);
+    if(wake && was==0. && a[109]==1. && !s[590]){
+        double command=k[3]*(.18-4.*s[160]-.18*s[161]);
+        if(fabs(command)>.56 || fabs(s[168])>.075){
+            a[109]=-1.;
+            wake=0;
+        }
+    }
+    if(wake)a[22]=218.+fabs(k[7]);""")
+        if support=='H50':
+            # Apply B50's original high-roll reserve to any direction of
+            # the recent peak, including predominantly sagittal motion.
+            old='if(wake && was==0. && a[109]==1. && !s[590])'
+            assert s.count(old)==1
+            s=s.replace(old,'if(wake && was==0. && a[109]==1.)')
+            s=s.replace('if(fabs(command)>.56 || fabs(s[168])>.075)',
+                'if(a[107]>.130*.130 || (!s[590] && (fabs(command)>.56 || fabs(s[168])>.075)))')
     one='    if(!update(a,o,prediction(a,o,u)))return APPLIED;'
     two='    if(primary_active){a[22]=0.;return APPLIED;}'
     assert s.count(one)==1 and s.count(two)==1
@@ -47,5 +78,5 @@ def build(name,family,actor,stop='m00'):
         s=pairing.add_stop(s,stop)
     assemble.package(t.OUT/'proposals'/name,s,name,d['variants'][actor],
         dict(arbiter='first to claim',parent=family,motion=actor,first=d['controller'],
-             second=b50.C_SHA256,after=stop,brake_sha=pairing.BRAKES.get(stop)))
+             second=observer.C_SHA256,support=support,reserve=reserve,after=stop,brake_sha=pairing.BRAKES.get(stop)))
 if __name__=='__main__':build(*sys.argv[1:])

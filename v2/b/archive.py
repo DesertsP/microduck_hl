@@ -29,6 +29,7 @@ def reduce(label):
         mode='cases'
         bases={key(r):r for r in rows if r['actor']=='code'}
         cmd=('python -m v2.b.loss COPY '+' '.join(d['args'][1:])) if len(d['args'])>1 else 'python -m v2.b.cases COPY'
+        if 'command' in d:cmd=d['command']
         create(table/'matched.jsonl.gz',gzip.compress((p/'stats.jsonl').read_bytes(),mtime=0))
     elif mode=='screen':
         if d.get('pressure'):
@@ -47,6 +48,7 @@ def reduce(label):
         cmd='python -m v2.b.'+module+' COPY --archived v2/b/evidence/'+label+' --base '+d['baseline']
         if d['match']:cmd+=' --match '+d['match']
         if d['full']:cmd+=' --full'
+        if d.get('nested_parent'):cmd='python -m v2.b.margin '+label[-2:]+' '+d['nested_parent']
         if d.get('serial'):cmd='python -m v2.b.serial COPY '+d['serial']+' '+d['baseline']
     elif d.get('teacher'):
         mode='teacher'

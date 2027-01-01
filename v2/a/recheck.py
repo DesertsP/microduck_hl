@@ -1,4 +1,4 @@
-"""Read-only validation of checked-in source/ledger, or one fresh A64/A65 reproduction.
+"""Read-only validation of checked-in source/ledger, or one fresh A64/A65/A78 reproduction.
 Run from repo root: python -m v2.a.recheck
 Optional physics: python -m v2.a.recheck --rerun a65 fresh-name
 """
@@ -8,8 +8,9 @@ from .policy import DIR, archived, source
 from .paired import cohort, init_panel
 import json
 
-PANEL={"a64":("a63","c01",9626000,112),"a65":("a59","m00",9626400,56)}
-PARAM={"a47":"a47","a48":"reversal","a59":"moderate","a63":"fused","a75":"deferred"}
+PANEL={"a64":("a63","c01",9626000,112),"a65":("a59","m00",9626400,56),
+       "a78":("a76b","r00",9627900,84)}
+PARAM={"a47":"a47","a48":"reversal","a59":"moderate","a63":"fused","a75":"deferred","a76b":"guarded"}
 
 def get(name):
     assert re.fullmatch('[a-z0-9_-]+',name)
@@ -45,7 +46,7 @@ def check(local=False):
             assert obs["source"]==sha(archived(version).encode())==r["candidate_source_sha256"]
             assert obs["params"]==get(PARAM[version])[version+var]
             assert obs["data"]["stats.jsonl"]==r["stats_sha256"]
-    assert source()==archived("a75") and get("variants")==get("deferred")
+    assert source()==archived("a76b") and get("variants")==get("guarded")
     print(len(rows),"batches",sum(int(x['simulations']) for x in rows),"physical episodes")
     print("default controller SHA-256",sha(source().encode()))
 

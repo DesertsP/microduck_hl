@@ -32,7 +32,19 @@ def verify(local=False):
             assert sha(gzip.decompress((folder/'matched.jsonl.gz').read_bytes()))==end['sha256'],label
         if local:
             assert sha((ROOT/label/'stats.jsonl').read_bytes())==end['sha256'],label
-            assert (ROOT/label/'design.json').read_bytes()==(folder/'design.json').read_bytes(),label
+            assert (ROOT/label/'design.json').read_text('utf8')==(folder/'design.json').read_text('utf8'),label
+    from .windows import check as windows_check
+    windows_check()
+    for label in ['targets','hx']:
+        data=(HERE/'evidence'/(label+'.json')).read_bytes()
+        if local:assert json.loads((ROOT/label/'complete.json').read_bytes())==json.loads(data),label
+    for f in (HERE/'evidence').glob('*-audit.json'):
+        cfg=json.loads(f.read_bytes())
+        assert sha((f.parent/(cfg['parent']+'.json')).read_bytes())==cfg['sha256'],f
+    ledger=HERE/'evidence/ledger.json'
+    if ledger.exists():
+        from .ledger import summarize
+        assert json.loads(ledger.read_bytes())==summarize()
     for x in HERE.glob('b[0-9][0-9].py'):
         api=import_module('.'+x.stem,__package__)
         assert sha(api.source().encode())==api.C_SHA256 and len(api.variants())==1,x

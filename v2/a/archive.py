@@ -90,8 +90,11 @@ PURPOSE={
   'a73':'first-cue admission and trigger audit on X11',
   'a74':'direct A59 replay on X10 new slide after ten stop samples',
   'a75':'A59 with first-cue veto in initial eleven stop samples',
-  'a76':'early warning veto on both first cues after A71',
+  'a76b':'early warning veto on both first cues after A71',
   'a77':'A75 direct timing veto on X11 warnings',
+  'a78':'new full paired development confirmation after timing correction',
+  'a79':'new low-speed confirmation with matched pressure and full paired scoring',
+  'a80':'A75 veto after knee separation has already begun to shrink',
   'x01':'q09 fresh development controls',
 }
 

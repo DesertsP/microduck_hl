@@ -1,7 +1,9 @@
 from .qpanel import *
 from .compare import nn
-def fit(reg=.01,wide=1):
+def fit(reg=.01,wide=1,clean=False):
     stack=np.load(ROOT/'runs/seat_teacher/examples.npz')['xy'].astype(float)
+    if clean:
+        stack=stack[(abs(stack[:,54])<.9)&(abs(stack[:,40])<.9)]
     edge=[*range(-100,-65,3*wide),-65,-56,-42,-15, *range(0,30,wide),30,33,38,45,60,85]
     xx=[];yy=[];kk=[]
     for lo,hi in zip(edge,edge[1:]+[200]):

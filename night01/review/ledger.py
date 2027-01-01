@@ -3,6 +3,8 @@ import csv
 from .. import registry
 
 PURPOSES = {
+    "poseFinal": "205帧静止后实测仿真关节物理角，对照机械零位和读数偏置",
+    "gyroFinal": "历史静止角速度代理、加速斜行、复合时序电热干扰与连续变向",
     "phaseFinal": "冻结后时延与停令相位交叉诊断，3秒观察窗，非盲测",
     "pitchFinal": "补测±2、4、5°和205帧静止入场的IMU俯仰敏感性",
     "resolutionFinal": "同机三组物理步长和执行模型，站立、双档直行、连续变速",

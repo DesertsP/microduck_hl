@@ -50,6 +50,9 @@
 | 31-formal | fd575d4 | [正式归档](checkpoints/formal01/manifest.json) 与目标审计 |
 | 诊断设计 | d9c6f15 | 时延与停令相位 |
 | 32-replay | 2ad2e1d | 验收结果与 262 条独立回放 |
+| 33-archive | 6a6c6d8 | [历史补存](checkpoints/retro02/manifest.json) |
+| 34-native | 9852c03 | [独立向量](checkpoints/native01/manifest.json)、[h29](checkpoints/h29/manifest.json) |
+| 换行复核 | 7046b64 | 按冻结摘要核对混合换行 |
 
 ## 状态快照
 
@@ -270,3 +273,7 @@
 ### 1 月 1 日 08:57
 
 [步长敏感性](TRANSFER.md) 与 [独立运行](checkpoints/native01/manifest.json) 已核验，开始 phaseFinal。同一冻结候选继续对比两种 velstand。
+
+### 1 月 1 日 09:02
+
+[干净恢复](evidence/clean_restore.json) 成功。phaseFinal 后依次追加机械零位的物理角测量与历史静止角速率敏感性。

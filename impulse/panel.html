@@ -31,7 +31,7 @@ const $=s=>document.getElementById(s),keys=['full_base','full_test','full_execut
 const labels={pushed:'全部受扰',all:'含零扰动',clean:'无扰动',early_failure:'施力前已跌倒',reached_push:'施力前未跌倒',task:'动作',ground:'地面',support:'施力前支撑',direction:'方向编号',impulse:'冲量 N·s',wave:'波形',family:'随机化族',boundary:'经过边界',walk:'前进',stand:'站立',fast:'快走',stop:'急停',back:'后退',turnL:'左转',turnR:'右转',sideL:'左移',sideR:'右移',wood:'木地',mat:'软垫',enter:'进入软垫',exit:'离开软垫',patch:'不均匀',split:'左右异质',hit:'单击',train:'连续推搡',press:'持续',both:'双脚',left:'左脚',right:'右脚',transfer:'换脚',saved:'补步后通过',static:'站立救回',slide:'免跌但滑移',new:'新增跌倒',teacher:'RL 救回',program:'纯 C 救回',truncated:'停写截断',head_loss:'头部冲击退化',trunk_loss:'躯干冲击退化',shield:'头部减冲'};
 const fmt=x=>x==null?'—':Number(x).toFixed(1),table=(head,rows)=>'<tr>'+head.map(x=>'<th>'+x+'</th>').join('')+'</tr>'+rows.map(r=>'<tr>'+r.map(x=>'<td>'+x+'</td>').join('')+'</tr>').join('');
 const diff=result.walk.contrasts.walk_base__walk_test;
-$('flag').textContent='常规步行原判新增 '+diff.new+' 条跌倒，其中 '+diff.new_after_refusal+' 条主线停写截断。全身组新增 '+result.all.contrasts.full_base__full_test.new+' 条。门槛为双轨逐对零新增。';
+$('flag').textContent='常规步行原判新增 '+diff.new+' 条跌倒，其中 '+diff.new_after_refusal+' 条主线停写截断。全身组新增 '+result.all.contrasts.full_base__full_test.new+' 条。门槛为双轨逐对零新增。' + (diff.new || result.all.contrasts.full_base__full_test.new ? '未通过，暂不合并。' : '');
 for(const k in result)if(result[k].absolute&&!['walk','q09'].includes(k))$('subset').add(new Option(labels[k]||k.split('_').map(s=>labels[s]||s).join(' · '),k));
 function update(){
 const g=result[$('subset').value],a=keys.map(k=>g.absolute[k]),p=g.contrasts.full_base__full_test,t=g.contrasts.full_test__full_execution;
@@ -46,7 +46,7 @@ $('subset').value='pushed';$('subset').onchange=update;update();
 for(const k in traces)$('sample').add(new Option(labels[k]||k,k));
 $('legend').innerHTML=names.map((n,i)=>'<b style="color:'+colors[i]+'">━ '+n+'</b>').join('');
 function plot(){
-const r=traces[$('sample').value],c=r.case,h=c[3],v=['base','test','execution'].map(k=>r.curves[k]),start=Math.max(0,h-15),end=Math.min(349,h+120);
+const r=traces[$('sample').value],c=r.case,h=c[3],v=['base','test','execution'].map(k=>r.curves[k]),start=Math.max(0,h-15),end=Math.min(349,h+160);
 $('caption').textContent=[c[0],labels[c[1]],labels[c[2]],labels[c[5]],c[6]+' N·s'].join('　');
 const px=i=>65+(i-start)/(end-start)*890;
 $('plot').innerHTML=['倾角 °','横滚与俯仰角速度模 rad/s','头部接触 N','躯干接触 N'].map((label,j)=>{

@@ -3,7 +3,7 @@ from .statistics import *
 from .finalsuite import restore,metadata,FROZEN
 from .contracts import contracts
 from .traces import save
-def recovery_summary(name):
+def recovery_summary(name,with_faults=True):
     rows=read(name+'_task')
     def summarize(records):
         data={}
@@ -30,6 +30,9 @@ def recovery_summary(name):
     summary=dict(all=summarize(rows),manual=summarize([r for r in rows if r[1]==1]),
         auto=summarize([r for r in rows if r[1]==2]))
     for task in TASKS:summary[task]=summarize([r for r in rows if r[0][1]==task])
+    if not with_faults:
+        (OUT/(name+'_task')/'summary.json').write_text(dump(summary))
+        return summary
     checks=json.loads((OUT/(name+'_fault')/'result.json').read_bytes())
     summary['checks']=dict(n=len(checks),passed=sum(z['passed'] for c,z in checks),
         falls=Counter(c[4] for c,z in checks if c[2]=='moving' and z['fall_after']),
@@ -55,6 +58,11 @@ def viewer(name):
     r=rec['all']['test'];j=rec['checks']
     line=f"{r['n']} 条连续任务中，候选跌倒 {r['fall']} 次，开始起身 {r['started']} 次，稳定站起 {r['rose']} 次。{r['eligible']} 条有续行需求，{r['resumed']} 条进入续行，{r['good']} 条达到运动与停稳判据。站起后复跌 {r['relapse']} 次。另测 {j['n']} 条联锁，符合预期 {j['passed']} 条，运动时注入异常后有 {sum(j['falls'].values())} 条跌倒。"
     page=(HERE/'panel.html').read_text(encoding='utf-8-sig')
+    from .timeline import timelines
+    section=(HERE/'timeline.html').read_text(encoding='utf-8-sig')
+    handler=(HERE/'timeline.js').read_text(encoding='utf-8-sig')
+    page=page.replace('</main>',section+'</main>').replace('</script>',handler+'</script>')
+    page=page.replace('__TIMELINES__',dump(timelines(name,restore())))
     page=page.replace('__REPORT__',dump(report)).replace('__SERVICE__',dump(line)).replace('__TRACES__',(path/'traces/series.json').read_text())
     (path/'review.html').write_text(page,encoding='utf-8')
     print(line)
@@ -65,4 +73,3 @@ if __name__=='__main__':
     output(name)
     save(name,src)
     viewer(name)
-

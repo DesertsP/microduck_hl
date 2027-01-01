@@ -1,0 +1,930 @@
+{
+ "batch": "a54",
+ "variant": "a47-v01",
+ "source": "341257e7ad20d373bfff7362f853870ff27e70199a8415325f96dc212360de50",
+ "data": {
+  "stats.jsonl": "3e39e59c41393863e1e0c68c29b24ac7ef2fd0d72f3852ba2625c9b91ffc0b07",
+  "design.json": "d1a1a8553fd8421b4e173f484ef87c10991f4a8dd5b102fccaaafba01b5ea16e"
+ },
+ "params": [
+  10.0,
+  0.062,
+  0.11,
+  0.18,
+  2.05,
+  0.066,
+  0.1,
+  0.35,
+  0.135,
+  0.72,
+  0.8,
+  0.055
+ ],
+ "task": {
+  "short14": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 4,
+   "touched_machines": 4,
+   "changed_without_trigger": 0,
+   "triggers": 4,
+   "q09": {
+    "passed": 552,
+    "fell": 53,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.98820332917055,
+    "slide_p95_mm": 49.47617674277516,
+    "mean_proxy": 0.1202084268370995
+   },
+   "trial": {
+    "passed": 552,
+    "fell": 51,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.982993985271854,
+    "slide_p95_mm": 49.401725795830394,
+    "mean_proxy": 0.12014414178968039
+   },
+   "saved": 2,
+   "new_fall": 0,
+   "new_hard": 1,
+   "new_reasons": {
+    "slide": 1
+   },
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "short20": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 514,
+    "fell": 60,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 47.26134557004812,
+    "slide_p95_mm": 51.7485688057777,
+    "mean_proxy": 0.12491628683830029
+   },
+   "trial": {
+    "passed": 514,
+    "fell": 60,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 47.26134557004812,
+    "slide_p95_mm": 51.7485688057777,
+    "mean_proxy": 0.12491628683830029
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "short30": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 450,
+    "fell": 112,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 49.58502485901938,
+    "slide_p95_mm": 56.243803379972135,
+    "mean_proxy": 0.1363279625172519
+   },
+   "trial": {
+    "passed": 450,
+    "fell": 112,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 49.58502485901938,
+    "slide_p95_mm": 56.243803379972135,
+    "mean_proxy": 0.1363279625172519
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "turnL": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 273,
+    "fell": 42,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 43.14808612769412,
+    "slide_p95_mm": 48.4418060379512,
+    "mean_proxy": 0.13275237244286875
+   },
+   "trial": {
+    "passed": 273,
+    "fell": 42,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 43.14808612769412,
+    "slide_p95_mm": 48.4418060379512,
+    "mean_proxy": 0.13275237244286875
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "turnR": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 252,
+    "fell": 34,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 37.244160278489815,
+    "slide_p95_mm": 47.27157625201403,
+    "mean_proxy": 0.14211561374748322
+   },
+   "trial": {
+    "passed": 252,
+    "fell": 34,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 37.244160278489815,
+    "slide_p95_mm": 47.27157625201403,
+    "mean_proxy": 0.14211561374748322
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  }
+ },
+ "surface": {
+  "enter": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 404,
+    "fell": 49,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.91629715903923,
+    "slide_p95_mm": 52.647050349497746,
+    "mean_proxy": 0.1294906923777939
+   },
+   "trial": {
+    "passed": 404,
+    "fell": 48,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.90027504992483,
+    "slide_p95_mm": 52.250418668789315,
+    "mean_proxy": 0.12940911357138254
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "exit": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 426,
+    "fell": 41,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 45.5178850502432,
+    "slide_p95_mm": 44.597769080921644,
+    "mean_proxy": 0.11801551799357235
+   },
+   "trial": {
+    "passed": 426,
+    "fell": 41,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 45.5178850502432,
+    "slide_p95_mm": 44.597769080921644,
+    "mean_proxy": 0.11801551799357235
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "mat": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 2,
+   "touched_machines": 2,
+   "changed_without_trigger": 0,
+   "triggers": 2,
+   "q09": {
+    "passed": 363,
+    "fell": 95,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.483685969348564,
+    "slide_p95_mm": 54.71746584924399,
+    "mean_proxy": 0.1554877960234101
+   },
+   "trial": {
+    "passed": 363,
+    "fell": 94,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.43123820309095,
+    "slide_p95_mm": 54.71746584924399,
+    "mean_proxy": 0.1554846819657451
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "patch": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 346,
+    "fell": 116,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 49.82604967018865,
+    "slide_p95_mm": 57.054040851753825,
+    "mean_proxy": 0.15618674360478663
+   },
+   "trial": {
+    "passed": 346,
+    "fell": 116,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 49.82604967018865,
+    "slide_p95_mm": 57.054040851753825,
+    "mean_proxy": 0.15620715142144387
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 1,
+   "new_reasons": {
+    "slide": 1
+   },
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "wood": {
+   "pairs": 640,
+   "machines": 128,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 502,
+    "fell": 0,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 7.874016545263218,
+    "slide_p95_mm": 18.768808078304158,
+    "mean_proxy": 0.09713991238344073
+   },
+   "trial": {
+    "passed": 502,
+    "fell": 0,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 7.874016545263218,
+    "slide_p95_mm": 18.768808078304158,
+    "mean_proxy": 0.09713991238344073
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  }
+ },
+ "pressure": {
+  "all": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 240,
+    "fell": 23,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 45.94077520077138,
+    "slide_p95_mm": 42.736677587308044,
+    "mean_proxy": 0.11707367912493179
+   },
+   "trial": {
+    "passed": 240,
+    "fell": 23,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 45.94077520077138,
+    "slide_p95_mm": 42.736677587308044,
+    "mean_proxy": 0.11707367912493179
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "base": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 258,
+    "fell": 33,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.77656841107606,
+    "slide_p95_mm": 54.08808409536328,
+    "mean_proxy": 0.14131818938025753
+   },
+   "trial": {
+    "passed": 258,
+    "fell": 32,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.562221101485186,
+    "slide_p95_mm": 53.985566067138826,
+    "mean_proxy": 0.14126194236313058
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "bus": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 245,
+    "fell": 40,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.80322826421366,
+    "slide_p95_mm": 52.211578931891374,
+    "mean_proxy": 0.13053668162234464
+   },
+   "trial": {
+    "passed": 245,
+    "fell": 39,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 46.78780935818808,
+    "slide_p95_mm": 52.209350103290134,
+    "mean_proxy": 0.13040615553208645
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "combo": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 250,
+    "fell": 49,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.702876226209334,
+    "slide_p95_mm": 56.804095442668306,
+    "mean_proxy": 0.14828299185947819
+   },
+   "trial": {
+    "passed": 250,
+    "fell": 49,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.702876226209334,
+    "slide_p95_mm": 56.804095442668306,
+    "mean_proxy": 0.14828299185947819
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "left": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 243,
+    "fell": 69,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.99847179609805,
+    "slide_p95_mm": 54.61920366884873,
+    "mean_proxy": 0.1484432690093844
+   },
+   "trial": {
+    "passed": 243,
+    "fell": 69,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.99847179609805,
+    "slide_p95_mm": 54.61920366884873,
+    "mean_proxy": 0.14847592151603595
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 1,
+   "new_reasons": {
+    "slide": 1
+   },
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "mass": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 296,
+    "fell": 7,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 8.24365643204711,
+    "slide_p95_mm": 40.422514600891496,
+    "mean_proxy": 0.11761662481109977
+   },
+   "trial": {
+    "passed": 296,
+    "fell": 7,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 8.24365643204711,
+    "slide_p95_mm": 40.422514600891496,
+    "mean_proxy": 0.11761662481109977
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "right": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 227,
+    "fell": 67,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.24587845907395,
+    "slide_p95_mm": 49.87227911480522,
+    "mean_proxy": 0.13362205979454747
+   },
+   "trial": {
+    "passed": 227,
+    "fell": 67,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.24587845907395,
+    "slide_p95_mm": 49.87227911480522,
+    "mean_proxy": 0.13367332431941045
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "zero": {
+   "pairs": 400,
+   "machines": 16,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 282,
+    "fell": 13,
+    "request_max_rad": 0.39000001549720764,
+    "tilt_p95_deg": 8.877239861026155,
+    "slide_p95_mm": 40.65992741012085,
+    "mean_proxy": 0.11321956421076212
+   },
+   "trial": {
+    "passed": 282,
+    "fell": 13,
+    "request_max_rad": 0.39000001549720764,
+    "tilt_p95_deg": 8.877239861026155,
+    "slide_p95_mm": 40.65992741012085,
+    "mean_proxy": 0.11321956421076212
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  }
+ },
+ "family": {
+  "0": {
+   "pairs": 800,
+   "machines": 32,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 536,
+    "fell": 30,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 11.136899644523005,
+    "slide_p95_mm": 42.13933649022982,
+    "mean_proxy": 0.11734515196801577
+   },
+   "trial": {
+    "passed": 536,
+    "fell": 30,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 11.136899644523005,
+    "slide_p95_mm": 42.13933649022982,
+    "mean_proxy": 0.11734515196801577
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "1": {
+   "pairs": 800,
+   "machines": 32,
+   "touched": 0,
+   "touched_machines": 0,
+   "changed_without_trigger": 0,
+   "triggers": 0,
+   "q09": {
+    "passed": 532,
+    "fell": 62,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 47.32978561379571,
+    "slide_p95_mm": 52.49699515821396,
+    "mean_proxy": 0.13075127803512016
+   },
+   "trial": {
+    "passed": 532,
+    "fell": 62,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 47.32978561379571,
+    "slide_p95_mm": 52.49699515821396,
+    "mean_proxy": 0.13075127803512016
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "2": {
+   "pairs": 800,
+   "machines": 32,
+   "touched": 2,
+   "touched_machines": 2,
+   "changed_without_trigger": 0,
+   "triggers": 2,
+   "q09": {
+    "passed": 501,
+    "fell": 102,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.593783011560525,
+    "slide_p95_mm": 54.14705058465179,
+    "mean_proxy": 0.14488072919482098
+   },
+   "trial": {
+    "passed": 501,
+    "fell": 101,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.487202937180726,
+    "slide_p95_mm": 54.08808409536328,
+    "mean_proxy": 0.14486893193958328
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 1,
+   "new_reasons": {
+    "slide": 1
+   },
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  },
+  "3": {
+   "pairs": 800,
+   "machines": 32,
+   "touched": 2,
+   "touched_machines": 2,
+   "changed_without_trigger": 0,
+   "triggers": 2,
+   "q09": {
+    "passed": 472,
+    "fell": 107,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 47.83717336810859,
+    "slide_p95_mm": 51.73677856611582,
+    "mean_proxy": 0.13207937070844605
+   },
+   "trial": {
+    "passed": 472,
+    "fell": 106,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 47.75268109060464,
+    "slide_p95_mm": 51.70237158459139,
+    "mean_proxy": 0.13203973992574844
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  }
+ },
+ "all": {
+  "pairs": 3200,
+  "machines": 128,
+  "touched": 4,
+  "touched_machines": 4,
+  "changed_without_trigger": 0,
+  "triggers": 4,
+  "q09": {
+   "passed": 2041,
+   "fell": 301,
+   "request_max_rad": 0.39000002294778824,
+   "tilt_p95_deg": 47.305672463200814,
+   "slide_p95_mm": 51.52094812899151,
+   "mean_proxy": 0.13126413247660074
+  },
+  "trial": {
+   "passed": 2041,
+   "fell": 299,
+   "request_max_rad": 0.39000002294778824,
+   "tilt_p95_deg": 47.30115639380456,
+   "slide_p95_mm": 51.434857752049986,
+   "mean_proxy": 0.13125127546711693
+  },
+  "saved": 2,
+  "new_fall": 0,
+  "new_hard": 1,
+  "new_reasons": {
+   "slide": 1
+  },
+  "new_pass": 0,
+  "lost_pass": 0,
+  "changed_wood_success": 0
+ },
+ "activated": {
+  "pairs": 4,
+  "machines": 4,
+  "touched": 4,
+  "touched_machines": 4,
+  "changed_without_trigger": 0,
+  "triggers": 4,
+  "q09": {
+   "passed": 0,
+   "fell": 4,
+   "request_max_rad": 0.39000001549720764,
+   "tilt_p95_deg": 52.13615563519177,
+   "slide_p95_mm": 58.959549209758435,
+   "mean_proxy": 0.21143314003661526
+  },
+  "trial": {
+   "passed": 0,
+   "fell": 2,
+   "request_max_rad": 0.39000001549720764,
+   "tilt_p95_deg": 47.141461811758454,
+   "slide_p95_mm": 49.7034625273221,
+   "mean_proxy": 0.20114753244955735
+  },
+  "saved": 2,
+  "new_fall": 0,
+  "new_hard": 1,
+  "new_reasons": {
+   "slide": 1
+  },
+  "new_pass": 0,
+  "lost_pass": 0,
+  "changed_wood_success": 0
+ },
+ "standard": {
+  "pairs": 400,
+  "machines": 16,
+  "touched": 1,
+  "touched_machines": 1,
+  "changed_without_trigger": 0,
+  "triggers": 1,
+  "q09": {
+   "passed": 258,
+   "fell": 33,
+   "request_max_rad": 0.39000002294778824,
+   "tilt_p95_deg": 46.77656841107606,
+   "slide_p95_mm": 54.08808409536328,
+   "mean_proxy": 0.14131818938025753
+  },
+  "trial": {
+   "passed": 258,
+   "fell": 32,
+   "request_max_rad": 0.39000002294778824,
+   "tilt_p95_deg": 46.562221101485186,
+   "slide_p95_mm": 53.985566067138826,
+   "mean_proxy": 0.14126194236313058
+  },
+  "saved": 1,
+  "new_fall": 0,
+  "new_hard": 0,
+  "new_reasons": {},
+  "new_pass": 0,
+  "lost_pass": 0,
+  "changed_wood_success": 0,
+  "mat": {
+   "pairs": 80,
+   "machines": 16,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 43,
+    "fell": 8,
+    "request_max_rad": 0.39000001549720764,
+    "tilt_p95_deg": 48.533747476897865,
+    "slide_p95_mm": 55.785674050719166,
+    "mean_proxy": 0.16831684043557504
+   },
+   "trial": {
+    "passed": 43,
+    "fell": 7,
+    "request_max_rad": 0.39000001549720764,
+    "tilt_p95_deg": 47.67320002551448,
+    "slide_p95_mm": 55.785674050719166,
+    "mean_proxy": 0.16803560534994033
+   },
+   "saved": 1,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  }
+ },
+ "pressure_short": {
+  "pairs": 2800,
+  "machines": 112,
+  "touched": 3,
+  "touched_machines": 3,
+  "changed_without_trigger": 0,
+  "triggers": 3,
+  "q09": {
+   "passed": 1783,
+   "fell": 268,
+   "request_max_rad": 0.39000002294778824,
+   "tilt_p95_deg": 47.34079377984149,
+   "slide_p95_mm": 51.02164348655598,
+   "mean_proxy": 0.1298278386332212
+  },
+  "trial": {
+   "passed": 1783,
+   "fell": 267,
+   "request_max_rad": 0.39000002294778824,
+   "tilt_p95_deg": 47.33388237942079,
+   "slide_p95_mm": 50.92844649191528,
+   "mean_proxy": 0.1298211801962578
+  },
+  "saved": 1,
+  "new_fall": 0,
+  "new_hard": 1,
+  "new_reasons": {
+   "slide": 1
+  },
+  "new_pass": 0,
+  "lost_pass": 0,
+  "changed_wood_success": 0,
+  "mat": {
+   "pairs": 560,
+   "machines": 112,
+   "touched": 1,
+   "touched_machines": 1,
+   "changed_without_trigger": 0,
+   "triggers": 1,
+   "q09": {
+    "passed": 320,
+    "fell": 87,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.43326358030023,
+    "slide_p95_mm": 54.0592624400399,
+    "mean_proxy": 0.1536550753931008
+   },
+   "trial": {
+    "passed": 320,
+    "fell": 87,
+    "request_max_rad": 0.39000002294778824,
+    "tilt_p95_deg": 48.43326358030023,
+    "slide_p95_mm": 54.0592624400399,
+    "mean_proxy": 0.15369169291086007
+   },
+   "saved": 0,
+   "new_fall": 0,
+   "new_hard": 0,
+   "new_reasons": {},
+   "new_pass": 0,
+   "lost_pass": 0,
+   "changed_wood_success": 0
+  }
+ },
+ "new_failures": [
+  {
+   "case": [
+    9624590,
+    "short14",
+    "patch",
+    "left"
+   ],
+   "reasons": [
+    "slide"
+   ],
+   "loses_pass": false,
+   "errors": [
+    "truncated"
+   ]
+  }
+ ]
+}

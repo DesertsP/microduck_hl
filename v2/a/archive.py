@@ -73,6 +73,12 @@ PURPOSE={
   'a60':'new balanced pressure screen with moderate reversal',
   'a61':'new balanced pressure screen with two-scale confirmation',
   'x08':'q09 on balanced family-by-pressure development screen',
+  'x09':'q09 replay of A49, A50, A54, A55 with stop cues only',
+  'a62':'two-scale confirmation on reobserved q09 machines',
+  'a63':'single early stop supervisor with crest and direct reversal',
+  'a64':'new full paired standard, matched stress, stick and long development',
+  'a65':'full paired development confirmation',
+  'a66':'independent windows for direct reversal and crest cue',
   'x01':'q09 fresh development controls',
 }
 
@@ -134,6 +140,10 @@ def main():
     ARCH.mkdir(exist_ok=True)
     names=[p.parent.name for p in sorted(OUT.glob("*/complete.json"))]
     history=sorted((row_summary(n) for n in names), key=lambda r:r[2])
+    # Fill an omitted purpose in the presentation index only. Preserve
+    # the first archived evidence byte-for-byte.
+    for item in history:
+        if item[0]==item[1]:item[1]=PURPOSE.get(item[0],item[1])
     with (ROOT/'index.csv').open('w',encoding='utf8',newline='') as f:
         writer=csv.writer(f,lineterminator='\n')
         writer.writerow(csv_header());writer.writerows(history)

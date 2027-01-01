@@ -18,8 +18,12 @@ def with_brake(primary,brake=None,knobs=None):
     assert primary.startswith(t.BASE) and primary.count("API int adaptive(")==1
     assert (brake is None)==(knobs is None)
     second=parent() if brake is None else brake
-    assert second.startswith(t.BASE) and not 'a[247]' in second[len(t.BASE):]
+    assert second.startswith(t.BASE)
     q=second[len(t.BASE):]
+    # A63 owns 247 (the second, crest-based arming decision). The stored
+    # handoff flag must remain outside that observer's 0..250 state.
+    latch='a[295]' if 'a[247]' in q else 'a[247]'
+    assert latch not in q
     # A47 stores only the rebound state in this part of the walk buffer.
     q=q[:q.index("static double cfgA")]+"""
 static int after_drive(double*s,const double*o,double*u){
@@ -35,7 +39,7 @@ static int after_drive(double*s,const double*o,double*u){
         a[0]=a[28]=0.;
         for(int j=1;j<=14;j++)a[j]=0.;
         return APPLIED;
-    }""")
+    }""".replace('a[247]',latch))
     q=q.replace('    if(a[20]==0.)a[21]=a[19];',"""    if(!s[3820])s[3821]=s[3819];
     s[3820]+=1.;
     s[3800]=a[0];""")

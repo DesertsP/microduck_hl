@@ -28,7 +28,7 @@ def reduce(label):
     if d.get('stage')=='counterexample':
         mode='cases'
         bases={key(r):r for r in rows if r['actor']=='code'}
-        cmd='python -m v2.b.cases COPY'
+        cmd=('python -m v2.b.loss COPY '+' '.join(d['args'][1:])) if len(d['args'])>1 else 'python -m v2.b.cases COPY'
         create(table/'matched.jsonl.gz',gzip.compress((p/'stats.jsonl').read_bytes(),mtime=0))
     elif mode=='screen':
         if d.get('pressure'):

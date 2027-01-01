@@ -14,15 +14,17 @@ def impulse_source():
 
 def archived(branch):
     """Assemble one fixed C source and verify it against the tested bytes."""
-    if branch not in ("a47","a48","a59"):raise ValueError(branch)
+    if branch not in ("a47","a48","a59","a56","a63"):raise ValueError(branch)
     from .brakelock import lock
     from .reversal import recovery
     from .moderate import law
+    from .confirm import generate_confirm
+    from .fused import controller
     spec=json.loads((DIR/(branch+"_coeff.json")).read_text(encoding="utf8"))
     payload=(DIR/"balance1.bin").read_bytes()
     if hashlib.sha256(payload).hexdigest()!=spec["table_sha"]:
         raise ValueError("unexpected gain table")
-    assembler={"a47":lock,"a48":recovery,"a59":law}[branch]
+    assembler={"a47":lock,"a48":recovery,"a59":law,"a56":generate_confirm,"a63":controller}[branch]
     code=assembler(spec["coefficients"],payload)
     if hashlib.sha256(code.encode()).hexdigest()!=spec["source_sha"]:
         raise ValueError("controller source changed")

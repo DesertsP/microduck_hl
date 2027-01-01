@@ -2,7 +2,7 @@ from .north import *
 import numpy as np
 def verify(f):
     p,rows=read(f)
-    names=['nndev','nnconfirm'] if f in ('combined','tight3','fuse','pilot3') else ['nn'+f]
+    names=['nndev','nnconfirm'] if f in ('combined','tight3','fuse','pilot3') else ['nnextra' if f=='mass6' else 'nn'+f]
     lookup={}
     for name in names:
         h,data=nn(name)

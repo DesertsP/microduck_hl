@@ -1,0 +1,33 @@
+{
+ "batch": "a72",
+ "reference": "x10",
+ "q09_cases": 8064,
+ "q09_falls_by_surface": {
+  "mat": 114,
+  "enter": 113,
+  "exit": 18,
+  "patch": 175,
+  "split": 11,
+  "splitR": 37
+ },
+ "physical_pairs_per_candidate": 106,
+ "activity_counts": {
+  "r00": 41,
+  "r01": 29,
+  "r02": 34,
+  "r03": 18,
+  "r04": 16,
+  "r05": 23,
+  "r06": 16,
+  "r07": 13
+ },
+ "coverage": "checked q09 baseline and first trigger on physical pairs, screening elsewhere",
+ "q09_sha": {
+  "stats.jsonl": "573e2c7f6f556e78564f6196eb5bc3c5b3f9de1084914c59de422a10525696ec",
+  "design.json": "a9c649130590b409492f208d205e6c2a90a751267d0eb348e7888d31625b4743"
+ },
+ "replay_sha": {
+  "stats.jsonl": "f960240aeae39699aea5dbc6fbe9317af80c36db121b1b0ad68e203b2de54a3b",
+  "design.json": "045bb7389dfd7f3b6612d5fe346f431c67acb8e5b74ec4257eb9e863339774c2"
+ }
+}

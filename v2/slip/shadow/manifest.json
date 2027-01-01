@@ -1,0 +1,12 @@
+{
+  "inputs": {
+    "gate13/complete.json": "a2b7055d5bac576507a975deb5b3a3fc9ae8aa70c336dd16f3dfb59f2b3b5145",
+    "scan/design.json": "407395530f2fd7d04777455039b34f6abd8fc0dad03094f1d6d29b0651141494"
+  },
+  "output": {
+    "gate13_controls.csv": "83a17d492802be6fb2c47ec5c53fd27051e8be5b98a327cfea8af7dbf60d3044",
+    "groups.csv": "bd476669b6f6132de12625dfed51b0ba777ae0a803ddf9ae754290b56f90ceee",
+    "q09.csv.gz": "af70e170f28f5384f34adcb7a0b3a730b5588af13da23bf398ff6036832a9de5"
+  },
+  "proxy": "3106f1f0aee32dda4ab8925937108f9957d67439670893c4223d5d57fa686cbe"
+}

@@ -6,6 +6,26 @@ Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://
 
 We gave the agent [12 hours](docs/night-01.md) to study how an 820 g Microduck HD1910 takes a step, turns and stops in MuJoCo. It revised the controller autonomously and tested its changes on fresh virtual robots. The resulting policy computes an action every 20 ms using [C code](policies/night01_main/controller.c) and a [table of constants](policies/README.md). **It runs without neural networks, ONNX Runtime or cloud services.**
 
+## G37 + RR01 · Current research mainline
+
+[Pure C controller](v2/g37/original/merged.c) · [Frozen parameters](v2/g37/original/lock.json) · [Integration report](v2/g37/README.md) · [Paired results](v2/g37/original/comparison.csv)
+
+G37 handles walking and balance recovery. RR01 assists when a sustained, light reverse command fails to move the robot backward. The combined controller runs at 50 Hz and keeps q09 sit-to-stand. In **10,552 matched simulation cases** on 320 virtual robots, it reduced falls by **37.6%** relative to q09 and preserved all **2,462** previously passing wood-floor trajectories.
+
+| Controller | Falls | Full passes | New falls vs. q09 |
+|---|---:|---:|---:|
+| q09 | 420 | 6,513 | — |
+| G37 | 262 | 6,599 | 2 |
+| **G37 + RR01** | **262** | **6,623** | **2** |
+
+RR01 added **24 full passes** over G37, including 14 in reverse, 4 under stress and 6 during transitions back to forward walking. It introduced no new falls or hard failures. Assistance starts after about 2.6 seconds, too late to address falls on the first two steps.
+
+**Deployment status.** Against q09, the combined controller still had two new falls on 10 m mat walks and two new slip violations. [All four replays](v2/g37/original/replays.csv) matched G37 with RR01 inactive. The combined controller has not cleared hardware acceptance. The robot and gamepad mapping remain unchanged.
+
+We retained G37 after a [separate blind evaluation](v2/g37/BLIND.md) on 6,992 cases. G37 fell 203 times, the revised guard 209 times and the P37 backup 280 times. See also the [three-hour challenge](v2/REPORT.md), [interactive comparison](v2/dashboard/index.html), [fall-prevention study](v2/rescue/OVERVIEW.md) and [reverse experiments](rr/README.md).
+
+### First-round highlights and hardware trials
+
 These highlights from the [first blind simulation evaluation](experiment01/REPORT.md) all come from one frozen controller, `night01_main`.
 
 | Task | Result | What we tested |
@@ -52,6 +72,8 @@ Top left shows the full sit-and-stand sequence. Top right uses a separate motion
 </details>
 
 ## Run a simulation
+
+The quick start runs the frozen `night01_main` demo. To verify the G37 + RR01 records, run `python -B -m v2.g37.ledger` from a full Git checkout with tags.
 
 Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles the C controller. The default simulation needs only a CPU. No robot, GPU or model files are required.
 

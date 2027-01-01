@@ -1,0 +1,30 @@
+{
+ "teacher": true,
+ "source": "f09a68bf2ee9c9b372f371e106a5dec0ebf474ebda41f3a5e55b63c5a67217ab",
+ "script": "76647ccb0c0b77db5380862c0c567aed6b8359b0caaf0866740d91c06a7c90ab",
+ "gate": {
+  "c0.35_0.66_0.39": [
+   0.35,
+   0.5,
+   0.027,
+   0.78,
+   0.66,
+   0.82,
+   218,
+   13,
+   0.41,
+   0.22,
+   0.39,
+   0.124
+  ]
+ },
+ "start": 1798784960.566245,
+ "workers": 1,
+ "actor": "c0.35_0.66_0.39",
+ "batch": "b25",
+ "baseline": "baseline",
+ "baseline_hash": "1a6d72335ec74bf400ec9fc527b7604b1f8e9e18093b1f87b1baae8bd4e2a64e",
+ "head": "6d965ff369301af3d77c41e39b24859973650759",
+ "hook": "53ee47d2c2c5bf0666756f4f8d9aa4dac2617f5d1ac8a550c38db3247dd00a14",
+ "model": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
+}

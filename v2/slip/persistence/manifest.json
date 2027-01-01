@@ -1,0 +1,12 @@
+{
+  "input": {
+    "guard.h": "73dd2316c7185387eb139e6f314aecdf69e491371b7bcb821d5085b966ad60df",
+    "results/manifest.json": "87ad1622bec54aad17e07b70ea1d1fbe17677db465da27c87cba33c950da952c",
+    "shadow/manifest.json": "a9f7c0f19e643a9e3dd76f88d6c966806c6e754790d9bb97c69031bc8554c47c"
+  },
+  "output": {
+    "candidate.csv.gz": "d423c44087334ad70f72d5966a431dc73168a592b1306038a10d273171bc986f",
+    "counts.csv": "abc73d2fb6aabf48fc16561814475d7e020e98ab730be1c000595f7295832bed",
+    "q09.csv.gz": "70ad2f99c3c04029dae386ebe22e6565ed7109eca320648e0cdfa313b7af4ef9"
+  }
+}

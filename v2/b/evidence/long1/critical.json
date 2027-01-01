@@ -1,0 +1,65 @@
+{
+ "file_sha": "be49566ac2f115dd0d5f954b02a061cb3afec48c9b2d8f891aeca0bdc37d1813",
+ "parts": {
+  "code_0": {
+   "case": [
+    9667043,
+    "long16",
+    "enter",
+    "base"
+   ],
+   "actor": "code",
+   "start": 2589,
+   "end_exclusive": 2690,
+   "n_total": 3200,
+   "full_sha256": "10bd23887d9d8416ae244196f86ef4ed0678134abc3006a50914a602a93cd7b4",
+   "sha256": "3b48a822efe95455faf6fef14a191e0e797aded830a79387d7b0dcc0afaf0efa",
+   "dtype": "<f8"
+  },
+  "code_1": {
+   "case": [
+    9667043,
+    "long16",
+    "enter",
+    "base"
+   ],
+   "actor": "code",
+   "start": 3036,
+   "end_exclusive": 3200,
+   "n_total": 3200,
+   "full_sha256": "10bd23887d9d8416ae244196f86ef4ed0678134abc3006a50914a602a93cd7b4",
+   "sha256": "f804850c48b76d0e9ceb77da6c3c2b70a7eec22630f086467e85beed17a3764d",
+   "dtype": "<f8"
+  },
+  "B76_0": {
+   "case": [
+    9667043,
+    "long16",
+    "enter",
+    "base"
+   ],
+   "actor": "B76",
+   "start": 2589,
+   "end_exclusive": 2690,
+   "n_total": 3252,
+   "full_sha256": "4d50078553b8463737c52445d914b65e29648c8f57d656060f736de96e1ade0e",
+   "sha256": "6f35345a35a1fac6f8ead82169c5dab045e5fc8f28c747fc89447278cb21ea49",
+   "dtype": "<f8"
+  },
+  "B76_1": {
+   "case": [
+    9667043,
+    "long16",
+    "enter",
+    "base"
+   ],
+   "actor": "B76",
+   "start": 3088,
+   "end_exclusive": 3252,
+   "n_total": 3252,
+   "full_sha256": "4d50078553b8463737c52445d914b65e29648c8f57d656060f736de96e1ade0e",
+   "sha256": "f41fe9a8c441b6378f322147bebf516bae864cdd9aac9f4de2cf3cfcba693531",
+   "dtype": "<f8"
+  }
+ }
+}

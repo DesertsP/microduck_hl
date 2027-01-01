@@ -1,0 +1,123 @@
+{
+  "totals": {
+    "reverse": {
+      "n": 224,
+      "changed": 18,
+      "protected": 12,
+      "qpass": 23,
+      "passed": 23,
+      "qfall": 4,
+      "fall": 4,
+      "gained": 0,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 1,
+      "cross": 1
+    },
+    "reverse/wood": {
+      "n": 96,
+      "changed": 0,
+      "protected": 12,
+      "qpass": 12,
+      "passed": 12,
+      "qfall": 1,
+      "fall": 1,
+      "gained": 0,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    },
+    "reverse/mat": {
+      "n": 64,
+      "changed": 18,
+      "protected": 0,
+      "qpass": 0,
+      "passed": 0,
+      "qfall": 2,
+      "fall": 2,
+      "gained": 0,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    },
+    "reverse/enter": {
+      "n": 64,
+      "changed": 0,
+      "protected": 0,
+      "qpass": 11,
+      "passed": 11,
+      "qfall": 1,
+      "fall": 1,
+      "gained": 0,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 1,
+      "cross": 1
+    },
+    "reverse_stress": {
+      "n": 240,
+      "changed": 8,
+      "protected": 59,
+      "qpass": 62,
+      "passed": 66,
+      "qfall": 8,
+      "fall": 8,
+      "gained": 4,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    },
+    "reverse_stress/wood": {
+      "n": 120,
+      "changed": 3,
+      "protected": 59,
+      "qpass": 59,
+      "passed": 61,
+      "qfall": 1,
+      "fall": 1,
+      "gained": 2,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    },
+    "reverse_stress/mat": {
+      "n": 120,
+      "changed": 5,
+      "protected": 0,
+      "qpass": 3,
+      "passed": 5,
+      "qfall": 7,
+      "fall": 7,
+      "gained": 2,
+      "lost": 0,
+      "saved": 0,
+      "newfall": 0,
+      "qcross": 0,
+      "cross": 0
+    }
+  },
+  "veto": [
+    [
+      [
+        "reverse_stress",
+        9720518,
+        34,
+        "wood",
+        "base"
+      ],
+      [
+        "wood_changed"
+      ]
+    ]
+  ]
+}

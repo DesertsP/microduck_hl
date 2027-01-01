@@ -1,0 +1,30 @@
+{
+ "launched_at": 1798788121.867526,
+ "baseline": "bank_motor",
+ "baseline_hash": "3958e8d713b9632d5f1c1f19d7d95fdc2b0726c0002ccc0b3f81f5a6e79b9ca1",
+ "workers": 1,
+ "full": false,
+ "head": "9cc415be416ac02ed3c9181acddea9ff1ac74493",
+ "driver": "1ea3344d52bc29c81ecf7155090088a617155d00e2b8dfeb8d2c59c685376e94",
+ "source": "d4791c5b83d8685bb08ddd8181c8065a9dbfcb852aa8fbb20b59509c18911b79",
+ "script": "34f28f6e45e0b9ae4068716b59944abc6c654067f83540c90bb7f786dd73b400",
+ "variants": {
+  "B60": [
+   0.46,
+   0.93,
+   0.18,
+   0.78,
+   1.1,
+   0.82,
+   0.025,
+   13,
+   0.41,
+   0.22,
+   0.44,
+   0.124
+  ]
+ },
+ "match": "",
+ "pressure": true,
+ "extended": true
+}

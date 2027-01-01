@@ -6,6 +6,26 @@ Microduck-HL 的灵感来自 Jiayi Weng 的文章 [《Beating Neural Nets with C
 
 我们给 AI 编程智能体 [12 小时](docs/night-01.md)。它在 MuJoCo 中观察一只 820 g 的 Microduck HD1910 怎样迈步、转身和收步，自主修改控制器，再换一批虚拟机器人验证。最终策略每 20 毫秒用 [C 代码](policies/night01_main/controller.c)和[常量表](policies/README.md)算出下一帧动作，**运行时无需神经网络、ONNX Runtime 或云端服务**。
 
+## G37 + RR01 · 当前研发主线
+
+[纯 C 控制器](v2/g37/original/merged.c) · [冻结参数](v2/g37/original/lock.json) · [联合验收报告](v2/g37/README.md) · [逐项配对数据](v2/g37/original/comparison.csv)
+
+G37 负责行走与失衡纠偏。持续轻拨后退、机器人却没有后移时，RR01 会逐渐加大后退指令。合并版以 50 Hz 运行，坐起沿用 q09。在 320 台虚拟机器的 **10,552 组配对仿真**中，相比 q09，跌倒减少 **37.6%**，木地板代理上原通过的 **2,462 条轨迹全部保持一致**。
+
+| 控制器 | 跌倒次数 | 完整通过 | 相对 q09 新增跌倒 |
+|---|---:|---:|---:|
+| q09 | 420 | 6,513 | — |
+| G37 | 262 | 6,599 | 2 |
+| **G37 + RR01** | **262** | **6,623** | **2** |
+
+RR01 相对 G37 多通过 **24 条**，其中基础后退 14 条、压力后退 4 条、后退切回前进 6 条，没有新增跌倒或硬失败。补偿约在持续后退 2.6 秒后开始，仍无法解决第一两步摔倒的问题。
+
+**真机状态**　合并版相对 q09 仍有两次标准垫 10 米长测新增跌倒和两次新增滑移超线。[四条回放](v2/g37/original/replays.csv)都与 G37 轨迹一致，RR01 均未介入。整套控制器尚未通过上机验收，真机和手柄映射保持不变。
+
+在另一次 [6,992 组独立盲测](v2/g37/BLIND.md)中，G37 跌倒 203 次，改版 209 次，备选 P37 为 280 次，因此保留原 G37。另见[三小时挑战](v2/REPORT.md)、[交互对照](v2/dashboard/index.html)、[防跌复评](v2/rescue/OVERVIEW.md)和[后退研究](rr/README.md)。
+
+### 首轮成果与真机观察
+
 下表列出 `night01_main` 在[首轮仿真盲测](experiment01/REPORT.md)中的三项成果。所有动作都来自同一个冻结版本。
 
 | 任务 | 结果 | 测试内容 |
@@ -52,6 +72,8 @@ Microduck-HL 的灵感来自 Jiayi Weng 的文章 [《Beating Neural Nets with C
 </details>
 
 ## 跑一次仿真
+
+快速演示沿用首轮冻结的 `night01_main`。要核对 G37 + RR01 的结果，请在带标签的完整 Git 仓库根目录运行 `python -B -m v2.g37.ledger`。
 
 安装 [Git](https://git-scm.com/downloads) 和 [uv](https://docs.astral.sh/uv/getting-started/installation/)，在终端运行以下命令。首次运行会安装锁定的依赖并编译 C 控制器。默认只用 CPU，无需机器人、GPU 或模型文件。
 

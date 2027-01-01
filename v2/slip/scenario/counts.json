@@ -1,0 +1,3145 @@
+{
+ "bands_mm_upper_inclusive": [
+  30,
+  50,
+  80,
+  100
+ ],
+ "bank": "3207f1dfd6a6607c1cef2c35235e33c3f7c828d53aa5b8995429c3ea2d48ef76",
+ "q09": {
+  "bands": [
+   7912,
+   5064,
+   451,
+   13,
+   0
+  ],
+  "passed50": 9325,
+  "passed100": 9440,
+  "regraded": 115,
+  "straight": 101,
+  "min_straight_ratio": 0.42802107852240934,
+  "min_full_steps": 13,
+  "max_stop_mm": 48.223078744136124,
+  "wood_guard": 1517
+ },
+ "runs": {
+  "B50X": {
+   "batch": "cross48_B50X",
+   "recomputed": 194,
+   "stats": "3a57d75e8c6befa7e0eb6ebbc7367a7046246281ac5948a8e761acfe720dec75",
+   "bands": [
+    7935,
+    5059,
+    433,
+    13,
+    0
+   ],
+   "passed50": 9376,
+   "passed100": 9492,
+   "regraded": 116,
+   "straight": 102,
+   "min_straight_ratio": 0.42802107852240934,
+   "min_full_steps": 13,
+   "max_stop_mm": 48.223078744136124,
+   "wood_guard": 1517,
+   "old_gate": false,
+   "old_counts": {
+    "n": 13440,
+    "base_pass": 9325,
+    "passed": 9376,
+    "base_fall": 657,
+    "fall": 571,
+    "base_hard": 874,
+    "hard": 791,
+    "rescued": 86,
+    "full_rescue": 35,
+    "new_fall": 0,
+    "new_hard": 1,
+    "changed": 190,
+    "lost": 11,
+    "gained": 62,
+    "protected": 0,
+    "active": 190,
+    "on_success": 42,
+    "base_cross": 2193,
+    "cross": 2208,
+    "new_jump": 0,
+    "new_slide_flag": 1
+   },
+   "revised_audit": {
+    "actor": "B50X",
+    "counts": {
+     "n": 13440,
+     "base_pass": 9440,
+     "passed": 9492,
+     "base_fall": 657,
+     "fall": 571,
+     "base_hard": 661,
+     "hard": 575,
+     "rescued": 86,
+     "full_rescue": 35,
+     "new_fall": 0,
+     "new_hard": 0,
+     "changed": 190,
+     "lost": 11,
+     "gained": 63,
+     "protected": 0,
+     "active": 190,
+     "on_success": 43,
+     "base_cross": 2227,
+     "cross": 2242,
+     "new_jump": 0
+    },
+    "by_kind": {
+     "wood": {
+      "n": 1920,
+      "base_pass": 1517,
+      "passed": 1517,
+      "base_fall": 2,
+      "fall": 2,
+      "base_hard": 2,
+      "hard": 2,
+      "rescued": 0,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 0,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "mat": {
+      "n": 1920,
+      "base_pass": 1252,
+      "passed": 1271,
+      "base_fall": 198,
+      "fall": 165,
+      "base_hard": 199,
+      "hard": 166,
+      "rescued": 33,
+      "full_rescue": 16,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 69,
+      "lost": 7,
+      "gained": 26,
+      "protected": 0,
+      "active": 69,
+      "on_success": 18,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "enter": {
+      "n": 1920,
+      "base_pass": 1301,
+      "passed": 1310,
+      "base_fall": 90,
+      "fall": 79,
+      "base_hard": 90,
+      "hard": 79,
+      "rescued": 11,
+      "full_rescue": 6,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 18,
+      "lost": 0,
+      "gained": 9,
+      "protected": 0,
+      "active": 18,
+      "on_success": 4,
+      "base_cross": 1003,
+      "cross": 1012,
+      "new_jump": 0
+     },
+     "exit": {
+      "n": 1920,
+      "base_pass": 1394,
+      "passed": 1400,
+      "base_fall": 49,
+      "fall": 39,
+      "base_hard": 49,
+      "hard": 39,
+      "rescued": 10,
+      "full_rescue": 3,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 29,
+      "lost": 1,
+      "gained": 7,
+      "protected": 0,
+      "active": 29,
+      "on_success": 10,
+      "base_cross": 1224,
+      "cross": 1230,
+      "new_jump": 0
+     },
+     "split": {
+      "n": 1920,
+      "base_pass": 1492,
+      "passed": 1492,
+      "base_fall": 35,
+      "fall": 33,
+      "base_hard": 35,
+      "hard": 33,
+      "rescued": 2,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 4,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 4,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "splitR": {
+      "n": 1920,
+      "base_pass": 1220,
+      "passed": 1221,
+      "base_fall": 70,
+      "fall": 68,
+      "base_hard": 71,
+      "hard": 69,
+      "rescued": 2,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 12,
+      "lost": 2,
+      "gained": 3,
+      "protected": 0,
+      "active": 12,
+      "on_success": 2,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "patch": {
+      "n": 1920,
+      "base_pass": 1264,
+      "passed": 1281,
+      "base_fall": 213,
+      "fall": 185,
+      "base_hard": 215,
+      "hard": 187,
+      "rescued": 28,
+      "full_rescue": 10,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 58,
+      "lost": 1,
+      "gained": 18,
+      "protected": 0,
+      "active": 58,
+      "on_success": 9,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     }
+    },
+    "by_family": {
+     "0": {
+      "n": 3360,
+      "base_pass": 2415,
+      "passed": 2431,
+      "base_fall": 121,
+      "fall": 95,
+      "base_hard": 121,
+      "hard": 95,
+      "rescued": 26,
+      "full_rescue": 12,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 55,
+      "lost": 3,
+      "gained": 19,
+      "protected": 0,
+      "active": 55,
+      "on_success": 11,
+      "base_cross": 567,
+      "cross": 571,
+      "new_jump": 0
+     },
+     "1": {
+      "n": 3360,
+      "base_pass": 2308,
+      "passed": 2324,
+      "base_fall": 141,
+      "fall": 121,
+      "base_hard": 142,
+      "hard": 122,
+      "rescued": 20,
+      "full_rescue": 7,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 54,
+      "lost": 2,
+      "gained": 18,
+      "protected": 0,
+      "active": 54,
+      "on_success": 14,
+      "base_cross": 553,
+      "cross": 557,
+      "new_jump": 0
+     },
+     "2": {
+      "n": 3360,
+      "base_pass": 2449,
+      "passed": 2453,
+      "base_fall": 189,
+      "fall": 178,
+      "base_hard": 191,
+      "hard": 180,
+      "rescued": 11,
+      "full_rescue": 4,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 24,
+      "lost": 3,
+      "gained": 7,
+      "protected": 0,
+      "active": 24,
+      "on_success": 3,
+      "base_cross": 563,
+      "cross": 566,
+      "new_jump": 0
+     },
+     "3": {
+      "n": 3360,
+      "base_pass": 2268,
+      "passed": 2284,
+      "base_fall": 206,
+      "fall": 177,
+      "base_hard": 207,
+      "hard": 178,
+      "rescued": 29,
+      "full_rescue": 12,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 57,
+      "lost": 3,
+      "gained": 19,
+      "protected": 0,
+      "active": 57,
+      "on_success": 15,
+      "base_cross": 544,
+      "cross": 548,
+      "new_jump": 0
+     }
+    },
+    "errors": [
+     {
+      "case": [
+       9665310,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 226,
+      "new_errors": [
+       "brake"
+      ]
+     },
+     {
+      "case": [
+       9665395,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 127,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665461,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 135,
+      "new_errors": [
+       "heading",
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665513,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 143,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665588,
+       "short30",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 146,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665591,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 130,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665599,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 173,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "exit",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665606,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 185,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665634,
+       "short20",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 231,
+      "new_errors": [
+       "brake"
+      ]
+     }
+    ],
+    "regress": [],
+    "cross_regress": [],
+    "mat_reduction": 0.16666666666666663,
+    "protected_gates": true
+   }
+  },
+  "U08X": {
+   "batch": "cross48_U08X",
+   "recomputed": 242,
+   "stats": "a4bcd2ac6ea856ae44f17299352a81d1a2dbd6be05231b3ca610be9d1f604a35",
+   "bands": [
+    7938,
+    5058,
+    431,
+    13,
+    0
+   ],
+   "passed50": 9385,
+   "passed100": 9503,
+   "regraded": 118,
+   "straight": 104,
+   "min_straight_ratio": 0.42802107852240934,
+   "min_full_steps": 13,
+   "max_stop_mm": 48.223078744136124,
+   "wood_guard": 1517,
+   "old_gate": false,
+   "old_counts": {
+    "n": 13440,
+    "base_pass": 9325,
+    "passed": 9385,
+    "base_fall": 657,
+    "fall": 546,
+    "base_hard": 874,
+    "hard": 769,
+    "rescued": 111,
+    "full_rescue": 43,
+    "new_fall": 0,
+    "new_hard": 1,
+    "changed": 238,
+    "lost": 15,
+    "gained": 75,
+    "protected": 0,
+    "active": 238,
+    "on_success": 51,
+    "base_cross": 2193,
+    "cross": 2212,
+    "new_jump": 0,
+    "new_slide_flag": 1
+   },
+   "revised_audit": {
+    "actor": "U08X",
+    "counts": {
+     "n": 13440,
+     "base_pass": 9440,
+     "passed": 9503,
+     "base_fall": 657,
+     "fall": 546,
+     "base_hard": 661,
+     "hard": 550,
+     "rescued": 111,
+     "full_rescue": 45,
+     "new_fall": 0,
+     "new_hard": 0,
+     "changed": 238,
+     "lost": 15,
+     "gained": 78,
+     "protected": 0,
+     "active": 238,
+     "on_success": 52,
+     "base_cross": 2227,
+     "cross": 2246,
+     "new_jump": 0
+    },
+    "by_kind": {
+     "wood": {
+      "n": 1920,
+      "base_pass": 1517,
+      "passed": 1517,
+      "base_fall": 2,
+      "fall": 2,
+      "base_hard": 2,
+      "hard": 2,
+      "rescued": 0,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 0,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "mat": {
+      "n": 1920,
+      "base_pass": 1252,
+      "passed": 1274,
+      "base_fall": 198,
+      "fall": 157,
+      "base_hard": 199,
+      "hard": 158,
+      "rescued": 41,
+      "full_rescue": 19,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 80,
+      "lost": 8,
+      "gained": 30,
+      "protected": 0,
+      "active": 80,
+      "on_success": 19,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "enter": {
+      "n": 1920,
+      "base_pass": 1301,
+      "passed": 1313,
+      "base_fall": 90,
+      "fall": 75,
+      "base_hard": 90,
+      "hard": 75,
+      "rescued": 15,
+      "full_rescue": 8,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 26,
+      "lost": 0,
+      "gained": 12,
+      "protected": 0,
+      "active": 26,
+      "on_success": 5,
+      "base_cross": 1003,
+      "cross": 1015,
+      "new_jump": 0
+     },
+     "exit": {
+      "n": 1920,
+      "base_pass": 1394,
+      "passed": 1401,
+      "base_fall": 49,
+      "fall": 38,
+      "base_hard": 49,
+      "hard": 38,
+      "rescued": 11,
+      "full_rescue": 4,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 32,
+      "lost": 1,
+      "gained": 8,
+      "protected": 0,
+      "active": 32,
+      "on_success": 12,
+      "base_cross": 1224,
+      "cross": 1231,
+      "new_jump": 0
+     },
+     "split": {
+      "n": 1920,
+      "base_pass": 1492,
+      "passed": 1492,
+      "base_fall": 35,
+      "fall": 32,
+      "base_hard": 35,
+      "hard": 32,
+      "rescued": 3,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 5,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 5,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "splitR": {
+      "n": 1920,
+      "base_pass": 1220,
+      "passed": 1221,
+      "base_fall": 70,
+      "fall": 68,
+      "base_hard": 71,
+      "hard": 69,
+      "rescued": 2,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 12,
+      "lost": 2,
+      "gained": 3,
+      "protected": 0,
+      "active": 12,
+      "on_success": 2,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "patch": {
+      "n": 1920,
+      "base_pass": 1264,
+      "passed": 1285,
+      "base_fall": 213,
+      "fall": 174,
+      "base_hard": 215,
+      "hard": 176,
+      "rescued": 39,
+      "full_rescue": 14,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 83,
+      "lost": 4,
+      "gained": 25,
+      "protected": 0,
+      "active": 83,
+      "on_success": 14,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     }
+    },
+    "by_family": {
+     "0": {
+      "n": 3360,
+      "base_pass": 2415,
+      "passed": 2433,
+      "base_fall": 121,
+      "fall": 93,
+      "base_hard": 121,
+      "hard": 93,
+      "rescued": 28,
+      "full_rescue": 13,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 61,
+      "lost": 3,
+      "gained": 21,
+      "protected": 0,
+      "active": 61,
+      "on_success": 11,
+      "base_cross": 567,
+      "cross": 572,
+      "new_jump": 0
+     },
+     "1": {
+      "n": 3360,
+      "base_pass": 2308,
+      "passed": 2326,
+      "base_fall": 141,
+      "fall": 112,
+      "base_hard": 142,
+      "hard": 113,
+      "rescued": 29,
+      "full_rescue": 9,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 68,
+      "lost": 3,
+      "gained": 21,
+      "protected": 0,
+      "active": 68,
+      "on_success": 15,
+      "base_cross": 553,
+      "cross": 557,
+      "new_jump": 0
+     },
+     "2": {
+      "n": 3360,
+      "base_pass": 2449,
+      "passed": 2458,
+      "base_fall": 189,
+      "fall": 172,
+      "base_hard": 191,
+      "hard": 174,
+      "rescued": 17,
+      "full_rescue": 9,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 33,
+      "lost": 4,
+      "gained": 13,
+      "protected": 0,
+      "active": 33,
+      "on_success": 5,
+      "base_cross": 563,
+      "cross": 568,
+      "new_jump": 0
+     },
+     "3": {
+      "n": 3360,
+      "base_pass": 2268,
+      "passed": 2286,
+      "base_fall": 206,
+      "fall": 169,
+      "base_hard": 207,
+      "hard": 170,
+      "rescued": 37,
+      "full_rescue": 14,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 76,
+      "lost": 5,
+      "gained": 23,
+      "protected": 0,
+      "active": 76,
+      "on_success": 21,
+      "base_cross": 544,
+      "cross": 549,
+      "new_jump": 0
+     }
+    },
+    "errors": [
+     {
+      "case": [
+       9665310,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 226,
+      "new_errors": [
+       "brake"
+      ]
+     },
+     {
+      "case": [
+       9665359,
+       "short30",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 129,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665378,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 111,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665395,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 127,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665445,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 131,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665461,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 135,
+      "new_errors": [
+       "heading",
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665513,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 143,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665588,
+       "short30",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 146,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665591,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 130,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665599,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 173,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "exit",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665606,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 185,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665634,
+       "short20",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 231,
+      "new_errors": [
+       "brake"
+      ]
+     }
+    ],
+    "regress": [],
+    "cross_regress": [],
+    "mat_reduction": 0.20707070707070707,
+    "protected_gates": true
+   }
+  },
+  "S29X": {
+   "batch": "cross48_S29X",
+   "recomputed": 256,
+   "stats": "4aa868855a67cac01e4e32917002273d8539661ce33fe7d3392f6f5a1bd65f3d",
+   "bands": [
+    7941,
+    5057,
+    429,
+    13,
+    0
+   ],
+   "passed50": 9386,
+   "passed100": 9506,
+   "regraded": 120,
+   "straight": 106,
+   "min_straight_ratio": 0.42802107852240934,
+   "min_full_steps": 13,
+   "max_stop_mm": 48.223078744136124,
+   "wood_guard": 1517,
+   "old_gate": false,
+   "old_counts": {
+    "n": 13440,
+    "base_pass": 9325,
+    "passed": 9386,
+    "base_fall": 657,
+    "fall": 533,
+    "base_hard": 874,
+    "hard": 758,
+    "rescued": 124,
+    "full_rescue": 45,
+    "new_fall": 0,
+    "new_hard": 1,
+    "changed": 252,
+    "lost": 17,
+    "gained": 78,
+    "protected": 0,
+    "active": 252,
+    "on_success": 53,
+    "base_cross": 2193,
+    "cross": 2212,
+    "new_jump": 0,
+    "new_slide_flag": 1
+   },
+   "revised_audit": {
+    "actor": "S29X",
+    "counts": {
+     "n": 13440,
+     "base_pass": 9440,
+     "passed": 9506,
+     "base_fall": 657,
+     "fall": 533,
+     "base_hard": 661,
+     "hard": 537,
+     "rescued": 124,
+     "full_rescue": 49,
+     "new_fall": 0,
+     "new_hard": 0,
+     "changed": 252,
+     "lost": 17,
+     "gained": 83,
+     "protected": 0,
+     "active": 252,
+     "on_success": 54,
+     "base_cross": 2227,
+     "cross": 2246,
+     "new_jump": 0
+    },
+    "by_kind": {
+     "wood": {
+      "n": 1920,
+      "base_pass": 1517,
+      "passed": 1517,
+      "base_fall": 2,
+      "fall": 2,
+      "base_hard": 2,
+      "hard": 2,
+      "rescued": 0,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 0,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "mat": {
+      "n": 1920,
+      "base_pass": 1252,
+      "passed": 1278,
+      "base_fall": 198,
+      "fall": 150,
+      "base_hard": 199,
+      "hard": 151,
+      "rescued": 48,
+      "full_rescue": 23,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 88,
+      "lost": 9,
+      "gained": 35,
+      "protected": 0,
+      "active": 88,
+      "on_success": 19,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "enter": {
+      "n": 1920,
+      "base_pass": 1301,
+      "passed": 1313,
+      "base_fall": 90,
+      "fall": 73,
+      "base_hard": 90,
+      "hard": 73,
+      "rescued": 17,
+      "full_rescue": 8,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 27,
+      "lost": 0,
+      "gained": 12,
+      "protected": 0,
+      "active": 27,
+      "on_success": 5,
+      "base_cross": 1003,
+      "cross": 1015,
+      "new_jump": 0
+     },
+     "exit": {
+      "n": 1920,
+      "base_pass": 1394,
+      "passed": 1401,
+      "base_fall": 49,
+      "fall": 35,
+      "base_hard": 49,
+      "hard": 35,
+      "rescued": 14,
+      "full_rescue": 4,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 35,
+      "lost": 1,
+      "gained": 8,
+      "protected": 0,
+      "active": 35,
+      "on_success": 12,
+      "base_cross": 1224,
+      "cross": 1231,
+      "new_jump": 0
+     },
+     "split": {
+      "n": 1920,
+      "base_pass": 1492,
+      "passed": 1492,
+      "base_fall": 35,
+      "fall": 32,
+      "base_hard": 35,
+      "hard": 32,
+      "rescued": 3,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 5,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 5,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "splitR": {
+      "n": 1920,
+      "base_pass": 1220,
+      "passed": 1222,
+      "base_fall": 70,
+      "fall": 68,
+      "base_hard": 71,
+      "hard": 69,
+      "rescued": 2,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 14,
+      "lost": 2,
+      "gained": 4,
+      "protected": 0,
+      "active": 14,
+      "on_success": 2,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "patch": {
+      "n": 1920,
+      "base_pass": 1264,
+      "passed": 1283,
+      "base_fall": 213,
+      "fall": 173,
+      "base_hard": 215,
+      "hard": 175,
+      "rescued": 40,
+      "full_rescue": 14,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 83,
+      "lost": 5,
+      "gained": 24,
+      "protected": 0,
+      "active": 83,
+      "on_success": 16,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     }
+    },
+    "by_family": {
+     "0": {
+      "n": 3360,
+      "base_pass": 2415,
+      "passed": 2436,
+      "base_fall": 121,
+      "fall": 88,
+      "base_hard": 121,
+      "hard": 88,
+      "rescued": 33,
+      "full_rescue": 15,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 67,
+      "lost": 3,
+      "gained": 24,
+      "protected": 0,
+      "active": 67,
+      "on_success": 11,
+      "base_cross": 567,
+      "cross": 572,
+      "new_jump": 0
+     },
+     "1": {
+      "n": 3360,
+      "base_pass": 2308,
+      "passed": 2328,
+      "base_fall": 141,
+      "fall": 110,
+      "base_hard": 142,
+      "hard": 111,
+      "rescued": 31,
+      "full_rescue": 10,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 69,
+      "lost": 3,
+      "gained": 23,
+      "protected": 0,
+      "active": 69,
+      "on_success": 15,
+      "base_cross": 553,
+      "cross": 557,
+      "new_jump": 0
+     },
+     "2": {
+      "n": 3360,
+      "base_pass": 2449,
+      "passed": 2459,
+      "base_fall": 189,
+      "fall": 170,
+      "base_hard": 191,
+      "hard": 172,
+      "rescued": 19,
+      "full_rescue": 10,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 36,
+      "lost": 4,
+      "gained": 14,
+      "protected": 0,
+      "active": 36,
+      "on_success": 6,
+      "base_cross": 563,
+      "cross": 568,
+      "new_jump": 0
+     },
+     "3": {
+      "n": 3360,
+      "base_pass": 2268,
+      "passed": 2283,
+      "base_fall": 206,
+      "fall": 165,
+      "base_hard": 207,
+      "hard": 166,
+      "rescued": 41,
+      "full_rescue": 14,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 80,
+      "lost": 7,
+      "gained": 22,
+      "protected": 0,
+      "active": 80,
+      "on_success": 22,
+      "base_cross": 544,
+      "cross": 549,
+      "new_jump": 0
+     }
+    },
+    "errors": [
+     {
+      "case": [
+       9665310,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 226,
+      "new_errors": [
+       "brake"
+      ]
+     },
+     {
+      "case": [
+       9665351,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665359,
+       "short30",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 129,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665378,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 111,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665395,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 127,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 116,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665445,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 131,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665461,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 135,
+      "new_errors": [
+       "heading",
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665513,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 143,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665588,
+       "short30",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 146,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665591,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 130,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665599,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 173,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "exit",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665606,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 185,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665634,
+       "short20",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 231,
+      "new_errors": [
+       "brake"
+      ]
+     }
+    ],
+    "regress": [],
+    "cross_regress": [],
+    "mat_reduction": 0.24242424242424243,
+    "protected_gates": true
+   }
+  },
+  "U08T": {
+   "batch": "cross59_U08T",
+   "recomputed": 117,
+   "stats": "3091486a93b73c5042dec5d9d31b8125eed3f8860319e74ff34afab5af09670e",
+   "bands": [
+    7922,
+    5060,
+    445,
+    13,
+    0
+   ],
+   "passed50": 9349,
+   "passed100": 9466,
+   "regraded": 117,
+   "straight": 103,
+   "min_straight_ratio": 0.42802107852240934,
+   "min_full_steps": 13,
+   "max_stop_mm": 48.223078744136124,
+   "wood_guard": 1517,
+   "old_gate": false,
+   "old_counts": {
+    "n": 13440,
+    "base_pass": 9325,
+    "passed": 9349,
+    "base_fall": 657,
+    "fall": 593,
+    "base_hard": 874,
+    "hard": 816,
+    "rescued": 64,
+    "full_rescue": 19,
+    "new_fall": 0,
+    "new_hard": 1,
+    "changed": 113,
+    "lost": 4,
+    "gained": 28,
+    "protected": 0,
+    "active": 113,
+    "on_success": 10,
+    "base_cross": 2193,
+    "cross": 2200,
+    "new_jump": 0,
+    "new_slide_flag": 1
+   },
+   "revised_audit": {
+    "actor": "U08T",
+    "counts": {
+     "n": 13440,
+     "base_pass": 9440,
+     "passed": 9466,
+     "base_fall": 657,
+     "fall": 593,
+     "base_hard": 661,
+     "hard": 597,
+     "rescued": 64,
+     "full_rescue": 21,
+     "new_fall": 0,
+     "new_hard": 0,
+     "changed": 113,
+     "lost": 4,
+     "gained": 30,
+     "protected": 0,
+     "active": 113,
+     "on_success": 10,
+     "base_cross": 2227,
+     "cross": 2234,
+     "new_jump": 0
+    },
+    "by_kind": {
+     "wood": {
+      "n": 1920,
+      "base_pass": 1517,
+      "passed": 1517,
+      "base_fall": 2,
+      "fall": 2,
+      "base_hard": 2,
+      "hard": 2,
+      "rescued": 0,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 0,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "mat": {
+      "n": 1920,
+      "base_pass": 1252,
+      "passed": 1263,
+      "base_fall": 198,
+      "fall": 173,
+      "base_hard": 199,
+      "hard": 174,
+      "rescued": 25,
+      "full_rescue": 9,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 34,
+      "lost": 1,
+      "gained": 12,
+      "protected": 0,
+      "active": 34,
+      "on_success": 1,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "enter": {
+      "n": 1920,
+      "base_pass": 1301,
+      "passed": 1305,
+      "base_fall": 90,
+      "fall": 84,
+      "base_hard": 90,
+      "hard": 84,
+      "rescued": 6,
+      "full_rescue": 3,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 11,
+      "lost": 0,
+      "gained": 4,
+      "protected": 0,
+      "active": 11,
+      "on_success": 1,
+      "base_cross": 1003,
+      "cross": 1007,
+      "new_jump": 0
+     },
+     "exit": {
+      "n": 1920,
+      "base_pass": 1394,
+      "passed": 1397,
+      "base_fall": 49,
+      "fall": 42,
+      "base_hard": 49,
+      "hard": 42,
+      "rescued": 7,
+      "full_rescue": 2,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 16,
+      "lost": 0,
+      "gained": 3,
+      "protected": 0,
+      "active": 16,
+      "on_success": 2,
+      "base_cross": 1224,
+      "cross": 1227,
+      "new_jump": 0
+     },
+     "split": {
+      "n": 1920,
+      "base_pass": 1492,
+      "passed": 1492,
+      "base_fall": 35,
+      "fall": 32,
+      "base_hard": 35,
+      "hard": 32,
+      "rescued": 3,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 5,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 5,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "splitR": {
+      "n": 1920,
+      "base_pass": 1220,
+      "passed": 1221,
+      "base_fall": 70,
+      "fall": 69,
+      "base_hard": 71,
+      "hard": 70,
+      "rescued": 1,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 5,
+      "lost": 0,
+      "gained": 1,
+      "protected": 0,
+      "active": 5,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "patch": {
+      "n": 1920,
+      "base_pass": 1264,
+      "passed": 1271,
+      "base_fall": 213,
+      "fall": 191,
+      "base_hard": 215,
+      "hard": 193,
+      "rescued": 22,
+      "full_rescue": 7,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 42,
+      "lost": 3,
+      "gained": 10,
+      "protected": 0,
+      "active": 42,
+      "on_success": 6,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     }
+    },
+    "by_family": {
+     "0": {
+      "n": 3360,
+      "base_pass": 2415,
+      "passed": 2424,
+      "base_fall": 121,
+      "fall": 104,
+      "base_hard": 121,
+      "hard": 104,
+      "rescued": 17,
+      "full_rescue": 6,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 30,
+      "lost": 0,
+      "gained": 9,
+      "protected": 0,
+      "active": 30,
+      "on_success": 0,
+      "base_cross": 567,
+      "cross": 569,
+      "new_jump": 0
+     },
+     "1": {
+      "n": 3360,
+      "base_pass": 2308,
+      "passed": 2313,
+      "base_fall": 141,
+      "fall": 128,
+      "base_hard": 142,
+      "hard": 129,
+      "rescued": 13,
+      "full_rescue": 4,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 22,
+      "lost": 1,
+      "gained": 6,
+      "protected": 0,
+      "active": 22,
+      "on_success": 1,
+      "base_cross": 553,
+      "cross": 554,
+      "new_jump": 0
+     },
+     "2": {
+      "n": 3360,
+      "base_pass": 2449,
+      "passed": 2454,
+      "base_fall": 189,
+      "fall": 176,
+      "base_hard": 191,
+      "hard": 178,
+      "rescued": 13,
+      "full_rescue": 5,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 24,
+      "lost": 1,
+      "gained": 6,
+      "protected": 0,
+      "active": 24,
+      "on_success": 2,
+      "base_cross": 563,
+      "cross": 565,
+      "new_jump": 0
+     },
+     "3": {
+      "n": 3360,
+      "base_pass": 2268,
+      "passed": 2275,
+      "base_fall": 206,
+      "fall": 185,
+      "base_hard": 207,
+      "hard": 186,
+      "rescued": 21,
+      "full_rescue": 6,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 37,
+      "lost": 2,
+      "gained": 9,
+      "protected": 0,
+      "active": 37,
+      "on_success": 7,
+      "base_cross": 544,
+      "cross": 546,
+      "new_jump": 0
+     }
+    },
+    "errors": [
+     {
+      "case": [
+       9665359,
+       "short30",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 129,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665378,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 111,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665445,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 131,
+      "new_errors": [
+       "heading"
+      ]
+     }
+    ],
+    "regress": [],
+    "cross_regress": [],
+    "mat_reduction": 0.1262626262626263,
+    "protected_gates": true
+   }
+  },
+  "S29T": {
+   "batch": "cross59_S29T",
+   "recomputed": 140,
+   "stats": "d4c6a84d0deb260021c226446a4bd5209597556079877b1c7ece95d27038324c",
+   "bands": [
+    7926,
+    5060,
+    441,
+    13,
+    0
+   ],
+   "passed50": 9354,
+   "passed100": 9473,
+   "regraded": 119,
+   "straight": 105,
+   "min_straight_ratio": 0.42802107852240934,
+   "min_full_steps": 13,
+   "max_stop_mm": 48.223078744136124,
+   "wood_guard": 1517,
+   "old_gate": false,
+   "old_counts": {
+    "n": 13440,
+    "base_pass": 9325,
+    "passed": 9354,
+    "base_fall": 657,
+    "fall": 573,
+    "base_hard": 874,
+    "hard": 798,
+    "rescued": 84,
+    "full_rescue": 25,
+    "new_fall": 0,
+    "new_hard": 1,
+    "changed": 136,
+    "lost": 6,
+    "gained": 35,
+    "protected": 0,
+    "active": 136,
+    "on_success": 13,
+    "base_cross": 2193,
+    "cross": 2200,
+    "new_jump": 0,
+    "new_slide_flag": 1
+   },
+   "revised_audit": {
+    "actor": "S29T",
+    "counts": {
+     "n": 13440,
+     "base_pass": 9440,
+     "passed": 9473,
+     "base_fall": 657,
+     "fall": 573,
+     "base_hard": 661,
+     "hard": 577,
+     "rescued": 84,
+     "full_rescue": 29,
+     "new_fall": 0,
+     "new_hard": 0,
+     "changed": 136,
+     "lost": 6,
+     "gained": 39,
+     "protected": 0,
+     "active": 136,
+     "on_success": 13,
+     "base_cross": 2227,
+     "cross": 2234,
+     "new_jump": 0
+    },
+    "by_kind": {
+     "wood": {
+      "n": 1920,
+      "base_pass": 1517,
+      "passed": 1517,
+      "base_fall": 2,
+      "fall": 2,
+      "base_hard": 2,
+      "hard": 2,
+      "rescued": 0,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 0,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "mat": {
+      "n": 1920,
+      "base_pass": 1252,
+      "passed": 1270,
+      "base_fall": 198,
+      "fall": 163,
+      "base_hard": 199,
+      "hard": 164,
+      "rescued": 35,
+      "full_rescue": 16,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 46,
+      "lost": 2,
+      "gained": 20,
+      "protected": 0,
+      "active": 46,
+      "on_success": 2,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "enter": {
+      "n": 1920,
+      "base_pass": 1301,
+      "passed": 1305,
+      "base_fall": 90,
+      "fall": 81,
+      "base_hard": 90,
+      "hard": 81,
+      "rescued": 9,
+      "full_rescue": 3,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 14,
+      "lost": 0,
+      "gained": 4,
+      "protected": 0,
+      "active": 14,
+      "on_success": 1,
+      "base_cross": 1003,
+      "cross": 1007,
+      "new_jump": 0
+     },
+     "exit": {
+      "n": 1920,
+      "base_pass": 1394,
+      "passed": 1397,
+      "base_fall": 49,
+      "fall": 37,
+      "base_hard": 49,
+      "hard": 37,
+      "rescued": 12,
+      "full_rescue": 2,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 21,
+      "lost": 0,
+      "gained": 3,
+      "protected": 0,
+      "active": 21,
+      "on_success": 2,
+      "base_cross": 1224,
+      "cross": 1227,
+      "new_jump": 0
+     },
+     "split": {
+      "n": 1920,
+      "base_pass": 1492,
+      "passed": 1492,
+      "base_fall": 35,
+      "fall": 32,
+      "base_hard": 35,
+      "hard": 32,
+      "rescued": 3,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 5,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 5,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "splitR": {
+      "n": 1920,
+      "base_pass": 1220,
+      "passed": 1222,
+      "base_fall": 70,
+      "fall": 69,
+      "base_hard": 71,
+      "hard": 70,
+      "rescued": 1,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 7,
+      "lost": 0,
+      "gained": 2,
+      "protected": 0,
+      "active": 7,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "patch": {
+      "n": 1920,
+      "base_pass": 1264,
+      "passed": 1270,
+      "base_fall": 213,
+      "fall": 189,
+      "base_hard": 215,
+      "hard": 191,
+      "rescued": 24,
+      "full_rescue": 8,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 43,
+      "lost": 4,
+      "gained": 10,
+      "protected": 0,
+      "active": 43,
+      "on_success": 8,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     }
+    },
+    "by_family": {
+     "0": {
+      "n": 3360,
+      "base_pass": 2415,
+      "passed": 2431,
+      "base_fall": 121,
+      "fall": 93,
+      "base_hard": 121,
+      "hard": 93,
+      "rescued": 28,
+      "full_rescue": 12,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 43,
+      "lost": 0,
+      "gained": 16,
+      "protected": 0,
+      "active": 43,
+      "on_success": 0,
+      "base_cross": 567,
+      "cross": 569,
+      "new_jump": 0
+     },
+     "1": {
+      "n": 3360,
+      "base_pass": 2308,
+      "passed": 2315,
+      "base_fall": 141,
+      "fall": 125,
+      "base_hard": 142,
+      "hard": 126,
+      "rescued": 16,
+      "full_rescue": 5,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 24,
+      "lost": 1,
+      "gained": 8,
+      "protected": 0,
+      "active": 24,
+      "on_success": 1,
+      "base_cross": 553,
+      "cross": 554,
+      "new_jump": 0
+     },
+     "2": {
+      "n": 3360,
+      "base_pass": 2449,
+      "passed": 2455,
+      "base_fall": 189,
+      "fall": 174,
+      "base_hard": 191,
+      "hard": 176,
+      "rescued": 15,
+      "full_rescue": 6,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 27,
+      "lost": 1,
+      "gained": 7,
+      "protected": 0,
+      "active": 27,
+      "on_success": 3,
+      "base_cross": 563,
+      "cross": 565,
+      "new_jump": 0
+     },
+     "3": {
+      "n": 3360,
+      "base_pass": 2268,
+      "passed": 2272,
+      "base_fall": 206,
+      "fall": 181,
+      "base_hard": 207,
+      "hard": 182,
+      "rescued": 25,
+      "full_rescue": 6,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 42,
+      "lost": 4,
+      "gained": 8,
+      "protected": 0,
+      "active": 42,
+      "on_success": 9,
+      "base_cross": 544,
+      "cross": 546,
+      "new_jump": 0
+     }
+    },
+    "errors": [
+     {
+      "case": [
+       9665351,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665359,
+       "short30",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 129,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665378,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 111,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 116,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665445,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 131,
+      "new_errors": [
+       "heading"
+      ]
+     }
+    ],
+    "regress": [],
+    "cross_regress": [],
+    "mat_reduction": 0.1767676767676768,
+    "protected_gates": true
+   }
+  },
+  "S29H": {
+   "batch": "cross63_S29H",
+   "recomputed": 210,
+   "stats": "40c346d3597532463560a1f86b821defe3516a4496c21f9f9cc6f43862e262a2",
+   "bands": [
+    7938,
+    5061,
+    428,
+    13,
+    0
+   ],
+   "passed50": 9368,
+   "passed100": 9487,
+   "regraded": 119,
+   "straight": 105,
+   "min_straight_ratio": 0.42802107852240934,
+   "min_full_steps": 13,
+   "max_stop_mm": 48.223078744136124,
+   "wood_guard": 1517,
+   "old_gate": true,
+   "old_counts": {
+    "n": 13440,
+    "base_pass": 9325,
+    "passed": 9368,
+    "base_fall": 657,
+    "fall": 544,
+    "base_hard": 874,
+    "hard": 767,
+    "rescued": 113,
+    "full_rescue": 37,
+    "new_fall": 0,
+    "new_hard": 0,
+    "changed": 206,
+    "lost": 13,
+    "gained": 56,
+    "protected": 0,
+    "active": 206,
+    "on_success": 38,
+    "base_cross": 2193,
+    "cross": 2204,
+    "new_jump": 0
+   },
+   "revised_audit": {
+    "actor": "S29H",
+    "counts": {
+     "n": 13440,
+     "base_pass": 9440,
+     "passed": 9487,
+     "base_fall": 657,
+     "fall": 544,
+     "base_hard": 661,
+     "hard": 548,
+     "rescued": 113,
+     "full_rescue": 41,
+     "new_fall": 0,
+     "new_hard": 0,
+     "changed": 206,
+     "lost": 13,
+     "gained": 60,
+     "protected": 0,
+     "active": 206,
+     "on_success": 38,
+     "base_cross": 2227,
+     "cross": 2238,
+     "new_jump": 0
+    },
+    "by_kind": {
+     "wood": {
+      "n": 1920,
+      "base_pass": 1517,
+      "passed": 1517,
+      "base_fall": 2,
+      "fall": 2,
+      "base_hard": 2,
+      "hard": 2,
+      "rescued": 0,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 0,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 0,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "mat": {
+      "n": 1920,
+      "base_pass": 1252,
+      "passed": 1276,
+      "base_fall": 198,
+      "fall": 152,
+      "base_hard": 199,
+      "hard": 153,
+      "rescued": 46,
+      "full_rescue": 22,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 75,
+      "lost": 6,
+      "gained": 30,
+      "protected": 0,
+      "active": 75,
+      "on_success": 13,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "enter": {
+      "n": 1920,
+      "base_pass": 1301,
+      "passed": 1308,
+      "base_fall": 90,
+      "fall": 77,
+      "base_hard": 90,
+      "hard": 77,
+      "rescued": 13,
+      "full_rescue": 5,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 19,
+      "lost": 0,
+      "gained": 7,
+      "protected": 0,
+      "active": 19,
+      "on_success": 2,
+      "base_cross": 1003,
+      "cross": 1010,
+      "new_jump": 0
+     },
+     "exit": {
+      "n": 1920,
+      "base_pass": 1394,
+      "passed": 1398,
+      "base_fall": 49,
+      "fall": 35,
+      "base_hard": 49,
+      "hard": 35,
+      "rescued": 14,
+      "full_rescue": 3,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 31,
+      "lost": 1,
+      "gained": 5,
+      "protected": 0,
+      "active": 31,
+      "on_success": 9,
+      "base_cross": 1224,
+      "cross": 1228,
+      "new_jump": 0
+     },
+     "split": {
+      "n": 1920,
+      "base_pass": 1492,
+      "passed": 1492,
+      "base_fall": 35,
+      "fall": 32,
+      "base_hard": 35,
+      "hard": 32,
+      "rescued": 3,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 5,
+      "lost": 0,
+      "gained": 0,
+      "protected": 0,
+      "active": 5,
+      "on_success": 0,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "splitR": {
+      "n": 1920,
+      "base_pass": 1220,
+      "passed": 1221,
+      "base_fall": 70,
+      "fall": 69,
+      "base_hard": 71,
+      "hard": 70,
+      "rescued": 1,
+      "full_rescue": 0,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 11,
+      "lost": 2,
+      "gained": 3,
+      "protected": 0,
+      "active": 11,
+      "on_success": 2,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     },
+     "patch": {
+      "n": 1920,
+      "base_pass": 1264,
+      "passed": 1275,
+      "base_fall": 213,
+      "fall": 177,
+      "base_hard": 215,
+      "hard": 179,
+      "rescued": 36,
+      "full_rescue": 11,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 65,
+      "lost": 4,
+      "gained": 15,
+      "protected": 0,
+      "active": 65,
+      "on_success": 12,
+      "base_cross": 0,
+      "cross": 0,
+      "new_jump": 0
+     }
+    },
+    "by_family": {
+     "0": {
+      "n": 3360,
+      "base_pass": 2415,
+      "passed": 2434,
+      "base_fall": 121,
+      "fall": 88,
+      "base_hard": 121,
+      "hard": 88,
+      "rescued": 33,
+      "full_rescue": 15,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 62,
+      "lost": 3,
+      "gained": 22,
+      "protected": 0,
+      "active": 62,
+      "on_success": 9,
+      "base_cross": 567,
+      "cross": 572,
+      "new_jump": 0
+     },
+     "1": {
+      "n": 3360,
+      "base_pass": 2308,
+      "passed": 2319,
+      "base_fall": 141,
+      "fall": 115,
+      "base_hard": 142,
+      "hard": 116,
+      "rescued": 26,
+      "full_rescue": 8,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 50,
+      "lost": 3,
+      "gained": 14,
+      "protected": 0,
+      "active": 50,
+      "on_success": 12,
+      "base_cross": 553,
+      "cross": 555,
+      "new_jump": 0
+     },
+     "2": {
+      "n": 3360,
+      "base_pass": 2449,
+      "passed": 2458,
+      "base_fall": 189,
+      "fall": 171,
+      "base_hard": 191,
+      "hard": 173,
+      "rescued": 18,
+      "full_rescue": 9,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 33,
+      "lost": 2,
+      "gained": 11,
+      "protected": 0,
+      "active": 33,
+      "on_success": 4,
+      "base_cross": 563,
+      "cross": 565,
+      "new_jump": 0
+     },
+     "3": {
+      "n": 3360,
+      "base_pass": 2268,
+      "passed": 2276,
+      "base_fall": 206,
+      "fall": 170,
+      "base_hard": 207,
+      "hard": 171,
+      "rescued": 36,
+      "full_rescue": 9,
+      "new_fall": 0,
+      "new_hard": 0,
+      "changed": 61,
+      "lost": 5,
+      "gained": 13,
+      "protected": 0,
+      "active": 61,
+      "on_success": 13,
+      "base_cross": 544,
+      "cross": 546,
+      "new_jump": 0
+     }
+    },
+    "errors": [
+     {
+      "case": [
+       9665351,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665359,
+       "short30",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 129,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665378,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 111,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 113,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665403,
+       "short14",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 116,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665445,
+       "short20",
+       "patch",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 131,
+      "new_errors": [
+       "heading"
+      ]
+     },
+     {
+      "case": [
+       9665461,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 135,
+      "new_errors": [
+       "heading",
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665513,
+       "short20",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 143,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665588,
+       "short30",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 146,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665591,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 130,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "mat",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665600,
+       "short30",
+       "exit",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 125,
+      "new_errors": [
+       "lateral"
+      ]
+     },
+     {
+      "case": [
+       9665634,
+       "short20",
+       "splitR",
+       "base"
+      ],
+      "new_flags": [],
+      "lost": 1,
+      "protected": 0,
+      "jump": 0,
+      "base_hard": [],
+      "new_hard": [],
+      "first": 231,
+      "new_errors": [
+       "brake"
+      ]
+     }
+    ],
+    "regress": [],
+    "cross_regress": [],
+    "mat_reduction": 0.23232323232323238,
+    "protected_gates": true
+   }
+  }
+ }
+}

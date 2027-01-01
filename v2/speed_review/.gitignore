@@ -1,0 +1,4 @@
+# Local first-pass CSVs and single-batch verification output.
+# Published tables and fingerprints are in results/.
+/tables/
+/probe-*/

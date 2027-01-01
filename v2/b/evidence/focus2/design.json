@@ -1,0 +1,46 @@
+{
+ "stage": "counterexample",
+ "command": "python -m v2.b.focus_signals COPY focus1",
+ "args": [
+  "focus2"
+ ],
+ "launched_at": 1798788699.387253,
+ "cases": [
+  [
+   9626950,
+   "short14",
+   "splitR",
+   "base"
+  ],
+  [
+   9626028,
+   "short20",
+   "mat",
+   "base"
+  ]
+ ],
+ "head": "e497c6f17b54a93321dace67ee2a6c4d2667ab21",
+ "script": "e9f5163c6a5895519794621fb6fd0ed15490a7bd5460cf202ca29b3be32834ff",
+ "reference": "9122e3b31c3d28456f8d725668f5bb8417c1c7be225b78f93469c799538ddc7d",
+ "variants": {
+  "shadow": {
+   "k": {
+    "B76": [
+     0.46,
+     0.93,
+     0.18,
+     0.78,
+     1.1,
+     0.82,
+     0.025,
+     13,
+     0.41,
+     0.22,
+     0.44,
+     0.124
+    ]
+   },
+   "source": "9f1cb750fe876178e492184825fa2b4bd1ca1a0b1c9a5bfc6a574f90ac9cc862"
+  }
+ }
+}

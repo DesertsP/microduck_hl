@@ -1,0 +1,23 @@
+# Byte-for-byte records. Preserve original line endings for indexed digests.
+evidence/**/design.json -text
+evidence/**/complete.json -text
+evidence/**/source.c -text
+regress/evidence/** -text
+b/evidence/** -text
+a/evidence/** -text
+speed_review/results/** -text
+near.json -text
+final/** -text
+*.bin -text
+*/weights.h -text
+rise16/advance.h -text
+*.gz -text
+reversal/evidence/** -text
+reversal/results/** -text
+reversal/locked/** -text
+result/** -text
+actual_speed/** -text
+independent_audit/** -text
+slip/results/** -text
+slip/shadow/** -text
+slip/persistence/** -text

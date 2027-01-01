@@ -1,0 +1,191 @@
+{
+  "actor": "S29H",
+  "baseline": {
+    "constants.bin": "3e701ad5608849635a665de130975db33573feb67e2eaabb2c196a6f5af3d437",
+    "controller.c": "4cc819712985a3ea84643a7994125f91cbec22a689bbee071594f30eab151cf0"
+  },
+  "bootstrap": {
+    "draws": 5000,
+    "seed": 920477,
+    "unit": "paired machine"
+  },
+  "controller": "90231804d53871fb8cc052133bf4a87e198b47e65ec5b7323edf9f33a56bbf21",
+  "freeze_sha256": "0a6043bd31b2cefa7ce8d4ef0480916c0388f230b3e3dd4f209ff6087293474d",
+  "gates": {
+    "forward": {
+      "counts": {
+        "active": 12,
+        "base_cross": 9,
+        "base_fall": 32,
+        "base_hard": 39,
+        "base_pass": 194,
+        "changed": 12,
+        "cross": 9,
+        "fall": 23,
+        "full_rescue": 0,
+        "gained": 0,
+        "hard": 30,
+        "lost": 0,
+        "n": 432,
+        "new_fall": 0,
+        "new_hard": 0,
+        "new_jump": 0,
+        "on_success": 0,
+        "passed": 194,
+        "protected": 0,
+        "rescued": 9
+      },
+      "cross_regress": [],
+      "protected_gates": true,
+      "regress": []
+    },
+    "main": {
+      "counts": {
+        "active": 62,
+        "base_cross": 740,
+        "base_fall": 181,
+        "base_hard": 250,
+        "base_pass": 3094,
+        "changed": 62,
+        "cross": 746,
+        "fall": 148,
+        "full_rescue": 13,
+        "gained": 18,
+        "hard": 220,
+        "lost": 5,
+        "n": 4480,
+        "new_fall": 0,
+        "new_hard": 0,
+        "new_jump": 0,
+        "on_success": 12,
+        "passed": 3107,
+        "protected": 0,
+        "rescued": 33
+      },
+      "cross_regress": [],
+      "protected_gates": true,
+      "regress": []
+    },
+    "stresses": {
+      "counts": {
+        "active": 35,
+        "base_cross": 323,
+        "base_fall": 151,
+        "base_hard": 177,
+        "base_pass": 1138,
+        "changed": 35,
+        "cross": 327,
+        "fall": 132,
+        "full_rescue": 8,
+        "gained": 10,
+        "hard": 159,
+        "lost": 3,
+        "n": 1824,
+        "new_fall": 0,
+        "new_hard": 0,
+        "new_jump": 0,
+        "on_success": 8,
+        "passed": 1145,
+        "protected": 0,
+        "rescued": 19
+      },
+      "cross_regress": [],
+      "protected_gates": true,
+      "regress": []
+    }
+  },
+  "inputs": {
+    "forward": {
+      "actors": [
+        "code",
+        "S29H"
+      ],
+      "batch": "final_forward",
+      "cases": 432,
+      "complete_sha256": "d1f3c792dd9cc6fd3cc649575a397f9b20d828065c86b9c17c1dd755c6575394",
+      "design_sha256": "87613518f6135b95691982b970ebfef433fe853d9382addb578bd2b4b0401b7b",
+      "git_at_manifest": "57c19ef329d3f82dac4702d306f969f4f15d32fb",
+      "machines": 28,
+      "stats_sha256": "bd7f1e834eaec54a8b77e8c86ec43ac48bbfce31185a2bf9af6e6c9cad017ec5"
+    },
+    "main": {
+      "actors": [
+        "code",
+        "S29H",
+        "export",
+        "execution"
+      ],
+      "batch": "final_main",
+      "cases": 4480,
+      "complete_sha256": "8f49c9c106de6f862fa5c663950ba3f01e28efede7920e5d16ab659101ddb20b",
+      "design_sha256": "648cd01d56be6317d7bb4e792c20fe473a4016f3c6d37a662827220fc7b4225a",
+      "git_at_manifest": "57c19ef329d3f82dac4702d306f969f4f15d32fb",
+      "machines": 128,
+      "stats_sha256": "afd19029a77025530955e9421e1e355030a3790c0c486af0bfee2a7f6fa6f24b"
+    },
+    "stresses": {
+      "actors": [
+        "code",
+        "S29H"
+      ],
+      "batch": "final_stress",
+      "cases": 1824,
+      "complete_sha256": "678144d08e843330979424e214688d0f79af17579b086f339098b513e750449e",
+      "design_sha256": "b8143a549a127456b74644a1684c73e03b5c43b7190b7edc19b88d35b7cb2ae3",
+      "git_at_manifest": "57c19ef329d3f82dac4702d306f969f4f15d32fb",
+      "machines": 24,
+      "stats_sha256": "1e425609e5f1b09176a15b1c0ade67f35f52afb94319f4b071f2b8a00d99edba"
+    }
+  },
+  "knobs": [
+    0.11,
+    -0.68,
+    -0.68,
+    1.31,
+    0.75,
+    0.111,
+    155,
+    18,
+    0.25,
+    1.71,
+    0.98,
+    0.047
+  ],
+  "model": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f",
+  "output": {
+    "REPORT.md": "a95b0330815909f26c10104ba5e2ace2b14f1e8c1001a6e0b4987fed0b353d47",
+    "cases.csv.gz": "65d05d76f9d5826a9556286e012687d308ada48305b14ebb859fbabe17d248d0",
+    "groups.csv": "ea21e830f814645318f2c646c250486f3fe91eaf6fa4af9ffcc718c92e9c8bbb",
+    "intervals.csv": "f7184e864ad4c46e49632c54edc7b5a97b51871ceaceec42260b8d4800405d2f",
+    "reasons.csv": "811e382c2465486ba5683ba1e6ada425e276588d08a8c74184c86063b1eef8b8",
+    "special.csv": "7710bb606e64b5c628b276e233f52d04873d4d4f4495fc38af09d598f086f2ab",
+    "tails.csv.gz": "39141d0dd43d61d6cd5f29b701bba6fa4ac3056cf31318ee5371d29b37f97d2e"
+  },
+  "platform": [
+    "Windows",
+    "AMD64",
+    "3.12.9",
+    "2.5.5",
+    "4.2.0"
+  ],
+  "review": {
+    "terrain/gate.py": "b94e4e6916aefb91104d7a13e19cd245daed0aeafe8673ffeeebc029ac1b341b",
+    "v2/PROTOCOL.md": "aad0b97d1e10f5822546edcd70813088e477cf0e998e4dcdd8a20e094e620439",
+    "v2/check.py": "f9a39273a213c4b7a846dc1fad2002ab03695d5f682c8647803a8fe20a2a83ba",
+    "v2/summary/__init__.py": "5d5fbfd7d20c4178095d9842ca46b4a92c386af390b80b5d41329b04359f5ce8",
+    "v2/summary/__main__.py": "3ee28554de5aeee8bef841ee1ae81f92dfc1c0d243670db5a5cc0498a13a9030",
+    "v2/summary/aggregate.py": "c2e4a4df720534595e8a9514dfa00ea11041bb3063c2e0063d2169f0f360a645",
+    "v2/summary/evidence.py": "e5449a79533d7b6d80454d6a4e65da9f860b9a04aef3d823e4590ae668926ee9",
+    "v2/summary/report.py": "0b05fb2d8b57a13772eb58f05015ca9d4795810b3c03e471bd164de094fcdd73"
+  },
+  "simulation": {
+    "experiment01/revision.py": "b46d4a07558ecd7090746ea1532b5a136dceefda6324adbc67a95a6834fe7ed8",
+    "experiment01/score.py": "73f839017681b0092dcf3afb1e0ec00dbc149cc3af90013d99aa6765a09fca9d",
+    "sim/frozen_env.py": "3332dd6ff08e707abb122a1b4dff5de8622d79e026835ecd7db6f0c28af85bd8",
+    "terrain/bench.py": "809e88870cd2c4e3684dab6b2d635a6f3b1cc6c880cb1fe6dd80f3d518669e3c",
+    "terrain/contact.py": "66c06504be766ff6c2dea8d2bd81fd2dccf797b0e8125d5c8b1f162357dc3e91",
+    "terrain/panel.py": "de5b97533d2149c6b62f25ddc8ef2395d40719100625b4fa6840235ae5d7ac89",
+    "v2/trial.py": "1ea3344d52bc29c81ecf7155090088a617155d00e2b8dfeb8d2c59c685376e94"
+  },
+  "stage": "frozen"
+}

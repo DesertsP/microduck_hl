@@ -1,0 +1,27 @@
+{
+ "launched_at": 1798786903.1076877,
+ "workers": 1,
+ "full": false,
+ "baseline": "by_cache",
+ "baseline_hash": "c4ae8c5cb12fd7ca58e9300467c23fcb9ded7390c1c9e5450b250adcfd7b2f57",
+ "match": "",
+ "head": "938994359a167a5f07416583d495d963a12c323c",
+ "source": "3066d9a69bb1c1678d50bf32387f80171407e1b710c3d3d33338e13d98e31207",
+ "script": "1a1b507ba4c41fb310db537caf6aaeed3037637878a2403190052f30b17ab0bd",
+ "variants": {
+  "B45": [
+   0.46,
+   0.93,
+   0.18,
+   0.78,
+   1.1,
+   0.82,
+   0.025,
+   13,
+   0.41,
+   0.22,
+   0.44,
+   0.124
+  ]
+ }
+}

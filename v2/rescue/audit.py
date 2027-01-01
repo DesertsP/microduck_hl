@@ -65,7 +65,7 @@ def read_batches(paths):
         panel=d.get("panel","main")
         require(panel in SECTIONS,"bad panel")
         if d.get("inputs"):
-            from .a_wave import versions
+            from .settle import versions
             codes=versions(list(d["inputs"]))
             for n,(src,values) in codes.items():
                 require(digest(src.encode())==d["inputs"][n][-1] and d["variants"][n]==values,"program mismatch")

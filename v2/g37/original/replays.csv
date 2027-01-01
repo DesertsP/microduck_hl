@@ -1,0 +1,5 @@
+panel,seed,task,ground,stress,new,q09_fall,fall,rr_ticks,first,first10,ticks,lag,imu,state,reason,slip_mm,hash
+forward,9872026,stickR,enter,all,slide,True,False,0,266,,775,25,0,0,0,54.674752165124076,8bed8b4424c8fc695ea9cc4c7f618a15d95552ffdf83bf3942e08e75fd79c365
+continuous,9874023,long16,mat,base,fall,False,True,0,118,734,3361,30,20,0,0,43.286114641426735,01bceaa7edaf2ac98456f3a76b944b57525ff7555e25ed472960a8a89d4c5c33
+continuous,9874026,long20,mat,base,fall,False,True,0,1146,2604,2645,25,20,0,0,50.45999958109354,ecb4ac0128a1a64eb1c3c15893d490260819c2e6177b67330fdcd73f9b964c3c
+continuous,9874028,long16,mat,base,slide,True,False,0,127,647,3992,30,20,0,0,52.858691196469245,4b75f7e206dc484c44a898ef2630636bcbaee77ba1d0962364ade4198798829a

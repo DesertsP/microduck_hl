@@ -1,0 +1,14 @@
+panel,key,parent,name,new,lost,wood,fall0,fall1,slip0,slip1,error
+main,"(9870001, 'short30', 'mat', 'base')",code,merged,,1,0,False,False,31.500822288794097,28.918320817717163,lateral
+main,"(9870006, 'short30', 'mat', 'base')",code,merged,,1,0,False,False,45.53493702998924,45.53493702998924,distance
+main,"(9870015, 'short30', 'mat', 'base')",code,merged,,1,0,False,False,43.798992150404615,43.798992150404615,heading|lateral
+main,"(9870043, 'short30', 'patch', 'base')",code,merged,,1,0,False,False,22.742078357452492,22.742078357452492,heading|lateral
+main,"(9870048, 'short20', 'splitR', 'base')",code,merged,,1,0,False,False,26.116336443544274,26.116336443544274,heading
+main,"(9870092, 'short14', 'mat', 'base')",code,merged,,1,0,False,False,32.637615460255084,32.637615460255084,lateral
+main,"(9870093, 'short20', 'enter', 'base')",code,merged,,1,0,False,False,46.97834988082355,46.97834988082355,heading
+main,"(9870096, 'short30', 'mat', 'base')",code,merged,,1,0,False,False,45.68002060050058,45.68002060050058,lateral
+forward,"(9872026, 'stickR', 'enter', 'all')",code,merged,slide,0,0,True,False,44.14682746053503,54.674752165124076,vy|w_drift
+continuous,"(9874008, 'long20', 'mat', 'base')",code,merged,,1,0,False,False,35.08442724035676,31.161629568050575,heading
+continuous,"(9874023, 'long16', 'mat', 'base')",code,merged,fall,0,0,False,True,54.507183422255466,43.286114641426735,distance|heading|lateral
+continuous,"(9874026, 'long20', 'mat', 'base')",code,merged,fall,0,0,False,True,50.45999958109354,50.45999958109354,distance|heading|lateral
+continuous,"(9874028, 'long16', 'mat', 'base')",code,merged,slide,0,0,True,False,38.88106870609022,52.858691196469245,heading

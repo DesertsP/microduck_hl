@@ -55,3 +55,13 @@ python -I -S night01/review/verify.py --results --archives
 ~~~
 
 原始模拟命令、种子范围与版本见 [登记表](EXPERIMENT_REGISTRY.csv) 和 [回执目录](receipts)。完整物理复现实验还需要本地授权的 [锁定资产](../assets.lock.json)、[原技能文件](evidence/skills.json) 及同级 microduck_first_trial/runtime69 的对应模型目录。仿真与独立 C 运行依赖不同。绝对截止后原 runner 会拒绝再模拟。若另行授权复现实验，须使用独立副本的新实验时钟和输出名，使用原冻结包及已披露 design.json，不重复登记或揭盲，按新的复现实验单列。
+
+## 4. 重演正式步态中的已存观测
+
+在上面编译出的 DLL 和已恢复 formal01 旁运行以下标准库脚本。
+
+~~~powershell
+python -I -S night01/review/replay_walk.py $dll
+~~~
+
+[脚本](review/replay_walk.py) 先验诊断原文件摘要和常量，逐帧只重放当时传感器和当时已生效的指令，上一帧 raw 用新构建自己的输出，检查引擎 float32 接口的 14 轴和最终状态、原因。默认只读仓库可恢复的 22 条 walk 记录。原主机加 `--local` 读取全部 262 条，合计 1,066,598 帧。两者都是已留存的诊断子集，不能据此补算缺失的状态轨迹。见 [本地结果](evidence/native_walk_replay.json)。

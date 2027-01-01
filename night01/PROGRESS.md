@@ -1,5 +1,7 @@
 # Microduck 首夜进度与复现索引
 
+[首夜验收报告](REPORT.md) · 唯一冻结包 night01_main（04378a3），短程通过，整套未通过。以下记录按各自时间解读。
+
 **已冻结并揭盲，正式批次已结束，专项核验中。全程离线，无真机操作。** 起点 2026-12-31 22:22:26，截止 2027-01-01 10:22:26，UTC+8。状态以各行记录时间为准。任务依据 [原始任务书](../CHALLENGE.md)、[原始验收](../docs/acceptance.md)、[冻结方案](PROTOCOL.md)、[50 cm 正式及 30 cm 进阶修订](REVISION-01.md) 与 [稳定性优先顺序](PRIORITIES.md)。原始文档和评分源码保留开跑版本。
 
 ## 长期索引
@@ -45,6 +47,8 @@
 | 28-mass | 0ebfce9 | [h26](checkpoints/h26/manifest.json) · 固定质量 |
 | 29-drive | e1c3378 | [h27](checkpoints/h27/manifest.json) · 驱动与迁移 |
 | 30-transfer | 2185ad6 | [h28](checkpoints/h28/manifest.json) · 手柄、姿态与失败诊断 |
+| 31-formal | fd575d4 | [正式归档](checkpoints/formal01/manifest.json) 与目标审计 |
+| 诊断设计 | d9c6f15 | 时延与停令相位 |
 
 ## 状态快照
 
@@ -249,3 +253,7 @@
 ### 1 月 1 日 08:41
 
 [时延与停令时刻专项](review/phase.py) 放在物理步长和独立运行核验之后，使用全新非盲测个体，不改变正式结论。
+
+### 1 月 1 日 08:47
+
+[报告](REPORT.md) 主体与 [独立步态复现](evidence/native_walk_replay.json) 已写入，先保存版本。

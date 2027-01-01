@@ -16,7 +16,7 @@ def composite(base=None):
     const double *mixg=params+60;''')
     body=body.replace('if(mix<=0.)','mix*=bound((121.-t)/5.,0.,1.);\n    if(mix<=0.)')
     return helpers+main.replace('static int student(',signature.replace('student','early')+body+'\nstatic int student(').replace('int rc=inner(p,s,o,u,flags,slot);\n    if(rc || slot','int rc=early(p,s,o,u,flags,slot);\n    if(rc || slot')
-def measure(k,names):
+def measure(k,names,audit=False):
     begin=230*int(k[2])
     rise=begin+150+k[1]
     split=[(begin+50,begin+100),(begin+100,rise),(rise,rise+32),(rise+32,rise+100),(rise+100,rise+200)]
@@ -48,6 +48,12 @@ def measure(k,names):
         e['height_mm']=[rms((z[i:j,2]-target[i:j,2])*1000) for i,j in split]
         e['speed_deg']=[rms(np.degrees(z[i:j,36:50]-target[i:j,36:50])) for i,j in split]
         e['max_jump']=float(np.max(abs(np.diff(z[begin:rise+200,64:78],axis=0))))
+        if audit:
+            delta=abs(z[:,64:78]-z[:,78:92])
+            e['clip_frames']=int((delta>1e-7).any(axis=1).sum())
+            e['clip_max']=round(float(delta.max()),7)
+            e['clip_axis']=[int(x) for x in (delta>1e-7).sum(axis=0)]
+            assert bool(e['clip_frames'])==('limit' in e['hard'])
     return k,results
 def work(job):return measure(*job)
 def assess(tag,keys,variants,n,src):

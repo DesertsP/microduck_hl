@@ -12,6 +12,10 @@ def contrast(rows,name='student',resample=4000):
         tally=Counter(v for x in a for v in x['hard'])
         losses=Counter(v for x in a for v in x['errors'])
         result['actors'][n]=dict(fall=sum(v['fall'] for v in a),done=sum(v['done'] for v in a),
+            clip_frames=sum(v['clip_frames'] for v in a),clip_max=max(v['clip_max'] for v in a),
+            clip_axis=np.sum([v['clip_axis'] for v in a],0).tolist(),
+            pre=sum(v['fall'] and v['tick']<0 for v in a),
+            after=sum(v['fall'] and v['tick']>=200 for v in a),
             back=sum(v['fall'] and (v['pitch'] or 0)<0 for v in a),
             hard=dict(tally),errors=dict(losses),audit=dict(Counter(v for x in a for v in x['audit'])),
             refuse=sum(v['refused'] for v in a),fault=sum(bool(v['hard']) for v in a),
@@ -27,6 +31,11 @@ def contrast(rows,name='student',resample=4000):
             u=m[ids].sum(1)
             pair[metric]=np.round(np.r_[100*m[:,0].sum()/len(rows),np.percentile(100*u[:,0]/u[:,1],[2.5,97.5])],4).tolist()
         result['pairs'][n]=pair
+    common=[g for k,g in rows if all(x['done'] for x in g.values())]
+    result['motion']={'n':len(common)}
+    for n in rows[0][1]:
+        if common:result['motion'][n]={key:np.median([g[n][key] for g in common],0).round(3).tolist()
+                          for key in ['joints_deg','height_mm','speed_deg']}
     return result
 def routine(k):return k[3]=='base' and k[5]!='grid'
 def summarize(folder=TMP):

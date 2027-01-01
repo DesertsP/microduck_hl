@@ -21,7 +21,7 @@ def setup(profile,code):
 def measured(job):
     k,names=job
     D.P.push=(150+k[1]+k[7],k[8]) if len(k)>7 else None
-    _,g=M.measure(k[:7],names)
+    _,g=M.measure(k[:7],names,audit=True)
     assert g['q12']['prefix']==g['onnx']['prefix']
     assert g['joint']['prefix']==g['student']['prefix']==g['teacher_joint']['prefix']
     return k,g

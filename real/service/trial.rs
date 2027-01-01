@@ -13,13 +13,13 @@ pub static OFF:AtomicBool=AtomicBool::new(false);
 pub static MAX_US:AtomicU64=AtomicU64::new(0);
 const TTL:u64=80_000_000;
 const HARD:u64=14_000_000_000;
-pub const ROOT:&str="/opt/robot/mdzero69-q02";
+pub const ROOT:&str="/opt/robot/mdzero69-q03";
 const SOCKET:&str="/run/mdzero69/trial.sock";
 fn clock()->u64{proto::clock::monotonic_ns()}
 pub fn clean()->bool{std::fs::read_to_string("/proc/self/maps").is_ok_and(|s|!s.to_ascii_lowercase().contains("libonnxruntime"))}
 pub fn public(method:&str)->bool{matches!(method,"robot.health"|"robot.policies"|"robot.subscribe"|"robot.busStatus"|"robot.startupSubscribe"|"robot.safeToRestart"|"robot.status"|"robot.features"|"robot.info")}
 pub fn status()->serde_json::Value{
- serde_json::json!({"build":"mdzero69-q02","fixture":BENCH.load(SeqCst),"cycles":CYCLES.load(SeqCst),
+ serde_json::json!({"build":"mdzero69-q03","fixture":BENCH.load(SeqCst),"cycles":CYCLES.load(SeqCst),
  "qualified":READY.load(SeqCst),"phase":PHASE.load(SeqCst),"armed":ARMED.load(SeqCst),"aborted":ABORT.load(SeqCst),
  "ort_absent":clean(),"allowed":"protected-zero","disabled":["roller_stand","handstand"],
  "walk_frames":WRITES.load(SeqCst),"max_walk_write_us":MAX_US.load(SeqCst),"confirmed_off":OFF.load(SeqCst)})
@@ -60,6 +60,7 @@ impl Trial{
    self.armed&&!ABORT.load(SeqCst)&&self.lease.fresh(clock())
  }
  pub fn phase(&self)->u8{self.lease.phase}
+ pub fn initialized(&mut self){self.last_tick=Some(Instant::now());}
  pub fn tick(&mut self,tick:Instant,safe:bool,off:bool,home:bool)->u8{
    CYCLES.fetch_add(1,Relaxed);
    if self.socket.is_none(){return 0}

@@ -24,6 +24,7 @@ def run(binary,folder,params,mode):
   (d/'fixture.toml').write_text(cfg)
   env=dict(PATH='/usr/bin:/bin',HOME=str(d),LANG='C.UTF-8',MD_ZERO='fixture',ORT_DYLIB_PATH='/nonexistent/mdzero-disabled.so',RUST_LOG='warn',TOKIO_WORKER_THREADS='2')
   if mode=='inclined':(d/'fixture-inclined').touch()
+  if mode in ('normal','inclined','arm_timeout'):(d/'fixture-arm-ms').write_text('95' if mode=='arm_timeout' else '33')
   cmd=[str(binary),'--params',str(d/'fixture.toml')]
   if mode=='normal':
    bad=subprocess.run(cmd,env=env,cwd=d,timeout=6,capture_output=True)
@@ -54,6 +55,7 @@ def run(binary,folder,params,mode):
     inspect(p)
     steps=[]
     with socket.socket(socket.AF_UNIX,socket.SOCK_DGRAM) as lease:
+     lease.settimeout(.035)
      lease.connect(str(d/'fixture-trial.sock'))
      t=time.monotonic_ns()
      def send(stage):
@@ -71,6 +73,7 @@ def run(binary,folder,params,mode):
       pulse(1,2.45)
       check(not status()['confirmed_off'],'mock HOME not energized')
       send(2)
+     elif mode=='arm_timeout':send(1)
      elif mode=='premature':send(2)
      else:
       pulse(1,2.45)
@@ -92,7 +95,7 @@ def run(binary,folder,params,mode):
      time.sleep(.18)
      stop=status()
      check(stop['aborted'] and not stop['armed'] and stop['phase']==9 and stop['confirmed_off'],stop)
-     check(stop['walk_frames']==0 if mode in ('premature','inclined') else stop['walk_frames']>=20,stop)
+     check(stop['walk_frames']==0 if mode in ('premature','inclined','arm_timeout') else stop['walk_frames']>=20,stop)
      send(1)
      time.sleep(.07)
      check(not status()['armed'] and status()['aborted'],'rearm')

@@ -1,13 +1,13 @@
 {
-  "version": "q02",
+  "version": "q03",
   "source_sha256": {
-    "adapt.py": "39c58c1447f308afce9a2ce0e6cd57b57aac4f7881f81335103f96ae0606cbb2",
-    "trial.rs": "e89d8e63b30ca6500f002a9fd4a950018c5b2053dfae964b3a74163e40220652",
-    "fixture.py": "bfdf15c8c3b22d662f1f8a2518b46bd8bce0eae4331c36c56129e1c086e4b4e1",
+    "adapt.py": "665b699d41638492432af0fe4eb2bd741984219e63891920f0f9cd6b3988fb26",
+    "trial.rs": "0fa268d8ac2f702b8c8bb9f3e4d26c42d0bfb829b61a8d249e0b93006a499498",
+    "fixture.py": "9a63d756f8b3ba66e990c00b755852fb88788d3089bcc4bad9743dfe4a2ae535",
     "entry.rs": "54d4c8e6680dc3b1d358c7f1ebb7b216299b3410f9a212379a7e287f8402d6cc",
     "rpc.rs": "691fa2118dadb249ecf5087a3b7a56040cd5bcdaac674aed7467f189a5e9581a",
-    "start.rs": "00f138555fd17d919b5484ffcda08d1783341cd6a11f448b27693a691a621c6b",
-    "trial.conf": "b93e02a19df6905f628aa2bd3ce0fd47f1254cdc75b62a93e8469ec382da7b0f"
+    "start.rs": "320916b6d2fd33a344e315f4d54c6e1e1e5787744426eaaadb9557dcf79d3ec1",
+    "trial.conf": "1c3787f7a6089feff5b528bf5c19ce6bd17a07c8713f18817f4a3ddc7261441f"
   },
   "policy": "night01_main",
   "origin": "local control.69 experiment",

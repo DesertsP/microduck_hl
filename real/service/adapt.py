@@ -20,6 +20,10 @@ io.write_text(text.replace(mark,mark+'''
     }
 ''').replace("io.sensors.positions = positions;","io.sensors.positions = positions;io.sensors.imu.gravity=if std::path::Path::new(\"fixture-inclined\").exists(){[0.,0.5,-0.8660254037844386]}else{[0.,0.,-1.]};").replace(
    "self.writes += 1;",'if std::path::Path::new("fixture-bus-error").exists(){return Err(IoError::Simulated)}self.writes += 1;'))
+# Inject blocking register setup only in the FakeIo method.
+k="self.torque_writes += 1;"
+assert read(io).count(k)==1
+io.write_text(read(io).replace(k,k+'if on && let Ok(n)=std::fs::read_to_string("fixture-arm-ms"){std::thread::sleep(std::time::Duration::from_millis(n.trim().parse().unwrap()));}'))
 pol=dc/'policy.rs'
 t=read(pol)
 a=t.index("pub(crate) fn ensure_runtime()")
@@ -35,7 +39,7 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q02'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q03'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1
@@ -77,7 +81,21 @@ before('    if let Some(reason) = state.policy_error.load_full() {\n        stat
         tracing::error!("controller load failed or runtime contamination");return
     }''')
 after('    let mut md_gate=md_gate::Gate::new();','''    let Ok(mut trial)=trial::Trial::new() else {tracing::error!("no protected lease socket");return};''')
-before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs'))
+before('    let mut md_gate=md_gate::Gate::new();','    let mut need_rebase=false;')
+before('        let mut snapshot = intents.snapshot();',read(here/'entry.rs')+'''
+        // Never use pre-enable positions for a post-enable trajectory.
+        if std::mem::take(&mut need_rebase) {
+            if let Some(measured)=fresh.as_ref() && safe && trial.allowed() && trial.phase()==1 {
+                bringup=Bringup::Homing{from:measured.positions,since:tick_start,to:duck_control::deployment::home()};
+            } else {trial.revoke();intents.request_relax();}
+        }
+        let mut setup_frame=false;
+''')
+before('                            tracing::warn!(\n                                ?HOME_RAMP,\n                                "robot.init: torque on, ramping to selected pose"', '''
+                            setup_frame=true;
+                            need_rebase=true;
+                            trial.initialized();
+''')
 before('        if request.method == proto::method::ROBOT_RAW_SUBSCRIBE {',read(here/'rpc.rs'))
 change('        let power_request = intents.take_power_request();','''        let power_request=match intents.take_power_request(){
             Some(intents::PowerRequest::Relax)=>Some(intents::PowerRequest::Relax),
@@ -97,13 +115,13 @@ change('                    let flags=md_gate.flags(tick_start,phase,valid);',''
 change('                            if md_gate.recovering && phase==0 {md_gate.locked=true;md_skip=true;}','''                            if phase!=0||!controller.md_state().is_some_and(|(k,_,status,_)|k==0&&status==0) {
                               md_gate.locked=true;md_skip=true;trial.revoke();
                             }''')
-change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_off && shutdown_rest.is_none()) {','''        if trial.armed&&(!trial.allowed()||md_skip||md_gate.locked||tick_start.elapsed()>=Duration::from_millis(20)||
+change('        if startup_pose_ready && !(md_skip && !in_limp_fall && !powered_off && shutdown_rest.is_none()) {','''        if trial.armed&&(!trial.allowed()||md_skip||md_gate.locked||tick_start.elapsed()>=Duration::from_millis(if setup_frame {60}else{20})||
            !targets.iter().all(|x|x.is_finite())||!snapshot.command.twist.iter().all(|v|*v==0.)||
            trial.phase()==2&&(!driving||!md_wrote)||safety.fallen()||powered_off||
            !safety.feetech_control_status().is_some_and(|v|v.all_joints_fresh&&v.imu_ready&&v.imu_mount_verified&&!v.joints_held&&v.torque_state_confirmed==Some(true))){
               trial.revoke();
         }
-        if startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
+        if !setup_frame && startup_pose_ready && trial.allowed() && !md_skip && bringup!=Bringup::Limp {''')
 change('if md_active && driving {md_gate.locked=true;}','if md_active {md_gate.locked=true;trial.revoke();}')
 change('Ok(applied) => limits.extend(applied.limits),','''Ok(applied) => {
                     if !applied.limits.is_empty(){trial.revoke();}

@@ -18,7 +18,7 @@ fn zero_args(args:&Args)->Result<(),String>{
        }
        trial::BENCH.store(true,Ordering::SeqCst);
     }else{
-       if std::env::var("MD_ZERO").as_deref()!=Ok("mdzero69-q02")||
+       if std::env::var("MD_ZERO").as_deref()!=Ok("mdzero69-q03")||
           cfg!=root.join("candidate.toml")||args.socket!=Path::new("/run/robotd.sock")||
           args.port.as_deref()!=Some("/dev/ttyS2")||std::env::current_exe().ok()!=Some(root.join("robotd-zero"))||
           !trial::protected(root,true)||!trial::protected(cfg,false)||!trial::protected(&root.join("robotd-zero"),false)||

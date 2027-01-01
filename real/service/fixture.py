@@ -23,6 +23,7 @@ def run(binary,folder,params,mode):
   check('.onnx' not in cfg.lower() and str(d/'walk.mdwalk') in cfg,'profile')
   (d/'fixture.toml').write_text(cfg)
   env=dict(PATH='/usr/bin:/bin',HOME=str(d),LANG='C.UTF-8',MD_ZERO='fixture',ORT_DYLIB_PATH='/nonexistent/mdzero-disabled.so',RUST_LOG='warn',TOKIO_WORKER_THREADS='2')
+  if mode=='inclined':(d/'fixture-inclined').touch()
   cmd=[str(binary),'--params',str(d/'fixture.toml')]
   if mode=='normal':
    bad=subprocess.run(cmd,env=env,cwd=d,timeout=6,capture_output=True)
@@ -66,7 +67,11 @@ def run(binary,folder,params,mode):
       st=status()
       steps.append((q,st['phase'],st['cycles']))
       check(st['armed'] and st['phase']==q and not st['aborted'],st)
-     if mode=='premature':send(2)
+     if mode=='inclined':
+      pulse(1,2.45)
+      check(not status()['confirmed_off'],'mock HOME not energized')
+      send(2)
+     elif mode=='premature':send(2)
      else:
       pulse(1,2.45)
       pulse(2,.52)
@@ -87,7 +92,7 @@ def run(binary,folder,params,mode):
      time.sleep(.18)
      stop=status()
      check(stop['aborted'] and not stop['armed'] and stop['phase']==9 and stop['confirmed_off'],stop)
-     check(stop['walk_frames']==0 if mode=='premature' else stop['walk_frames']>=20,stop)
+     check(stop['walk_frames']==0 if mode in ('premature','inclined') else stop['walk_frames']>=20,stop)
      send(1)
      time.sleep(.07)
      check(not status()['armed'] and status()['aborted'],'rearm')

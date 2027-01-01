@@ -18,7 +18,7 @@ io.write_text(text.replace(mark,mark+'''
        Some(crate::feetech::FeetechControlStatus{all_joints_fresh:!std::path::Path::new("fixture-stale").exists(),imu_mount_verified:true,imu_ready:self.imu_ready,
             torque_state_confirmed:Some(self.torque.unwrap_or(false)),joints_held:false})
     }
-''').replace("io.sensors.positions = positions;","io.sensors.positions = positions;io.sensors.imu.gravity=[0.,0.,-1.];").replace(
+''').replace("io.sensors.positions = positions;","io.sensors.positions = positions;io.sensors.imu.gravity=if std::path::Path::new(\"fixture-inclined\").exists(){[0.,0.5,-0.8660254037844386]}else{[0.,0.,-1.]};").replace(
    "self.writes += 1;",'if std::path::Path::new("fixture-bus-error").exists(){return Err(IoError::Simulated)}self.writes += 1;'))
 pol=dc/'policy.rs'
 t=read(pol)
@@ -35,7 +35,7 @@ fn open_from_bytes(_: &Path,_:&[u8])->Result<Network,PolicyError>{
 }
 ''' + t[b:]
 assert 'Session::builder()' not in t and 'libloading::Library::new' not in t
-pol.write_text(t.replace('zero-shadow-01','mdzero69-q01'))
+pol.write_text(t.replace('zero-shadow-01','mdzero69-q02'))
 check=src/'native_check.rs'
 s=read(check).replace('fn resolve_code(', 'pub(super) fn resolve_code(')
 assert s.count('pub(super) fn resolve_code(')==1

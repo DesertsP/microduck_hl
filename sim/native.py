@@ -3,9 +3,11 @@
 from __future__ import annotations
 
 import ctypes as ct
+import platform  # noqa: F401 - re-exported for legacy research callers
 import sys
 from pathlib import Path
 
+import mujoco as mj  # noqa: F401 - re-exported for legacy research callers
 import numpy as np
 
 from microduck.compiler import (

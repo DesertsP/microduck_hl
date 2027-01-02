@@ -4,12 +4,18 @@ import gzip
 import json
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
+from microduck.compat import bind_legacy_lab_paths
 from microduck.paths import FUSION_MANUAL_ROOT, FUSION_FROZEN_ROOT, REPO_ROOT, q12_walk_source
+
+bind_legacy_lab_paths()
+
 from research.impulse import world as w
 from research.experiment01 import skill_models as sm
 from sim.frozen_env import callback, PROFILES
 from sim import native
 import numpy as np
+
+bind_legacy_lab_paths()
 
 D = FUSION_MANUAL_ROOT
 ROOT = REPO_ROOT

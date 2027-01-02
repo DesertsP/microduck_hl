@@ -1,16 +1,12 @@
-# Fusion v1 策略包（`policies/fusion_v1`）
+# `fusion_v1` — Fusion 联合步行 / 恢复 / 坐立冻结策略包
 
-本目录是 Microduck-HL 当前主推的**全程联合优化纯 C 控制器**（抗推、护身、跌倒起身、续行与坐立交接），与 [night01_main](../night01_main/manifest.json) 并列为一等冻结策略包。
+本目录保存经盲测验收的旗舰纯 C 控制策略（零运行时神经网络依赖）：
 
-## 文件清单
-- `walk.c.gz`：冻结运动/抗推/跌倒起身 C 单元（无损 gzip 压缩）。
-- `sit.c.gz`：冻结坐姿站起与交接 C 单元（无损 gzip 压缩）。
-- `gains.json`：12 项锁定的 G37 增益参数与来源摘要（完整历史记录见只读标签 `archive/research-20270102`）。
-- `lock.json`：源码、教师哈希与冻结元数据锁文件。
+- [walk.c.gz](walk.c.gz)：冻结联合步行与连续倒地起身 C 核心
+- [sit.c.gz](sit.c.gz)：冻结坐立与交接（`brake_transfer`）C 核心
+- [gains.json](gains.json)：12 个锁定 G37 步行增益（与 `policies/night01_main/constants.bin` 摘要绑定）
+- [lock.json](lock.json)：原始解压后 SHA-256 冻结校验清单
 
-运行时共用 `policies/night01_main/constants.bin`，无需神经网络推理库或外部权重文件。搭配 `csrc/manual/{manual.c, brake.c}` 可启用手柄遥控（m02）与 95 ms 前瞻起身阻尼制动（m03）。
+叠加 [../supervisor/](../supervisor/)（`command_supervisor.c` 与 `rise_damping.c`）后即生成真机 `fusion-m02` / `fusion-m03` 服务源码（见 [../../real/fusion/build_overlay.py](../../real/fusion/build_overlay.py) 与 [../../real/fusion/DEPLOY.md](../../real/fusion/DEPLOY.md)）。
 
-核验命令（零依赖标准库）：
-```sh
-python -I -B -S policies/verify.py
-```
+在仓库根目录运行 `python -I -B -S policies/verify.py` 可离线核对全部 SHA-256 摘要。

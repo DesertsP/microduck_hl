@@ -1,16 +1,16 @@
 # Microduck-HL 文档索引
 
-[中文首页](../README.md) · [English overview](../README.en.md) · [项目架构指南](ARCHITECTURE.md) · [架构重构迁移记录](MIGRATION.md) · [大文件治理](ARCHIVE_POLICY.md) · [复现指南 / Reproduction](REPRODUCE.md)
+[中文首页](../README.md) · [English overview](../README.en.md) · [项目架构指南](ARCHITECTURE.md) · [复现指南 / Reproduction](REPRODUCE.md)
 
 ## 从目标出发
 
 | 我想做什么 | 从哪里开始 |
 |---|---|
-| 了解代码分层架构、C ABI 头文件与统一 CLI | [项目架构指南](ARCHITECTURE.md) · [大文件与归档治理](ARCHIVE_POLICY.md) · [研究归档总览](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/README.md) |
+| 了解代码分层架构、C11 监管头文件与验证命令 | [项目架构指南](ARCHITECTURE.md) · [基准真值清单](../benchmarks/README.md) · [研究归档总览](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/README.md) |
 | 在 MuJoCo 中跑一步、看动作或导出视频 | [仿真入口](../sim/README.md) · [动作回放与渲染](../sim/ACTIONS.md) |
-| 读控制算法与参数 | [首轮策略包](../policies/README.md) · [开发版控制原理](controller.md) · [策略来源](POLICY_PROVENANCE.md) |
-| 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](LLM_USAGE.md) · [优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md) · [版本谱系](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/CONTROLLER_EVOLUTION.md) |
-| 检查真机证据及适配范围 | [运行时与离线构建](../real/README.md) · [q08 试走](../real/Q08.md) · [q09 主机测试](../real/Q09.md) · [Fusion m01–m03 手柄与起身制动](../real/fusion/PROGRESS.md) · [后续现场反馈](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/FIELD.md) |
+| 读控制算法与参数 | [控制策略与监管层](../policies/README.md) · [开发版控制原理](night01/controller_walkthrough.md) · [策略来源](POLICY_PROVENANCE.md) |
+| 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](night01/LLM_USAGE.md) · [优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md) · [版本谱系](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/CONTROLLER_EVOLUTION.md) |
+| 检查真机证据及适配范围 | [运行时与离线构建](../real/README.md) · [q08 试走](../real/q09/Q08.md) · [q09 主机测试](../real/q09/Q09.md) · [Fusion m01–m03 部署与起身阻尼](../real/fusion/PROGRESS.md) · [后续现场反馈](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/FIELD.md) |
 | 复算首页表格 | 在仓库根目录运行 `python docs/check_readme.py`，从[归档记录逐项计数](check_readme.py) |
 | 查看全程任务、复跌及坐立结果 | [交互对照](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/dashboard.html) · [同步回放](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/replay.html) · [盲测结论](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md) · [核验与导出](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/README.md) |
 | 回看早期受推、起身和停止测试 | [离线看板](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/dashboard.html) · [24 秒同步回放](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/journey.html) · [使用入口](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/README.md) · [归档复核](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/REPRODUCE.md) |
@@ -43,7 +43,7 @@
 
 ## 首轮档案
 
-- **计划与评分**　[首轮任务书](../CHALLENGE.current.md) · [研究路线](plan.md) · [12 小时安排](night-01.md) · [最终验收口径](acceptance.current.md)
+- **计划与评分**　[首轮任务书](../CHALLENGE.current.md) · [研究路线](night01/plan.md) · [12 小时安排](night01/schedule.md) · [最终验收口径](acceptance.current.md)
 - **冻结输入**　[开跑前任务书](../CHALLENGE.md) · [原验收条文](acceptance.md) · [冻结清单](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FROZEN.json)。这些文件保留冻结时的措辞。
 - **执行证据**　[前期探索](references.md#m0-开发记录) · [进度](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/PROGRESS.md) · [里程碑](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/MILESTONES.md) · [批次登记](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/EXPERIMENT_REGISTRY.csv) · [离线交互页](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REVIEW.html)
 - **复核**　[首轮归档说明](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPRODUCE.md) · [策略来源与限制](POLICY_PROVENANCE.md) · [第三方资料](references.md)

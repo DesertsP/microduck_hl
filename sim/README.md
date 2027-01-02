@@ -31,12 +31,12 @@ uv run python -m sim --task pivot --view
 ## 重算指定场景
 
 ```sh
-uv run python -m sim --case r000000 --require-exact
-uv run python -m sim --case r004852 --require-exact
-uv run python -m sim.check --extended --exact
+uv run --locked python -m sim --case r000000 --require-exact
+uv run --locked python -m sim --case r004852 --require-exact
+uv run --locked python -m sim.check_walk --extended --exact
 ```
 
-使用随仓库提供的轻量化基准 [official01_cases.json.gz](../benchmarks/official01_cases.json.gz) 重建场景（全量 37,376 例原始设计/统计档保存在只读标签 `archive/research-20270102`）。控制器每帧只能读取机载观测和指令。仿真结束后才读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据用 [revision.py](../src/microduck/eval/revision.py) 分别计分。
+使用随仓库提供的轻量化基准 [night01_sim_cases.json.gz](../benchmarks/night01_sim_cases.json.gz) 重建场景（全量 37,376 例原始设计/统计档保存在只读标签 `archive/research-20270102`）。控制器每帧只能读取机载观测和指令。仿真结束后才读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据由 [scoring.py](scoring.py) 分别计分。
 
 短验证选择 6 个案例，扩展验证增加长站、两档直行、连续起停和一次到达后跌倒，共 11 个案例。覆盖到的场景可以复核本地构建。37,376 个正式场景 ID 均可运行纯代码配置。正式 walk 输入共有 17,920 个，编号从 r000000 到 r017919。扩展验证没有重跑全部 17,920 个场景，不改变正式成绩。
 
@@ -48,18 +48,18 @@ uv run python -m sim.check --extended --exact
 
 ```sh
 uv run --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
-uv run --locked --extra baseline python -m sim.check --model /path/to/policy.onnx --exact
+uv run --locked --extra baseline python -m sim.check_walk --model /path/to/policy.onnx --exact
 ```
 
 倍率都为 1。导出设置头腿滤波为 1/1，执行设置 0.5/0.7。三组分别重置到同一随机化个体。基准只单独跑对照，没有接管纯代码控制。未持有模型时可以直接查 [逐项对照表](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/evidence/official01_walk.md)。
 
 ## 从哪里来的
 
-- 物理模型与 C 引擎驱动已统一收敛至 [src/microduck/physics](../src/microduck/physics/) 与 [src/microduck/sim_engine](../src/microduck/sim_engine/)，不再需要代码生成同步脚本。
-- [驱动与接触](../csrc/engine/engine.c)、[共享策略](../policies/night01_main/controller.c)、[常量清单](../policies/night01_main/manifest.json) 和 [计分](../src/microduck/eval/scoring.py) 直接使用已登记版本。仿真从 `policies/night01_main/` 加载策略，使用 [核心冻结记录](../policies/night01_main/frozen.lock.json) 中的摘要核对清单、C 引擎源码和常量。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
-- [资产导出工具](export_assets.py) 只用于维护。它核对锁定的上游目录和原合约摘要，复制 38 个网格及 2 个 XML，提取关节顺序、home、限位、刚体惯量和驱动数值。完整合约与原模型不随仓库分发。上游来源与限制见 [NOTICE](../NOTICE)。
+- 物理模型、C 引擎驱动与评分全部自包含在 `sim/` 内：[physics/](physics/)、[rollouts/](rollouts/)、[engine/engine.c](engine/engine.c) 与 [scoring.py](scoring.py)，不再需要代码生成同步脚本。
+- [驱动与接触](engine/engine.c)、[共享策略](../policies/night01_main/controller.c)、[常量清单](../policies/night01_main/manifest.json) 直接使用已登记版本。仿真从 `policies/night01_main/` 加载策略，使用 [核心冻结记录](../policies/night01_main/frozen.lock.json) 中的摘要核对清单、C 引擎源码和常量。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
+- [资产导出工具](maint/export_assets.py) 只用于维护。它核对锁定的上游目录和原合约摘要，复制 38 个网格及 2 个 XML，提取关节顺序、home、限位、刚体惯量和驱动数值。完整合约与原模型不随仓库分发。上游来源与限制见 [NOTICE](../NOTICE)。
 - Windows 通过锁定的 triton-windows 软件包取得 TinyCC，只执行其中的 CPU 编译工具。tcc.exe 必须与首轮实验冻结清单摘要一致。Linux 使用 Zig 0.14.1，见下方 Ubuntu 对照。macOS 尚未验证。编译器与平台的浮点差异可能改变哈希，长回合甚至可能改变结局。跨平台先检查 `same_verdict`，不得将不同轨迹称为逐字节一致。
-- 首次安装后可以加 `--offline`，例如 `uv run --locked --offline python -m sim`。本地缓存位于 sim/.venv 和 sim/.build。若缺少已归档的设计和统计文件，请用完整检出。只看默认仿真不需要下载历史轨迹。
+- 首次安装后可以加 `--offline`，例如 `uv run --locked --offline python -m sim`。本地虚拟环境位于仓库根 `.venv`，C 编译缓存位于 `sim/.build`。
 
 ## 复现验证记录
 
@@ -73,6 +73,6 @@ uv run --locked --extra baseline python -m sim.check --model /path/to/policy.onn
 
 在 Ubuntu 上，r004852 跑到 4,108 帧，因航向和横偏未过，未复现 Windows 第 241 帧的跌倒。r004806 在 Ubuntu 通过，在 Windows 到达后跌倒。操作系统、编译器、数学库和求解器构建同时变化，尚未分离各因素的贡献。不能把跨平台差异算作策略改进。Ubuntu 复核用系统 Python 覆盖了默认的 3.12.9 补丁版本。
 
-`sim.check` 检查同一进程内重复复位、生成代码与源文件的一致性、参考结果和判据。任何判定或失败原因不同均返回非零。`--exact` 还要求轨迹摘要一致。图形预览用的姿态采集在成功与跌倒样本均核对过，不影响模拟输出；已实测 Windows 的起身交互窗口，Linux 验证了 EGL 离屏导出。
+`sim.check_walk` 检查同一进程内重复复位、参考结果和判据。任何判定或失败原因不同均返回非零。`--exact` 还要求轨迹摘要一致。图形预览用的姿态采集在成功与跌倒样本均核对过，不影响模拟输出；已实测 Windows 的起身交互窗口，Linux 验证了 EGL 离屏导出。
 
 本入口不写入正式成果目录，也不连接设备。硬件接口与真机验证不在范围内。

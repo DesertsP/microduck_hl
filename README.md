@@ -33,7 +33,7 @@
 
 - **[第 1 小时](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/MILESTONES.md) · 跑通直线行走。** 同样的仿真直行测试，Code Policy 比 NN Policy 走得更直，横向偏移更小。
 - **[首次真机部署](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md) · 一次成功。** 机器人不用手扶就站稳了。用手柄让它往前走，步子很稳，但左右拨摇杆却转不了弯。这次试走让我们把后退、横移和转向提到了前面。
-- **[12 小时后](docs/night-01.md) · 长距离和反复起停暴露了问题。** Code Policy 在 7,168 回合仿真中的[跌倒率为 0.13%](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md)，所有跌倒都发生在 10 米直行和反复起停中。
+- **[12 小时后](docs/night01/schedule.md) · 长距离和反复起停暴露了问题。** Code Policy 在 7,168 回合仿真中的[跌倒率为 0.13%](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md)，所有跌倒都发生在 10 米直行和反复起停中。
 - **[真机试走](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/FIELD.md) · 木地板上走得稳，换到软垫就容易摔。** 操作者还发现，后退往往在头一两步就出问题。我们把不同地面分开测，专门改了后退起步。[改过的版本](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/v2/g37/README.md)在 10,552 组仿真里比试走时的版本少摔了 37.6%。
 - **[行走中受推](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/REPORT.md) · 加大推力，看它能不能稳住。** 我们按推的力度和持续时间分了九档。改进 Code Policy 的落脚动作后，跌倒率从 51.95% 降到 24.26%。输给 NN Policy 的恰好是最轻的两档。
 - **[一次回放](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/journey.html) · 为什么一只机器人自己起来了，另一只还躺着？** 用户看到用 NN Policy 的机器人自己站了起来。我们检查了这段 7 秒的回放，发现 Code Policy 只运行了行走程序。我们接上起身程序，[把测试延长到 24 秒](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/LONG.md)。在三组都跌倒的 365 次早期测试里，当时的 Code Policy 站起来要 3.90 秒，NN Policy 要 1.52 秒（中位数）。
@@ -112,7 +112,7 @@ uv run --locked python -m sim --task hop_stable --view --rate 0.25
 
 ## 代码如何控制双足机器人
 
-[Code Policy](policies/night01_main/controller.c)以 50 Hz 工作。每帧接收 61 维输入，包括重力方向、角速度、关节角和速度、上一帧动作与本帧指令。它估计机身倾倒趋势，处理起步、转向和收步，输出相对 HOME 姿态的 14 个原始动作量。[执行层](csrc/engine/engine.c#L105-L145)再应用倍率、滤波和关节限位。控制器只能使用机载观测和指令，仿真器保留真实接触状态和注入的延迟用于评测。
+[Code Policy](policies/night01_main/controller.c)以 50 Hz 工作。每帧接收 61 维输入，包括重力方向、角速度、关节角和速度、上一帧动作与本帧指令。它估计机身倾倒趋势，处理起步、转向和收步，输出相对 HOME 姿态的 14 个原始动作量。[执行层](sim/engine/engine.c#L105-L145)再应用倍率、滤波和关节限位。控制器只能使用机载观测和指令，仿真器保留真实接触状态和注入的延迟用于评测。
 
 ### AI 怎样改进一次收步
 
@@ -136,7 +136,7 @@ uv run --locked python -m sim --task hop_stable --view --rate 0.25
 
 ### 直行对照
 
-![同一版 Code Policy 以 0.16 m/s 指令起步，两台虚拟机器分别继续前进和反向失衡](docs/walk.gif)
+![同一版 Code Policy 以 0.16 m/s 指令起步，两台虚拟机器分别继续前进和反向失衡](docs/sim/walk.gif)
 
 *同一条 0.16 m/s 的 10 米直行指令，两台不同的虚拟机器人。画面同步展示前 4.82 秒，x 是相对起点的前向位移。左侧 `r004096` 最终完成 10 米，右侧 `r004852` 先前进、再后退，触发跌倒判定。*
 

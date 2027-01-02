@@ -17,7 +17,7 @@ uv run --locked python -m sim --task hop_stable --view --rate 0.25
 **一次生成整套本地回放。** 运行下面的第一条命令，等它打印 `index.html` 的路径，用浏览器打开。可以点选 13 项标称演示和一个指定翻滚工况、拖动进度条、调速、打开每项的完整 JSON。第二条命令演示单独导出 MP4。
 
 ```sh
-uv run --locked --extra video python -m sim.gallery
+uv run --locked --extra video python -m sim.render.gallery
 uv run --locked --extra video python -m sim --task rise_left --video runs/rise_left.mp4
 ```
 
@@ -27,14 +27,14 @@ uv run --locked --extra video python -m sim --task rise_left --video runs/rise_l
 
 ## 重建首页动图
 
-[首页可视化](../README.md#仿真可视化)和[局限章节的翻滚对照](../README.md#目前的局限)合计 5 组、18 个独立回合。[拼图脚本](montage.py)直接用仿真器的关节和机身状态渲染每个视角。所有格子展示的是本次回合的汇总指标。进度条按各自时长变化，短回合停留在最后一个实测姿态。图中的并列回合没有共享控制器状态，不能用来判断动作之间的交接。
+[首页可视化](../README.md#仿真可视化)和[局限章节的翻滚对照](../README.md#目前的局限)合计 5 组、18 个独立回合。[拼图脚本](render/montage.py)直接用仿真器的关节和机身状态渲染每个视角。所有格子展示的是本次回合的汇总指标。进度条按各自时长变化，短回合停留在最后一个实测姿态。图中的并列回合没有共享控制器状态，不能用来判断动作之间的交接。
 
 从仓库根目录运行。前两条命令分别生成全部五组和单独一组，第三条重建[直行对照](../README.md#直行对照)。每次请指定新目录或新文件，保留已有结果。
 
 ```sh
-uv run --locked --extra video python -m sim.montage runs/panels
-uv run --locked --extra video python -m sim.montage runs/roll-only --group roll
-uv run --locked --extra video python -m sim.preview runs/walk.gif
+uv run --locked --extra video python -m sim.render.montage runs/panels
+uv run --locked --extra video python -m sim.render.montage runs/roll-only --group roll
+uv run --locked --extra video python -m sim.render.walk_gif runs/walk.gif
 ```
 
 | `--group` | 从左至右、从上至下 | 如何读数 |
@@ -94,12 +94,11 @@ uv run --locked python -m sim --task rise_left --mode release --view
 ## 复核方法与实测
 
 ```sh
-uv run --locked python -m sim.action_check --exact
-uv run --locked python -m sim.action_check --extended --jobs 2 --exact
-uv run --locked python -m sim.action_check --all --jobs 7 --exact
+uv run --locked python -m sim.check_skills --exact
+uv run --locked python -m sim.check_skills --extended --jobs 4 --exact
 ```
 
-三种检查先对 13 个标称动作验证姿态采集、踢球轨迹和跨任务复位，再分别复算 24、148 或 19,456 个已披露场景。快速集含 11 个已知失败例，扩展集覆盖技能与各正式干扰组合、四个方向与全部 14 种起身模式。全量检查占用较多 CPU，`--jobs` 默认 1。只有在所有控制决策结束后才读取原始分数。任何判定差异都会返回非零，`--exact` 另要求轨迹和可比指标一致。
+两种检查先对 13 个标称动作验证姿态采集、踢球轨迹和跨任务复位，再分别复算 24（快速集）或 148（扩展集）个已披露场景（全量 19,456 例原始设计/统计档保留在只读标签 `archive/research-20270102`）。快速集含 11 个已知失败例，扩展集覆盖全部 137 个技能/干扰/四向起身模式组合。只有在所有控制决策结束后才读取原始分数。任何判定差异都会返回非零，`--exact` 另要求轨迹和可比指标一致。
 
 | Windows x64，Python 3.12.9，MuJoCo 4.2.0，TinyCC | 数量 | 复算结果 |
 |---|---:|---|
@@ -108,10 +107,10 @@ uv run --locked python -m sim.action_check --all --jobs 7 --exact
 
 复现一致率与动作成功率分别统计。13 个标称动作中 12 项通过，翻滚失败。这组演示没有用来评估泛化。不同平台浮点行为可能改变轨迹和结局。正式批次与统计见[原始结果](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md)。
 
-在 WSL Ubuntu 24.04、系统 Python 3.12.3、MuJoCo 4.2.0 和 Zig 0.14.1 下，标称结果同为 12/13，快速集 24/24 项判定一致，轨迹摘要 0/24 一致。使用 `python -m sim.action_check` 只要求判定一致。坐姿准备阶段的轨迹摘要属于精确对照，初态资格属于判定。Linux 另用 EGL 验证了右脚踢球视频。Windows 验证了交互窗口、14 个片段的 MP4 解码、Chrome 本地回放与半速切换。
+在 WSL Ubuntu 24.04、系统 Python 3.12.3、MuJoCo 4.2.0 和 Zig 0.14.1 下，标称结果同为 12/13，快速集 24/24 项判定一致，轨迹摘要 0/24 一致。使用 `python -m sim.check_skills` 只要求判定一致。坐姿准备阶段的轨迹摘要属于精确对照，初态资格属于判定。Linux 另用 EGL 验证了右脚踢球视频。Windows 验证了交互窗口、14 个片段的 MP4 解码、Chrome 本地回放与半速切换。
 
 ## 代码与参数来源
 
-[动作入口](actions.py) 调用冻结包的 `duck_action` 和 `duck_step`，通过[试验接口](../csrc/engine/fixture.h) 传递动作编号、状态和联锁信号。所有动作与起身都调用同一个 [C 控制器](../policies/night01_main/controller.c)，只在仿真层为起身增加全身地面碰撞，为技能增加球和独立观测通道。控制器读不到仿真评分或接触真值。
+[技能调度入口](rollouts/skills.py) 调用冻结包的 `duck_action` 和 `duck_step`，通过[试验接口](engine/fixture.h) 传递动作编号、状态和联锁信号。所有动作与起身都调用同一个 [C 控制器](../policies/night01_main/controller.c)，只在仿真层为起身增加全身地面碰撞，为技能增加球和独立观测通道。控制器读不到仿真评分或接触真值。
 
-[动作环境模块](action_env.py) 直接复用 `microduck.sim_engine` 与冻结物理/保护/计分逻辑，并通过 [benchmarks/official01_cases.json.gz](../benchmarks/official01_cases.json.gz) 校验全部 24 例快速与 148 例扩展归档场景。初态文件 `sim/seat.bin` 是原试验 `load3-2` 的静态反馈系数，来自 `gains01sitstand/m3.npz` 和冻结坐姿参数。只在 `from_seated` 的前 150 帧使用，切换时清零控制器私有状态，保留世界、传感器历史和电机队列。[导出程序](export_seat.py) 供维护者溯源，独立运行已包含所需常量。技能和起身不接收 `--model`，完整机器人服务和手柄压力套件不在本入口范围内。
+[动作环境模块](rollouts/skills_env.py) 直接复用 `sim/rollouts/walk.py` 与冻结物理/保护/计分逻辑，并通过 [benchmarks/night01_sim_cases.json.gz](../benchmarks/night01_sim_cases.json.gz) 校验全部 24 例快速与 148 例扩展归档场景。初态文件 `sim/seat.bin` 是原试验 `load3-2` 的静态反馈系数，来自 `gains01sitstand/m3.npz` 和冻结坐姿参数。只在 `from_seated` 的前 150 帧使用，切换时清零控制器私有状态，保留世界、传感器历史和电机队列。[导出程序](maint/export_seat.py) 供维护者溯源，独立运行已包含所需常量。技能和起身不接收 `--model`，完整机器人服务和监管压力套件不在本入口范围内。

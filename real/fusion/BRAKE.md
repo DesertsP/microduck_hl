@@ -18,15 +18,7 @@
 
 只在起身策略成功给出目标且躯干接近直立时，根据重力和俯仰角速度预测 95 ms 后的后仰趋势。按预测幅度逐渐加入两侧髋俯仰与颈部补偿，重新按原有关节余量限幅。保留冻结单元、常规步行、手柄时效、起身许可、超时和交接。开发阶段扫描髋、膝、踝、颈的独立和组合修正，最终只用髋和颈。
 
-在仓库根目录准备原先的 Zig 对照环境后运行以下命令。模型和契约指纹、滤波、步长、输入指纹、每例结果保存在 brake_results.json.gz。使用与原测试一致的 Python 环境。
-
-```bash
-python fusion_manual/brake_build.py
-(cd local/manual-board && ~/.cache/microduck-first-trial-69/ziglang/zig cc -target x86_64-windows-gnu -O2 -ffp-contract=off -shared brake.c -o brake.dll)
-# 以下使用 Windows 仿真环境
-python -B -m fusion_manual.brake_test
-python fusion_manual/brake_report.py
-```
+模型和契约指纹、滤波、步长、输入指纹、每例结果保存在 [benchmarks/fusion_rise_damping_m03.json.gz](../../benchmarks/fusion_rise_damping_m03.json.gz)。原始 Zig 960 组离线脚本保留于只读归档标签 `archive/research-20270102`（`fusion_manual/brake_test.py`）；在当前主分支中可直接通过 `sim.rollouts.supervisor_bench.compose_rise_damping_bench_source()` 组装并用相同版本的 Zig CC 复核任意场景。
 
 每组配对相同的机体、地面、初态、噪声和冲量。第 50 帧起施加 100 ms 冲量，速度始终为零，第 120 帧起允许起身。开发和留出为 0.92 N·s，压力组采用八方向 0.80 或 1.05 N·s。另有无推力松杆停车组。ONNX 使用连续运行的原步行模型，冻结 Fusion 使用 task_r，m02 与 m03 模拟服务完成起身后清空控制器并保留上次动作的交接。未模拟完整设备总线和手柄心跳。首次跌倒后，从整段第 121 帧和首次跌倒下一帧中较晚的一帧起，身体倾角小于 20° 且高度大于 7 cm 视为接近直立。此后任意物理子步低于 7 cm 或倾角超过 45° 等跌倒条件记为再倒。统计自接近直立起两秒最大平面偏移、1.4 秒后仰峰值。末段需保持直立、0.8 秒平移小于 25 mm、偏航变化小于 0.15 rad。跌后恢复成功还要求无硬失败和故障，带交接接口的策略必须报告完成。中途再倒后仍可能完成恢复。
 

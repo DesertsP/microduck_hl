@@ -1,48 +1,66 @@
-"""Tests for the unified C compiler wrapper and include/microduck headers."""
+"""Tests for C compilation, ``policies/supervisor`` header includes, defines, and ``CPolicy``."""
 
 from __future__ import annotations
 
 import ctypes as ct
-from pathlib import Path
 
-from microduck.compiler import compile_source, load_library
+import numpy as np
+import pytest
+
+from policies.verify import NIGHT01_DIR, verify_night01_policy
+from sim.compiler import CPolicy, compile_source, load_library
 
 
-def test_compile_with_microduck_headers_and_defines(tmp_path: Path) -> None:
-    code = r"""
-#include "microduck/abi.h"
-#include "microduck/fusion_state.h"
+def test_compile_with_supervisor_headers_and_defines() -> None:
+    code = """
+    #include "supervisor/abi.h"
+    #include "supervisor/rise_damping.h"
 
-#ifndef TEST_BIAS
-#define TEST_BIAS 0
-#endif
+    API int abi_obs_dim(void) {
+    #ifdef TEST_ADD_ONE
+        return MD_OBS_DIM + 1;
+    #else
+        return MD_OBS_DIM;
+    #endif
+    }
 
-API int abi_probe(void) {
-    return MD_OBS_DIM * 100 + MD_ACT_DIM + TEST_BIAS;
-}
+    API double damp_lead(void) {
+        return MD_DAMP_PREDICT_LEAD_S;
+    }
+    """
+    lib_plain = load_library(compile_source("test_sup_hdr_plain", code))
+    lib_plain.abi_obs_dim.restype = ct.c_int
+    lib_plain.damp_lead.restype = ct.c_double
+    assert lib_plain.abi_obs_dim() == 61
+    assert lib_plain.damp_lead() == 0.095
 
-API int state_probe(void) {
-    return MD_S_TASK_MODE + MD_S_RISE_FLOW_DONE + MD_SEAT_DONE;
-}
-"""
-    lib_a_path = compile_source("header_probe", code, cache_dir=tmp_path)
-    lib_a_again = compile_source("header_probe", code, cache_dir=tmp_path)
-    assert lib_a_path == lib_a_again
-
-    lib_b_path = compile_source(
-        "header_probe",
-        code,
-        defines={"TEST_BIAS": 7},
-        cache_dir=tmp_path,
+    lib_flagged = load_library(
+        compile_source("test_sup_hdr_flagged", code, defines={"TEST_ADD_ONE": 1})
     )
-    assert lib_b_path != lib_a_path
+    lib_flagged.abi_obs_dim.restype = ct.c_int
+    assert lib_flagged.abi_obs_dim() == 62
 
-    lib_a = load_library(lib_a_path)
-    lib_b = load_library(lib_b_path)
-    lib_a.abi_probe.restype = ct.c_int
-    lib_a.state_probe.restype = ct.c_int
-    lib_b.abi_probe.restype = ct.c_int
 
-    assert lib_a.abi_probe() == 6114
-    assert lib_b.abi_probe() == 6121
-    assert lib_a.state_probe() == 3600 + 3753 + 902
+def test_cpolicy_step_reset_and_validation() -> None:
+    meta = verify_night01_policy()
+    ctrl = CPolicy.from_source(
+        NIGHT01_DIR / "controller.c",
+        NIGHT01_DIR / "constants.bin",
+        expected_doubles=meta["doubles"],
+    )
+    obs = np.zeros(61, dtype=np.float64)
+    obs[5] = -1.0
+
+    ctrl.reset()
+    rc1, u1 = ctrl.step(obs)
+    assert rc1 == 0
+    assert u1.shape == (14,)
+    assert np.isfinite(u1).all()
+
+    ctrl.reset()
+    rc2, u2 = ctrl.step(obs)
+    assert rc2 == rc1
+    np.testing.assert_array_equal(u1, u2)
+
+    with pytest.raises(ValueError):
+        ctrl.step(np.zeros(10, dtype=np.float64))

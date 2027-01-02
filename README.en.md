@@ -35,7 +35,7 @@ Each row uses the versions from the linked study. [Watch a replay](https://githu
 |---|---|---|
 | [First hour](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/MILESTONES.md) | The robot walked straight in simulation with Code Policy. | It showed less lateral drift than NN Policy on the same test. |
 | [First hardware deployment](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md) | It worked on the first try. The robot stood without support and then walked steadily forward under joystick control. | The operator couldn’t steer yet. Backward steps, sidesteps and turns became the next priorities. |
-| [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Code Policy had a [0.13% fall rate](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md) across 7,168 trials. All falls occurred on 10 m walks or during repeated starts and stops. |
+| [After 12 hours](docs/night01/schedule.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Code Policy had a [0.13% fall rate](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md) across 7,168 trials. All falls occurred on 10 m walks or during repeated starts and stops. |
 | [Testing on wood and mats](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [The revised gait](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/v2/g37/README.md) recorded 37.6% fewer falls than the field version in 10,552 paired simulations. |
 | [Push recovery](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against NN Policy. First falls dropped from 51.95% with the previous gait to 24.26% with Code Policy. NN Policy still led at the two lightest levels. |
 | [User review of the replay](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/journey.html) | A user noticed NN Policy getting back up while the robot running Code Policy lay still. The seven-second replay omitted the get-up routine for Code Policy. | We connected the service and ran [24-second trials](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for Code Policy and 1.52 s for NN Policy. |
@@ -114,7 +114,7 @@ uv run --locked python -m sim --task hop_stable --view --rate 0.25
 
 ## How the controller works
 
-[Code Policy](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](csrc/engine/engine.c#L105-L145) applies scaling, filtering and joint limits. Only onboard observations and commands reach the controller. The simulator keeps true contact states and injected delays for evaluation.
+[Code Policy](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](sim/engine/engine.c#L105-L145) applies scaling, filtering and joint limits. Only onboard observations and commands reach the controller. The simulator keeps true contact states and injected delays for evaluation.
 
 ### How the agent improved stopping
 
@@ -138,7 +138,7 @@ In the [first-round report](https://github.com/DesertsP/microduck_hl/blob/archiv
 
 ### Two walks with the same policy
 
-![Two virtual robots receive the same 0.16 m/s command. One walks ahead while the other reverses and loses balance.](docs/walk.gif)
+![Two virtual robots receive the same 0.16 m/s command. One walks ahead while the other reverses and loses balance.](docs/sim/walk.gif)
 
 *The first 4.82 seconds of two simulated 10 m walks at a commanded 0.16 m/s. The x readout measures forward displacement from the start. Left, `r004096` went on to finish 10 m. Right, `r004852` moved forward, reversed and crossed the fall threshold.*
 

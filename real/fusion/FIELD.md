@@ -48,4 +48,4 @@ m01 现场运行，前后各采集约 300 秒。首轮关闭自动起身，第�
 
 用户确认跌倒后电池脱落。第 5129 至 5157 帧共 29 帧，未纳入完整窗口。手柄回零，身体从前倾 17.6° 变为后仰 18.2°，一度回到后仰 10.5°，随后侧倾分量达到 28.3°，最后一帧后仰 82.5°。初次后仰缓解后仍可能再次失稳。记录缺结束包，无法确认最终交接状态，未计为超时。整机断电后临时配置不保留。
 
-[逐窗结果、末段姿态及原始文件 SHA-256](../../benchmarks/field_comparison.json) 由 [field_compare.py](../../src/microduck/telemetry/field_compare.py) 从本地归档生成。在仓库根目录执行 `uv run microduck telemetry` 可复算。录制原件与视频留在本地。
+[逐窗结果、末段姿态及原始文件 SHA-256](../../benchmarks/fusion_field_m02_m03.json) 由 [field_compare.py](field_compare.py) 从本地归档生成。在仓库根目录执行 `python -I -B -S real/fusion/field_compare.py --check` 可复算。录制原件与视频留在本地。

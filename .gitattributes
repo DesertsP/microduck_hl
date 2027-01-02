@@ -9,5 +9,5 @@
 *.mp4 binary
 *.gif binary
 *.webp binary
-csrc/** linguist-detectable=true
-include/** linguist-detectable=true
+policies/supervisor/** linguist-detectable=true
+sim/engine/** linguist-detectable=true

@@ -1,13 +1,10 @@
-"""Shared pytest helpers for Microduck-HL."""
+"""Shared pytest helpers for optional private local assets."""
 
 from __future__ import annotations
 
-from microduck.paths import local_dir
+from sim.paths import local_dir
 
 
-def has_local_onnx_bundle() -> bool:
+def has_local_onnx() -> bool:
     """Return True when private staged ``local/model/policy.onnx`` is available."""
-    loc = local_dir()
-    return (loc / "model" / "policy.onnx").is_file() and (
-        loc / "robot" / "scene_walk_backlash.xml"
-    ).is_file()
+    return (local_dir() / "model" / "policy.onnx").is_file()

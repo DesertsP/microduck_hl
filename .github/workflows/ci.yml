@@ -19,25 +19,24 @@ jobs:
           enable-cache: true
 
       - name: Sync unified Python environment
-        run: uv sync --group dev
+        run: uv sync --group dev --extra video
 
       - name: Lint with ruff
-        run: uv run ruff check src tests sim real/fusion_overlay.py
+        run: uv run ruff check policies sim tests real/fusion
 
-      - name: Type-check core package with mypy
-        run: uv run mypy src/microduck
+      - name: Type-check core typed modules with mypy
+        run: uv run mypy
 
-      - name: Verify frozen policies, C engine, manifests, and doc links
+      - name: Verify frozen policies, README summary, and repository hygiene (stdlib)
         run: |
-          python3 -I -B -S policies/verify.py
-          uv run microduck verify
-          uv run microduck audit-readme
-          uv run microduck audit-links
+          python3 -I -B -S policies/verify.py --list
+          python3 -I -B -S docs/check_readme.py
+          python3 -I -B -S tests/repo_hygiene.py
 
       - name: Run full pytest regression suite
         run: uv run pytest -v
 
-      - name: Run bit-exact simulator walk and action regression checks
+      - name: Run bit-exact simulator walk and skill regression checks
         run: |
-          uv run python -m sim.check --exact
-          uv run python -m sim.action_check --jobs 2
+          uv run python -m sim.check_walk --exact
+          uv run python -m sim.check_skills --jobs 2

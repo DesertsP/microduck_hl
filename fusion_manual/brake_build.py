@@ -1,27 +1,53 @@
+"""Compose Fusion manual + m03 predictive rise-braking C units via preprocessor switches.
+
+Replaces fragile string-replace source patching with clean C11 header includes
+and explicit ``#define`` configuration flags.
+"""
+
+from __future__ import annotations
+
 from pathlib import Path
-import gzip
-D=Path(__file__).resolve().parent
+
+from microduck.integrity import verify_fusion_freeze
+from microduck.paths import FUSION_MANUAL_ROOT, local_dir
+
+D: Path = FUSION_MANUAL_ROOT
 
 
-def overlay():
-    manual=(D/'manual.c').read_text()
-    assert manual.count('return rise_flow(')==1
-    return (D/'brake.c').read_text()+manual.replace('return rise_flow(', 'return damped_rise(')
+def overlay(*, enable_brake: bool = True, supervised_lease: bool = False) -> str:
+    """Build the manual controller C fragment with clean compile-time flags."""
+    defines = []
+    if enable_brake:
+        defines.append("#define MD_ENABLE_RISE_BRAKE 1")
+    if supervised_lease:
+        defines.append("#define MD_SUPERVISED_RISE_LEASE 1")
+    header = ("\n".join(defines) + "\n") if defines else ""
+    parts = [header]
+    if enable_brake:
+        parts.append((D / "brake.c").read_text(encoding="utf-8"))
+    parts.append((D / "manual.c").read_text(encoding="utf-8"))
+    return "\n".join(parts)
 
 
-def source():
-    bench=(D/'bench.c').read_text().replace('if(b.actor==3){','''if(b.actor>=3){
-        /* Mirror field_handoff: clear controller and pad after RECOVERED.
-           The engine retains the last delivered actions. */
-        if(s[3753]){
-            memset(s,0,4096*sizeof(double));
-            memset(c,0,sizeof(*c));
-        }''')
-    frozen=gzip.decompress((D.parent/'research/fusion/frozen/walk.c.gz').read_bytes())
-    code=overlay().replace('return damped_rise(', 'return (brake_enabled?damped_rise:rise_flow)(')
-    bench=bench.replace('b.actor=actor;', 'brake_enabled=actor==4;b.actor=actor;')
-    return frozen+b'\nstatic int brake_enabled;\n'+(code+bench).encode()
+def source() -> bytes:
+    """Assemble the complete dual-mode (m02/m03) simulation benchmark translation unit."""
+    frozen_walk, _, _ = verify_fusion_freeze()
+    preamble = (
+        "\n#define MD_RUNTIME_BRAKE_TOGGLE 1\n"
+        "#define MD_FIELD_HANDOFF_RESET 1\n"
+    )
+    body = "\n".join(
+        (
+            preamble,
+            (D / "brake.c").read_text(encoding="utf-8"),
+            (D / "manual.c").read_text(encoding="utf-8"),
+            (D / "bench.c").read_text(encoding="utf-8"),
+        )
+    )
+    return frozen_walk + body.encode("utf-8")
 
 
-if __name__=='__main__':
-    (D.parent/'local/manual-board/brake.c').write_bytes(source())
+if __name__ == "__main__":
+    out_dir = local_dir() / "manual-board"
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "brake.c").write_bytes(source())

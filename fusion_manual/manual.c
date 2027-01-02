@@ -1,139 +1,202 @@
 /* Append to verified frozen walk.c. One zero-initialized context per robot.
-   seq and sent_ms are from the last real sample, never the policy tick.
-   sent_ms uses the same trusted monotonic timebase as now_ms. */
-typedef struct {
-    long long now_ms, sent_ms, seq;
-    int owner, authorized, stop, emergency;
-    double twist[3];
-} Pad;
-typedef struct {
-    long long clock, sent, seq, barrier;
-    int owner, armed, fault;
-    double target[3];
-} Manual;
+ * seq and sent_ms are from the last real sample, never the policy tick.
+ * sent_ms uses the same trusted monotonic timebase as now_ms.
+ *
+ * Compile-time configuration switches (replaces fragile Python str.replace):
+ *   - MD_ENABLE_RISE_BRAKE=1      Use m03 damped_rise() during fall recovery.
+ *   - MD_RUNTIME_BRAKE_TOGGLE=1   Select rise_flow vs damped_rise via md_brake_enabled.
+ *   - MD_SUPERVISED_RISE_LEASE=1  Defer post-fall lease checks to robotd supervisor.
+ */
+#include "microduck/abi.h"
+#include "microduck/fusion_state.h"
+#include "microduck/manual_pad.h"
 
-static void disarm(Manual *m, long long now){
-    m->armed=0;
-    m->barrier=now;
-    memset(m->target,0,sizeof(m->target));
+#if defined(MD_ENABLE_RISE_BRAKE) && MD_ENABLE_RISE_BRAKE
+#define MD_RISE_STEP(p, s, o, u, flags, go) damped_rise((p), (s), (o), (u), (flags), (go))
+#elif defined(MD_RUNTIME_BRAKE_TOGGLE) && MD_RUNTIME_BRAKE_TOGGLE
+static int md_brake_enabled = 0;
+#define MD_RISE_STEP(p, s, o, u, flags, go) \
+    (md_brake_enabled ? damped_rise : rise_flow)((p), (s), (o), (u), (flags), (go))
+#else
+#define MD_RISE_STEP(p, s, o, u, flags, go) rise_flow((p), (s), (o), (u), (flags), (go))
+#endif
+
+static void disarm(Manual *m, long long now) {
+    m->armed = 0;
+    m->barrier = now;
+    memset(m->target, 0, sizeof(m->target));
 }
-static int centered(const double *v){
-    return fabs(v[0])<=.02 && fabs(v[1])<=.02 && fabs(v[2])<=.06;
+
+static int centered(const double *v) {
+    return fabs(v[0]) <= MD_PAD_DEADBAND_VX && fabs(v[1]) <= MD_PAD_DEADBAND_VY &&
+           fabs(v[2]) <= MD_PAD_DEADBAND_WZ;
 }
+
 /* An accepted neutral sample after a stop is required before motion.
-   The upstream deadman and owner lease can always expire earlier. */
-static int pad_tick(Manual *m,const Pad *a,int inhibit){
-    if(m->fault || a->emergency || a->now_ms<m->clock ||
-       a->sent_ms<0 || a->sent_ms>a->now_ms || a->seq<0){
-        m->fault=1; return FAULT_NO_WRITE;
+ * The upstream deadman and owner lease can always expire earlier.
+ */
+static int pad_tick(Manual *m, const Pad *a, int inhibit) {
+    if (m->fault || a->emergency || a->now_ms < m->clock || a->sent_ms < 0 ||
+        a->sent_ms > a->now_ms || a->seq < 0) {
+        m->fault = 1;
+        return FAULT_NO_WRITE;
     }
-    m->clock=a->now_ms;
-    if(!a->authorized || a->stop || a->owner<=0){
-        disarm(m,m->clock); return APPLIED;
+    m->clock = a->now_ms;
+    if (!a->authorized || a->stop || a->owner <= 0) {
+        disarm(m, m->clock);
+        return APPLIED;
     }
-    if(inhibit){
-        disarm(m,m->clock);
+    if (inhibit) {
+        disarm(m, m->clock);
         /* During an exclusive action only a live owner can renew the lease. */
-        if(a->owner==m->owner && a->seq>m->seq && a->sent_ms>=m->sent &&
-           m->clock-a->sent_ms<100){
-            m->seq=a->seq;
-            m->sent=a->sent_ms;
+        if (a->owner == m->owner && a->seq > m->seq && a->sent_ms >= m->sent &&
+            m->clock - a->sent_ms < MD_PAD_LEASE_MS) {
+            m->seq = a->seq;
+            m->sent = a->sent_ms;
         }
         return APPLIED;
     }
-    if(m->owner!=a->owner){
-        if(m->owner)disarm(m,m->clock);
-        m->owner=a->owner; m->seq=m->sent=0;
+    if (m->owner != a->owner) {
+        if (m->owner) {
+            disarm(m, m->clock);
+        }
+        m->owner = a->owner;
+        m->seq = m->sent = 0;
     }
-    int fresh=a->seq>m->seq && a->sent_ms>=m->sent && m->clock-a->sent_ms<100;
+    int fresh = a->seq > m->seq && a->sent_ms >= m->sent &&
+                m->clock - a->sent_ms < MD_PAD_LEASE_MS;
     /* At the deadline a new sample may replace the old one atomically. */
-    long long age=m->clock-m->sent;
-    if(m->armed && (age>100 || (age==100 && !fresh)))disarm(m,m->clock);
-    if(!fresh)return APPLIED;
-    m->seq=a->seq; m->sent=a->sent_ms;
-    for(int i=0;i<3;i++)if(!valid_number(a->twist[i])){
-        m->fault=1; return FAULT_NO_WRITE;
+    long long age = m->clock - m->sent;
+    if (m->armed && (age > MD_PAD_LEASE_MS || (age == MD_PAD_LEASE_MS && !fresh))) {
+        disarm(m, m->clock);
     }
-    if(fabs(a->twist[0])>.300001 || fabs(a->twist[1])>.180001 || fabs(a->twist[2])>1.300001){
-        m->fault=1; return FAULT_NO_WRITE;
+    if (!fresh) {
+        return APPLIED;
     }
-    if(!m->armed && a->sent_ms>m->barrier && centered(a->twist))m->armed=1;
-    if(m->armed){
-        if(centered(a->twist))memset(m->target,0,sizeof(m->target));
-        else memcpy(m->target,a->twist,sizeof(m->target));
+    m->seq = a->seq;
+    m->sent = a->sent_ms;
+    for (int i = 0; i < 3; i++) {
+        if (!valid_number(a->twist[i])) {
+            m->fault = 1;
+            return FAULT_NO_WRITE;
+        }
+    }
+    if (fabs(a->twist[0]) > MD_PAD_LIMIT_VX || fabs(a->twist[1]) > MD_PAD_LIMIT_VY ||
+        fabs(a->twist[2]) > MD_PAD_LIMIT_WZ) {
+        m->fault = 1;
+        return FAULT_NO_WRITE;
+    }
+    if (!m->armed && a->sent_ms > m->barrier && centered(a->twist)) {
+        m->armed = 1;
+    }
+    if (m->armed) {
+        if (centered(a->twist)) {
+            memset(m->target, 0, sizeof(m->target));
+        } else {
+            memcpy(m->target, a->twist, sizeof(m->target));
+        }
     }
     return APPLIED;
 }
 
-typedef int (*SeatStep)(const double*,double*,const double*,double*,int,int);
-typedef int (*Transfer)(const double*,double*);
-typedef struct {
-    Manual pad;
-    double seat[4096];
-    int sitting, previous_button, recovered;
-} ManualSession;
-
 /* seat_permission is the independent posture-slot grant, maintained through
-   handoff. flags supplies health and separate rise/clearance grants. */
-API int manual_step(ManualSession *ctx,const double *p,double *s,const double *obs,
-                    double *u,const Pad *a,int flags,int button,int seat_permission,
-                    SeatStep seat,Transfer transfer){
-    Manual *m=&ctx->pad;
-    double o[61];
-    if(s[0]==LOCKOUT || s[3600]==BLOCKED_R)return FAULT_NO_WRITE;
-    if(flags<0 || flags>127 || !check_input(obs,flags))return block_r(s,30);
-    int down=s[0]==FALLEN || s[0]==RISE || s[0]==NEUTRAL || s[0]==RECOVERED;
-    if(pad_tick(m,a,down || ctx->sitting))return block_r(s,31);
-    memcpy(o,obs,sizeof(o));
-    memcpy(o+48,m->target,sizeof(m->target));
-    int edge=button && !ctx->previous_button;
-    ctx->previous_button=button;
-    if(edge && seat_permission && (flags&CLEAR) && a->seq==m->seq &&
-       a->sent_ms==m->sent && !down && !ctx->sitting &&
-       m->armed && centered(m->target) && stable_r(o) && !s[3606]){
-        memset(ctx->seat,0,sizeof(ctx->seat));
-        ctx->sitting=1;
-        disarm(m,m->clock);
+ * handoff. flags supplies health and separate rise/clearance grants.
+ */
+API int manual_step(ManualSession *ctx, const double *p, double *s, const double *obs,
+                    double *u, const Pad *a, int flags, int button, int seat_permission,
+                    SeatStep seat, Transfer transfer) {
+    Manual *m = &ctx->pad;
+    double o[MD_OBS_DIM];
+    if (s[MD_S_GUARD_PHASE] == LOCKOUT || s[MD_S_TASK_MODE] == BLOCKED_R) {
+        return FAULT_NO_WRITE;
     }
-    if(ctx->sitting){
-        if(!seat || !transfer || !seat_permission || !(flags&CLEAR) ||
-           !a->authorized || a->stop || a->owner!=m->owner ||
-           m->clock-m->sent>=100 || -o[5]<.68*sqrt(o[3]*o[3]+o[4]*o[4]+o[5]*o[5]))
-            return block_r(s,41);
-        if(!ctx->seat[902]){
-            int rc=seat(p,ctx->seat,o,u,flags|128,1);
-            return rc?block_r(s,42):APPLIED;
+    if (flags < 0 || flags > MD_FLAGS_MAX || !check_input(obs, flags)) {
+        return block_r(s, MD_BLOCK_BAD_INPUT);
+    }
+    int down = s[MD_S_GUARD_PHASE] == FALLEN || s[MD_S_GUARD_PHASE] == RISE ||
+               s[MD_S_GUARD_PHASE] == NEUTRAL || s[MD_S_GUARD_PHASE] == RECOVERED;
+    if (pad_tick(m, a, down || ctx->sitting)) {
+        return block_r(s, MD_BLOCK_PAD_FAULT);
+    }
+    memcpy(o, obs, sizeof(o));
+    memcpy(o + MD_OBS_CMD_VX, m->target, sizeof(m->target));
+    int edge = button && !ctx->previous_button;
+    ctx->previous_button = button;
+    if (edge && seat_permission && (flags & CLEAR) && a->seq == m->seq &&
+        a->sent_ms == m->sent && !down && !ctx->sitting && m->armed &&
+        centered(m->target) && stable_r(o) && !s[MD_S_TASK_RECOVERY_USED]) {
+        memset(ctx->seat, 0, sizeof(ctx->seat));
+        ctx->sitting = 1;
+        disarm(m, m->clock);
+    }
+    if (ctx->sitting) {
+        double gx = o[MD_OBS_GRAV_X];
+        double gy = o[MD_OBS_GRAV_Y];
+        double gz = o[MD_OBS_GRAV_Z];
+        if (!seat || !transfer || !seat_permission || !(flags & CLEAR) || !a->authorized ||
+            a->stop || a->owner != m->owner || m->clock - m->sent >= MD_PAD_LEASE_MS ||
+            -gz < MD_SEAT_MIN_UPRIGHT_COS * sqrt(gx * gx + gy * gy + gz * gz)) {
+            return block_r(s, MD_BLOCK_SEAT_REVOKED);
+        }
+        if (!ctx->seat[MD_SEAT_DONE]) {
+            int rc = seat(p, ctx->seat, o, u, flags | MD_FLAG_ACTION_ARM, 1);
+            return rc ? block_r(s, MD_BLOCK_SEAT_STEP_FAILED) : APPLIED;
         }
         /* Match frozen chain.c. Retain the balance history. A previous
-           completed 32-frame brake window can be retired here. */
-        if(s[1860]>32.)s[1860]=0.;
-        if(!transfer(ctx->seat,s))return block_r(s,43);
-        s[3200]=1.;
-        memcpy(s+3208,o+34,14*sizeof(double));
-        s[3240]=s[3480]=0.;
-        ctx->sitting=0;
+         * completed 32-frame brake window can be retired here.
+         */
+        if (s[MD_S_BRAKE_WINDOW_TICKS] > MD_BRAKE_WINDOW_RETIRE_TICKS) {
+            s[MD_S_BRAKE_WINDOW_TICKS] = 0.;
+        }
+        if (!transfer(ctx->seat, s)) {
+            return block_r(s, MD_BLOCK_SEAT_TRANSFER_FAILED);
+        }
+        s[MD_S_HANDOFF_ACTIVE] = 1.;
+        memcpy(s + MD_S_HANDOFF_PREV_ACT, o + MD_OBS_PREV_ACT_BASE,
+               MD_ACT_DIM * sizeof(double));
+        s[MD_S_HANDOFF_BLEND_A] = s[MD_S_HANDOFF_BLEND_B] = 0.;
+        ctx->sitting = 0;
     }
-    if(down){
-        if(!a->authorized || a->stop || a->owner!=m->owner ||
-           m->clock-m->sent>=100) flags&=~ENABLE_RISE;
-        if(!s[3753])return rise_flow(p,s,o,u,flags,0);
-        if((flags&REQUIRED)!=REQUIRED)return block_r(s,2);
-        s[0]=NORMAL; s[8]=0.; s[3200]=s[3201]=1.;
-        memcpy(s+3208,s+3754,14*sizeof(double));
-        s[3600]=RETURN_R;
-        ctx->recovered=1;
+    if (down) {
+#if defined(MD_SUPERVISED_RISE_LEASE) && MD_SUPERVISED_RISE_LEASE
+        if (a->stop || a->emergency) {
+            flags &= ~ENABLE_RISE;
+        }
+#else
+        if (!a->authorized || a->stop || a->owner != m->owner ||
+            m->clock - m->sent >= MD_PAD_LEASE_MS) {
+            flags &= ~ENABLE_RISE;
+        }
+#endif
+        if (!s[MD_S_RISE_FLOW_DONE]) {
+            return MD_RISE_STEP(p, s, o, u, flags, 0);
+        }
+        if ((flags & REQUIRED) != REQUIRED) {
+            return block_r(s, MD_BLOCK_HEALTH_MISSING);
+        }
+        s[MD_S_GUARD_PHASE] = NORMAL;
+        s[MD_S_GUARD_SUBSTATE] = 0.;
+        s[MD_S_HANDOFF_ACTIVE] = s[MD_S_HANDOFF_FROM_RISE] = 1.;
+        memcpy(s + MD_S_HANDOFF_PREV_ACT, s + MD_S_RISE_FLOW_ACT,
+               MD_ACT_DIM * sizeof(double));
+        s[MD_S_TASK_MODE] = RETURN_R;
+        ctx->recovered = 1;
     }
-    if(ctx->recovered){
-        if(centered(o+48))s[3609]=s[3610]=s[3612]=0.;
-        else launch_d(o,s,launch_g);
+    if (ctx->recovered) {
+        if (centered(o + MD_OBS_CMD_VX)) {
+            s[MD_S_LAUNCH_RAMP_A] = s[MD_S_LAUNCH_RAMP_B] = s[MD_S_LAUNCH_RAMP_C] = 0.;
+        } else {
+            launch_d(o, s, launch_g);
+        }
     }
-    memcpy(s+3613,o+48,3*sizeof(double));
-    int rc=candidate(p,s,o,u);
-    if(s[0]==FALLEN){
-        disarm(m,m->clock);
-        if(s[3606])return block_r(s,33);
-        s[3600]=DOWN_R;
+    memcpy(s + MD_S_APPLIED_TWIST, o + MD_OBS_CMD_VX, 3 * sizeof(double));
+    int rc = candidate(p, s, o, u);
+    if (s[MD_S_GUARD_PHASE] == FALLEN) {
+        disarm(m, m->clock);
+        if (s[MD_S_TASK_RECOVERY_USED]) {
+            return block_r(s, MD_BLOCK_REPEAT_FALL);
+        }
+        s[MD_S_TASK_MODE] = DOWN_R;
     }
     return rc;
 }
-

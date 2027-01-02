@@ -22,12 +22,11 @@ def patch(name,*pairs):
         assert data.count(a)==1,(name,a)
         data=data.replace(a,b)
     (src/name).write_text(data)
-f=R/"research/fusion/frozen"
-manifest=json.loads((D/"manifest.json").read_bytes())
-walk,sit=[gzip.decompress((f/(n+".c.gz")).read_bytes()) for n in ("walk","sit")]
-assert [hashlib.sha256(x).hexdigest()for x in (walk,sit)]==json.loads((f/"lock.json").read_bytes())["sources"]
+from microduck.integrity import verify_fusion_freeze, verify_g37_gains
+from microduck.paths import INCLUDE_ROOT
+walk, sit, _ = verify_fusion_freeze()
 cdir=src/"duck-control/src"
-gains=json.loads((R/"research/v2/g37/original/lock.json").read_bytes())["sources"]["merged"][1]
+gains=verify_g37_gains()
 bridge="""
 _Static_assert(sizeof(ManualSession)<=4200*sizeof(double),"session");
 void fm_init(void){ const double values[12]={GAINS}; tune(values); }
@@ -43,26 +42,17 @@ int fm_walk(const double*p,double*s,const double*o,double*u,int flags,void*ctx,c
     return manual_step(ctx,p,s,o,u,&a,flags,0,0,NULL,NULL);
 }
 """.replace("GAINS",",".join(map(str,gains)))
-if m03:
-    from brake_build import overlay
-    manual=overlay()
-else:
-    manual=(D/"manual.c").read_text()
-# In this service the recovery supervisor already checks its own authenticated
-# post-fall heartbeat, owner and 500 ms deadman. The 100 ms velocity lease
-# controls movement only. No synthetic samples are delivered to pad_tick.
-old_lease="""        if(!a->authorized || a->stop || a->owner!=m->owner ||
-           m->clock-m->sent>=100) flags&=~ENABLE_RISE;"""
-assert manual.count(old_lease)==1
-manual=manual.replace(old_lease, """        if(a->stop || a->emergency) flags&=~ENABLE_RISE;""")
-(cdir/"native_walk.c").write_bytes(walk+b"\n"+manual.encode()+bridge.encode())
+from fusion_manual.brake_build import overlay
+manual = overlay(enable_brake=m03, supervised_lease=True)
+shutil.copytree(INCLUDE_ROOT / "microduck", cdir / "microduck", dirs_exist_ok=True)
+(cdir/"native_walk.c").write_bytes(walk+b"\n"+manual.encode("utf-8")+bridge.encode("utf-8"))
 symbols=set(re.findall(r"API (?:void|int) (\w+)\(",sit.decode()))
 (cdir/"fusion_seat.c").write_text("".join("#define "+k+" seat_"+k+"\n" for k in sorted(symbols))+sit.decode())
 patch("duck-control/build.rs",('    let obj = out.join("walk.o");','''    println!("cargo:rerun-if-changed=src/fusion_seat.c");
     let seat=out.join("seat.o");
     assert!(Command::new(tool("CC","cc")).args(["-std=c11","-O2","-ffp-contract=off",
-    "-fPIC","-fvisibility=hidden","-c","src/fusion_seat.c","-o"]).arg(&seat).status().unwrap().success());
-    let obj = out.join("walk.o");'''),('            .arg(obj)','            .arg(obj).arg(seat)'))
+    "-fPIC","-fvisibility=hidden","-I","src","-c","src/fusion_seat.c","-o"]).arg(&seat).status().unwrap().success());
+    let obj = out.join("walk.o");'''),('                "-Dcontrol=md_walk_step",','                "-I",\n                "src",\n                "-Dcontrol=md_walk_step",'),('            .arg(obj)','            .arg(obj).arg(seat)'))
 patch("duck-control/src/lib.rs",("mod native_walk;","mod native_walk;\npub use native_walk::fusion_packet;"))
 patch("duck-control/src/native_walk.rs",
 ('unsafe extern "C" {','''thread_local!{static INPUT:std::cell::Cell<[i64;5]>=const{std::cell::Cell::new([0;5])};}

@@ -3,7 +3,8 @@
 ## 版本
 
 - mdfusion-m01 已于 2027-01-02 临时部署到 duck-6376，使用原 Q12 的 robotd、手柄服务、标定和安全写入层，行走接 Fusion 手柄逻辑，坐立使用冻结坐立单元及交接，其他动作走冻结运动单元的动作入口。
-- mdfusion-m02 修复归位、一般动作中意外跌倒时无法将控制权交给起身的问题。保留原来定义的翻滚动作窗口，避免把预期翻转中断为起身。原版冻结策略与参数不变。m02 尚未进行带载实机验证。
+- mdfusion-m02 修复归位、一般动作中意外跌倒时无法将控制权交给起身的问题。保留原来定义的翻滚动作窗口，避免把预期翻转中断为起身。原版冻结策略与参数不变。m02 已完成手柄实测，自动起身可以触发。
+- mdfusion-m03 以独立临时配置部署并完成一段带载测试。跌倒后电池脱落，断电会清除临时配置。重新上电后先核对 robot.zeroStatus 的 build，勿假定仍运行 m03。参见[实机记录](FIELD.md)。
 
 ## 构建
 
@@ -63,3 +64,9 @@ python ../microduck_deploy/sysid/capture.py --seconds 300 --label wood
 ```
 
 手柄试验结果见 [现场记录](FIELD.md)，之前的板端回放和编译器核验见 [BOARD.md](BOARD.md)。完整三方带载对照仍缺原版 ONNX 和 Q12 的同条件真机试验。模拟总线测试只证明服务交接、权限和拒写行为，不证明实际起身成功。
+
+## m03 起身末段制动
+
+用 python3 -B fusion_manual/service.py --m03 生成独立的 fusion-m03 目录。按前述命令构建和运行九项 fixture，路径从 m02 改成 m03。ARM64 robotd 的 SHA-256 为 5d8ad92714d8c9a3c8ae5ce05927f04ef7df48c29cb4aa99739bd5666856a064，九项结果见 [记录](m03_checks.jsonl)。[对照报告](BRAKE.md) 包括 m02 现场记录和仿真退步情况。
+
+板端使用独立目录 /opt/robot/mdfusion-m03，从 m02 复制动作和参数，candidate.toml 与现用 m02 临时配置中只替换版本路径和 MD_ZERO，保留自动起身。离线校验 2975 步、16 次交接。切换前再次读取 confirmed_off 和 safeToRestart，确认卸力后才安装 /run/systemd/system/robotd.service.d/zzzzzzzzzz-fusion-m03.conf 并重载重启 robotd。回退时同样先卸力，移除此临时覆盖后重载、重启即可回到仍在 /run 的 m02。整机重启仍回到持久配置 Q12。

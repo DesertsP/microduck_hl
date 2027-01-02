@@ -5,14 +5,19 @@ D=Path(__file__).resolve().parent
 R=D.parent
 base=Path.home()/".cache/md69-zero-replay-po8t2_ez"
 old=base/"q12-expressions"
-new=base/"fusion-m02"
+import argparse
+parser=argparse.ArgumentParser()
+parser.add_argument("--m03",action="store_true")
+m03=parser.parse_args().m03
+version="fusion-m03" if m03 else "fusion-m02"
+new=base/version
 src=new/"src"
 def digest(p):return hashlib.sha256(p.read_bytes()).hexdigest()
 assert digest(old/"out/aarch64-unknown-linux-gnu/release/robotd")=="3b9e8f75bd7419124894209b74345b987f000772a19af5f5f96795c7bd78c2ab"
 if not src.exists():
     for sub in ("src","test"):shutil.copytree(old/sub,new/sub)
 def patch(name,*pairs):
-    data=(old/"src"/name).read_text().replace("mdzero69-q12","mdfusion-m02")
+    data=(old/"src"/name).read_text().replace("mdzero69-q12","md"+version)
     for a,b in pairs:
         assert data.count(a)==1,(name,a)
         data=data.replace(a,b)
@@ -39,7 +44,11 @@ int fm_walk(const double*p,double*s,const double*o,double*u,int flags,void*ctx,c
     return manual_step(ctx,p,s,o,u,&a,flags,0,0,NULL,NULL);
 }
 """.replace("GAINS",",".join(map(str,gains)))
-manual=(D/"manual.c").read_text()
+if m03:
+    from brake_build import overlay
+    manual=overlay()
+else:
+    manual=(D/"manual.c").read_text()
 # In this service the recovery supervisor already checks its own authenticated
 # post-fall heartbeat, owner and 500 ms deadman. The 100 ms velocity lease
 # controls movement only. No synthetic samples are delivered to pad_tick.
@@ -111,8 +120,8 @@ patch("robotd/src/main.rs",("                    controller.md_manual(flags,slot
                         ((owner%2147483646)+1) as i64,live as i64]);
                     controller.md_manual(flags,slot);'''))
 patch("robotd/src/trial.rs",('"control.69-actions"','"fusion-manual-actions"'))
-(new/"build.sh").write_text((old/"build.sh").read_text().replace("q12-expressions","fusion-m02").replace("mdzero69-q12","mdfusion-m02").replace("-j1","-j4").replace("for mode in host arm","for mode in arm host"))
-(new/"fixture.py").write_text((base/"q12-first-wave/fixture12.py").read_text().replace("mdzero69-q12","mdfusion-m02"))
+(new/"build.sh").write_text((old/"build.sh").read_text().replace("q12-expressions",version).replace("mdzero69-q12","md"+version).replace("-j1","-j4").replace("for mode in host arm","for mode in arm host"))
+(new/"fixture.py").write_text((base/"q12-first-wave/fixture12.py").read_text().replace("mdzero69-q12","md"+version))
 
 
 def extend(name, before, after):

@@ -36,7 +36,7 @@ def train(tag,n):
     seedbank=json.loads(anchor.read_bytes())[:32]+json.loads((HERE/'balance/phasefit01/lock.json').read_bytes())[:64]
     rng=np.random.default_rng(127840)
     info=dict(driver=fingerprint(__file__),prefix=[60,40],parent=fingerprint(anchor),seed=127840,scale=1,hz=50,
-        filter=[.5,.7],model=MODEL,base=sha(PARENT()),git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
+        filter=[.5,.7],model=MODEL,base=sha(J.E.payload()),git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip())
     (d/'plan.json').write_text(json.dumps(info))
     start=time.time();cache={}
     with ProcessPoolExecutor(n,initializer=F.init) as pool:

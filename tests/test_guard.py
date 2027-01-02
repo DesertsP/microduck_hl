@@ -4,11 +4,14 @@ import unittest
 import numpy as np
 
 from experiment01 import guarded
+from experiment01.build import CACHE
 
 
 class GuardTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        # The guard emits C source before the compiler creates its cache.
+        CACHE.mkdir(parents=True, exist_ok=True)
         fn = guarded.build()
         fn.argtypes = [ct.c_void_p] * 4
         cls.fn = fn

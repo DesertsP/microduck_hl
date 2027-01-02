@@ -1,4 +1,4 @@
-"""Tests for ``real/fusion`` stdlib isolation, overlay anchors, Q09 paths, and field telemetry."""
+"""Tests for ``real/`` stdlib isolation, overlay anchors, and m02/m03 field telemetry."""
 
 from __future__ import annotations
 
@@ -11,19 +11,19 @@ import numpy as np
 import pytest
 
 from policies.supervisor.compose import compose_supervisor_overlay
-from policies.verify import NIGHT01_DIR, REPO_ROOT, verify_fusion_freeze, verify_g37_gains
-from real.fusion.field_compare import FIELD_FILES, compare_field_recordings, default_sysid_dir
+from policies.verify import FUSION_V1_DIR, REPO_ROOT, verify_fusion_freeze, verify_g37_gains
+from real.field_compare import FIELD_FILES, compare_field_recordings, default_sysid_dir
 from sim.compiler import compile_source, load_library
 from sim.paths import BENCHMARKS_DIR, REAL_DIR
 
 
-def test_real_fusion_modules_remain_pure_stdlib() -> None:
-    """``real/fusion/`` must never depend on ``sim``, ``numpy``, or ``mujoco``."""
+def test_real_modules_remain_pure_stdlib() -> None:
+    """``real/`` must never depend on ``sim``, ``numpy``, ``mujoco``, or ``onnxruntime``."""
     code = (
         "import sys\n"
-        "import real.fusion.build_overlay, real.fusion.field_compare\n"
+        "import real.build_overlay, real.field_compare\n"
         "bad = [m for m in ('sim', 'numpy', 'mujoco', 'onnxruntime') if m in sys.modules]\n"
-        "assert not bad, f'Unexpected dependency in real/fusion: {bad}'\n"
+        "assert not bad, f'Unexpected dependency in real/: {bad}'\n"
     )
     subprocess.run([sys.executable, "-c", code], cwd=REPO_ROOT, check=True)
 
@@ -31,7 +31,7 @@ def test_real_fusion_modules_remain_pure_stdlib() -> None:
 def test_supervised_m03_overlay_compiles_and_build_rs_anchors_match() -> None:
     walk, _, _ = verify_fusion_freeze()
     gains = np.array(verify_g37_gains(), dtype="<f8")
-    params = np.fromfile(NIGHT01_DIR / "constants.bin", dtype="<f8")
+    params = np.fromfile(FUSION_V1_DIR / "constants.bin", dtype="<f8")
 
     sup_src = (
         walk
@@ -55,15 +55,6 @@ def test_supervised_m03_overlay_compiles_and_build_rs_anchors_match() -> None:
     assert build_rs.count("            .arg(obj)") == 1
 
 
-def test_q09_offline_build_paths_resolve_cleanly() -> None:
-    q09 = REAL_DIR / "q09"
-    assert (q09 / "build.py").is_file()
-    assert (q09 / "service" / "adapt.py").is_file()
-    assert (q09.parent / "runtime69" / "restore.py").is_file()
-    assert (q09.parent / "runtime69" / "runtime-pins.json").is_file()
-    assert (q09.parents[1] / "policies" / "night01_main" / "controller.c").is_file()
-
-
 def test_field_telemetry_matches_archived_summary() -> None:
     sdir = default_sysid_dir()
     if not all((sdir / rel).is_file() for rel in FIELD_FILES.values()):
@@ -77,7 +68,7 @@ def test_field_telemetry_matches_archived_summary() -> None:
             "-I",
             "-B",
             "-S",
-            str(REAL_DIR / "fusion" / "field_compare.py"),
+            str(REAL_DIR / "field_compare.py"),
             "--sysid-dir",
             str(sdir),
             "--check",

@@ -1,7 +1,7 @@
 /* C11 Controller ABI & 50 Hz Observation/Joint Layout Contract.
  *
  * Designed to be safely included either standalone or immediately after frozen
- * C policy units (policies/night01_main/controller.c or policies/fusion_v1/walk.c.gz).
+ * Fusion C policy units (policies/fusion_v1/walk.c.gz or sit.c.gz).
  */
 #ifndef SUPERVISOR_ABI_H
 #define SUPERVISOR_ABI_H

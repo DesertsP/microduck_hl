@@ -22,21 +22,20 @@ jobs:
         run: uv sync --group dev --extra video
 
       - name: Lint with ruff
-        run: uv run ruff check policies sim tests real/fusion
+        run: uv run ruff check policies sim tests real/build_overlay.py real/field_compare.py
 
       - name: Type-check core typed modules with mypy
         run: uv run mypy
 
-      - name: Verify frozen policies, README summary, and repository hygiene (stdlib)
+      - name: Verify frozen Fusion policy and repository hygiene (stdlib)
         run: |
           python3 -I -B -S policies/verify.py --list
-          python3 -I -B -S docs/check_readme.py
           python3 -I -B -S tests/repo_hygiene.py
 
       - name: Run full pytest regression suite
         run: uv run pytest -v
 
-      - name: Run bit-exact simulator walk and skill regression checks
+      - name: Run Pure-Fusion simulator smoke and regression checks
         run: |
-          uv run python -m sim.check_walk --exact
-          uv run python -m sim.check_skills --jobs 2
+          uv run python -m sim --require-pass
+          uv run python -m sim.check --extended

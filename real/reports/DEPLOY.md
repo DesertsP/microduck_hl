@@ -8,10 +8,10 @@
 
 ## 构建
 
-在项目根目录的 WSL 中运行以下命令。上游必须为现场 Q12 二进制对应的本地 `q12-expressions` 构建目录，还需要首轮离线 Rust、Zig 工具链以及本地契约与动作表。生成器验证 Q12 二进制、Fusion 冻结源及参数身份。仓库提供参数化适配生成器 [build_overlay.py](build_overlay.py)，私有现场基线和设备凭证由部署者持有。
+在项目根目录的 WSL 中运行以下命令。上游必须为现场 Q12 二进制对应的本地 `q12-expressions` 构建目录，还需要首轮离线 Rust、Zig 工具链以及本地契约与动作表。生成器验证 Q12 二进制、Fusion 冻结源及参数身份。仓库提供参数化适配生成器 [build_overlay.py](../build_overlay.py)，私有现场基线和设备凭证由部署者持有。
 
 ```bash
-python3 -B real/fusion/build_overlay.py --base /path/to/q12-expressions --out /private/fusion-m02 --variant m02
+python3 -B real/build_overlay.py --base /path/to/q12-expressions --out /private/fusion-m02 --variant m02
 cd /private/fusion-m02
 bash build.sh
 python3 fixture.py out/debug/robotd test test/q.toml \
@@ -20,7 +20,7 @@ python3 fixture.py out/debug/robotd test test/q.toml \
 sha256sum out/aarch64-unknown-linux-gnu/release/robotd
 ```
 
-生成器从 Q12 重新生成修改过的源码（参数化入口见 [build_overlay.py](build_overlay.py)，支持 `--base`/`--out`/`--variant m02|m03`），独立版本目录不会覆盖 Q12 或 m01。主机模拟测试使用私有 Unix socket 和假总线。m02 的起身许可使用真实手柄会话和原服务 500 ms 超时，100 ms 的速度保持仅用于行走。起身必须收到跌倒后的真实心跳。归位请求或正在执行的动作发生确认跌倒时，使用最新关节读数初始化步行槽、清除未完成动作并进入 FALLEN；显式停止、卸力、失联、硬件故障优先。归位中接管成功后保持手柄行走已启用。
+生成器从 Q12 重新生成修改过的源码（参数化入口见 [build_overlay.py](../build_overlay.py)，支持 `--base`/`--out`/`--variant m02|m03`），独立版本目录不会覆盖 Q12 或 m01。主机模拟测试使用私有 Unix socket 和假总线。m02 的起身许可使用真实手柄会话和原服务 500 ms 超时，100 ms 的速度保持仅用于行走。起身必须收到跌倒后的真实心跳。归位请求或正在执行的动作发生确认跌倒时，使用最新关节读数初始化步行槽、清除未完成动作并进入 FALLEN；显式停止、卸力、失联、硬件故障优先。归位中接管成功后保持手柄行走已启用。
 
 ## 真机临时切换
 
@@ -67,6 +67,6 @@ python ../microduck_deploy/sysid/capture.py --seconds 300 --label wood
 
 ## m03 起身末段制动
 
-用 `python3 -B real/fusion/build_overlay.py --base /path/to/q12-expressions --out /private/fusion-m03 --variant m03` 生成独立的 fusion-m03 目录。按前述命令构建和运行九项 fixture，路径从 m02 改成 m03。ARM64 robotd 的 SHA-256 为 5d8ad92714d8c9a3c8ae5ce05927f04ef7df48c29cb4aa99739bd5666856a064，九项结果见 [记录](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/fusion_manual/m03_checks.jsonl)。[对照报告](BRAKE.md) 包括 m02 现场记录和仿真退步情况。
+用 `python3 -B real/build_overlay.py --base /path/to/q12-expressions --out /private/fusion-m03 --variant m03` 生成独立的 fusion-m03 目录。按前述命令构建和运行九项 fixture，路径从 m02 改成 m03。ARM64 robotd 的 SHA-256 为 5d8ad92714d8c9a3c8ae5ce05927f04ef7df48c29cb4aa99739bd5666856a064，九项结果见 [记录](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/fusion_manual/m03_checks.jsonl)。[对照报告](BRAKE.md) 包括 m02 现场记录和仿真退步情况。
 
 板端使用独立目录 /opt/robot/mdfusion-m03，从 m02 复制动作和参数，candidate.toml 与现用 m02 临时配置中只替换版本路径和 MD_ZERO，保留自动起身。离线校验 2975 步、16 次交接。切换前再次读取 confirmed_off 和 safeToRestart，确认卸力后才安装 /run/systemd/system/robotd.service.d/zzzzzzzzzz-fusion-m03.conf 并重载重启 robotd。回退时同样先卸力，移除此临时覆盖后重载、重启即可回到仍在 /run 的 m02。整机重启仍回到持久配置 Q12。

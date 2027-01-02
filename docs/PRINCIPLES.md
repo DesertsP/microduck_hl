@@ -1,6 +1,6 @@
 # Code Is the Policy · 项目原则与验收
 
-[中文首页](../README.md) · [English overview](../README.en.md) · [首轮策略来源](POLICY_PROVENANCE.md) · [首轮 V1 标准](acceptance.current.md)
+[中文首页](../README.md) · [English overview](../README.en.md) · [首轮策略来源（归档）](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/docs/POLICY_PROVENANCE.md) · [首轮 V1 标准（归档）](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/docs/acceptance.current.md)
 
 **目标是让 Microduck 单靠可读、可改、可验证的程序学会运动。** 一个动作要回答三个问题。是谁算出了关节目标？这些计算规则和参数从哪里来？机器人在没见过的条件下还能完成动作吗？
 
@@ -31,8 +31,8 @@
 |---|---|---|
 | 纯代码运行 | 断开网络连接，移除神经网络模型和推理库，完成初始化、运行、复位、保护及退出。用相同输入回放，关节目标最大绝对差 ≤10⁻⁵ rad，状态与保护时点一致 | [交付控制器独立回放](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md)达到数值要求。完整 `robotd` 和目标板仍待核对 |
 | 0 NN、0 RL 独立研发 | 为每个模块提供来源清单、生成脚本、依赖和参数校验。能从允许的输入重新生成，说明随机性和容差。逐项核对上表，保留失败与回退记录 | 已确认使用教师输出，整包不满足 0 NN。首轮未对整条研发链单独审计 0 RL |
-| HL 迭代可复核 | 至少展示一次由反馈驱动的实质代码变更，以及同条件前后对比和独立验证。给出可核实的模型与贡献记录 | [优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md)有改进与退化。[LLM 记录](night01/LLM_USAGE.md)无法证明每次请求的版本及全部模型公开可用 |
-| 达到或超越原版 | 预登记绝对任务门槛和配对比较规则，唯一候选先冻结再揭盲。报告整体、最弱族、尾部风险、硬失败和缺样。逐动作核对原版契约 | [主任务](acceptance.current.md)未全部通过，不能宣称全面达到或超越原版 |
+| HL 迭代可复核 | 至少展示一次由反馈驱动的实质代码变更，以及同条件前后对比和独立验证。给出可核实的模型与贡献记录 | [优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md)有改进与退化。[LLM 记录](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/docs/night01/LLM_USAGE.md)无法证明每次请求的版本及全部模型公开可用 |
+| 达到或超越原版 | 预登记绝对任务门槛和配对比较规则，唯一候选先冻结再揭盲。报告整体、最弱族、尾部风险、硬失败和缺样。逐动作核对原版契约 | [主任务](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/docs/acceptance.current.md)未全部通过，不能宣称全面达到或超越原版 |
 | 具备真机迁移证据 | 另核对执行接口、标定、时序、保护、仿真预测误差和独立实机证据 | [证据不足](sim2real.md)。旧版现场片段无法替代冻结版试验 |
 
 同一版本必须同时满足所声称范围内的来源和效果要求。各专项最好结果不能拼成整机成绩。公开时应分别核对独立复现、许可、真实视频、完整成败记录和零样本迁移统计。文档中的目标不授权硬件操作。

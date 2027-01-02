@@ -5,8 +5,8 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
-from policies.verify import NIGHT01_DIR, verify_night01_policy
-from sim.compiler import CPolicy
+from policies.verify import FUSION_V1_DIR, verify_fusion_freeze
+from sim.compiler import CPolicy, compile_source
 from sim.physics import (
     PROFILE_UNFILTERED,
     MicroduckWorld,
@@ -24,25 +24,29 @@ def walk_sim() -> Sim:
     return Sim()
 
 
-def test_c_engine_matches_python_world_on_code_policy(walk_sim: Sim) -> None:
+@pytest.fixture(scope="module")
+def fusion_cpolicy() -> CPolicy:
+    walk, _, _ = verify_fusion_freeze()
+    params = np.fromfile(FUSION_V1_DIR / "constants.bin", dtype="<f8")
+    return CPolicy(compile_source("fusion_walk_parity", walk), params)
+
+
+def test_c_engine_matches_python_world_on_fusion_policy(
+    walk_sim: Sim,
+    fusion_cpolicy: CPolicy,
+) -> None:
     """Verify ``sim/engine/engine.c`` matches ``MicroduckWorld`` frame-by-frame for 80 ticks."""
-    meta = verify_night01_policy()
-    ctrl = CPolicy.from_source(
-        NIGHT01_DIR / "controller.c",
-        NIGHT01_DIR / "constants.bin",
-        expected_doubles=meta["doubles"],
-    )
     x, _ = inputs(0, noise=False)
     walk_sim.reset()
-    y = walk_sim.run(ctrl.lib.control, x[:80], ctrl.params)
+    y = walk_sim.run(fusion_cpolicy.lib.control, x[:80], fusion_cpolicy.params)
 
     world = MicroduckWorld()
     world.reset(SimCase())
     adapter = ObservationAdapter(world.home, PROFILE_UNFILTERED)
-    ctrl.reset()
+    fusion_cpolicy.reset()
     for i in range(80):
         obs = adapter.observe(world.sense(), x[i, :3])
-        rc, raw = ctrl.step(obs)
+        rc, raw = fusion_cpolicy.step(obs)
         assert rc == 0
         u = adapter.map(raw)
         world.advance(u)
@@ -70,21 +74,15 @@ def test_c_engine_matches_python_world_on_onnx(walk_sim: Sim) -> None:
         np.testing.assert_allclose(y[i, :7], world.d.qpos[:7], rtol=0, atol=1e-5)
 
 
-def test_c_engine_reset_determinism(walk_sim: Sim) -> None:
-    meta = verify_night01_policy()
-    ctrl = CPolicy.from_source(
-        NIGHT01_DIR / "controller.c",
-        NIGHT01_DIR / "constants.bin",
-        expected_doubles=meta["doubles"],
-    )
+def test_c_engine_reset_determinism(walk_sim: Sim, fusion_cpolicy: CPolicy) -> None:
     fixed_cb = callback(lambda _obs: np.zeros(14, dtype=np.float32))
     x, _ = inputs(70)
     walk_sim.reset(70, 1)
-    y1 = walk_sim.run(ctrl.lib.control, x[:120], ctrl.params)
+    y1 = walk_sim.run(fusion_cpolicy.lib.control, x[:120], fusion_cpolicy.params)
     walk_sim.reset(123, 3, alt=True)
     walk_sim.run(fixed_cb, x[:80], None)
     walk_sim.reset(70, 1)
-    y2 = walk_sim.run(ctrl.lib.control, x[:120], ctrl.params)
+    y2 = walk_sim.run(fusion_cpolicy.lib.control, x[:120], fusion_cpolicy.params)
     np.testing.assert_array_equal(y1, y2)
     assert not np.any(y1[:, 15].astype(int) & 8)
 

@@ -1,78 +1,71 @@
-# 独立 MuJoCo 仿真
+# 独立 MuJoCo 仿真（Pure Fusion）
 
-[仿真动图](../README.md#仿真可视化) · [重建动图](ACTIONS.md#重建首页动图) · [动作和视频回放](ACTIONS.md) · [项目首页](../README.md) · [复现与核对](../docs/REPRODUCE.md)
+[项目首页](../README.md) · [架构指南](../docs/ARCHITECTURE.md) · [复现与核对](../docs/REPRODUCE.md) · [策略与监管层](../policies/README.md)
 
-在仓库根目录运行。经过验证的环境为 Windows x64、CPython 3.12.9、uv 0.8.3、MuJoCo 4.2.0、NumPy 2.5.5。第一次运行需要联网安装锁定的依赖。仿真只用 CPU，不需要 GPU、真实机器人、设备密码、本地模型包或其他仓库。
+在仓库根目录运行。经过验证的参考环境为 Windows x64、CPython 3.12.9、uv、MuJoCo 4.2.0、NumPy 2.5.5。仿真仅使用 CPU，**默认 100% 纯 C 运行 Fusion v1**，不需要 GPU、真实机器人、设备密码或私有 ONNX 模型。
+
+## 快速运行与 3D / 视频回放
 
 ```sh
+# 列出支持的变体、14 类任务与地面模型
+uv run python -m sim --list
+
+# 默认：Fusion m03 在木地板（wood）以 50 Hz 指令执行标称步行
 uv run python -m sim --require-pass
-uv run python -m sim --task left --seed 73 --family 1
-uv run python -m sim --task long --speed 0.16 --seed 73 --family 3
-uv run python -m sim --task pivot --view
+
+# 指定变体（m03 / m02 / frozen）、任务、地面（wood / mat 等）、随机种子与推力冲量
+uv run python -m sim --variant m03 --task rise --surface mat --seed 124750000 --impulse 0.80
+uv run python -m sim --variant m03 --task push_stand --surface mat --seed 2741000 --impulse 0.92
+uv run python -m sim --variant m02 --task seat --surface wood --seed 0 --require-pass
+
+# 图形桌面 3D 交互回放或导出 H.264 MP4 视频
+uv run python -m sim --task rise --surface mat --view
+uv run --extra video python -m sim --task seat --video runs/fusion_seat.mp4 --rate 1.0
 ```
 
-第一条是 7 秒短测。机器人先静止 1 秒，以 0.20 m/s 的机身速度指令行走 4 秒，再用 2 秒收步。输出 JSON 中 `dx`、`dy`、`stop`、`slip` 单位为米，`tilt`、`yaw` 为度，`ticks` 每帧 20 ms。`errors` 为任务失败，`hard` 为硬失败。状态为失败时默认仍输出证据、正常退出。要将纯代码未过任务视为非零退出码，请加 `--require-pass`。
+`--view` 需要图形桌面，仿真结束后按 50 Hz（可配合 `--rate 0.25|0.5|1.0|2.0`）循环播放实际关节与机身状态；默认无窗口。`--video` 需传入尚未存在的 `.mp4` 路径并安装 `video` 附加依赖。
 
-`--view` 需要本地图形桌面。仿真结束后以 50 Hz 循环播放本次计算出的实际关节和机身状态，关闭窗口返回。默认无窗口。无需图形界面的服务器和自动验证请省略它。新轨迹只在内存中使用。
+## 可选变体、任务与地面
 
-## 选择任务和工况
-
-| 参数 | 含义 |
-|---|---|
-| `--task short` / `long` | 短程或 10 m 跨地面。可选速度 0.12、0.16、0.20 m/s，首轮正式长测只有后两档 |
-| `--task stand` / `cycle` | 10 分钟受扰站立或 50 次起停 |
-| 单段全向 | `forward back left right ccw cw arcL arcR mixL mixR`，每次选一个 |
-| 多段全向 | `reverse lateral pivot blend`，每次选一个 |
-| `--seed 0` | 标称机器。核心任务仍使用原脚本的确定性传感噪声 |
-| `--seed N --family F` | 正整数种子。F 为 0 常规、1 不对称、2 载荷供电、3 地面时延。所有输入由本地确定性生成器产生 |
-
-运行 `uv run --locked python -m sim --help` 可列出开关。用 `--list` 列出全部 31 个任务名。上表以外的[技能和四向起身](ACTIONS.md)也能在同一入口逐项模拟。手柄连续压力测试和完整 robotd 不在此入口中。
-
-## 重算指定场景
-
-```sh
-uv run --locked python -m sim --case r000000 --require-exact
-uv run --locked python -m sim --case r004852 --require-exact
-uv run --locked python -m sim.check_walk --extended --exact
-```
-
-使用随仓库提供的轻量化基准 [night01_sim_cases.json.gz](../benchmarks/night01_sim_cases.json.gz) 重建场景（全量 37,376 例原始设计/统计档保存在只读标签 `archive/research-20270102`）。控制器每帧只能读取机载观测和指令。仿真结束后才读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据由 [scoring.py](scoring.py) 分别计分。
-
-短验证选择 6 个案例，扩展验证增加长站、两档直行、连续起停和一次到达后跌倒，共 11 个案例。覆盖到的场景可以复核本地构建。37,376 个正式场景 ID 均可运行纯代码配置。正式 walk 输入共有 17,920 个，编号从 r000000 到 r017919。扩展验证没有重跑全部 17,920 个场景，不改变正式成绩。
-
-技能和承重坐姿起立为 `r017920` 到 `r027135`，起身为 `r027136` 到 `r037375`。完整复算与判据见[动作说明](ACTIONS.md)。
-
-## 可选的同条件基准
-
-默认不安装 ONNX Runtime。若你已有合法取得的原始 velstand，指定模型路径即可同时评估导出设置和执行设置。必须与 [资产锁](../assets.lock.json) 中 model/policy.onnx 的 SHA-256 一致，程序先验摘要再加载。不得将模型放进版本控制。
-
-```sh
-uv run --locked --extra baseline python -m sim --case r000000 --model /path/to/policy.onnx
-uv run --locked --extra baseline python -m sim.check_walk --model /path/to/policy.onnx --exact
-```
-
-倍率都为 1。导出设置头腿滤波为 1/1，执行设置 0.5/0.7。三组分别重置到同一随机化个体。基准只单独跑对照，没有接管纯代码控制。未持有模型时可以直接查 [逐项对照表](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/evidence/official01_walk.md)。
-
-## 从哪里来的
-
-- 物理模型、C 引擎驱动与评分全部自包含在 `sim/` 内：[physics/](physics/)、[rollouts/](rollouts/)、[engine/engine.c](engine/engine.c) 与 [scoring.py](scoring.py)，不再需要代码生成同步脚本。
-- [驱动与接触](engine/engine.c)、[共享策略](../policies/night01_main/controller.c)、[常量清单](../policies/night01_main/manifest.json) 直接使用已登记版本。仿真从 `policies/night01_main/` 加载策略，使用 [核心冻结记录](../policies/night01_main/frozen.lock.json) 中的摘要核对清单、C 引擎源码和常量。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
-- [资产导出工具](maint/export_assets.py) 只用于维护。它核对锁定的上游目录和原合约摘要，复制 38 个网格及 2 个 XML，提取关节顺序、home、限位、刚体惯量和驱动数值。完整合约与原模型不随仓库分发。上游来源与限制见 [NOTICE](../NOTICE)。
-- Windows 通过锁定的 triton-windows 软件包取得 TinyCC，只执行其中的 CPU 编译工具。tcc.exe 必须与首轮实验冻结清单摘要一致。Linux 使用 Zig 0.14.1，见下方 Ubuntu 对照。macOS 尚未验证。编译器与平台的浮点差异可能改变哈希，长回合甚至可能改变结局。跨平台先检查 `same_verdict`，不得将不同轨迹称为逐字节一致。
-- 首次安装后可以加 `--offline`，例如 `uv run --locked --offline python -m sim`。本地虚拟环境位于仓库根 `.venv`，C 编译缓存位于 `sim/.build`。
-
-## 复现验证记录
-
-2027-01-01 的验证使用 `2129781` 引入的入口和 `04378a3` 冻结策略。除非注明，使用 CPU、默认浮点设置和打包的 40 个机器人文件。选择案例覆盖已知成败，不可将表中的一致数解读为控制器成功数。
-
-| 环境 | 验证 | 结果 |
+| 开关 | 可选值 | 说明 |
 |---|---|---|
-| Windows x64、Python 3.12.9、MuJoCo 4.2.0、TinyCC | 从私有 GitHub 做新克隆。禁用包缓存安装，再用离线模式跑默认短测和扩展验证 | 默认短测通过。11/11 条完整矩阵摘要一致，11/11 条判定及原因一致。两个预期跌倒也被复现 |
-| 同一 Windows 环境，另一个开发副本 | 传入本地有权使用的原模型。6 个案例分别跑纯代码、导出和执行配置 | 共 18/18 条完整矩阵摘要和判定一致 |
-| WSL Ubuntu 24.04 x86_64、系统 Python 3.12.3、MuJoCo 4.2.0、Zig 0.14.1 | 独立临时环境运行默认短测和相同的 11 例 | 默认短测通过。9/11 条判定及原因一致，0/11 条摘要一致，严格验证失败 |
+| `--variant` | `m03`（默认）、`m02`、`frozen` | `m03` = 指令监管 + 起身末段 95 ms 俯仰阻尼；`m02` = 源无关实时指令监管；`frozen` = 冻结 Fusion 基线 |
+| `--task` | `steady`, `reverse`, `turn`, `stop`, `loss`, `owner`, `jitter`, `cycles`, `push`, `rise`, `seat`, `denied`, `revoke`, `push_stand` | 覆盖常规直行、前后换向、转弯、停止/断连/换人重启、网络抖动、100 轮快速推松、轻推抗扰、强推起身续行、坐立交接、拒绝/撤销许可保护与原地受推起身 |
+| `--surface` | `wood`（默认）、`mat` 及 `sim/rollouts/terrain.py` 中定义的地面接触模型 | 模拟刚性木地板与可压缩软垫接触 |
+| `--hz` | `10`, `20`, `25`, `50`（默认）, `100` | 外部实时速度指令流的更新频率 |
+| `--seed` | `0`（标称机体）或正整数随机种子 | 确定性生成机体参数扰动、传感噪声与延迟 |
+| `--impulse` / `--direction` | 冲量（N·s）与 `0..7` 八个推力方向 | `push` 默认 `0.24 N·s`，`rise`/`denied`/`revoke` 默认 `0.80 N·s`，`push_stand` 默认 `0.92 N·s` |
 
-在 Ubuntu 上，r004852 跑到 4,108 帧，因航向和横偏未过，未复现 Windows 第 241 帧的跌倒。r004806 在 Ubuntu 通过，在 Windows 到达后跌倒。操作系统、编译器、数学库和求解器构建同时变化，尚未分离各因素的贡献。不能把跨平台差异算作策略改进。Ubuntu 复核用系统 Python 覆盖了默认的 3.12.9 补丁版本。
+## 闭环回归验证（`sim.check`）
 
-`sim.check_walk` 检查同一进程内重复复位、参考结果和判据。任何判定或失败原因不同均返回非零。`--exact` 还要求轨迹摘要一致。图形预览用的姿态采集在成功与跌倒样本均核对过，不影响模拟输出；已实测 Windows 的起身交互窗口，Linux 验证了 EGL 离屏导出。
+```sh
+# 快速纯 C 回归（4 类代表性任务 × frozen/m02 + m03 冒烟）
+uv run python -m sim.check
 
-本入口不写入正式成果目录，也不连接设备。硬件接口与真机验证不在范围内。
+# 完整纯 C 回归（全部 13 类任务 × frozen/m02 = 26 条闭环 + m03 冒烟）
+uv run python -m sim.check --extended
+
+# 在参考 Windows/TinyCC 环境下要求轨迹与控制日志 SHA-256 逐字节一致
+uv run python -m sim.check --extended --exact
+```
+
+回归基准存放在 [benchmarks/fusion_supervisor_m02.json.gz](../benchmarks/fusion_supervisor_m02.json.gz) 与 [benchmarks/fusion_rise_damping_m03.json.gz](../benchmarks/fusion_rise_damping_m03.json.gz)。每次运行先通过 [policies/verify.py](../policies/verify.py) 校验 `policies/fusion_v1/` 与 `sim/engine/engine.c`、`sim/physics.json`、`assets.lock.json` 的 SHA-256 摘要，随后独立编译并闭环评测。
+
+### 可选四方对照（含本地私有 ONNX 与 Q12 基线）
+
+默认不加载 `onnxruntime`（且测试断言纯 C 模式下进程内零导入）。若本机已合法配置私有模型包与只读 Q12 源码，可通过环境变量（`MICRODUCK_LOCAL_DIR`、`MICRODUCK_SITSTAND_ONNX`、`MICRODUCK_Q12_WALK_C`）启用完整 4 角色对照：
+
+```sh
+uv run --extra baseline python -m sim.check --extended --exact --with-baselines
+```
+
+## 模块组成与编译器说明
+
+- [engine/engine.c](engine/engine.c)：冻结的 MuJoCo C 步进、M6 驱动与接触引擎（由 `policies/fusion_v1/manifest.json` 锁定哈希）。
+- [physics/](physics/)：MuJoCo 模型装载、61 维观测构造、M6 物理动力学参考实现与惰性 ONNX 回调封装。
+- [rollouts/](rollouts/)：步行与随机化（`walk.py`）、地面接触（`terrain.py`）、全身碰撞仿真（`full_contact.py`）与 Fusion 监管/起身阻尼闭环评测器（`supervisor_bench.py`、`supervisor_bench.c`）。
+- [render/](render/)：交互式 3D 查看器（`viewer.py`）与带实时 HUD 叠字的 H.264 视频录制（`video.py`）。
+- [maint/export_assets.py](maint/export_assets.py)：维护者专用机器人 XML/STL 与物理常量导出核对脚本。
+- **平台与编译器差异**：Windows 使用锁定 `triton-windows` 中的 TinyCC（SHA-256 锁定），Linux 使用 Zig 0.14.1（`ziglang`）。跨平台与跨编译器的浮点实现差异会改变轨迹哈希，长回合极少数边界工况可能改变结局；跨平台检查请使用 `--extended`（校验判定与状态一致性），参考 Windows/TinyCC 环境或板端同版 Zig CC 对照可加 `--exact`。详见 [BOARD.md](../real/reports/BOARD.md)。
+
+> 首轮 `night01_main` 的 17,920 步行与 148 技能/起身回放入口（`sim.check_walk` / `sim.check_skills` / 对比 GIF）已冻结保存在只读标签 [`archive/dual-policy-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/dual-policy-20270102)。

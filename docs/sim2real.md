@@ -2,7 +2,7 @@
 
 后续 [q09 离线研究](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/README.md)补充可压缩地面、跨界、坐起、轻拨后退和跳远。见[沉陷及回弹台架](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/CONTACT.md)及[现场反馈边界](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/FIELD.md)。原硬地评分与 12 小时挑战记录维持原样。
 
-**冻结包的 Sim2Real 证据不足。** 本轮主线全程离线。[正式验收](acceptance.current.md)和[迁移诊断](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/TRANSFER.md)分别回答仿真任务是否完成、哪些误差值得优先排查。以下预测门槛仍待独立实测验证，不能用作硬件安全限值。
+**冻结包的 Sim2Real 证据不足。** 本轮主线全程离线。[正式验收](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/docs/acceptance.current.md)和[迁移诊断](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/TRANSFER.md)分别回答仿真任务是否完成、哪些误差值得优先排查。以下预测门槛仍待独立实测验证，不能用作硬件安全限值。
 
 ## 1. 区分正式主对照、执行链模拟和历史假设
 

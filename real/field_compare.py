@@ -1,6 +1,6 @@
 """Summarize m02/m03 real-robot sysid telemetry recordings (100% Python stdlib).
 
-Safe to invoke directly under ``python -I -B -S real/fusion/field_compare.py --check``.
+Safe to invoke directly under ``python -I -B -S real/field_compare.py --check``.
 """
 
 from __future__ import annotations
@@ -16,7 +16,7 @@ from pathlib import Path
 from statistics import mean
 from typing import Any
 
-REPO_ROOT: Path = Path(__file__).resolve().parents[2]
+REPO_ROOT: Path = Path(__file__).resolve().parents[1]
 BENCHMARK_PATH: Path = REPO_ROOT / "benchmarks" / "fusion_field_m02_m03.json"
 
 FIELD_FILES: dict[str, str] = {

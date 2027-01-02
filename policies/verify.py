@@ -1,4 +1,4 @@
-"""Cryptographic verification for frozen policies, C engines, and assets (100% stdlib).
+"""Cryptographic verification for Fusion v1, C engine, and robot assets (100% stdlib).
 
 Safe to invoke directly under ``python -I -B -S policies/verify.py`` (no site-packages
 and no relative package imports), and also importable as ``policies.verify`` by both
@@ -18,7 +18,6 @@ from typing import Any
 
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 POLICIES_DIR: Path = REPO_ROOT / "policies"
-NIGHT01_DIR: Path = POLICIES_DIR / "night01_main"
 FUSION_V1_DIR: Path = POLICIES_DIR / "fusion_v1"
 SUPERVISOR_DIR: Path = POLICIES_DIR / "supervisor"
 SIM_DIR: Path = REPO_ROOT / "sim"
@@ -64,27 +63,26 @@ def verify_file_sha256(
     )
 
 
-def load_night01_freeze_lock() -> dict[str, Any]:
-    """Load ``policies/night01_main/frozen.lock.json``."""
-    return json.loads((NIGHT01_DIR / "frozen.lock.json").read_bytes())
+def load_fusion_manifest() -> dict[str, Any]:
+    """Load ``policies/fusion_v1/manifest.json``."""
+    return json.loads((FUSION_V1_DIR / "manifest.json").read_bytes())
 
 
-def verify_night01_policy() -> dict[str, Any]:
-    """Verify ``policies/night01_main`` and its pinned C engine inputs."""
-    lock = load_night01_freeze_lock()
-    for rel, expected in lock["files"].items():
-        verify_file_sha256(REPO_ROOT / rel, expected, allow_lf_fallback=True)
-    meta: dict[str, Any] = json.loads((NIGHT01_DIR / "manifest.json").read_bytes())
-    if meta["id"] != lock["id"] or meta["id"] != NIGHT01_DIR.name:
+def verify_fusion_manifest() -> dict[str, Any]:
+    """Verify ``policies/fusion_v1/manifest.json`` pinned files and constants table."""
+    meta = load_fusion_manifest()
+    if meta["id"] != FUSION_V1_DIR.name:
         raise ValueError("Policy ID mismatch")
-    if (NIGHT01_DIR / "constants.bin").stat().st_size != meta["doubles"] * 8:
+    for rel, expected in meta["files"].items():
+        verify_file_sha256(REPO_ROOT / rel, expected, allow_lf_fallback=True)
+    if (FUSION_V1_DIR / "constants.bin").stat().st_size != meta["doubles"] * 8:
         raise ValueError("Constant double count mismatch")
     return meta
 
 
 def verify_sim_assets() -> tuple[dict[str, Any], dict[str, Any], dict[str, str]]:
-    """Verify core simulation assets, pinned C engine, and ``night01_main`` bundle."""
-    manifest = verify_night01_policy()
+    """Verify robot XML/STL assets, pinned ``sim/physics.json``, and ``fusion_v1`` manifest."""
+    manifest = verify_fusion_manifest()
     assets: dict[str, str] = json.loads((REPO_ROOT / "assets.lock.json").read_bytes())
     for name, sha in assets.items():
         if name.startswith("robot/"):
@@ -110,9 +108,9 @@ def verify_g37_gains() -> list[float]:
     gains_meta: dict[str, Any] = json.loads((FUSION_V1_DIR / "gains.json").read_bytes())
     if gains_meta.get("source_lock_sha256") != G37_LOCK_SHA256:
         raise ValueError("Unexpected G37 lock provenance digest in gains.json")
-    constants_sha = sha256_file(NIGHT01_DIR / "constants.bin")
+    constants_sha = sha256_file(FUSION_V1_DIR / "constants.bin")
     if gains_meta.get("constants_sha256") != constants_sha:
-        raise ValueError("Shared constants.bin digest mismatch for fusion_v1")
+        raise ValueError("constants.bin digest mismatch for fusion_v1")
     gains = [float(x) for x in gains_meta["gains"]]
     if len(gains) != 12:
         raise ValueError(f"Expected 12 G37 gains, got {len(gains)}")
@@ -137,15 +135,15 @@ def verify_local_assets(directory: Path | None = None) -> str:
 
 
 def verify() -> dict[str, Any]:
-    """Verify all shipped policies and return the ``night01_main`` manifest."""
-    meta = verify_night01_policy()
+    """Verify Fusion v1 manifest, frozen walk/sit C units, constants, gains, and robot assets."""
+    _, meta, _ = verify_sim_assets()
     verify_fusion_freeze()
     verify_g37_gains()
     return meta
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Verify frozen policy bundles and assets.")
+    parser = argparse.ArgumentParser(description="Verify frozen Fusion v1 policy and assets.")
     parser.add_argument(
         "--local",
         action="store_true",
@@ -154,18 +152,16 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--list",
         action="store_true",
-        help="Print the catalog of shipped frozen policies and command-supervisor variants.",
+        help="Print the catalog of shipped Fusion policy and command-supervisor variants.",
     )
     args = parser.parse_args(argv)
 
-    meta = verify_night01_policy()
-    verify_sim_assets()
+    _, meta, _ = verify_sim_assets()
     _, _, fusion_lock = verify_fusion_freeze()
     gains = verify_g37_gains()
-    print(f"{meta['id']} matches frozen C source, constants and manifest")
     print(
-        f"fusion_v1 matches frozen walk/sit C units ({len(fusion_lock['sources'])} sources) "
-        f"and {len(gains)} locked gains"
+        f"{meta['id']} matches frozen walk/sit C units ({len(fusion_lock['sources'])} sources), "
+        f"constants ({meta['doubles']} doubles), {len(gains)} locked gains, and sim assets"
     )
     if args.local:
         lock_sha = verify_local_assets()
@@ -173,8 +169,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.list:
         print()
         entries = (
-            ("night01_main", "policy", "frozen-v1-baseline", "policies/night01_main"),
-            ("fusion_v1", "policy", "frozen-flagship", "policies/fusion_v1"),
+            ("fusion_v1", "policy", "frozen-core", "policies/fusion_v1"),
             ("fusion_m02", "supervisor", "active-supervisor", "policies/supervisor"),
             ("fusion_m03", "supervisor", "active-rise-damping", "policies/supervisor"),
         )

@@ -1,4 +1,9 @@
-"""Closed-loop benchmark for the Fusion v1 command supervisor (m02) & rise damping (m03)."""
+"""Closed-loop evaluator for Fusion v1 (frozen, m02 supervisor, m03 rise damping).
+
+Runs 100% pure-C with zero ONNX or private assets when ``with_onnx_baselines=False``.
+Optionally enables full 4-actor comparison (ONNX execution + Q12 + frozen + m02) when
+``with_onnx_baselines=True`` and local private assets are staged.
+"""
 
 from __future__ import annotations
 
@@ -19,7 +24,24 @@ from .walk import callback
 
 # Actor names match stored keys in benchmarks/fusion_supervisor_m02.json.gz.
 ACTORS: tuple[str, ...] = ("execution", "q12", "frozen", "manual")
+PURE_C_ACTORS: tuple[str, ...] = ("frozen", "manual")
 DAMPING_ACTORS: tuple[str, ...] = ("execution", "frozen", "m02", "m03")
+SUPERVISOR_TASKS: tuple[str, ...] = (
+    "steady",
+    "reverse",
+    "turn",
+    "stop",
+    "loss",
+    "owner",
+    "jitter",
+    "cycles",
+    "push",
+    "rise",
+    "seat",
+    "denied",
+    "revoke",
+    "push_stand",
+)
 Q12_WALK_SHA256 = "23a8f4b16298b00ddeb87424b20d08119972c7d048b4a936a4085309e9491f1c"
 PTR = ct.c_void_p
 BENCH_C: Path = SIM_ROLLOUTS_DIR / "supervisor_bench.c"
@@ -54,9 +76,18 @@ def compose_supervisor_bench_source() -> bytes:
 
 def command_stream(name: str, hz: int, seed: int) -> tuple[np.ndarray, np.ndarray]:
     """Generate deterministic real-time command session events and velocity streams."""
-    n = {"cycles": 1100, "rise": 700, "seat": 700, "denied": 500, "revoke": 500}.get(name, 350)
+    n = {
+        "cycles": 1100,
+        "rise": 700,
+        "seat": 700,
+        "denied": 500,
+        "revoke": 500,
+        "push_stand": 700,
+    }.get(name, 350)
     v = np.zeros((n, 3))
     v[50:250, 0] = 0.20
+    if name == "push_stand":
+        v[:] = 0.0
     if name == "cycles":
         v[:] = 0
         for i in range(100):
@@ -82,6 +113,8 @@ def command_stream(name: str, hz: int, seed: int) -> tuple[np.ndarray, np.ndarra
     e[:, 9] = 31
     if name == "rise":
         e[190:, 9] = 127
+    if name == "push_stand":
+        e[120:, 9] = 127
     if name == "revoke":
         e[190:215, 9] = 127
     if name == "seat":
@@ -166,12 +199,21 @@ def score_supervisor_run(
         and low[150:450].any()
         and valid[480:500].all()
     )
-    passed = (
-        not (fall.any() or refuse.any() or (flags & 12).any())
-        and handoff
-        and stopped
-        and min(gains) >= 0.4
-    )
+    if name == "push_stand":
+        passed = bool(
+            valid[-40:].all()
+            and stopped
+            and not fault.any()
+            and not (flags & 12).any()
+            and (not fall.any() or bool((log[:, 8] > 0).any()))
+        )
+    else:
+        passed = bool(
+            not (fall.any() or refuse.any() or (flags & 12).any())
+            and handoff
+            and stopped
+            and min(gains) >= 0.4
+        )
 
     def first(mask: np.ndarray) -> int:
         return int(np.argmax(mask)) if mask.any() else -1
@@ -228,12 +270,12 @@ def _load_sitstand_callback(path: Path) -> Any:
 
 
 class SupervisorBench:
-    """Closed-loop 4-actor evaluator for Fusion command supervisor (m02) & rise damping (m03)."""
+    """Closed-loop evaluator for Fusion v1 (frozen, m02 supervisor, m03 rise damping)."""
 
     def __init__(
         self,
         *,
-        with_onnx_baselines: bool = True,
+        with_onnx_baselines: bool = False,
         onnx_model: Path | None = None,
         sitstand_model: Path | None = None,
         q12_source: Path | None = None,
@@ -248,15 +290,19 @@ class SupervisorBench:
         self.mod = load_library(
             compile_source("fusion_supervisor_bench", compose_supervisor_bench_source())
         )
-        self.mod.tune.argtypes = [PTR]
-        self.mod.tune.restype = None
-        self.mod.tune(self.full_sim.gains.ctypes.data)
-        self.mod.setup.argtypes = [ct.c_int] + [PTR] * 7
-        self.mod.setup.restype = None
-        self.mod.gate_only.argtypes = [PTR, PTR, ct.c_int]
+        self.damping_mod = load_library(
+            compile_source("fusion_rise_damping_bench", compose_rise_damping_bench_source())
+        )
+        for m in (self.mod, self.damping_mod):
+            m.tune.argtypes = [PTR]
+            m.tune.restype = None
+            m.tune(self.full_sim.gains.ctypes.data)
+            m.setup.argtypes = [ct.c_int] + [PTR] * 7
+            m.setup.restype = None
+            m.gate_only.argtypes = [PTR, PTR, ct.c_int]
         self.seat = load_library(compile_source("fusion_supervisor_seat", sit))
 
-        libs = [self.mod, self.frozen, self.seat]
+        libs = [self.mod, self.damping_mod, self.frozen, self.seat]
         self.q12: ct.CDLL | None = None
         self.nnseat: Any = None
         if with_onnx_baselines:
@@ -277,11 +323,115 @@ class SupervisorBench:
                 raise ValueError("Controller rejected constants.bin")
         self.onnx_execution = self.full_sim.policies.get("execution")
         self.full_sim.policies.update(dict.fromkeys(ACTORS, self.mod.trial))
+        self.full_sim.policies.update({"m02": self.damping_mod.trial, "m03": self.damping_mod.trial})
+
+    def run_variant(
+        self,
+        *,
+        variant: str = "m03",
+        task: str = "steady",
+        hz: int = 50,
+        seed: int = 0,
+        surface: str = "wood",
+        impulse: float = 0.0,
+        direction: int = 0,
+        preview: list[np.ndarray] | None = None,
+    ) -> dict[str, Any]:
+        """Run one pure-C Fusion rollout (``frozen``, ``m02``, or ``m03``) with zero ONNX."""
+        if variant not in ("frozen", "m02", "m03"):
+            raise ValueError(f"Unsupported variant: {variant}")
+        if task not in SUPERVISOR_TASKS:
+            raise ValueError(f"Unsupported task: {task}")
+        e, v = command_stream(task, hz, seed)
+        push_tick = 50 if task == "push_stand" else 120
+        base_task = "stand" if task == "push_stand" else "walk"
+        case = (seed, base_task, surface, push_tick, direction, "hit", impulse)
+        log = np.zeros((len(e), 10))
+
+        if variant == "frozen":
+            lib, actor_idx, actor_name = self.mod, 2, "frozen"
+        elif variant == "m02":
+            lib, actor_idx, actor_name = self.damping_mod, 3, "m02"
+        else:
+            lib, actor_idx, actor_name = self.damping_mod, 4, "m03"
+
+        lib.setup(
+            actor_idx,
+            e.ctypes.data,
+            log.ctypes.data,
+            self.frozen.candidate,
+            self.frozen.candidate,
+            self.seat.duck_action,
+            self.seat.brake_transfer,
+            self.frozen.task_r,
+        )
+
+        def zero_cmd(x: np.ndarray, *_args: Any) -> None:
+            x[:, :3] = 0
+
+        y, z, _, _, x_last, *_ = self.full_sim.simulate(
+            case,
+            actor_name,
+            length=len(e),
+            extra=zero_cmd,
+            preview=preview,
+        )
+        metrics = score_supervisor_run(task, y, z, log, v)
+        metrics["ticks"] = len(y)
+        metrics["mass_g"] = round(float(self.full_sim.sim.m.body_mass.sum() * 1000), 4)
+        return {
+            "variant": variant,
+            "task": task,
+            "hz": hz,
+            "seed": seed,
+            "surface": surface,
+            "impulse": impulse,
+            "direction": direction,
+            "inputs": sha256_bytes(e.tobytes() + x_last.tobytes() + v.tobytes()),
+            "metrics": metrics,
+        }
+
+    def run_pure_c_job(self, job: list[Any] | tuple[Any, ...]) -> dict[str, Any]:
+        """Run the 2 pure-C Fusion actors (``frozen`` and ``manual``/m02) for a benchmark job."""
+        name, hz, seed, floor, impulse, direction = job
+        e, v = command_stream(name, hz, seed)
+        case = (seed, "walk", floor, 120, direction, "hit", impulse)
+        rows: dict[str, Any] = {}
+        x_last = np.empty(0)
+        for i, actor in ((2, "frozen"), (3, "manual")):
+            log = np.zeros((len(e), 10))
+            self.mod.setup(
+                i,
+                e.ctypes.data,
+                log.ctypes.data,
+                self.frozen.candidate,
+                self.frozen.candidate,
+                self.seat.duck_action,
+                self.seat.brake_transfer,
+                self.frozen.task_r,
+            )
+
+            def zero_cmd(x: np.ndarray, *_args: Any) -> None:
+                x[:, :3] = 0
+
+            y, z, _, _, x_last, *_ = self.full_sim.simulate(
+                case,
+                actor,
+                length=len(e),
+                extra=zero_cmd,
+            )
+            rows[actor] = score_supervisor_run(name, y, z, log, v)
+        return {
+            "job": list(job),
+            "inputs": sha256_bytes(e.tobytes() + x_last.tobytes() + v.tobytes()),
+            "rows": rows,
+        }
 
     def run_job(self, job: list[Any] | tuple[Any, ...]) -> dict[str, Any]:
+        """Run all 4 benchmark actors (requires ``with_onnx_baselines=True``)."""
         if self.q12 is None or self.nnseat is None:
             raise RuntimeError(
-                "SupervisorBench requires with_onnx_baselines=True for full 4-actor jobs"
+                "SupervisorBench.run_job requires with_onnx_baselines=True for 4-actor baselines"
             )
         name, hz, seed, floor, impulse, direction = job
         e, v = command_stream(name, hz, seed)

@@ -19,13 +19,13 @@ from typing import Any
 REPO_ROOT: Path = Path(__file__).resolve().parent.parent
 
 LINK_RE = re.compile(r"(!?\[[^\]]*\]\()([^)\s]+)(\))")
-FROZEN_MARKDOWN = frozenset({"CHALLENGE.md", "docs/acceptance.md"})
+FROZEN_MARKDOWN: frozenset[str] = frozenset()
 SYS_PATH_MUTATION_RE = re.compile(r"\bsys\.path\.(?:insert|append)\s*\(")
 HARDCODED_PATH_RE = re.compile(r"microduck_heuristic|microduck_deploy|C:\\\\|C:/Users")
 EXEMPT_PATH_RESOLVERS = frozenset(
     {
         "sim/paths.py",
-        "real/fusion/field_compare.py",
+        "real/field_compare.py",
         "tests/repo_hygiene.py",
     }
 )
@@ -129,7 +129,7 @@ def audit_repository(repo_root: Path | None = None) -> RepoAuditReport:
 
         is_active_py = (
             rel.endswith(".py")
-            and not rel.startswith(("third_party/", "real/q09/", "real/runtime69/"))
+            and not rel.startswith(("third_party/", "real/runtime69/"))
             and rel not in EXEMPT_PATH_RESOLVERS
         )
         if is_active_py:

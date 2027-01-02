@@ -1,4 +1,4 @@
-"""Centralized repository and optional external asset paths for offline simulation."""
+"""Centralized repository and optional external asset paths for offline Fusion simulation."""
 
 from __future__ import annotations
 
@@ -7,7 +7,6 @@ from pathlib import Path
 
 from policies.verify import (
     FUSION_V1_DIR,
-    NIGHT01_DIR,
     POLICIES_DIR,
     REPO_ROOT,
     SIM_DIR,
@@ -79,7 +78,6 @@ __all__ = [
     "BENCHMARKS_DIR",
     "DOCS_DIR",
     "FUSION_V1_DIR",
-    "NIGHT01_DIR",
     "POLICIES_DIR",
     "REAL_DIR",
     "REPO_ROOT",

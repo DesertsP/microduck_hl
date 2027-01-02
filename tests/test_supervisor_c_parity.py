@@ -9,7 +9,7 @@ import numpy as np
 import pytest
 
 from policies.supervisor.compose import compose_supervisor_overlay
-from policies.verify import NIGHT01_DIR, REPO_ROOT, verify_fusion_freeze, verify_g37_gains
+from policies.verify import FUSION_V1_DIR, REPO_ROOT, verify_fusion_freeze, verify_g37_gains
 from sim.compiler import compile_source, load_library
 from sim.paths import SIM_ROLLOUTS_DIR
 from sim.rollouts.supervisor_bench import compose_rise_damping_bench_source
@@ -47,7 +47,7 @@ class CSession(ct.Structure):
 def supervisor_libs() -> tuple[ct.CDLL, ct.CDLL, np.ndarray]:
     walk, sit, _ = verify_fusion_freeze()
     gains = np.array(verify_g37_gains(), dtype="<f8")
-    params = np.fromfile(NIGHT01_DIR / "constants.bin", dtype="<f8")
+    params = np.fromfile(FUSION_V1_DIR / "constants.bin", dtype="<f8")
 
     bench_code = (SIM_ROLLOUTS_DIR / "supervisor_bench.c").read_text(encoding="utf-8")
     sup_code = compose_supervisor_overlay(enable_rise_damping=False)
@@ -221,7 +221,7 @@ def test_refactored_c_bit_exact_parity_against_main() -> None:
 
     walk, sit, _ = verify_fusion_freeze()
     gains = np.array(verify_g37_gains(), dtype="<f8")
-    params = np.fromfile(NIGHT01_DIR / "constants.bin", dtype="<f8")
+    params = np.fromfile(FUSION_V1_DIR / "constants.bin", dtype="<f8")
 
     orig_manual = subprocess.check_output(
         ["git", "-C", str(REPO_ROOT), "show", "main:fusion_manual/manual.c"], text=True

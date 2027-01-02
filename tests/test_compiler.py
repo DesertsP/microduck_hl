@@ -7,7 +7,7 @@ import ctypes as ct
 import numpy as np
 import pytest
 
-from policies.verify import NIGHT01_DIR, verify_night01_policy
+from policies.verify import FUSION_V1_DIR, verify_fusion_freeze
 from sim.compiler import CPolicy, compile_source, load_library
 
 
@@ -41,13 +41,10 @@ def test_compile_with_supervisor_headers_and_defines() -> None:
     assert lib_flagged.abi_obs_dim() == 62
 
 
-def test_cpolicy_step_reset_and_validation() -> None:
-    meta = verify_night01_policy()
-    ctrl = CPolicy.from_source(
-        NIGHT01_DIR / "controller.c",
-        NIGHT01_DIR / "constants.bin",
-        expected_doubles=meta["doubles"],
-    )
+def test_cpolicy_step_reset_and_validation_on_fusion_walk() -> None:
+    walk, _, _ = verify_fusion_freeze()
+    params = np.fromfile(FUSION_V1_DIR / "constants.bin", dtype="<f8")
+    ctrl = CPolicy(compile_source("fusion_walk_cpolicy", walk), params)
     obs = np.zeros(61, dtype=np.float64)
     obs[5] = -1.0
 

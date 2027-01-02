@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "microduck-hl"
-version = "0.3.0"
-description = "Code-only bipedal control policies, offline MuJoCo simulation, and hardware deployment overlays for Microduck (HD1910)"
+version = "0.4.0"
+description = "Pure-Fusion code-only bipedal control policy, real-time command supervisor, offline MuJoCo simulation, and hardware overlay tools for Microduck (HD1910)"
 readme = "README.md"
 license = { text = "MITNC-1.0" }
 requires-python = ">=3.12,<3.13"
@@ -31,7 +31,7 @@ dev = [
 [tool.setuptools.packages.find]
 where = ["."]
 include = ["policies*", "sim*", "real*"]
-exclude = ["sim.robot*", "real.runtime69*", "real.q09*", "tests*"]
+exclude = ["sim.robot*", "real.runtime69*", "tests*"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
@@ -46,9 +46,7 @@ exclude = [
     "local",
     "runs",
     "sim/.build",
-    "sim/rollouts/skills_env.py",
     "real/runtime69",
-    "real/q09",
 ]
 
 [tool.ruff.lint]
@@ -64,24 +62,20 @@ files = [
     "policies",
     "sim/paths.py",
     "sim/compiler.py",
-    "sim/session.py",
     "sim/scoring.py",
     "sim/stats.py",
     "sim/physics",
     "sim/rollouts/walk.py",
     "sim/rollouts/terrain.py",
     "sim/rollouts/full_contact.py",
-    "sim/rollouts/skills.py",
     "sim/rollouts/supervisor_bench.py",
-    "real/fusion/build_overlay.py",
-    "real/fusion/field_compare.py",
+    "sim/check.py",
+    "sim/__main__.py",
+    "real/build_overlay.py",
+    "real/field_compare.py",
 ]
 warn_unused_ignores = true
 warn_redundant_casts = true
 check_untyped_defs = true
 disallow_untyped_defs = false
 ignore_missing_imports = true
-
-[[tool.mypy.overrides]]
-module = "sim.rollouts.skills_env"
-ignore_errors = true

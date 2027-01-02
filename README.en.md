@@ -1,10 +1,10 @@
-# Microduck-HL · Code Is the Policy
+# Microduck-HL · Pure Fusion Edition
 
-[中文](README.md) · **English**　|　[Hardware](#hardware-progress) · [Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#code-policy-vs-nn-policy) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
+[中文](README.md) · **English**　|　[Hardware](#hardware-progress) · [Benchmarks](#fusion-simulation--hardware-results) · [Quick start](#quick-start) · [Architecture](#repository-architecture) · [Docs](docs/INDEX.md)
 
-**Can an AI write the code that makes a biped walk?** Microduck-HL explores that question with an 820 g Microduck. Inspired by Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/), we let an AI agent study walks and falls in MuJoCo, revise the code and try it on a fresh set of virtual robots.
+**Direct, readable, verifiable pure-C code that makes a bipedal robot walk, resist pushes, sit/stand, and recover from falls.** Inspired by Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/), Microduck-HL targets the 820 g Microduck (HD1910) at 50 Hz across 14 joints with **zero neural networks, zero ONNX, and zero runtime inference dependencies**.
 
-**Code Policy (HL Policy)** uses [explicit rules](policies/night01_main/controller.c) to time steps, place the feet and keep balance. **NN Policy (RL Policy)** computes actions with a neural network trained by reinforcement learning. Both update targets for 14 joints 50 times per second.
+This repository now runs on a streamlined **Pure Fusion architecture (`policies/fusion_v1` + `policies/supervisor`)**, combining walking, push recovery, protective fall handling, four-way get-up, sit-to-stand handoff, source-agnostic real-time command supervision (`m02`), and late-rise pitch damping (`m03`). The legacy first-round `night01_main` policy, `real/q09` service, and 15 historical study folders are preserved read-only under [`archive/dual-policy-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/dual-policy-20270102) and [`archive/research-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/research-20270102).
 
 ## Hardware progress
 
@@ -12,149 +12,80 @@
 
 [▶ Watch with sound (39 seconds)](docs/hardware/microduck.mp4)
 
-## Code Policy vs NN Policy
+## Fusion simulation & hardware results
 
-**Code Policy had a 5.8 percentage point lower fall rate when pushed in motion. NN Policy had a 3.5 percentage point lower fall rate when sitting down and standing up.** Both stayed upright in all 1,024 [ten-minute standing trials](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/V2_COMPARISON.md), each with 60 light pushes.
+### 1. Fusion blind offline benchmark (Code Policy vs NN Policy)
 
-| Simulation metric | Trials per policy | Code Policy | NN Policy |
+Matched-condition simulation against the original RL policy ([Fusion report](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md) · [synced replay](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/replay.html)):
+
+| Simulation metric | Trials per policy | Fusion Code Policy | NN Policy |
 |---|---:|---:|---:|
-| [Walk straight for 4 seconds](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/V2_COMPARISON.md), lateral drift (P95) | 1,024 | 48.5 mm | 224.2 mm |
-| [Sit, wait and stand](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/sit/V6.md), fall rate | 2,688 | 4.95% | 1.45% |
-| [Move under pushes](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md), fall rate | 27,216 | 23.96% | 29.73% |
-| [Rise from identical poses](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md), success rate and median time | 252 | 100% · 1.41 s | 99.60% · 1.38 s |
-| [Resume walking or turning after a fall](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md), success rate | 717 | 87.87% | 55.93% |
-| [24-second tasks](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md), completion rate | 4,032 | 83.58% | 67.93% |
+| Move under pushes, fall rate | 27,216 | **23.96%** | 29.73% |
+| Rise from identical lying poses, success & median time | 252 | **100%** · 1.41 s | 99.60% · 1.38 s |
+| Resume walking/turning after a fall, success rate | 717 | **87.87%** | 55.93% |
+| 24-second end-to-end tasks, completion rate | 4,032 | **83.58%** | 67.93% |
 
-The 24-second tasks cover sustained motion, a second push, stopping and cancellation. At a commanded 0.20 m/s, about 95% of straight walks stayed at or below the listed final drift. The get-up test timed successful recoveries from simultaneous clearance. The separate resumption test used the 717 sustained-motion trials in which both versions of Code Policy and NN Policy fell. Success required progress on the original command through the final four seconds without falling again.
+### 2. Real-time command supervisor (`m02`) & rise pitch damping (`m03`)
 
-Each row uses the versions from the linked study. [Watch a replay](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/replay.html) · [Recount the trials](docs/check_readme.py)
+[policies/supervisor/](policies/supervisor/) wraps the frozen `fusion_v1` controller with a source-agnostic 100 ms command lease, deadzone/re-arming safety, sit-to-stand and recovery handoff (`m02`), and 95 ms lookahead rise pitch damping (`m03`). Key paired results using the board-matched Zig CC toolchain ([BOARD.md](real/reports/BOARD.md), [BRAKE.md](real/reports/BRAKE.md)):
 
-## Milestones
+| Suite | Metric | ONNX | Frozen Fusion | Fusion m02 | Fusion m03 |
+|---|---|---:|---:|---:|---:|
+| Routine command supervision (960 trials · Zig CC) | Pass / Falls / Limit clips | 821 / 3 / 178 | 361 / 0 / 0 | **857 / 0 / 0** | — |
+| Strong-push recovery (128 trials · 0.80 N·s · Zig CC) | Clean pass / Falls / Hard fails | 22 / 106 / 0 | 25 / 75 / 1 | **46 / 82 / 0** | — |
+| Rise damping holdout (512 pairs · 0.92 N·s) | Final pass / Repeat falls | 509 / 52 | 510 / 47 | 510 / 47 | **512 / 44** |
+| Rise damping holdout dynamics (500 rises) | Mean 1.4 s back-tilt / 2 s travel | — / 67.2 mm | — | 16.6° / 88.4 mm | **13.2° / 79.2 mm** |
+| Release-to-stop regression (64 pairs) | Pass (bit-identical to m02) | 64 / 64 | 0 / 64 | 64 / 64 | **64 / 64** |
 
-| Milestone | Observation | What changed |
-|---|---|---|
-| [First hour](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/MILESTONES.md) | The robot walked straight in simulation with Code Policy. | It showed less lateral drift than NN Policy on the same test. |
-| [First hardware deployment](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md) | It worked on the first try. The robot stood without support and then walked steadily forward under joystick control. | The operator couldn’t steer yet. Backward steps, sidesteps and turns became the next priorities. |
-| [After 12 hours](docs/night01/schedule.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Code Policy had a [0.13% fall rate](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md) across 7,168 trials. All falls occurred on 10 m walks or during repeated starts and stops. |
-| [Testing on wood and mats](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [The revised gait](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/v2/g37/README.md) recorded 37.6% fewer falls than the field version in 10,552 paired simulations. |
-| [Push recovery](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against NN Policy. First falls dropped from 51.95% with the previous gait to 24.26% with Code Policy. NN Policy still led at the two lightest levels. |
-| [User review of the replay](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/journey.html) | A user noticed NN Policy getting back up while the robot running Code Policy lay still. The seven-second replay omitted the get-up routine for Code Policy. | We connected the service and ran [24-second trials](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for Code Policy and 1.52 s for NN Policy. |
-| [Getting up and walking again](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. Across [4,032 trials](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/dashboard.html), the Code Policy completion rate rose from 72.77% to 83.58%. |
+- **ARM64 target board replay (`duck-6376`)**: Across `10,450` frames, zero control-state mismatches, max output diff **`4.45×10⁻¹⁶ rad`** (threshold `10⁻⁶ rad`), and all `285` revoke-fault frames matched exactly. Python+C step latency: median **`0.132 ms`**, P99 **`0.361 ms`**, max `3.790 ms` (all `< 20 ms`, [BOARD.md](real/reports/BOARD.md)).
+- **Hardware field trials (`duck-6376`)**: Two ~300 s `m01` sessions (`15,001` / `15,000` frames) recorded median motion tilt `2.88° / 2.94°` and `100%` complete bus snapshots. Comparing `m02` (`15,000` frames) against `m03` (`5,158` frames, cut short by battery detachment) on complete 2 s zero-command rise windows, mean initial 0.4 s back-tilt peak dropped from **`16.40°`** (5 windows, 3/5 repeat falls) to **`10.04°`** (2 windows, 1/2 repeat falls). Sample count is small and unpaired, and secondary instability remained; see [FIELD.md](real/reports/FIELD.md) and [field_compare.py](real/field_compare.py).
 
-## Simulation gallery
+## Quick start
 
-![Four fixed cameras show a backward walk, a left sidestep, a counterclockwise turn and a left arc](docs/sim/steering.gif)
-
-*The top row shows a backward walk and a left sidestep. The bottom row shows a left turn in place and a left arc. Each fixed camera shows a four-second command and the stop that follows. The readouts show displacement along the robot’s own axes or heading change during the command.*
-
-All 16 demonstrations of the first-round policy use the nominal robot (seed 0). Each tile shows an independent simulation, with the task name on the left and a measurement on the right. Shorter clips hold their final pose until the group finishes.
-
-<details>
-<summary><strong>Four get-ups</strong> · Prone, supine, left side and right side</summary>
-
-![Four simulated robots changing support and returning to their feet from four lying positions](docs/sim/recovery.gif)
-
-The robot starts on the floor and has 10 seconds to recover. Throughout the final second it must stand on both feet without other support, stay below 8° of tilt and drift less than 15 mm horizontally. The readouts show peak tilt during that second.
-
-</details>
-
-<details>
-<summary><strong>Kicks, ground reach and a short hop</strong> · Ball contact, takeoff and landing</summary>
-
-![Left and right kicks above a ground reach and a two-foot hop](docs/sim/skills.gif)
-
-Peak horizontal ball speed reached **0.63 m/s on the left kick and 0.65 m/s on the right**. The beak came within 29.9 mm of the floor in the reach test. Both feet left the ground for **60 ms** in the hop. Try the slow-motion command below to inspect the landing.
-
-</details>
-
-<details>
-<summary><strong>Posture control</strong> · Sit and stand, rise from a loaded seat, crouch and chest motion</summary>
-
-![A complete sit and stand beside a rise from a loaded seat, with crouching and chest motion below](docs/sim/posture.gif)
-
-Top left shows the full sit-and-stand sequence. Top right uses a separate motion to prepare a seated posture. The seat carried load for all 25 frames before the controller took over at frame 151. The bottom row reports crouch depth and pitch range.
-
-</details>
-
-<details>
-<summary><strong>Flamingo</strong> · Brief lift and sustained single-leg balance in a separate simulation study</summary>
-
-![V2 briefly lifts the right foot on the left. V3 holds it about 3 cm above the ground on the right.](docs/sim/flamingo.gif)
-
-On the same nominal robot, the longest continuous hold at 25–35 mm of right-foot clearance increased from **0.135 s** with V2 to **2.535 s** with V3. Of 48 fresh virtual robots, 43 completed the two-second hold and settled on both feet. V3 fell five times and V2 fell once. Four V3 completions included a small excursion beyond the simulated left hip roll limit. This skill is for offline research only.
-
-[Reproduction and source](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/flamingo/README.md) · [Paired results and joint margins](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/flamingo/REPORT.md)
-
-</details>
-
-## Run a simulation
-
-The demo runs [Code Policy from the first round](policies/night01_main/controller.c).
-
-Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles Code Policy. The default simulation needs only a CPU. No robot, GPU or model files are required.
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/), then run from the repository root. Every default command is **CPU-only with zero ONNX, hardware, or private credentials**:
 
 ```sh
-git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
-cd microduck_hl
-uv run --locked python -m sim --require-pass
+# 1. Install locked dependencies (MuJoCo, C compiler, tests, optional video tools)
+uv sync --group dev --extra video
+
+# 2. Pure-stdlib verification of frozen Fusion hashes and repository hygiene
+python -I -B -S policies/verify.py --list
+python -I -B -S tests/repo_hygiene.py
+
+# 3. Run the default Fusion m03 walk simulation (prints JSON; exits non-zero on failure)
+uv run python -m sim --require-pass
+
+# 4. Replay rollouts in the MuJoCo 3D viewer (soft-mat push recovery, sit-to-stand, reverse)
+uv run python -m sim --task rise --surface mat --view
+uv run python -m sim --task seat --view
+uv run python -m sim --task reverse --surface wood --view
+
+# 5. Pure-C closed-loop regression (all 13 task families × frozen/m02 + m03 smoke; --exact checks SHA-256)
+uv run python -m sim.check --extended --exact
 ```
 
-The command prints JSON. The robot stands for one second, receives a 0.20 m/s command for four seconds and has two seconds to settle. On the reference Windows x64 system, expect `passed: true` and 350 frames. Forward travel (`results.code.dx`) is about 0.499 m and stopping distance (`results.code.stop`) about 0.0128 m.
+See [sim/README.md](sim/README.md) and [docs/REPRODUCE.md](docs/REPRODUCE.md) for all tasks, video export, and optional private ONNX/Q12 four-way checks.
 
-**Watch a motion.** On a graphical desktop, `--view` replays the simulation you just ran. Close each window before running the next command. Omit `--view` and `--rate` for numerical output alone.
+## Repository architecture
 
-```sh
-uv run --locked python -m sim --task pivot --view
-uv run --locked python -m sim --task kick_left --view --rate 0.5
-uv run --locked python -m sim --task rise_front --view
-uv run --locked python -m sim --task hop_stable --view --rate 0.25
+Six domain-owned engineering directories plus `third_party/`, with a strict acyclic dependency graph and **zero cross-imports between `sim/` and `real/`**:
+
+```text
+policies/     100% stdlib · Frozen Fusion v1 policy (walk/sit/constants) + source-agnostic C11 supervisor
+sim/          Offline MuJoCo simulator, frozen C engine (engine.c), terrain/contact/supervisor bench & rendering
+real/         100% stdlib · Fusion m02/m03 robotd source overlay builder, field telemetry replay & reports
+benchmarks/   Compact compressed ground-truth snapshots (m02 closed-loop, m03 rise damping, field windows)
+tests/        pytest regression suite + pure-stdlib repository hygiene audit
+docs/         Architecture, reproduction, principles, sim2real boundaries & hardware video
+third_party/  BAM-LICENSE.txt (cited verbatim by frozen sim/engine/engine.c)
 ```
 
-[Tasks and options](sim/README.md) · [Video export](sim/ACTIONS.md) · [Reproduction and platform notes](docs/REPRODUCE.md)
+See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) and [policies/README.md](policies/README.md) for C11 ABI details and dependency boundaries.
 
-## How the controller works
+## Docs, archives & license
 
-[Code Policy](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](sim/engine/engine.c#L105-L145) applies scaling, filtering and joint limits. Only onboard observations and commands reach the controller. The simulator keeps true contact states and injected delays for evaluation.
-
-### How the agent improved stopping
-
-A stop command can arrive mid-stride. In [development replays](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/SEVEN.md), some robots had both feet on the ground while the torso rocked further with each swing. The agent used gyro readings to [predict posture a few milliseconds ahead](policies/night01_main/controller.c#L653-L681) and compared the result with extending the step.
-
-Each variant faced [4,608 trials](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/PROGRESS.md#1-月-1-日-0239) on the same 512 virtual robots. A 15 ms prediction **reduced the fall rate from 1.04% to 0.59%**. Extending the step lowered it to 0.52%, but 7.70% of trials missed the braking criterion. Picking a controller required checking both balance and stopping distance.
-
-The [iteration log](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md) and [controller history](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/CONTROLLER_EVOLUTION.md) trace these decisions. These figures describe development runs. Only one candidate entered the blind evaluation, frozen before disclosure.
-
-## Research by motion
-
-- Walking and reversing · [Gait tests](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/v2/g37/README.md) · [Starting in reverse](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/rr/README.md)
-- Sitting and standing · [Seated trials](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/sit/V6.md) · [Forward momentum](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/brake/MECHANISM.md) · [Backward falls on hardware](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/brake/CALIBRATION.md)
-- Pushes and recovery · [Walking under pushes](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/REPORT.md) · [Getting back up](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/advance/LONG.md) · [Resuming the task](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REPORT.md) · [Rewards](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/fusion/REWARDS.md)
-
-## Current limitations
-
-In the [first-round report](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md), both main short walks passed and all four endurance tasks missed the [formal criteria](docs/acceptance.current.md).
-
-- **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched NN Policy baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. Stability confirmation timed out in 0.78% of 3,072 first-round trials. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
-
-### Two walks with the same policy
-
-![Two virtual robots receive the same 0.16 m/s command. One walks ahead while the other reverses and loses balance.](docs/sim/walk.gif)
-
-*The first 4.82 seconds of two simulated 10 m walks at a commanded 0.16 m/s. The x readout measures forward displacement from the start. Left, `r004096` went on to finish 10 m. Right, `r004852` moved forward, reversed and crossed the fall threshold.*
-
-Eight of the [nine core falls](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md) showed instability during stopping. The remaining case was the startup failure on the right. All nine scenarios and verdicts are available. Seven include recorded frame-by-frame poses.
-
-<details>
-<summary><strong>Forward roll</strong> · Two landings from the same camera angle</summary>
-
-![The nominal robot ends on its back after 271.6 degrees, while the other stands after 360.1 degrees](docs/sim/roll.gif)
-
-The nominal robot on the left rolled 271.6° and ended on its back. Archived case `r023296` on the right rotated 360.1° and stood up. Of 768 standard trials, 68.1% completed the rotation and 40.6% passed the full test including a stable recovery.
-
-</details>
-
-## Audit and license
-
-[Documentation and versions](docs/INDEX.md) · [Architecture](docs/ARCHITECTURE.md) · [Reproduction](docs/REPRODUCE.md) · [Policy provenance](docs/POLICY_PROVENANCE.md) · [Hardware adapter](real/README.md)
-
-Original contributions use [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), a source-available license that excludes specified parties. Third-party code and robot geometry have separate terms. See [NOTICE](NOTICE) and [references](docs/references.md).
+- **Active docs**: [Documentation index](docs/INDEX.md) · [Architecture](docs/ARCHITECTURE.md) · [Reproduction](docs/REPRODUCE.md) · [Principles](docs/PRINCIPLES.md) · [Sim2Real](docs/sim2real.md) · [Hardware tools](real/README.md)
+- **Read-only archives**:
+  - Dual-policy layout (`night01_main`, `real/q09`, 148 skill/recovery checks & legacy GIFs): [`archive/dual-policy-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/dual-policy-20270102)
+  - All 15 historical study folders & dashboards (6,736 files / 2.46 GB): [`archive/research-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/research-20270102)
+- **License**: Original material uses [MIT + NO CLAUDE (MITNC-1.0)](LICENSE), a source-available license with a named exclusion. Third-party code and robot meshes retain their upstream licenses; see [NOTICE](NOTICE) and [references](docs/references.md).

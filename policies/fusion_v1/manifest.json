@@ -1,0 +1,13 @@
+{
+  "id": "fusion_v1",
+  "doubles": 3837565,
+  "archive_tag": "archive/dual-policy-20270102",
+  "research_archive_tag": "archive/research-20270102",
+  "compiler_sha256": "e9cb3e89e20a9efead83cc9e6b100314275634c2f705056da71f424ea9b0cdf0",
+  "files": {
+    "assets.lock.json": "39def7348fdd98ee28f57b0648dcb5e3b1af38abc402c1b5ec12b80a71eb3f6c",
+    "sim/engine/engine.c": "096deca94212edd438cbd3c5e0fec61911af5456348d9d8692608daad7e8caff",
+    "sim/physics.json": "774801df45376fffb80aa61336deeda8b8ee1317e06813993774fc9ed082d3d8",
+    "policies/fusion_v1/constants.bin": "3e701ad5608849635a665de130975db33573feb67e2eaabb2c196a6f5af3d437"
+  }
+}

@@ -1,14 +1,15 @@
-"""Tests for terrain compliance, supervisor closed-loop bench, and damping benchmark schema."""
+"""Tests for terrain compliance, pure-C & 4-actor SupervisorBench, and damping benchmarks."""
 
 from __future__ import annotations
 
 import gzip
 import json
+import os
 
 import pytest
 
 from sim.paths import BENCHMARKS_DIR, q12_walk_source
-from sim.rollouts.supervisor_bench import SupervisorBench
+from sim.rollouts.supervisor_bench import PURE_C_ACTORS, SupervisorBench
 from sim.rollouts.terrain import contact_profile, terrain_engine_source
 from tests.conftest import has_local_onnx
 
@@ -35,15 +36,31 @@ def test_rise_damping_benchmark_schema() -> None:
     assert set(data["rows"][0]["rows"]) == {"execution", "frozen", "m02", "m03"}
 
 
-def test_supervisor_bench_closed_loop_matches_archive() -> None:
-    """Closed-loop MuJoCo parity against ``benchmarks/fusion_supervisor_m02.json.gz``."""
+def test_pure_c_supervisor_bench_runs_without_private_assets() -> None:
+    """Pure-C Fusion (frozen & m02) must match benchmark without ONNX/Q12 on any machine."""
+    bench = SupervisorBench(with_onnx_baselines=False)
+    with gzip.open(BENCHMARKS_DIR / "fusion_supervisor_m02.json.gz") as stream:
+        rows = json.load(stream)
+    for task in ("steady", "stop", "seat"):
+        expected = next(r for r in rows if r["job"][0] == task)
+        got = bench.run_pure_c_job(expected["job"])
+        assert got["inputs"] == expected["inputs"]
+        for actor in PURE_C_ACTORS:
+            assert got["rows"][actor]["pass_case"] == expected["rows"][actor]["pass_case"]
+            assert got["rows"][actor]["hard"] == expected["rows"][actor]["hard"]
+            if os.name == "nt":
+                assert got["rows"][actor] == expected["rows"][actor]
+
+
+def test_supervisor_bench_full_four_actor_parity_with_private_assets() -> None:
+    """Full 4-actor MuJoCo parity (ONNX + Q12 + frozen + m02) when private assets exist."""
     if not has_local_onnx() or not q12_walk_source().is_file():
         pytest.skip("Private local ONNX or Q12 source not staged")
 
-    bench = SupervisorBench()
+    bench = SupervisorBench(with_onnx_baselines=True)
     with gzip.open(BENCHMARKS_DIR / "fusion_supervisor_m02.json.gz") as stream:
         rows = json.load(stream)
     for task in ("rise", "seat", "stop"):
         expected = next(r for r in rows if r["job"][0] == task)
         got = bench.run_job(expected["job"])
-        assert got == expected, f"Closed-loop regression mismatch on SupervisorBench task={task}"
+        assert got == expected, f"4-actor closed-loop mismatch on task={task}"

@@ -10,7 +10,7 @@ import mujoco as mj
 import numpy as np
 
 from policies.verify import (
-    NIGHT01_DIR,
+    FUSION_V1_DIR,
     verify_file_sha256,
     verify_fusion_freeze,
     verify_g37_gains,
@@ -149,7 +149,7 @@ class FullContactSim:
         physics, manifest, assets = verify_sim_assets()
         self.physics = physics
         self.manifest = manifest
-        self.params = np.fromfile(NIGHT01_DIR / "constants.bin", dtype="<f8")
+        self.params = np.fromfile(FUSION_V1_DIR / "constants.bin", dtype="<f8")
         self.params.flags.writeable = False
         self.gains = np.asarray(verify_g37_gains(), dtype="<f8")
 
@@ -203,6 +203,7 @@ class FullContactSim:
         length: int = 350,
         extra: Any = None,
         alt: bool = False,
+        preview: list[np.ndarray] | None = None,
     ) -> tuple[np.ndarray, np.ndarray, np.ndarray, np.ndarray, np.ndarray, list[Any], int]:
         seed, task, kind, *_ = case
         sim = self.sim
@@ -218,7 +219,13 @@ class FullContactSim:
         sim.lib.set_lab(*(a.ctypes.data for a in (cfg, drop, zero, aux)))
         traces = np.zeros((length, int(c.ticks), 16))
         sim.lib.observe(traces.ctypes.data)
-        y = sim.run(self.policies[actor], x, self.params)
+        if preview is None:
+            y = sim.run(self.policies[actor], x, self.params)
+        else:
+            from ..render.viewer import capture
+
+            y, poses = capture(sim, lambda: sim.run(self.policies[actor], x, self.params))
+            preview.append(poses)
         if not np.isfinite(y).all() or np.any(y[:, 15].astype(int) & 8):
             raise RuntimeError(f"Solver failure on case={case}")
         if len(y) != length or not np.isfinite(traces).all():

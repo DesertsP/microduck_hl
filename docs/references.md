@@ -22,9 +22,9 @@
 | 同级 `microduck_first_trial/runtime69` 内的模型包、部署契约与控制源码 | [模型清单与哈希](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/evidence/skills.json)核对 sitstand、左右踢球、ground_pick、roulade 和 RollerCrouch 等资料。[交接核对](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/HANDOFF.md)记录 raw 历史、滤波、动作时长、供电补偿和限位顺序 |
 | [九项动作登记](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/NINE.md)与[最终抽样](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FINAL_PROTOCOL.md) | 普通 crouch 缺同契约对照，轮足模型只作旁证。idle_chest、hop_stable 和倒地恢复缺可核对的对应原版。共同 hold 前后段与 velstand 原路径模拟分表 |
 | 同级 `microduck_first_trial` 的现场摘要与观测 | [现场证据范围](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md)限早期开发版。不能用作冻结包的实测留出，也不能据此确认当前设备状态 |
-| [冻结清单](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FROZEN.json)、[复现步骤](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPRODUCE.md)与[实验索引](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/EXPERIMENT_REGISTRY.csv) | 用于核对正式源码、常量、规则、依赖与归档。原任务书和验收条文保留冻结时的内容，历次修订见[现行任务书](../CHALLENGE.current.md) |
+| [冻结清单](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FROZEN.json)、[复现步骤](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPRODUCE.md)与[实验索引](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/EXPERIMENT_REGISTRY.csv) | 用于核对正式源码、常量、规则、依赖与归档。原任务书和验收条文保留冻结时的内容，历次修订见[现行任务书](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/CHALLENGE.current.md) |
 
-首轮将参考模型用于配对基准、离线动作拟合和诊断。见[逐动作来源](POLICY_PROVENANCE.md)。[独立研发目标](PRINCIPLES.md)则只允许冻结后的隔离对照。纯代码受测路径不加载 ONNX。完整 robotd 可能仍装载其他技能，控制器依赖审计仅覆盖相应交付包。
+首轮将参考模型用于配对基准、离线动作拟合和诊断。见[逐动作来源](https://github.com/DesertsP/microduck_hl/blob/archive/dual-policy-20270102/docs/POLICY_PROVENANCE.md)。[独立研发目标](PRINCIPLES.md)则只允许冻结后的隔离对照。纯代码受测路径不加载 ONNX。完整 robotd 可能仍装载其他技能，控制器依赖审计仅覆盖相应交付包。
 
 ## 揭盲后独立研究资料
 

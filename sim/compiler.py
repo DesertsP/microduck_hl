@@ -24,7 +24,7 @@ from policies.verify import (
     POLICIES_DIR,
     SIM_DIR,
     SUPERVISOR_DIR,
-    load_night01_freeze_lock,
+    load_fusion_manifest,
     verify_file_sha256,
 )
 
@@ -54,7 +54,7 @@ def _resolve_compiler(*, verify_pinned_tcc: bool = True) -> tuple[Path, list[str
             str(distribution("triton-windows").locate_file("triton/runtime/tcc/tcc.exe"))
         )
         if verify_pinned_tcc:
-            expected = load_night01_freeze_lock()["compiler_sha256"]
+            expected = load_fusion_manifest()["compiler_sha256"]
             verify_file_sha256(compiler, expected)
         return compiler, ["-shared"]
 

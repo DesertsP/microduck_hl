@@ -1,10 +1,16 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　|　[Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#code-policy-vs-nn-policy) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
+[中文](README.md) · **English**　|　[Hardware](#hardware-progress) · [Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#code-policy-vs-nn-policy) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
 
 **Can an AI write the code that makes a biped walk?** Microduck-HL explores that question with an 820 g Microduck. Inspired by Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/), we let an AI agent study walks and falls in MuJoCo, revise the code and try it on a fresh set of virtual robots.
 
 **Code Policy (HL Policy)** uses [explicit rules](policies/night01_main/controller.c) to time steps, place the feet and keep balance. **NN Policy (RL Policy)** computes actions with a neural network trained by reinforcement learning. Both update targets for 14 joints 50 times per second.
+
+## Hardware progress
+
+[![Microduck getting up and walking on a padded mat](docs/hardware/microduck.webp)](docs/hardware/microduck.mp4)
+
+[▶ Watch with sound (39 seconds)](docs/hardware/microduck.mp4)
 
 ## Code Policy vs NN Policy
 
@@ -80,18 +86,6 @@ On the same nominal robot, the longest continuous hold at 25–35 mm of right-fo
 [Reproduction and source](flamingo/README.md) · [Paired results and joint margins](flamingo/REPORT.md)
 
 </details>
-
-## Hardware progress
-
-[![Microduck gets up and takes its first steps on a padded mat](docs/hardware/preview.webp)](docs/hardware/microduck.mp4)
-
-[▶ Watch the full hardware test (39 seconds, with audio, 8.45 MB)](docs/hardware/microduck.mp4)
-
-[On one HD1910](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
-
-[Field observations on wood and mats](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).
-
-[Two backward falls during sit-to-stand](brake/CALIBRATION.md) tested whether the simulator could predict the motion. A local fit reproduced the first event but accelerated too early on the second.
 
 ## Run a simulation
 

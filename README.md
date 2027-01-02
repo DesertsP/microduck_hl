@@ -1,10 +1,16 @@
 # Microduck-HL · Code Is the Policy
 
-**中文** · [English](README.en.md)　|　[时间线](#时间线) · [仿真可视化](#仿真可视化) · [策略对比](#code-policy-vs-nn-policy) · [真机进展](#真机实验进展) · [快速开始](#跑一次仿真) · [控制原理](#代码如何控制双足机器人) · [文档索引](docs/INDEX.md)
+**中文** · [English](README.en.md)　|　[真机进展](#真机实验进展) · [时间线](#时间线) · [仿真可视化](#仿真可视化) · [策略对比](#code-policy-vs-nn-policy) · [快速开始](#跑一次仿真) · [控制原理](#代码如何控制双足机器人) · [文档索引](docs/INDEX.md)
 
 **能不能让 AI 直接写出控制双足机器人走路的代码？** 这是 Microduck-HL 想回答的问题。受 Jiayi Weng 的[《Beating Neural Nets with Code》](https://trinkle23897.github.io/beating-neural-nets/#zh)启发，我们让 AI 分析一只 820 克的 Microduck 在 MuJoCo 里的行走和跌倒过程，修改代码，再换一批虚拟机器人测试。
 
 两种方法的区别在于动作是怎么算出来的。**Code Policy（HL Policy）** 把迈步、落脚和保持平衡的规则写在[代码里](policies/night01_main/controller.c)。**NN Policy（RL Policy）** 用强化学习训练出的神经网络计算动作。两者每秒都要为 14 个关节更新 50 次目标位置。
+
+## 真机实验进展
+
+[![Microduck 在软垫上起身和行走](docs/hardware/microduck.webp)](docs/hardware/microduck.mp4)
+
+[▶ 带原声视频（39 秒）](docs/hardware/microduck.mp4)
 
 ## Code Policy vs NN Policy
 
@@ -78,18 +84,6 @@
 [复现与源码](flamingo/README.md) · [配对结果与限位分析](flamingo/REPORT.md)
 
 </details>
-
-## 真机实验进展
-
-[![Microduck 在软垫上起身并迈步](docs/hardware/preview.webp)](docs/hardware/microduck.mp4)
-
-[▶ 观看真机实测完整视频（39 秒，含原声，8.45 MB）](docs/hardware/microduck.mp4)
-
-[手柄试走](real/Q08.md)中，一台 HD1910 对手柄的前进、后退、横移和转向指令均有响应。没有外部定位记录或同条件的 NN Policy 实测，无法据此估算速度、里程或跌倒率。
-
-[换地面试走](terrain/FIELD.md)显示，木地板前进较稳，软垫行走、坐起和后退起步仍有跌倒风险。相关问题在[地面适应专项](terrain/README.md)中单独研究。
-
-[坐起时两次后仰](brake/CALIBRATION.md)被用来检验仿真能否预测真机动作。调好参数后能重现第一次后仰，但模拟第二次时，机器人仍比实测更早加速。
 
 ## 跑一次仿真
 

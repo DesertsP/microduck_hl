@@ -5,7 +5,7 @@ from pathlib import Path
 
 
 ROOT = Path(__file__).resolve().parent.parent
-ARCHIVE = ROOT / "experiment01"
+ARCHIVE = ROOT / "research" / "experiment01"
 POLICY = ROOT / "policies" / "night01_main"
 
 

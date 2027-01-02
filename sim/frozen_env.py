@@ -9,7 +9,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
-from experiment01.score import angles, sliding, support, switches
+from research.experiment01.score import angles, sliding, support, switches
 
 LOCAL = Path(__file__).resolve().parent
 Profile = namedtuple("Profile", "scale head legs")

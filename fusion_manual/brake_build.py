@@ -17,7 +17,7 @@ def source():
             memset(s,0,4096*sizeof(double));
             memset(c,0,sizeof(*c));
         }''')
-    frozen=gzip.decompress((D.parent/'fusion/frozen/walk.c.gz').read_bytes())
+    frozen=gzip.decompress((D.parent/'research/fusion/frozen/walk.c.gz').read_bytes())
     code=overlay().replace('return damped_rise(', 'return (brake_enabled?damped_rise:rise_flow)(')
     bench=bench.replace('b.actor=actor;', 'brake_enabled=actor==4;b.actor=actor;')
     return frozen+b'\nstatic int brake_enabled;\n'+(code+bench).encode()

@@ -4,15 +4,15 @@ import gzip
 import json
 from pathlib import Path
 from concurrent.futures import ProcessPoolExecutor
-from impulse import world as w
-from experiment01 import skill_models as sm
+from research.impulse import world as w
+from research.experiment01 import skill_models as sm
 from sim.frozen_env import callback, PROFILES
 from sim import native
 import numpy as np
 
 D = Path(__file__).resolve().parent
 ROOT = D.parent
-F = ROOT / "fusion/frozen"
+F = ROOT / "research/fusion/frozen"
 Q = ROOT.parent / "microduck_deploy/out/share-q12-readonly/native_walk.c"
 ACTORS = ["execution", "q12", "frozen", "manual"]
 P = ct.c_void_p

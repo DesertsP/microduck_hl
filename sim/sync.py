@@ -11,9 +11,10 @@ OUT = ROOT / "sim" / "frozen_env.py"
 
 
 def generate():
-    world = (ROOT / "lab/world.py").read_text("utf8")
-    sim = (ROOT / "experiment01/simulator.py").read_text("utf8")
-    omni = (ROOT / "experiment01/omni.py").read_text("utf8")
+    research = ROOT / "research"
+    world = (research / "lab/world.py").read_text("utf8")
+    sim = (research / "experiment01/simulator.py").read_text("utf8")
+    omni = (research / "experiment01/omni.py").read_text("utf8")
 
     def part(s, start, end):
         i = s.index(start)
@@ -32,7 +33,7 @@ from pathlib import Path
 import mujoco as mj
 import numpy as np
 
-from experiment01.score import angles, sliding, support, switches
+from research.experiment01.score import angles, sliding, support, switches
 
 LOCAL = Path(__file__).resolve().parent
 Profile = namedtuple("Profile", "scale head legs")

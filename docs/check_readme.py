@@ -25,7 +25,7 @@ def rate(count, total):
 
 def core():
     groups = defaultdict(list)
-    for r in read("experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz"):
+    for r in read("research/experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz"):
         if r["group"] in ("stand", "cycle", "short20", "long20") and r["policy"] in ("execution", "code"):
             groups[r["group"], r["policy"]].append(r)
     for task in ("stand", "cycle", "short20", "long20"):
@@ -66,8 +66,8 @@ def core():
 
 def seated():
     # Match on trial conditions and the approach before sitting, not the pose at rise.
-    code = {tuple(k): r["candidate"] for k, r in read("sit/confirm6/stats.gz")}
-    nn = {tuple(k): r for k, r in read("sit/nnconfirm6/stats.gz")}
+    code = {tuple(k): r["candidate"] for k, r in read("research/sit/confirm6/stats.gz")}
+    nn = {tuple(k): r for k, r in read("research/sit/nnconfirm6/stats.gz")}
     assert len(code) == 2688 and code.keys() == nn.keys()
     assert all(code[k]["prepare_hash"] == nn[k]["prepare_hash"] for k in nn)
     for name, trials in zip(NAMES, (code, nn)):
@@ -80,15 +80,15 @@ def seated():
 
 def recovery():
     # The archived task flags come from fusion/events.py. See fusion/audit.py for column order.
-    motion = [(k, g) for (_, k), g in read("fusion/evidence/short*.gz")
+    motion = [(k, g) for (_, k), g in read("research/fusion/evidence/short*.gz")
               if k[1] not in ("stop", "stand") and k[-1] > 0]
     assert len(motion) == 27216
-    rows = [(job[-1], g) for (_, job), g in read("fusion/evidence/long*.gz")
+    rows = [(job[-1], g) for (_, job), g in read("research/fusion/evidence/long*.gz")
             if job[-1] in ("live", "again", "cancel", "halt")]
     assert len(rows) == 4032
     common = [g for tag, g in rows if tag == "live" and all(g[j]["fall"] >= 0 for j in (0, 1, 3))]
     assert len(common) == 717
-    forks = [g for _, g in read("fusion/evidence/fork.gz") if g]
+    forks = [g for _, g in read("research/fusion/evidence/fork.gz") if g]
     assert len(forks) == 252
     for name, i, branch in zip(NAMES, (1, 3), (1, 2)):
         print(name, "motion: falls, before push", rate(sum(g[i]["fall"] for k, g in motion), len(motion)),

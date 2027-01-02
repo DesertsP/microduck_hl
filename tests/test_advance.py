@@ -6,9 +6,9 @@ import json
 import unittest
 from pathlib import Path
 
-from advance.paired_recovery import read_trials, summarize, timing
+from research.advance.paired_recovery import read_trials, summarize, timing
 
-ROOT = Path(__file__).resolve().parents[1] / "advance"
+ROOT = Path(__file__).resolve().parents[1] / "research" / "advance"
 
 
 class AdvanceArchive(unittest.TestCase):

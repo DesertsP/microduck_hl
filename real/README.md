@@ -7,9 +7,9 @@
 | 版本 | 已有证据 | 尚未确认 |
 |---|---|---|
 | [q08 真机试走](Q08.md) | 一台机器人、三段手柄接管、5,961 帧行走写入，结束时确认卸力 | 实际速度、10 m 路线、倒地原因与同条件原版对比 |
-| [q09 动作接入](Q09.md) | 行走加八项动作，主机模拟覆盖 20 个场景。后续有[木地板和软垫试走反馈](../terrain/FIELD.md) | 同指令跨地面对照、逐项带载完成率与切换稳定性 |
+| [q09 动作接入](Q09.md) | 行走加八项动作，主机模拟覆盖 20 个场景。后续有[木地板和软垫试走反馈](../research/terrain/FIELD.md) | 同指令跨地面对照、逐项带载完成率与切换稳定性 |
 
-[后续坐起分析](../sit/TIGHT.md)使用 q12 的一次现场事件重建后仰过程。该记录没有覆盖完整服务验收，也不能用于估计跌倒率。
+[后续坐起分析](../research/sit/TIGHT.md)使用 q12 的一次现场事件重建后仰过程。该记录没有覆盖完整服务验收，也不能用于估计跌倒率。
 
 **默认构建只接受离线检查和模拟后端，不能接管硬件。** 仓库不自动安装、重启服务、开扭矩或发出运动指令。这里的 Git 提交是现场文件的事后整理，不能据此判断设备当前正在运行哪一版。
 
@@ -33,7 +33,7 @@
 
 ## 文件分工
 
-- [控制器准备](prepare.py)和[适配器](overlay.py)从 [policies/night01_main](../policies/night01_main/manifest.json) 读取常量、C 源码和动作槽位，核对冻结摘要。原始实验仍从 [experiment01](../experiment01/REPORT.md) 复核。
+- [控制器准备](prepare.py)和[适配器](overlay.py)从 [policies/night01_main](../policies/night01_main/manifest.json) 读取常量、C 源码和动作槽位，核对冻结摘要。原始实验仍从 [experiment01](../research/experiment01/REPORT.md) 复核。
 - [运行时生成](service/adapt.py)在独立的上游源码副本中接入[状态统计](service/trial.rs)、[观测记录](service/observe.rs)、[反馈检查](service/entry.rs)和 [RPC](service/rpc.rs)。q08 和 q09 的手柄与电源逻辑从固定版本的 `robotd/src/main.rs` 提取，旧的独立 `pad.rs` 可通过 q04–q07 的提交查看。生成物位于仓库之外。
 - q09 的 [RPC 入口](service/rpc.rs)沿用项目路径 `rpc.rs`，现场对应文件为 `rpc9.rs`。[动作状态](service/action.rs)跟踪手柄来源、单次授权、撤销与实际写入。[动作接入](service/handlers.py)把它接到原有动作队列和原生控制器。无需重建按键布局。
 - [入口保护](service/start.rs)已移除特定机器标识并拒绝真实后端。[服务配置](service/trial.conf)仅作为版本记录保留。私有标定、设备凭据、现场日志、安装工具和板端二进制不在仓库中。

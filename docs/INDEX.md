@@ -8,22 +8,22 @@
 |---|---|
 | 在 MuJoCo 中跑一步、看动作或导出视频 | [仿真入口](../sim/README.md) · [动作回放与渲染](../sim/ACTIONS.md) |
 | 读控制算法与参数 | [首轮策略包](../policies/README.md) · [开发版控制原理](controller.md) · [策略来源](POLICY_PROVENANCE.md) |
-| 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](LLM_USAGE.md) · [优化日志](../experiment01/OPTIMIZATION_LOG.md) · [版本谱系](../experiment01/CONTROLLER_EVOLUTION.md) |
-| 检查真机证据及适配范围 | [运行时与离线构建](../real/README.md) · [q08 试走](../real/Q08.md) · [q09 主机测试](../real/Q09.md) · [后续现场反馈](../terrain/FIELD.md) |
+| 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](LLM_USAGE.md) · [优化日志](../research/experiment01/OPTIMIZATION_LOG.md) · [版本谱系](../research/experiment01/CONTROLLER_EVOLUTION.md) |
+| 检查真机证据及适配范围 | [运行时与离线构建](../real/README.md) · [q08 试走](../real/Q08.md) · [q09 主机测试](../real/Q09.md) · [后续现场反馈](../research/terrain/FIELD.md) |
 | 复算首页表格 | 在仓库根目录运行 `python docs/check_readme.py`，从[归档记录逐项计数](check_readme.py) |
-| 查看全程任务、复跌及坐立结果 | [交互对照](../fusion/dashboard.html) · [同步回放](../fusion/replay.html) · [盲测结论](../fusion/REPORT.md) · [核验与导出](../fusion/README.md) |
-| 回看早期受推、起身和停止测试 | [离线看板](../advance/dashboard.html) · [24 秒同步回放](../advance/journey.html) · [使用入口](../advance/README.md) · [归档复核](../advance/REPRODUCE.md) |
-| 研究仿真与实机差异 | [迁移假设](sim2real.md) · [分件与驱动测试](../experiment01/TRANSFER.md) · [软地面模型](../terrain/CONTACT.md) · [坐起现场重建](../sit/TIGHT.md) |
+| 查看全程任务、复跌及坐立结果 | [交互对照](../research/fusion/dashboard.html) · [同步回放](../research/fusion/replay.html) · [盲测结论](../research/fusion/REPORT.md) · [核验与导出](../research/fusion/README.md) |
+| 回看早期受推、起身和停止测试 | [离线看板](../research/advance/dashboard.html) · [24 秒同步回放](../research/advance/journey.html) · [使用入口](../research/advance/README.md) · [归档复核](../research/advance/REPRODUCE.md) |
+| 研究仿真与实机差异 | [迁移假设](sim2real.md) · [分件与驱动测试](../research/experiment01/TRANSFER.md) · [软地面模型](../research/terrain/CONTACT.md) · [坐起现场重建](../research/sit/TIGHT.md) |
 
 ## 版本与证据范围
 
 | 名称 | 含义 | 适用范围 |
 |---|---|---|
-| `night01_main` / V1 | [首轮正式评测](../experiment01/REPORT.md) | 12 小时挑战冻结策略，也是首页仿真默认版本 |
-| [首轮 V2 复算](../experiment01/V2_COMPARISON.md) | 对同一批结果重算综合评分，站立含位置要求，起停含停距要求 | 不增加样本，不改变 V1 结论 |
-| [v2/](../v2/README.md) | 后续三小时稳定性挑战 | 独立研发，包含 G37 等步行候选 |
-| [sit/](../sit/README.md) 的 V2–V6 | 坐姿站起控制器的迭代编号 | 仅在各自配对组内比较，区别于倒地起身 |
-| [起身与行走联合优化](../fusion/README.md) | 将受推、坐立、跌倒保护、起身与续行一起优化 | 仅离线评测，区分自然首跌和同倒姿接管。保留独立的[验收口径](../fusion/ACCEPTANCE.md)与[奖励映射](../fusion/REWARDS.md) |
+| `night01_main` / V1 | [首轮正式评测](../research/experiment01/REPORT.md) | 12 小时挑战冻结策略，也是首页仿真默认版本 |
+| [首轮 V2 复算](../research/experiment01/V2_COMPARISON.md) | 对同一批结果重算综合评分，站立含位置要求，起停含停距要求 | 不增加样本，不改变 V1 结论 |
+| [v2/](../research/v2/README.md) | 后续三小时稳定性挑战 | 独立研发，包含 G37 等步行候选 |
+| [sit/](../research/sit/README.md) 的 V2–V6 | 坐姿站起控制器的迭代编号 | 仅在各自配对组内比较，区别于倒地起身 |
+| [起身与行走联合优化](../research/fusion/README.md) | 将受推、坐立、跌倒保护、起身与续行一起优化 | 仅离线评测，区分自然首跌和同倒姿接管。保留独立的[验收口径](../research/fusion/ACCEPTANCE.md)与[奖励映射](../research/fusion/REWARDS.md) |
 | q08、q09 等 | 真机服务及适配版本 | 每次现场记录仅说明当次配置，无法据此判断设备现状 |
 
 **English guide.** Run `python docs/check_readme.py` at the repository root to recount the comparison table. The default demo uses the first frozen controller. The V2 comparison re-scores that same experiment. The `v2/` directory covers a later walking study, while `sit/` has its own version sequence for sit-to-stand. Hardware observations and simulation results have separate scopes.
@@ -32,17 +32,17 @@
 
 | 方向 | 早期探索 | 后续验证 |
 |---|---|---|
-| 行走、地面与收步 | [首轮跌倒分析](../experiment01/FAILURES.md) · [揭盲后研究](../experiment01/RESCUE.md) · [地面适应](../terrain/README.md) | [三小时报告](../v2/REPORT.md) · [G37 盲测](../v2/g37/BLIND.md) · [交互对照](../v2/dashboard/index.html) |
-| 全程联合控制 | [双教师与连续反馈](../fusion/README.md) · [研究记录](../fusion/RECORD.md) | [逐项结果](../fusion/results.json) · [同起点与全程计时](../fusion/REPORT.md) · [纯 C 复跑](../fusion/static_recheck.json) |
-| 抗扰动与自主恢复 | [前期三方试验](../impulse/README.md) · [步态分叉](../advance/PHASE.md) | [九档首跌](../advance/REPORT.md) · [起身、续行与复跌](../advance/LONG.md) · [轻推扩样及后退](../advance/CHECKS.md) |
-| 后退 | [B01 轻拨](../reverse/README.md) · [RR01 独立研究](../rr/README.md) | [G37 + RR01 联合验收](../v2/g37/README.md) · [逐例对比](../v2/g37/original/comparison.csv) |
-| 坐姿站起 | [R01 承重转移](../rise/README.md) · [轨迹蒸馏](../sit/TRANSFER.md) | [V5](../sit/V5.md) · [V6](../sit/V6.md) · [批次与决策](../sit/PROGRESS.md) |
-| 离地与落稳 | [动作评测](../sim/ACTIONS.md) | [前跳距离专项](../hop/README.md) |
-| 单脚平衡 | [Flamingo V1–V3](../flamingo/README.md) | [配对结果和髋部余量](../flamingo/REPORT.md) · [开发记录](../flamingo/PROGRESS.md) |
+| 行走、地面与收步 | [首轮跌倒分析](../research/experiment01/FAILURES.md) · [揭盲后研究](../research/experiment01/RESCUE.md) · [地面适应](../research/terrain/README.md) | [三小时报告](../research/v2/REPORT.md) · [G37 盲测](../research/v2/g37/BLIND.md) · [交互对照](../research/v2/dashboard/index.html) |
+| 全程联合控制 | [双教师与连续反馈](../research/fusion/README.md) · [研究记录](../research/fusion/RECORD.md) | [逐项结果](../research/fusion/results.json) · [同起点与全程计时](../research/fusion/REPORT.md) · [纯 C 复跑](../research/fusion/static_recheck.json) |
+| 抗扰动与自主恢复 | [前期三方试验](../research/impulse/README.md) · [步态分叉](../research/advance/PHASE.md) | [九档首跌](../research/advance/REPORT.md) · [起身、续行与复跌](../research/advance/LONG.md) · [轻推扩样及后退](../research/advance/CHECKS.md) |
+| 后退 | [B01 轻拨](../research/reverse/README.md) · [RR01 独立研究](../research/rr/README.md) | [G37 + RR01 联合验收](../research/v2/g37/README.md) · [逐例对比](../research/v2/g37/original/comparison.csv) |
+| 坐姿站起 | [R01 承重转移](../research/rise/README.md) · [轨迹蒸馏](../research/sit/TRANSFER.md) | [V5](../research/sit/V5.md) · [V6](../research/sit/V6.md) · [批次与决策](../research/sit/PROGRESS.md) |
+| 离地与落稳 | [动作评测](../sim/ACTIONS.md) | [前跳距离专项](../research/hop/README.md) |
+| 单脚平衡 | [Flamingo V1–V3](../research/flamingo/README.md) | [配对结果和髋部余量](../research/flamingo/REPORT.md) · [开发记录](../research/flamingo/PROGRESS.md) |
 
 ## 首轮档案
 
 - **计划与评分**　[首轮任务书](../CHALLENGE.current.md) · [研究路线](plan.md) · [12 小时安排](night-01.md) · [最终验收口径](acceptance.current.md)
-- **冻结输入**　[开跑前任务书](../CHALLENGE.md) · [原验收条文](acceptance.md) · [冻结清单](../experiment01/FROZEN.json)。这些文件保留冻结时的措辞。
-- **执行证据**　[前期探索](references.md#m0-开发记录) · [进度](../experiment01/PROGRESS.md) · [里程碑](../experiment01/MILESTONES.md) · [批次登记](../experiment01/EXPERIMENT_REGISTRY.csv) · [离线交互页](../experiment01/REVIEW.html)
-- **复核**　[首轮归档说明](../experiment01/REPRODUCE.md) · [策略来源与限制](POLICY_PROVENANCE.md) · [第三方资料](references.md)
+- **冻结输入**　[开跑前任务书](../CHALLENGE.md) · [原验收条文](acceptance.md) · [冻结清单](../research/experiment01/FROZEN.json)。这些文件保留冻结时的措辞。
+- **执行证据**　[前期探索](references.md#m0-开发记录) · [进度](../research/experiment01/PROGRESS.md) · [里程碑](../research/experiment01/MILESTONES.md) · [批次登记](../research/experiment01/EXPERIMENT_REGISTRY.csv) · [离线交互页](../research/experiment01/REVIEW.html)
+- **复核**　[首轮归档说明](../research/experiment01/REPRODUCE.md) · [策略来源与限制](POLICY_PROVENANCE.md) · [第三方资料](references.md)

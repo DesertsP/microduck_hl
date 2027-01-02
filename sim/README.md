@@ -36,7 +36,7 @@ uv run --project sim --locked python -m sim --case r004852 --require-exact
 uv run --project sim --locked python -m sim.check --extended --exact
 ```
 
-使用随仓库提供的正式 design.json.gz 重建场景。控制器每帧只能读取机载观测和指令。仿真结束后才从 stats.jsonl.gz 读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据用 [原修订程序](../experiment01/revision.py) 分别计分。
+使用随仓库提供的正式 design.json.gz 重建场景。控制器每帧只能读取机载观测和指令。仿真结束后才从 stats.jsonl.gz 读取参考结果。在参考 Windows 环境中，第一个案例应成功，第二个应在第 241 帧结束并记录 fall。两个案例都能精确复现。`--require-exact` 比较整条 96 列状态矩阵的 SHA-256，以及成功标志、任务和硬失败原因。它与 `--require-pass` 独立。10 m 正式 0.50 m 和进阶 0.30 m 横偏判据用 [原修订程序](../research/experiment01/revision.py) 分别计分。
 
 短验证选择 6 个案例，扩展验证增加长站、两档直行、连续起停和一次到达后跌倒，共 11 个案例。覆盖到的场景可以复核本地构建。37,376 个正式场景 ID 均可运行纯代码配置。正式 walk 输入共有 17,920 个，编号从 r000000 到 r017919。扩展验证没有重跑全部 17,920 个场景，不改变正式成绩。
 
@@ -51,12 +51,12 @@ uv run --project sim --locked --extra baseline python -m sim --case r000000 --mo
 uv run --project sim --locked --extra baseline python -m sim.check --model /path/to/policy.onnx --exact
 ```
 
-倍率都为 1。导出设置头腿滤波为 1/1，执行设置 0.5/0.7。三组分别重置到同一随机化个体。基准只单独跑对照，没有接管纯代码控制。未持有模型时可以直接查 [逐项对照表](../experiment01/evidence/official01_walk.md)。
+倍率都为 1。导出设置头腿滤波为 1/1，执行设置 0.5/0.7。三组分别重置到同一随机化个体。基准只单独跑对照，没有接管纯代码控制。未持有模型时可以直接查 [逐项对照表](../research/experiment01/evidence/official01_walk.md)。
 
 ## 从哪里来的
 
 - [环境同步脚本](sync.py) 从原 lab/world.py、experiment01/simulator.py 和 experiment01/omni.py 取出环境构造、随机化与全向评分函数，改用仓库内的物理参数、可移植编译器和独立回合。原研究调度器及其截止保护保持原样。运行 `uv run --project sim --locked python sim/sync.py` 检查生成文件。只有维护者需要 `--write`。
-- [驱动与接触](../experiment01/engine.c)、[共享策略](../policies/night01_main/controller.c)、[常量清单](../policies/night01_main/manifest.json) 和 [计分](../experiment01/score.py) 直接使用已登记版本。仿真从 `policies/night01_main/` 加载策略，使用 [首轮冻结记录](../experiment01/FROZEN.json) 中的摘要核对清单，再校验控制器源码和常量。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
+- [驱动与接触](../research/experiment01/engine.c)、[共享策略](../policies/night01_main/controller.c)、[常量清单](../policies/night01_main/manifest.json) 和 [计分](../research/experiment01/score.py) 直接使用已登记版本。仿真从 `policies/night01_main/` 加载策略，使用 [首轮冻结记录](../research/experiment01/FROZEN.json) 中的摘要核对清单，再校验控制器源码和常量。控制器常量以 little-endian float64 保存，运行前校验文件、表结构、关节顺序、质量和 MuJoCo 内存布局。
 - [资产导出工具](export_assets.py) 只用于维护。它核对锁定的上游目录和原合约摘要，复制 38 个网格及 2 个 XML，提取关节顺序、home、限位、刚体惯量和驱动数值。完整合约与原模型不随仓库分发。上游来源与限制见 [NOTICE](../NOTICE)。
 - Windows 通过锁定的 triton-windows 软件包取得 TinyCC，只执行其中的 CPU 编译工具。tcc.exe 必须与首轮实验冻结清单摘要一致。Linux 使用 Zig 0.14.1，见下方 Ubuntu 对照。macOS 尚未验证。编译器与平台的浮点差异可能改变哈希，长回合甚至可能改变结局。跨平台先检查 `same_verdict`，不得将不同轨迹称为逐字节一致。
 - 首次安装后可以加 `--offline`，例如 `uv run --project sim --locked --offline python -m sim`。本地缓存位于 sim/.venv 和 sim/.build。若缺少已归档的设计和统计文件，请用完整检出。只看默认仿真不需要下载历史轨迹。

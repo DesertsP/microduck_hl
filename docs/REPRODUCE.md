@@ -55,15 +55,15 @@ uv run --project sim --locked --extra baseline python -m sim --case r000000 --mo
 
 ## 研究档案 · Research archives
 
-首轮历史分支 `experiment/night01`，候选 `331cdb0`，冻结标签 `night01/frozen`（`04378a3`），正式结果 `fd575d4`。浅克隆可执行 `git fetch --unshallow --tags` 补齐历史。Git 收录精选回放与汇总，部分大文件仅在本地保留。见[归档说明](../experiment01/REPRODUCE.md)。
+首轮历史分支 `experiment/night01`，候选 `331cdb0`，冻结标签 `night01/frozen`（`04378a3`），正式结果 `fd575d4`。浅克隆可执行 `git fetch --unshallow --tags` 补齐历史。Git 收录精选回放与汇总，部分大文件仅在本地保留。见[归档说明](../research/experiment01/REPRODUCE.md)。
 
 Use the project research environment for the last two checks. G37 verification needs a full clone with tags. The archives include selected replays and summaries. Some large files remain local.
 
 | 目标 / Scope | 检查命令 / Check |
 |---|---|
 | [共享策略 / Frozen policy](../policies/README.md) | `python -I -S policies/verify.py` |
-| [行走与后退 / Walking](../v2/g37/README.md) | `python -B -m v2.g37.ledger` |
-| [坐姿站起 / Sit-to-stand](../sit/V6.md) | `python -B -m sit.audit6` |
+| [行走与后退 / Walking](../research/v2/g37/README.md) | `python -B -m v2.g37.ledger` |
+| [坐姿站起 / Sit-to-stand](../research/sit/V6.md) | `python -B -m sit.audit6` |
 
 ## Fusion 离线归档 · Offline verification
 
@@ -75,6 +75,6 @@ python -I -B fusion/portable.py --extract local/fusion-export
 python -B -m fusion.check
 ```
 
-[核验说明](../fusion/README.md) · [研究记录](../fusion/RECORD.md) · [验收报告](../fusion/REPORT.md)
+[核验说明](../research/fusion/README.md) · [研究记录](../research/fusion/RECORD.md) · [验收报告](../research/fusion/REPORT.md)
 
-The first two commands verify the archive and extract the frozen C sources with Python 3.12 alone. The third checks the rankings and recomputes the results with NumPy. Open the [dashboard](../fusion/dashboard.html) and [replay](../fusion/replay.html) locally in a recent browser. Running the original simulations requires the local assets described in the study.
+The first two commands verify the archive and extract the frozen C sources with Python 3.12 alone. The third checks the rankings and recomputes the results with NumPy. Open the [dashboard](../research/fusion/dashboard.html) and [replay](../research/fusion/replay.html) locally in a recent browser. Running the original simulations requires the local assets described in the study.

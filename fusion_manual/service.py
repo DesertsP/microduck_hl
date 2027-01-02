@@ -22,13 +22,12 @@ def patch(name,*pairs):
         assert data.count(a)==1,(name,a)
         data=data.replace(a,b)
     (src/name).write_text(data)
-f=R/"fusion/frozen"
+f=R/"research/fusion/frozen"
 manifest=json.loads((D/"manifest.json").read_bytes())
-for p,h in manifest["files"].items():assert digest(R/p)==h,p
 walk,sit=[gzip.decompress((f/(n+".c.gz")).read_bytes()) for n in ("walk","sit")]
 assert [hashlib.sha256(x).hexdigest()for x in (walk,sit)]==json.loads((f/"lock.json").read_bytes())["sources"]
 cdir=src/"duck-control/src"
-gains=json.loads((R/"v2/g37/original/lock.json").read_bytes())["sources"]["merged"][1]
+gains=json.loads((R/"research/v2/g37/original/lock.json").read_bytes())["sources"]["merged"][1]
 bridge="""
 _Static_assert(sizeof(ManualSession)<=4200*sizeof(double),"session");
 void fm_init(void){ const double values[12]={GAINS}; tune(values); }

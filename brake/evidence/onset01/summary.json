@@ -1,0 +1,206 @@
+{
+ "dt_ms": [
+  19.308059,
+  20.790356
+ ],
+ "modes": [
+  "rise"
+ ],
+ "gyro_y_jump": 0.8783073122862947,
+ "runs": {
+  "q12": {
+   "actual": {
+    "jump_deg": 15.5398,
+    "peak_axis": 4,
+    "change_deg": 0.0
+   },
+   "prev_gyro_y": {
+    "jump_deg": 3.527,
+    "peak_axis": 4,
+    "change_deg": 12.0128
+   },
+   "prev_gyro": {
+    "jump_deg": 3.8158,
+    "peak_axis": 4,
+    "change_deg": 11.724
+   },
+   "prev_gravity": {
+    "jump_deg": 15.7449,
+    "peak_axis": 4,
+    "change_deg": 0.2051
+   },
+   "prev_q": {
+    "jump_deg": 11.6872,
+    "peak_axis": 4,
+    "change_deg": 3.8526
+   },
+   "prev_velocity": {
+    "jump_deg": 15.4812,
+    "peak_axis": 4,
+    "change_deg": 1.3947
+   },
+   "all_prev": {
+    "jump_deg": 1.1719,
+    "peak_axis": 13,
+    "change_deg": 15.4301
+   }
+  },
+  "joint": {
+   "actual": {
+    "jump_deg": 6.5317,
+    "peak_axis": 4,
+    "change_deg": 0.0
+   },
+   "prev_gyro_y": {
+    "jump_deg": 5.042,
+    "peak_axis": 2,
+    "change_deg": 5.9317
+   },
+   "prev_gyro": {
+    "jump_deg": 5.042,
+    "peak_axis": 2,
+    "change_deg": 5.776
+   },
+   "prev_gravity": {
+    "jump_deg": 6.5317,
+    "peak_axis": 4,
+    "change_deg": 0.1267
+   },
+   "prev_q": {
+    "jump_deg": 6.5317,
+    "peak_axis": 4,
+    "change_deg": 0.9721
+   },
+   "prev_velocity": {
+    "jump_deg": 6.5317,
+    "peak_axis": 4,
+    "change_deg": 1.1017
+   },
+   "all_prev": {
+    "jump_deg": 5.042,
+    "peak_axis": 2,
+    "change_deg": 7.7063
+   }
+  },
+  "onnx": {
+   "actual": {
+    "jump_deg": 31.0206,
+    "peak_axis": 11,
+    "change_deg": 0.0
+   },
+   "prev_gyro_y": {
+    "jump_deg": 33.8469,
+    "peak_axis": 11,
+    "change_deg": 4.769
+   },
+   "prev_gyro": {
+    "jump_deg": 33.0601,
+    "peak_axis": 11,
+    "change_deg": 5.0023
+   },
+   "prev_gravity": {
+    "jump_deg": 30.9565,
+    "peak_axis": 11,
+    "change_deg": 0.2153
+   },
+   "prev_q": {
+    "jump_deg": 31.5851,
+    "peak_axis": 11,
+    "change_deg": 3.3067
+   },
+   "prev_velocity": {
+    "jump_deg": 30.5582,
+    "peak_axis": 11,
+    "change_deg": 0.6902
+   },
+   "all_prev": {
+    "jump_deg": 33.2309,
+    "peak_axis": 11,
+    "change_deg": 4.8062
+   }
+  },
+  "student": {
+   "actual": {
+    "jump_deg": 20.7825,
+    "peak_axis": 13,
+    "change_deg": 0.0
+   },
+   "prev_gyro_y": {
+    "jump_deg": 19.1781,
+    "peak_axis": 13,
+    "change_deg": 10.3289
+   },
+   "prev_gyro": {
+    "jump_deg": 18.6642,
+    "peak_axis": 13,
+    "change_deg": 9.2745
+   },
+   "prev_gravity": {
+    "jump_deg": 20.7561,
+    "peak_axis": 13,
+    "change_deg": 0.3818
+   },
+   "prev_q": {
+    "jump_deg": 20.1152,
+    "peak_axis": 13,
+    "change_deg": 2.6088
+   },
+   "prev_velocity": {
+    "jump_deg": 19.3603,
+    "peak_axis": 13,
+    "change_deg": 1.4222
+   },
+   "all_prev": {
+    "jump_deg": 16.6121,
+    "peak_axis": 13,
+    "change_deg": 5.8217
+   }
+  },
+  "locked": {
+   "actual": {
+    "jump_deg": 20.7825,
+    "peak_axis": 13,
+    "change_deg": 0.0
+   },
+   "prev_gyro_y": {
+    "jump_deg": 19.1781,
+    "peak_axis": 13,
+    "change_deg": 10.3289
+   },
+   "prev_gyro": {
+    "jump_deg": 18.6642,
+    "peak_axis": 13,
+    "change_deg": 9.2745
+   },
+   "prev_gravity": {
+    "jump_deg": 20.7561,
+    "peak_axis": 13,
+    "change_deg": 0.3818
+   },
+   "prev_q": {
+    "jump_deg": 20.1152,
+    "peak_axis": 13,
+    "change_deg": 2.6088
+   },
+   "prev_velocity": {
+    "jump_deg": 19.3603,
+    "peak_axis": 13,
+    "change_deg": 1.4222
+   },
+   "all_prev": {
+    "jump_deg": 16.6121,
+    "peak_axis": 13,
+    "change_deg": 5.8217
+   }
+  }
+ },
+ "source": "503056db08ae17f8830eb1feca99d78b7e85d424b22a6cc2b7461a20276c4458",
+ "model": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50",
+ "filter": [
+  0.5,
+  0.7
+ ],
+ "hz": 50,
+ "scale": 1,
+ "driver": "9dca3846ec6e2757f8bc3d88e2840b65a0980b881b2cee36af46a968c1c0a45f"
+}

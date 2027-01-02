@@ -1,0 +1,492 @@
+{
+ "prefix010": [
+  [
+   20,
+   40,
+   {
+    "pitch_rmse": 0.7466,
+    "pitch_bias": 0.5428,
+    "speed_bias": -0.0041,
+    "gyro_excess": -0.6292,
+    "real_closure": 0.9437,
+    "sim_closure": 0.3718,
+    "hip": 1.602,
+    "knee": 2.4407,
+    "ankle": 2.594,
+    "head": 2.1889
+   }
+  ],
+  [
+   40,
+   60,
+   {
+    "pitch_rmse": 0.0873,
+    "pitch_bias": 0.0598,
+    "speed_bias": -0.0087,
+    "gyro_excess": -0.1878,
+    "real_closure": -0.0603,
+    "sim_closure": -0.0303,
+    "hip": 1.5706,
+    "knee": 0.4029,
+    "ankle": 1.1076,
+    "head": 2.2238
+   }
+  ],
+  [
+   60,
+   68,
+   {
+    "pitch_rmse": 0.0957,
+    "pitch_bias": -0.0789,
+    "speed_bias": -0.0124,
+    "gyro_excess": -0.0931,
+    "real_closure": 0.0768,
+    "sim_closure": -0.0109,
+    "hip": 1.5555,
+    "knee": 0.3421,
+    "ankle": 0.7913,
+    "head": 2.0017
+   }
+  ],
+  [
+   68,
+   77,
+   {
+    "pitch_rmse": 0.2915,
+    "pitch_bias": -0.2754,
+    "speed_bias": 0.0146,
+    "gyro_excess": 0.1593,
+    "real_closure": 0.2494,
+    "sim_closure": -0.0546,
+    "hip": 1.2557,
+    "knee": 1.1265,
+    "ankle": 1.3003,
+    "head": 1.9638
+   }
+  ],
+  [
+   77,
+   85,
+   {
+    "pitch_rmse": 0.7893,
+    "pitch_bias": -0.758,
+    "speed_bias": -0.0277,
+    "gyro_excess": -0.201,
+    "real_closure": -0.0997,
+    "sim_closure": -0.158,
+    "hip": 1.5721,
+    "knee": 1.0416,
+    "ankle": 1.2129,
+    "head": 1.9931
+   }
+  ],
+  [
+   85,
+   91,
+   {
+    "pitch_rmse": 1.3411,
+    "pitch_bias": -1.0158,
+    "speed_bias": 0.1489,
+    "gyro_excess": 0.9887,
+    "real_closure": -0.7296,
+    "sim_closure": -0.298,
+    "hip": 1.7703,
+    "knee": 0.8163,
+    "ankle": 2.027,
+    "head": 1.4718
+   }
+  ]
+ ],
+ "prefix011": [
+  [
+   20,
+   32,
+   {
+    "pitch_rmse": 0.3813,
+    "pitch_bias": 0.163,
+    "speed_bias": 0.0991,
+    "gyro_excess": 1.0584,
+    "real_closure": 0.3031,
+    "sim_closure": 0.0383,
+    "hip": 1.3894,
+    "knee": 2.4707,
+    "ankle": 2.4966,
+    "head": 1.8503
+   }
+  ],
+  [
+   32,
+   40,
+   {
+    "pitch_rmse": 0.1671,
+    "pitch_bias": -0.0714,
+    "speed_bias": -0.0296,
+    "gyro_excess": -0.1898,
+    "real_closure": 0.2361,
+    "sim_closure": -0.0182,
+    "hip": 1.5532,
+    "knee": 0.5815,
+    "ankle": 1.2025,
+    "head": 1.7881
+   }
+  ],
+  [
+   40,
+   46,
+   {
+    "pitch_rmse": 0.6356,
+    "pitch_bias": -0.6302,
+    "speed_bias": 0.0152,
+    "gyro_excess": 0.1314,
+    "real_closure": 0.2455,
+    "sim_closure": -0.0278,
+    "hip": 1.3132,
+    "knee": 0.715,
+    "ankle": 1.325,
+    "head": 1.918
+   }
+  ],
+  [
+   46,
+   50,
+   {
+    "pitch_rmse": 0.8284,
+    "pitch_bias": -0.7962,
+    "speed_bias": -0.1007,
+    "gyro_excess": -0.3468,
+    "real_closure": 0.1916,
+    "sim_closure": -0.0291,
+    "hip": 1.2823,
+    "knee": 0.4558,
+    "ankle": 1.5242,
+    "head": 2.1392
+   }
+  ],
+  [
+   50,
+   55,
+   {
+    "pitch_rmse": 7.0872,
+    "pitch_bias": -6.4856,
+    "speed_bias": -1.9394,
+    "gyro_excess": -8.7843,
+    "real_closure": -0.7091,
+    "sim_closure": -0.1123,
+    "hip": 2.448,
+    "knee": 2.798,
+    "ankle": 7.1625,
+    "head": 3.6629
+   }
+  ],
+  [
+   55,
+   59,
+   {
+    "pitch_rmse": 24.9276,
+    "pitch_bias": -23.7245,
+    "speed_bias": -5.5396,
+    "gyro_excess": -19.2024,
+    "real_closure": 0.0761,
+    "sim_closure": -0.8988,
+    "hip": 4.5474,
+    "knee": 21.5452,
+    "ankle": 26.0563,
+    "head": 5.84
+   }
+  ]
+ ],
+ "trend010": [
+  [
+   20,
+   40,
+   {
+    "pitch_rmse": 0.7457,
+    "pitch_bias": 0.5427,
+    "speed_bias": -0.0036,
+    "gyro_excess": -0.6168,
+    "real_closure": 0.9437,
+    "sim_closure": 0.3674,
+    "hip": 1.6036,
+    "knee": 2.4406,
+    "ankle": 2.5942,
+    "head": 2.1901
+   }
+  ],
+  [
+   40,
+   60,
+   {
+    "pitch_rmse": 0.1013,
+    "pitch_bias": 0.0891,
+    "speed_bias": -0.0054,
+    "gyro_excess": -0.1184,
+    "real_closure": -0.0603,
+    "sim_closure": -0.0301,
+    "hip": 1.5732,
+    "knee": 0.411,
+    "ankle": 1.0936,
+    "head": 2.2188
+   }
+  ],
+  [
+   60,
+   68,
+   {
+    "pitch_rmse": 0.0691,
+    "pitch_bias": 0.0648,
+    "speed_bias": 0.0032,
+    "gyro_excess": 0.0311,
+    "real_closure": 0.0768,
+    "sim_closure": -0.0093,
+    "hip": 1.5582,
+    "knee": 0.4019,
+    "ankle": 0.6725,
+    "head": 1.9805
+   }
+  ],
+  [
+   68,
+   77,
+   {
+    "pitch_rmse": 0.2306,
+    "pitch_bias": 0.1756,
+    "speed_bias": 0.0669,
+    "gyro_excess": 0.6356,
+    "real_closure": 0.2494,
+    "sim_closure": -0.0519,
+    "hip": 1.2763,
+    "knee": 1.5904,
+    "ankle": 1.3957,
+    "head": 1.9459
+   }
+  ],
+  [
+   77,
+   85,
+   {
+    "pitch_rmse": 0.7132,
+    "pitch_bias": 0.6215,
+    "speed_bias": 0.1352,
+    "gyro_excess": 1.0741,
+    "real_closure": -0.0997,
+    "sim_closure": -0.135,
+    "hip": 1.7841,
+    "knee": 1.7246,
+    "ankle": 1.7846,
+    "head": 1.8525
+   }
+  ],
+  [
+   85,
+   91,
+   {
+    "pitch_rmse": 3.2458,
+    "pitch_bias": 2.7841,
+    "speed_bias": 0.6079,
+    "gyro_excess": 3.5964,
+    "real_closure": -0.7296,
+    "sim_closure": -0.2848,
+    "hip": 2.4698,
+    "knee": 2.4523,
+    "ankle": 3.6755,
+    "head": 1.8557
+   }
+  ]
+ ],
+ "trend011": [
+  [
+   20,
+   32,
+   {
+    "pitch_rmse": 0.5015,
+    "pitch_bias": 0.2657,
+    "speed_bias": 0.091,
+    "gyro_excess": 1.0001,
+    "real_closure": 0.3031,
+    "sim_closure": 0.2308,
+    "hip": 1.3169,
+    "knee": 2.2341,
+    "ankle": 2.1894,
+    "head": 1.7953
+   }
+  ],
+  [
+   32,
+   40,
+   {
+    "pitch_rmse": 0.1149,
+    "pitch_bias": -0.0021,
+    "speed_bias": -0.0129,
+    "gyro_excess": -0.0333,
+    "real_closure": 0.2361,
+    "sim_closure": -0.0275,
+    "hip": 1.4815,
+    "knee": 0.5711,
+    "ankle": 0.8754,
+    "head": 1.6592
+   }
+  ],
+  [
+   40,
+   46,
+   {
+    "pitch_rmse": 0.3959,
+    "pitch_bias": -0.3878,
+    "speed_bias": 0.0432,
+    "gyro_excess": 0.2916,
+    "real_closure": 0.2455,
+    "sim_closure": -0.0286,
+    "hip": 1.2605,
+    "knee": 0.8683,
+    "ankle": 1.0808,
+    "head": 1.6932
+   }
+  ],
+  [
+   46,
+   50,
+   {
+    "pitch_rmse": 0.3109,
+    "pitch_bias": -0.2827,
+    "speed_bias": -0.0275,
+    "gyro_excess": -0.0756,
+    "real_closure": 0.1916,
+    "sim_closure": -0.027,
+    "hip": 1.3806,
+    "knee": 0.909,
+    "ankle": 1.4304,
+    "head": 1.8937
+   }
+  ],
+  [
+   50,
+   55,
+   {
+    "pitch_rmse": 6.0106,
+    "pitch_bias": -5.4246,
+    "speed_bias": -1.794,
+    "gyro_excess": -8.176,
+    "real_closure": -0.7091,
+    "sim_closure": 0.1008,
+    "hip": 2.5593,
+    "knee": 2.1932,
+    "ankle": 6.1496,
+    "head": 3.1925
+   }
+  ],
+  [
+   55,
+   59,
+   {
+    "pitch_rmse": 20.9748,
+    "pitch_bias": -19.8767,
+    "speed_bias": -4.8936,
+    "gyro_excess": -16.8089,
+    "real_closure": 0.0761,
+    "sim_closure": -0.9573,
+    "hip": 2.9222,
+    "knee": 15.4762,
+    "ankle": 22.9735,
+    "head": 5.9416
+   }
+  ]
+ ],
+ "context011": [
+  [
+   20,
+   32,
+   {
+    "pitch_rmse": 0.7096,
+    "pitch_bias": 0.5788,
+    "speed_bias": 0.0594,
+    "gyro_excess": 0.6489,
+    "real_closure": 0.3031,
+    "sim_closure": 0.0838,
+    "hip": 1.9447,
+    "knee": 4.8169,
+    "ankle": 3.1003,
+    "head": 2.3976
+   }
+  ],
+  [
+   32,
+   40,
+   {
+    "pitch_rmse": 0.2848,
+    "pitch_bias": 0.2584,
+    "speed_bias": -0.0222,
+    "gyro_excess": -0.1076,
+    "real_closure": 0.2361,
+    "sim_closure": -0.0027,
+    "hip": 1.6656,
+    "knee": 1.1177,
+    "ankle": 1.0864,
+    "head": 2.4858
+   }
+  ],
+  [
+   40,
+   46,
+   {
+    "pitch_rmse": 0.1355,
+    "pitch_bias": -0.1094,
+    "speed_bias": 0.0163,
+    "gyro_excess": 0.1392,
+    "real_closure": 0.2455,
+    "sim_closure": -0.0098,
+    "hip": 1.4051,
+    "knee": 0.8373,
+    "ankle": 0.9265,
+    "head": 2.6241
+   }
+  ],
+  [
+   46,
+   50,
+   {
+    "pitch_rmse": 0.4465,
+    "pitch_bias": -0.3745,
+    "speed_bias": -0.1239,
+    "gyro_excess": -0.409,
+    "real_closure": 0.1916,
+    "sim_closure": -0.0155,
+    "hip": 1.4205,
+    "knee": 0.3241,
+    "ankle": 1.5378,
+    "head": 2.1332
+   }
+  ],
+  [
+   50,
+   55,
+   {
+    "pitch_rmse": 6.5158,
+    "pitch_bias": -5.9494,
+    "speed_bias": -1.8234,
+    "gyro_excess": -8.3849,
+    "real_closure": -0.7091,
+    "sim_closure": 0.0886,
+    "hip": 2.7095,
+    "knee": 2.8948,
+    "ankle": 7.0069,
+    "head": 3.6472
+   }
+  ],
+  [
+   55,
+   59,
+   {
+    "pitch_rmse": 22.1929,
+    "pitch_bias": -21.0805,
+    "speed_bias": -4.929,
+    "gyro_excess": -17.1402,
+    "real_closure": 0.0761,
+    "sim_closure": -1.1556,
+    "hip": 3.5898,
+    "knee": 20.0324,
+    "ankle": 25.1004,
+    "head": 5.0295
+   }
+  ]
+ ]
+}

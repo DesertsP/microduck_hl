@@ -121,6 +121,7 @@ uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 | 研究方向 | 配对仿真结果 | 代码与证据 |
 |---|---|---|
 | 行走与后退 | G37 + RR01 在 10,552 组测试中比 q09 少跌 37.6%。RR01 比单用 G37 多通过 24 组，未增加跌倒。 | [控制器](v2/g37/original/merged.c) · [联合验收](v2/g37/README.md) · [后退研究](rr/README.md) |
+| 坐姿站起与前向制动 | 对照原版 sitstand 与同交接 ONNX，追踪受推后的俯仰速度、双脚承重和交回步行后的稳定性。两轮纯 C 候选保留为离线研究版本。 | [完整坐起](q13/README.md) · [制动机制](brake/MECHANISM.md) · [校准与预测](brake/CALIBRATION.md) |
 | 运动中抗扰动 | 27,216 组配对中，G37 + RR01、纯 C 候选、RL 的跌倒率为 51.95%、24.26%、29.78%。候选 7/9 档达标，最轻两档未过，保留原默认策略。 | [三方看板](advance/dashboard.html) · [独立验收](advance/REPORT.md) · [前期专项](impulse/README.md) |
 | 跌后起身与续行 | 365 组共同跌倒中，候选和 RL 站起中位耗时为 3.90 和 1.52 秒，实际续行 352 和 295 次。候选在起身中收到停止信号会中断恢复。 | [全程回放](advance/journey.html) · [长窗对照](advance/LONG.md) · [专项入口](advance/README.md) |
 | 坐姿站起 | 2,688 组测试中，V5、V6 和原版 ONNX 分别跌倒 149、133 和 39 次。V6 完成率为 93.86%，ONNX 为 91.26%。 | [控制器](sit/confirm6/assist.c) · [配对验证](sit/V6.md) · [研究记录](sit/PROGRESS.md) |

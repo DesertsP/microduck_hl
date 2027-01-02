@@ -81,6 +81,8 @@ def recovery():
     rows = [(job[-1], g) for (_, job), g in read("fusion/evidence/long*.gz")
             if job[-1] in ("live", "again", "cancel", "halt")]
     assert len(rows) == 4032
+    common = [g for tag, g in rows if tag == "live" and all(g[j]["fall"] >= 0 for j in (0, 1, 3))]
+    assert len(common) == 717
     forks = [g for _, g in read("fusion/evidence/fork.gz") if g]
     assert len(forks) == 252
     for name, i, branch in zip(NAMES, (1, 3), (1, 2)):
@@ -93,6 +95,7 @@ def recovery():
               "upright", len(u), "/", len(f), "median seconds",
               median(r["stable"] - r["fall"] for r in u) * .02)
         print("  resumed (live and again)", Counter(r["continued"] for r in f if r["continued"] is not None))
+        print("  resumed (shared falls, live only)", sum(g[i]["continued"] for g in common), "/", len(common))
         single = [g[i] for t, g in rows if t != "again" and g[i]["fall"] >= 0 and g[i]["stable"] >= 0]
         print("  repeat without second push", sum(r["relapse"] >= 0 for r in single), "/", len(single))
         times = [g[branch]["seconds"] for g in forks if g[branch]["seconds"] is not None]

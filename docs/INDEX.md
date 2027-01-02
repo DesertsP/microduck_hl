@@ -10,8 +10,9 @@
 | 读控制算法与参数 | [首轮策略包](../policies/README.md) · [开发版控制原理](controller.md) · [策略来源](POLICY_PROVENANCE.md) |
 | 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](LLM_USAGE.md) · [优化日志](../experiment01/OPTIMIZATION_LOG.md) · [版本谱系](../experiment01/CONTROLLER_EVOLUTION.md) |
 | 检查真机证据及适配范围 | [运行时与离线构建](../real/README.md) · [q08 试走](../real/Q08.md) · [q09 主机测试](../real/Q09.md) · [后续现场反馈](../terrain/FIELD.md) |
-| 查看 Fusion 全程任务、复跌及坐立结果 | [交互对照](../fusion/dashboard.html) · [同步回放](../fusion/replay.html) · [盲测结论](../fusion/REPORT.md) · [核验与导出](../fusion/README.md) |
-| 比较运动抗扰动、起身及停止 | [离线看板](../advance/dashboard.html) · [24 秒同步回放](../advance/journey.html) · [使用入口](../advance/README.md) · [归档复核](../advance/REPRODUCE.md) |
+| 复算首页表格 | 在仓库根目录运行 `python docs/check_readme.py`，从[归档记录逐项计数](check_readme.py) |
+| 查看全程任务、复跌及坐立结果 | [交互对照](../fusion/dashboard.html) · [同步回放](../fusion/replay.html) · [盲测结论](../fusion/REPORT.md) · [核验与导出](../fusion/README.md) |
+| 回看早期受推、起身和停止测试 | [离线看板](../advance/dashboard.html) · [24 秒同步回放](../advance/journey.html) · [使用入口](../advance/README.md) · [归档复核](../advance/REPRODUCE.md) |
 | 研究仿真与实机差异 | [迁移假设](sim2real.md) · [分件与驱动测试](../experiment01/TRANSFER.md) · [软地面模型](../terrain/CONTACT.md) · [坐起现场重建](../sit/TIGHT.md) |
 
 ## 版本与证据范围
@@ -19,13 +20,13 @@
 | 名称 | 含义 | 适用范围 |
 |---|---|---|
 | `night01_main` / V1 | [首轮正式评测](../experiment01/REPORT.md) | 12 小时挑战冻结策略，也是首页仿真默认版本 |
-| [首轮 V2 复算](../experiment01/V2_COMPARISON.md) | 对同一批结果改变统计口径 | 不增加样本，不改变 V1 结论 |
+| [首轮 V2 复算](../experiment01/V2_COMPARISON.md) | 对同一批结果重算综合评分，站立含位置要求，起停含停距要求 | 不增加样本，不改变 V1 结论 |
 | [v2/](../v2/README.md) | 后续三小时稳定性挑战 | 独立研发，包含 G37 等步行候选 |
 | [sit/](../sit/README.md) 的 V2–V6 | 坐姿站起控制器的迭代编号 | 仅在各自配对组内比较，区别于倒地起身 |
-| [Fusion](../fusion/README.md) | 基于 soft 与坐姿制动研究的四小时联合优化 | 仅离线评测，区分自然首跌和同倒姿接管。保留独立的[验收口径](../fusion/ACCEPTANCE.md)与[奖励映射](../fusion/REWARDS.md) |
+| [起身与行走联合优化](../fusion/README.md) | 将受推、坐立、跌倒保护、起身与续行一起优化 | 仅离线评测，区分自然首跌和同倒姿接管。保留独立的[验收口径](../fusion/ACCEPTANCE.md)与[奖励映射](../fusion/REWARDS.md) |
 | q08、q09 等 | 真机服务及适配版本 | 每次现场记录仅说明当次配置，无法据此判断设备现状 |
 
-**English guide.** The default demo uses the first frozen controller. The V2 comparison re-scores that same experiment. The `v2/` directory covers a later walking study, while `sit/` has its own version sequence for sit-to-stand. Hardware observations and simulation results have separate scopes.
+**English guide.** Run `python docs/check_readme.py` at the repository root to recount the comparison table. The default demo uses the first frozen controller. The V2 comparison re-scores that same experiment. The `v2/` directory covers a later walking study, while `sit/` has its own version sequence for sit-to-stand. Hardware observations and simulation results have separate scopes.
 
 ## 按动作追踪后续研究
 

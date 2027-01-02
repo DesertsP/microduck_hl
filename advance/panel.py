@@ -40,7 +40,7 @@ small i:first-child{margin-left:0}.muted{color:var(--muted)}#desc{margin:8px 0 1
 </header>
 <nav><label for="mode">观察轨道</label>
 <select id="mode"><option value="full">全身 · 正式判定</option><option value="walk">常规 · 早停诊断</option></select>
-<label for="scope">样本范围</label><select id="scope"></select></nav>
+<label for="scope">样本范围</label><select id="scope"></select><a href="replay.html">7 秒与服务回放</a><a href="journey.html">24 秒三方回放 →</a><a href="results/light-failures.csv">轻推失败明细</a></nav>
 <div id="kpi"></div>
 <section><h2>每档跌倒率</h2>
 <small><i style="background:var(--base)"></i>原主线 G37 + RR01<i style="background:var(--test)"></i>纯 C 候选<i style="background:var(--rl)"></i>固定 RL execution　·　同一行的三个横条共用 0–100% 刻度</small>
@@ -75,8 +75,9 @@ function refresh(){
 }
 function start(){
  const F=levels(D.full,'motion'),p=F.filter(([x,y])=>y.rl.delta<=0).length,q=get('scope');
- get('title').textContent='运动抗扰动　'+p+' / '+F.length+' 档追平或超越 RL';
+ get('title').textContent='运动抗扰动　'+p+' / '+F.length+' 档追平或超越 RL'+(p<F.length?'，未通过':'');
  get('fixed').textContent='全身轨七项运动共 '+n(D.full.motion.n)+' 组配对，候选相对原主线净少跌 '+n(D.full.motion.base.falls-D.full.motion.test.falls)+' 次，相对 RL 净少跌 '+n(D.full.motion.execution.falls-D.full.motion.test.falls)+' 次。';
+ if(p<F.length)get('fixed').textContent+=' 落后的档位为 '+F.filter(([x,y])=>y.rl.delta>0).map(([x,y])=>x+' N·s（多跌 '+(y.test.falls-y.execution.falls)+' 次）').join('、')+'。';
  q.add(new Option(labels.motion,'motion'));
  for(let [prefix,name] of Object.entries({task:'动作',wave:'推力',floor:'地面',phase:'候选支撑'})){
  for(let k of Object.keys(D.full)){let x=k.split('/');if(x.length===2&&x[0]===prefix&&D.walk[k])q.add(new Option(name+' · '+labels[x[1]],k))}

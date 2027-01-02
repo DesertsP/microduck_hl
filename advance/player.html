@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicroDuck · 同机轨迹回放</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f6f5;color:#182e36;font:15px/1.55 system-ui,"Microsoft YaHei",sans-serif;font-variant-numeric:tabular-nums}
+main{max-width:1230px;margin:24px auto;padding:0 20px}
+header{border-top:4px solid #007561;padding-top:14px}
+small,.hint{font-size:13px;color:#536a74}
+h1{font-size:28px;letter-spacing:-.02em;margin:5px 0 10px}
+nav,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:12px 0}
+button,select{border:1px solid #bfcdd0;border-radius:6px;color:inherit;font-size:14px;background:white;padding:8px 10px;cursor:pointer}
+button:hover,select:hover{border-color:#007561}#play{background:#007561;color:white;min-width:85px}a{color:#2458ad}
+#scene{max-width:100%;font-weight:600}#meta{font-size:14px;margin:4px 0 14px}
+.box{border:1px solid #d6e1e1;border-radius:12px;overflow:hidden;background:white;margin-bottom:16px}
+#head,#metrics{display:flex;align-items:stretch}
+.item{flex:1;padding:13px 16px;border-left:1px solid #dbe3e5;min-width:0}
+.item:first-child{border:none}.key{font-weight:700;font-size:17px}#head .item{display:flex;align-items:center;justify-content:space-between;gap:5px;flex-wrap:wrap}
+#view{height:clamp(245px,27vw,325px);width:100%;cursor:grab;touch-action:none;background:#e8eef1}
+#view:active{cursor:grabbing}canvas{display:block}
+#metrics .item div{display:flex;justify-content:space-between;gap:2px;flex-wrap:wrap}
+#metrics .item b{font-weight:600}
+#metrics .item span{color:#546979}#metrics .item div:first-child{font-size:15px;font-weight:bold;margin-bottom:6px}
+#time{margin-left:auto}#range{width:100%;accent-color:#007561;margin:0}
+.inside{padding:12px 18px}.inside .controls{margin:5px 0 12px}
+#plot{width:100%;height:156px;cursor:crosshair;touch-action:none}
+#status{color:#a03c14}.line{display:inline-block;vertical-align:middle;width:18px;height:3px;margin:0 5px}
+#legend{margin-left:auto}.note{font-size:13px;margin-bottom:16px;color:#415961}
+@media(max-width:690px){main{padding:0 8px;margin-top:8px}#head .item,#metrics .item{padding:6px;font-size:12px}.key{font-size:14px}#metrics .item div:first-child{font-size:12px}#metrics .item span{width:100%}#view{height:190px}.inside{padding:8px}h1{font-size:23px}#time{margin:0}.controls,nav{gap:6px}button,select{font-size:13px;padding:6px}#legend{margin:0}}
+</style></head><body><main>
+<header><small>MICRODUCK　/　全身仿真　/　同步回放</small><h1>同一扰动下，谁能站稳？</h1>
+<nav><label for="scene">案例</label><select id="scene"></select><button id="push">回到施力时刻</button><label>缩放 <input id="zoom" type="range" min=".55" max="1.75" value="1" step=".05" style="width:85px;vertical-align:middle;accent-color:#007561"></label><button id="reset">恢复视角</button><a href="dashboard.html">看完整对比</a></nav>
+<div id="meta"></div></header>
+<div class="box">
+<div id="head"></div><canvas id="view"></canvas><div id="status"></div>
+<div id="metrics"></div></div>
+<div class="box inside">
+<div class="controls"><button id="play">播放</button><button id="prev">上帧</button><button id="next">下帧</button>
+<select id="speed" aria-label="播放速度"><option value=".25">0.25 倍速</option><option selected value=".5">0.5 倍速</option><option value="1">正常速度</option><option value="2">2 倍速</option></select>
+<select id="metric" aria-label="曲线"><option>倾角 °</option><option>横滚俯仰角速度 rad/s</option><option>头部触地力 N</option><option>躯干触地力 N</option><option>支撑侧</option><option>执行裁剪 rad</option></select><span id="time"></span></div>
+<input type="range" id="range" min="0" value="0" step="1" aria-label="回放帧">
+<canvas id="plot"></canvas><div class="controls"><small>淡橙色区间为施力。拖动曲线可定位，拖动模型可旋转视角。</small><small id="legend"></small></div></div>
+<div class="note">精选案例用于解释成功与失败，不能代替整体验收。模型按真实关节姿态和机身位姿重建，表面网格简化，镜头跟随机身，地面网格间距 5 cm。每帧 20 ms，力值为帧内四个 5 ms 子步的峰值。头部和躯干为不同接触组。支撑侧 1 为左，−1 为右，0 表示没有明确的单脚支撑。普通场景为三方独立闭环。起身场景使用模拟任务管理器，RL 没有同等服务。最大改善或恶化按三方均跌倒的样本中候选相对原主线的峰值差选择。</div>
+</main>
+<script>
+'use strict';
+const bank=__SCENES__, el=id=>document.getElementById(id),V=el('view'),P=el('plot');
+const rgb={base:'#64748b',test:'#007561',execution:'#3459ca'},names={base:'原主线',test:'纯 C 候选',execution:'RL 执行版'};
+Object.assign(rgb,{active:'#007561',hold:'#a44318',cancel:'#395dc7'});Object.assign(names,{active:'许可续行',hold:'等待放行',cancel:'任务撤销'});
+const jobs={walk:'前进',fast:'快走',back:'后退',sideL:'左移',sideR:'右移',turnL:'左转',turnR:'右转',stand:'站立',stop:'停止'},wave={hit:'短推',press:'持续推',train:'连续三推'};
+const terrain={wood:'木地面',mat:'垫面',patch:'局部变化',enter:'进入垫面',exit:'离开垫面',split:'左右分界'};
+const bytes=s=>Uint8Array.from(atob(s),x=>x.charCodeAt(0)).buffer;
+let scene,frame=0,playing=false,baseTime,baseFrame,az=.72,pitch=.25,zoom=1,gy,gl,parts=[],fps=50;
+function size(c){
+ let px=Math.min(2,window.devicePixelRatio||1),w=Math.round(c.clientWidth*px),h=Math.round(c.clientHeight*px);
+ if(c.width!==w||c.height!==h){c.width=w;c.height=h}return px;
+}
+function setup(){
+ gl=V.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+ if(!gl){el('status').textContent='当前浏览器无法启用三维渲染，以下曲线与实时数据仍可使用。';V.hidden=true;V.style.display='none';return}
+ let prog=gl.createProgram();
+ function sh(type,s){
+  let id=gl.createShader(type);gl.shaderSource(id,s);gl.compileShader(id);
+  if(!gl.getShaderParameter(id,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(id));gl.attachShader(prog,id)
+ }
+ sh(gl.VERTEX_SHADER,'attribute vec3 xyz,nn,ink;uniform vec4 rot;uniform vec3 off,eye,right,up;uniform vec2 scale;uniform float layer;varying vec3 color;vec3 spin(vec3 p){return p+2.*cross(rot.yzw,cross(rot.yzw,p)+rot.x*p);}void main(){vec3 p=spin(xyz)+off;vec3 n=spin(nn);vec3 l=normalize(vec3(.35,-.48,1.));float k=.62+.37*max(0.,dot(l,n))+.12*max(0.,dot(n,eye));color=ink*k+vec3(.09)*pow(max(0.,dot(n,normalize(l+eye))),15.);if(layer<-.5){color=ink;}else if(layer>.5){p.xy-=vec2(.31,-.17)*p.z;p.z=.0008;color=vec3(.75,.80,.82);}p.z-=.142;gl_Position=vec4(scale*vec2(dot(p,right),dot(p,up)),-.5*dot(p,eye),1.);}');
+ sh(gl.FRAGMENT_SHADER,'precision mediump float;varying vec3 color;void main(){gl_FragColor=vec4(color,1.);}');
+ gl.linkProgram(prog);if(!gl.getProgramParameter(prog,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(prog));
+ gl.useProgram(prog);
+ let U={};for(let n of ['rot','off','scale','layer','right','up','eye'])U[n]=gl.getUniformLocation(prog,n);
+ gy=U;
+ const a=[];
+ for(let b=0;b<15;b++){
+  let start=a.length/9;
+  for(let [body,color,v,f] of bank.mesh)if(b===body){
+   const xyz=new Int16Array(bytes(v)),tri=new Uint16Array(bytes(f));
+   for(let i=0;i<tri.length;i+=3){
+    const p=tri[i]*3,q=tri[i+1]*3,r=tri[i+2]*3;
+    let x=xyz[q]-xyz[p],y=xyz[q+1]-xyz[p+1],z=xyz[q+2]-xyz[p+2],u=xyz[r]-xyz[p],v0=xyz[r+1]-xyz[p+1],w=xyz[r+2]-xyz[p+2];
+    let l=y*w-z*v0,m=z*u-x*w,n=x*v0-y*u,mag=Math.hypot(l,m,n)||1;
+    for(let j of [p,q,r])a.push(xyz[j]/1e5,xyz[j+1]/1e5,xyz[j+2]/1e5,l/mag,m/mag,n/mag,...color)
+   }
+  }
+  parts.push([start,a.length/9-start])
+ }
+ const start=a.length/9;
+ for(let i=-32;i<=32;i++){
+  const c=i%5?[.87,.90,.91]:[.79,.84,.85];
+  for(let j of [-1.7,1.7])a.push(i*.05,j,0,0,0,1,...c);
+  for(let j of [-1.7,1.7])a.push(j,i*.05,0,0,0,1,...c)
+ }
+ parts.push([start,a.length/9-start]);
+ const buf=gl.createBuffer();gl.bindBuffer(gl.ARRAY_BUFFER,buf);gl.bufferData(gl.ARRAY_BUFFER,new Float32Array(a),gl.STATIC_DRAW);
+ ['xyz','nn','ink'].forEach((name,i)=>{let v=gl.getAttribLocation(prog,name);gl.enableVertexAttribArray(v);gl.vertexAttribPointer(v,3,gl.FLOAT,false,36,i*12)});
+ gl.enable(gl.DEPTH_TEST);gl.enable(gl.SCISSOR_TEST);
+}
+function draw3d(){
+ if(!gl)return;size(V);
+ const sa=Math.sin(az),ca=Math.cos(az),sp=Math.sin(pitch),cp=Math.cos(pitch);
+ gl.uniform3f(gy.right,ca,sa,0);gl.uniform3f(gy.eye,sa*cp,-ca*cp,sp);gl.uniform3f(gy.up,-sa*sp,ca*sp,cp);
+ gl.scissor(0,0,V.width,V.height);gl.clearColor(.83,.87,.88,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+ let h=V.height,w=Math.floor(V.width/scene.actors.length),s=Math.min(w,h)*4.05*zoom;
+ gl.uniform2f(gy.scale,s/w,s/h);
+ scene.actors.forEach((a,i)=>{
+  gl.viewport(i*w,0,w,h);gl.scissor(i*w,0,w-1,h);gl.clearColor(.925,.945,.95,1);gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
+  const d=a.buffer,j=frame*105,ox=d[j]/1e4,oy=d[j+1]/1e4;
+  gl.uniform1f(gy.layer,-1);gl.uniform4f(gy.rot,1,0,0,0);gl.uniform3f(gy.off,-ox,-oy,0);gl.drawArrays(gl.LINES,...parts[15]);
+  for(let pass of [1,0]){
+   gl.uniform1f(gy.layer,pass);
+   for(let b=0;b<15;b++){
+    const at=j+b*7;
+    gl.uniform3f(gy.off,d[at]/1e4-ox,d[at+1]/1e4-oy,d[at+2]/1e4);
+    gl.uniform4f(gy.rot,d[at+3]/3e4,d[at+4]/3e4,d[at+5]/3e4,d[at+6]/3e4);
+    gl.drawArrays(gl.TRIANGLES,...parts[b])
+   }
+  }
+ })
+}
+function drawPlot(){
+ const px=size(P),g=P.getContext('2d'),w=P.width/px,h=P.height/px,m=el('metric').selectedIndex,t=scene.c[3],len=scene.actors[0].curves.length;
+ let top=Math.max(...scene.actors.map(a=>Math.max(...a.curves.map(v=>v[m]))),m===4?1:.01),bottom=m===4?-1:0;
+ g.setTransform(px,0,0,px,0,0);g.clearRect(0,0,w,h);g.font='12px system-ui';g.fillStyle='#637680';
+ const X=i=>46+(w-60)*i/(len-1),Y=v=>h-24-(v-bottom)*(h-40)/(top-bottom);
+ for(let z=0;z<5;z++){
+  let v=bottom+z*(top-bottom)/4;
+  g.fillStyle='#e4ebed';g.fillRect(45,Y(v),w-59,1);
+  g.fillStyle='#52666c';g.fillText(v.toFixed(m===5?3:1),1,Y(v)+4)
+ }
+ for(let i=0;i<len;i+=(len>400?200:50)){
+  g.fillText((i/50)+'s',X(i)-5,h-4)
+ }
+ if(scene.c[6])for(let [i,j] of ({hit:[[0,5]],press:[[0,18]],train:[[0,4],[10,14],[20,24]]})[scene.c[5]]){
+  g.fillStyle='rgba(240,159,52,.25)';g.fillRect(X(t+i),9,X(t+j)-X(t+i),h-30)
+ }
+ if(scene.second){g.fillStyle='rgba(217,90,37,.36)';g.fillRect(X(scene.second),9,X(scene.second+5)-X(scene.second),h-30)}
+ for(let a of scene.actors){
+  g.beginPath();g.strokeStyle=rgb[a.actor];g.lineWidth=1.8;
+  a.curves.forEach((v,i)=>g.lineTo(X(i),Y(v[m])));g.stroke();
+  g.fillStyle=rgb[a.actor];g.beginPath();g.arc(X(frame),Y(a.curves[frame][m]),3,0,2*Math.PI);g.fill()
+ }
+ g.fillStyle='#172b36';g.fillRect(X(frame),6,1,h-23);
+}
+function paint(){
+ const ms=(frame-(scene.second||scene.c[3]))*20;
+ el('range').value=frame;el('time').textContent=(frame/50).toFixed(2)+' s　'+(scene.second?'相对追推 ':scene.c[6]?'相对施力 ':'相对参考 ')+(ms>0?'+':'')+ms+' ms';
+ for(let a of scene.actors){
+  let v=a.curves[frame],status=frame>=a.fall&&a.fall>=0?'已跌倒':'未跌倒';
+  if(scene.service)status=['原任务','倒地与起身','待命','恢复新指令','停止','阻断'][v[6]]||status; if(scene.service&&v[0]>=45)status+=' · 大倾角';
+  let m=el('m'+a.actor);
+  m.innerHTML='<div>'+status+' · '+(v[4]>0?'左支撑':v[4]<0?'右支撑':'双支撑或转换')+'</div>'+['倾角','角速度','头部','躯干'].map((name,i)=>'<div><span>'+name+'</span><b>'+v[i].toFixed(i===1?2:1)+['°',' rad/s',' N',' N'][i]+'</b></div>').join('');
+ }
+ draw3d();drawPlot();
+}
+function stop(){playing=false;el('play').textContent='播放'}
+function go(t){stop();frame=Math.max(0,Math.min(+el('range').max,Math.round(t)));paint()}
+function tick(t){
+ if(!playing)return;
+ let f=Math.min(+el('range').max,baseFrame+Math.floor((t-baseTime)*fps*Number(el('speed').value)/1000));
+ if(f!==frame){frame=f;paint()}
+ if(frame>=+el('range').max)stop();else requestAnimationFrame(tick)
+}
+function change(){
+ scene=bank.items[el('scene').selectedIndex];const c=scene.c;el('push').textContent=c[6]?'回到施力时刻':'回到参考时刻';
+ for(let a of scene.actors)if(!a.buffer)a.buffer=new Int16Array(bytes(a.rigid));
+ el('range').max=scene.actors[0].curves.length-1;
+ el('meta').textContent='编号 '+c[0]+'　'+jobs[c[1]]+'　'+terrain[c[2]]+'　'+c[6].toFixed(2)+' N·s · '+(c[6]?wave[c[5]]:'无推对照')+'　世界水平角 '+(c[4]%8)*45+'°　'+(c[6]?'施力 ':'参考时刻 ')+(c[3]*.02).toFixed(2)+' s';
+ el('head').innerHTML=scene.actors.map(a=>'<div class="item"><span class="key" style="color:'+rgb[a.actor]+'">'+names[a.actor]+'</span><span>'+(a.verdict|| (scene.service?(a.passed?'实际续行':a.up>=0?'已起身':'未起身'):a.passed?'完整通过':a.fall<0?'免跌 · 未通过':'跌倒 '+(a.fall/50).toFixed(2)+'s'))+'</span></div>').join('');
+ el('metrics').innerHTML=scene.actors.map(a=>'<div class="item" id="m'+a.actor+'"></div>').join('');
+ el('legend').innerHTML=scene.actors.map(a=>'<i class="line" style="background:'+rgb[a.actor]+'"></i>'+names[a.actor]).join('　');
+ if(scene.second){el('meta').textContent+='　起身后追推 0.24 N·s · '+(scene.second/50).toFixed(2)+' s';el('push').textContent='回到追推时刻'}go(scene.second||c[3])
+}
+for(let [i,item] of bank.items.entries())el('scene').add(new Option((i+1)+'　'+item.title,i));
+el('scene').onchange=change;el('metric').onchange=drawPlot;
+el('prev').onclick=()=>go(frame-1);el('next').onclick=()=>go(frame+1);
+el('range').oninput=e=>go(+e.target.value);el('push').onclick=()=>go(scene.second||scene.c[3]);
+el('speed').onchange=()=>{baseTime=performance.now();baseFrame=frame};
+el('play').onclick=()=>{if(playing)return stop();if(frame===+el('range').max)frame=0;playing=true;baseFrame=frame;baseTime=performance.now();el('play').textContent='暂停';requestAnimationFrame(tick)};
+el('reset').onclick=()=>{az=.72;pitch=.25;zoom=1;el('zoom').value=1;draw3d()};
+function drag(canvas,fn){
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);let x=e.clientX,y=e.clientY;
+ canvas.onpointermove=v=>{fn(v.clientX-x,v.clientY-y,v);x=v.clientX;y=v.clientY};fn(0,0,e)};
+ canvas.onlostpointercapture=()=>{canvas.onpointermove=null}
+}
+drag(V,(x,y)=>{az-=x*.011;pitch=Math.max(.06,Math.min(1.52,pitch+y*.009));draw3d()});
+drag(P,(x,y,e)=>go((e.clientX-P.getBoundingClientRect().left-46)/(P.clientWidth-60)*Number(el('range').max)));
+el('zoom').oninput=e=>{zoom=+e.target.value;draw3d()};window.onresize=paint;
+try{setup()}catch(e){el('status').textContent=e.message;gl=null}
+change();
+</script></body></html>

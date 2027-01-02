@@ -1,9 +1,66 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
 [project]
-name = "microduck-heuristic"
-version = "0.1.0"
-description = "Offline paired evaluations of HD1910 controllers"
+name = "microduck-hl"
+version = "0.2.0"
+description = "Code-only bipedal control, offline MuJoCo evaluation, and hardware runtime tools for Microduck (HD1910)"
+readme = "README.md"
+license = { text = "MITNC-1.0" }
 requires-python = ">=3.12,<3.13"
-dependencies = ["numpy==2.5.5", "mujoco==4.2.0", "onnxruntime==1.32.0"]
+dependencies = [
+    "numpy==2.5.5",
+    "mujoco==4.2.0",
+    "triton-windows==3.3.1.post19; sys_platform == 'win32'",
+    "ziglang==0.14.1; sys_platform != 'win32'",
+]
+
+[project.optional-dependencies]
+baseline = ["onnxruntime==1.32.0"]
+video = ["imageio-ffmpeg==0.6.0", "Pillow>=11,<14"]
 
 [dependency-groups]
-dev = ["ruff>=0.11"]
+dev = [
+    "onnxruntime==1.32.0",
+    "pytest>=8.0",
+    "ruff>=0.11",
+    "mypy>=1.11",
+]
+
+[project.scripts]
+microduck = "microduck.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = [".", "src", "research"]
+addopts = "-ra"
+
+[tool.ruff]
+target-version = "py312"
+line-length = 100
+exclude = [
+    "research",
+    "third_party",
+    "local",
+    "runs",
+    "sim/.build",
+    "sim/frozen_env.py",
+    "sim/frozen_actions.py",
+]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "W", "UP", "B", "SIM"]
+ignore = ["E501"]
+
+[tool.mypy]
+python_version = "3.12"
+files = ["src/microduck"]
+warn_unused_ignores = true
+warn_redundant_casts = true
+check_untyped_defs = true
+disallow_untyped_defs = false
+ignore_missing_imports = true

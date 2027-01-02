@@ -8,26 +8,38 @@
 
 ## Code Policy vs NN Policy
 
-**Code Policy walked straighter, stopped in less distance and fell less often when pushed mid-stride. NN Policy fell less often when rising from a seat, got back up faster after a fall and was less likely to fall again.**
+**Both policies stayed upright through 60 light pushes in every ten-minute standing trial.** Code Policy held position better, drifted less on straight walks and moved less after stop commands. NN Policy fell less often during repeated stops and seated trials and returned upright faster after falls.
 
-The [10 m walk](experiment01/V2_COMPARISON.md) shows why we track both falls and progress. At a commanded 0.20 m/s, NN Policy never fell in 1,024 trials. It often strayed off course, though, and only 31 trials reached the finish in time with a full two-second stop record. Code Policy fell twice and reached that point in 1,022 trials. Of those, 891 also passed all requirements for heading, lateral drift, stopping and step alternation.
-
-| What the robot did | Code Policy | NN Policy |
+| Matched simulations | Code Policy | NN Policy |
 |---|---:|---:|
-| [Stand for 10 minutes](experiment01/V2_COMPARISON.md), pass rate | **99.12%** | 69.92% |
-| [Walk straight for 4 seconds](experiment01/V2_COMPARISON.md), final lateral drift (P95) | **48.5 mm** | 224.2 mm |
-| [Stop on command](experiment01/V2_COMPARISON.md), stopping distance (P95) | **32.0 mm** | 44.1 mm |
-| [Start and stop 50 times](experiment01/V2_COMPARISON.md), pass rate | **97.95%** | 49.61% |
-| [Rise from a seat](sit/V6.md), falls in 2,688 trials | 133 | **39** |
-| [Walk under pushes](fusion/REPORT.md), falls in 27,216 trials | **6,522** | 8,091 |
-| [Get back up after a fall](fusion/REPORT.md), median time | 2.50 s | **1.54 s** |
-| [Fall again without a second push](fusion/REPORT.md) | 0.61% | **0%** |
-| [Keep walking or turning after a fall](fusion/REPORT.md) when required, success rate | **87.88%** | 56.05% |
-| [Complete the task](fusion/REPORT.md) across 4,032 trials of sustained motion, second pushes, stops and cancellations | **83.58%** | 67.93% |
+| [Stand for 10 minutes](experiment01/V2_COMPARISON.md) without falling | 1,024/1,024 | 1,024/1,024 |
+| Recover balance on time after all 60 pushes | 1,016/1,024 | **1,024/1,024** |
+| Finish with both feet within 5 cm of their starting positions | **1,022/1,024** | 716/1,024 |
+| [Walk straight for 4 seconds](experiment01/V2_COMPARISON.md), lateral drift (P95) | **48.5 mm** | 224.2 mm |
+| Same walk, maximum horizontal displacement within 2 s of the stop command (P95) | **32.0 mm** | 44.1 mm |
+| [Finish all 50 start-stop cycles](experiment01/V2_COMPARISON.md) | 1,019/1,024 | **1,024/1,024** |
+| Median of per-trial P95 stopping distances in completed trials | **32.32 mm** | 40.03 mm |
+| [Sit, wait and stand](sit/V6.md), falls in 2,688 trials | 133 | **39** |
+| [Move under pushes](fusion/REPORT.md), falls in 27,216 trials | **6,522** | 8,091 |
+| [Time from fall to upright](fusion/REPORT.md), median among successful recoveries | 2.50 s | **1.54 s** |
+| Fall again after getting up, excluding second pushes | 9/1,471 | **0/1,754** |
+| Keep walking or turning after a fall when required | **1,030/1,172** | 778/1,388 |
+| [Complete a 24-second task](fusion/REPORT.md) involving sustained motion, a second push, stopping or cancellation | **3,370/4,032** | 2,739/4,032 |
 
-[Watch the recovery replay](fusion/replay.html) to see how getting upright differs from finishing the walk. The clock stops when the robot stands upright. Resuming the task also requires measurable progress in the commanded direction, including in the last four seconds. Code Policy waits for permission to get up. NN Policy can start immediately. When both started at the same time from identical fallen poses, median times were 1.41 s and 1.38 s respectively.
+**Staying upright and reaching the finish line also differ.** In the [10 m walk](experiment01/V2_COMPARISON.md) at a commanded 0.20 m/s, Code Policy fell twice and NN Policy never fell. In 1,022 and 31 trials respectively, the robot advanced 10 m along the initial heading within 120 s and recorded the full two-second stop. NN Policy drifted sideways by more than 50 cm in 1,023 trials.
 
-Each row compares matched simulations. Standing and walking figures come from the [first study, rescored](experiment01/V2_COMPARISON.md). Later studies tested seated rises, pushes and recovery with their own versions. Follow each link for the version and scoring rules. About 95% of observations fall at or below the P95 value.
+<details>
+<summary>Why were the combined standing and start-stop scores lower? How were other tasks scored?</summary>
+
+- **Standing** required returning to within 4° of upright within 1.5 s of each push ending and staying there for one second. Adding limits on peak tilt, body displacement and foot positions gave 1,015 passes (99.12%) for Code Policy and 716 (69.92%) for NN Policy. Of nine misses for Code Policy, eight exceeded the recovery deadline and two exceeded the foot and body limits, with one overlap. Of the 308 misses for NN Policy, 217 exceeded only the foot limit and 91 also exceeded the 5 cm body displacement limit.
+- **Repeated stops** required the 95th percentile (P95) of 50 stopping distances to stay within 40 mm and every stop within 50 mm. Checks also covered starting, foot contact and settling. Code Policy passed 1,003 trials (97.95%) and NN Policy passed 508 (49.61%). NN Policy missed only the P95 threshold in 467 trials.
+- **Seated trials** began with a shared approach. Each policy then controlled sitting down. Counts include 28 falls for Code Policy and 23 for NN Policy before the command to stand.
+- **Recovery time** includes the wait for permission for Code Policy, which got up in 1,774 of 1,780 falls. NN Policy could rise immediately and got up in 2,128 of 2,134 falls. Starting simultaneously from 252 identical fallen poses, they got up 252 and 251 times, with respective medians of 1.41 and 1.38 s.
+- **Resuming motion** counts each policy’s own falls with an active task, including second pushes. Progress had to reach 40% of the command both after recovery and in the last four seconds. Checks also covered steps, slip or forward progress while turning, a stable finish and no repeat fall.
+
+</details>
+
+Standing and walking use the [first study, rescored](experiment01/V2_COMPARISON.md). Seated and push trials use their respective study versions. Short walks used a 0.20 m/s command. About 95% of values fall at or below P95. [Replay](fusion/replay.html) · [Recount from the archived trials](docs/check_readme.py)
 
 ## Milestones
 
@@ -141,7 +153,7 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 | Walking after standing up from a seat | Across 3,456 trials, the revised Code Policy recorded 170 falls against 156 for the previous version of Code Policy paired with the earlier standing motion. | [Results](fusion/REPORT.md) · [Reward analysis](fusion/REWARDS.md) |
 | Balance under disturbance (push recovery study) | Across 27,216 matched trials, fall rates were 51.95% for the previous gait, 24.26% for Code Policy and 29.78% for NN Policy. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
 | Getting up and resuming motion (push recovery study) | In 365 trials where all three fell, Code Policy and NN Policy returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
-| Sit-to-stand | In 2,688 cases, falls dropped from 149 to 133 after revision. NN Policy fell 39 times. The revised Code Policy completed 93.86% of cases and NN Policy completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
+| Sit, wait and stand | In 2,688 cases, falls dropped from 149 to 133 after revision. NN Policy fell 39 times. The revised Code Policy completed 93.86% of cases and NN Policy completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
 
 Compared with the field version, the combined walking policy still had [two new falls](v2/g37/original/replays.csv) on 10 m mat walks. The walking evaluation used the original sit-to-stand motion. We tested the revised motion separately. These results do not establish hardware readiness for a combined controller.
 

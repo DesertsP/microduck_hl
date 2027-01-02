@@ -4,7 +4,7 @@
 
 Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). Every 20 ms, a C controller decides how to move an 820 g biped. We let an AI agent revise the code after each round of MuJoCo tests and compared it with the robot’s original reinforcement learning policy (RL).
 
-**Fusion completed 3,370 of 4,032 simulated 24-second tasks, 436 more than its predecessor soft.** The two controllers recorded almost identical first-fall counts under pushes. The difference came after a fall, when the robot had to regain balance, step and finish the original task.
+**The robot completed 436 more tasks in the same 4,032 simulations after we changed how it got back up.** The [push recovery controller](advance/frozen/controller.c) adjusts foot placement to keep the robot upright. The [get-up and walk controller](fusion/flow.c) also lets it step as it rises. Both fell about as often when pushed, but the newer controller got up faster and fell again less often.
 
 [Three-way replay](fusion/replay.html) · [Dashboard](fusion/dashboard.html) · [Blind evaluation](fusion/REPORT.md) · [C controller](fusion/README.md)
 
@@ -15,34 +15,34 @@ Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://
 | [First hour](experiment01/MILESTONES.md) | The robot walked straight in simulation under pure C control. | It showed less lateral drift than the original neural network on the same test. |
 | [First hardware deployment](experiment01/P0.md) | It worked on the first try. The robot stood without support and then walked steadily forward under joystick control. | The operator couldn’t steer yet. Backward steps, sidesteps and turns became the next priorities. |
 | [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Separate endurance and start-stop tests accounted for [all nine falls](experiment01/FAILURES.md) in 7,168 C trials. |
-| [q09 hardware trial](terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [G37 + RR01](v2/g37/README.md) recorded 37.6% fewer falls than q09 in 10,552 paired simulations. |
-| [Push recovery with soft](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against RL. First falls dropped from 51.95% with G37 + RR01 to 24.26% with soft. RL still led at the two lightest levels. |
-| [User review of the replay](advance/journey.html) | A user noticed RL getting back up while the C robot lay still. The seven-second replay omitted the C get-up service. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for soft and 1.52 s for RL. |
-| [Fusion](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. |
+| [Testing on wood and mats](terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [The revised gait](v2/g37/README.md) recorded 37.6% fewer falls than the field version in 10,552 paired simulations. |
+| [Push recovery](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against RL. First falls dropped from 51.95% with the previous gait to 24.26% with the push recovery controller. RL still led at the two lightest levels. |
+| [User review of the replay](advance/journey.html) | A user noticed RL getting back up while the C robot lay still. The seven-second replay omitted the C get-up service. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for the push recovery controller and 1.52 s for RL. |
+| [Getting up and walking again](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. |
 
 ## Pure code vs reinforcement learning
 
-**Fusion blind evaluation · 672 virtual robots, six tasks each.** Tasks covered sustained motion, a second push, stopping and cancellation. Sustained motion required measurable progress and a stable finish. Stops and cancellations required a stable halt. Native RL ran without an external wait for get-up permission.
+**Blind evaluation · 672 virtual robots, six tasks each.** Tasks covered sustained motion, a second push, stopping and cancellation. Sustained motion required measurable progress and a stable finish. Stops and cancellations required a stable halt. Native RL ran without an external wait for get-up permission.
 
-| Metric | soft | Fusion | RL |
+| Metric | [Push recovery](advance/frozen/controller.c) | [Get-up and walk](fusion/flow.c) | Original neural network |
 |---|---:|---:|---:|
 | Full task success | 72.77% | **83.58%** | 67.93% |
 | Kept walking or turning after a fall when required | 66.30% | **87.88%** | 56.05% |
 | Repeat falls after getting upright, excluding second pushes | 2.84% | **0.61%** | 0% |
 | Median time from fall to upright | 3.80 s | **2.50 s** | 1.54 s |
 
-**How fast was the get-up itself?** In 252 separate trials, all controllers took over at clearance with identical fallen poses and action histories. Median times for soft, Fusion and RL were **2.78, 1.41 and 1.38 s**, respectively, across 250, 252 and 251 successful recoveries.
+**How fast was the get-up itself?** In 252 separate trials, all controllers took over at clearance with identical fallen poses and action histories. Median times for the push recovery controller, the new controller and RL were **2.78, 1.41 and 1.38 s**, respectively, across 250, 252 and 251 successful recoveries.
 
-**Did Fusion prevent more falls?** In a separate set of 27,216 moving push trials, soft, Fusion and RL recorded 6,525, 6,522 and 8,091 falls. Fusion beat RL at seven levels, tied at one and recorded four more falls at 0.24 N·s.
+**Did the new controller prevent more falls?** In a separate set of 27,216 moving push trials, the push recovery controller, the new controller and RL recorded 6,525, 6,522 and 8,091 falls. The new controller beat RL at seven levels, tied at one and recorded four more falls at 0.24 N·s.
 
-**Backward walking is the next priority.** Fusion passed 1,030 of 1,172 trials. We checked foot changes and slip and required at least 40% of commanded progress both after standing up and in the final four seconds. Backward motion accounted for 74 of 142 failures. Checking only one second of progress, a stable finish and no repeat fall would yield 99.06%, hiding late slowdowns.
+**Backward walking is the next priority.** The new controller passed 1,030 of 1,172 trials. We checked foot changes and slip and required at least 40% of commanded progress both after standing up and in the final four seconds. Backward motion accounted for 74 of 142 failures. Checking only one second of progress, a stable finish and no repeat fall would yield 99.06%, hiding late slowdowns.
 
 <details>
-<summary>First benchmark · night01_main · 7,168 runs per policy</summary>
+<summary>First benchmark · 7,168 runs per policy</summary>
 
 **The C controller tracked a straighter path and stopped sooner on short walks. The original ONNX policy fell less often across seven core tasks.** In 7,168 runs per policy, ONNX recorded **zero falls**. The C controller recorded **nine**, four on 10 m walks and five during repeated starts and stops.
 
-The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared the frozen `night01_main` controller with velstand ONNX at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
+The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared the [first controller](policies/night01_main/controller.c) with velstand ONNX at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
 
 | Dimension | Metric | Pure C | Original ONNX |
 |---|---|---:|---:|
@@ -109,15 +109,15 @@ On the same nominal robot, the longest continuous hold at 25–35 mm of right-fo
 
 ## Hardware progress
 
-[On one HD1910 running q08](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. The controller wrote 5,961 walking frames across three sessions. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
+[On one HD1910](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. The controller wrote 5,961 walking frames across three sessions. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
 
-[Field observations with q09](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).
+[Field observations on wood and mats](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).
 
-[Two q12 backward falls during sit-to-stand](brake/CALIBRATION.md) tested whether the simulator could predict the motion. A local fit reproduced the first event but accelerated too early on the second.
+[Two backward falls during sit-to-stand](brake/CALIBRATION.md) tested whether the simulator could predict the motion. A local fit reproduced the first event but accelerated too early on the second.
 
 ## Run a simulation
 
-The demo runs the frozen first-round controller, `night01_main`.
+The demo runs the [first controller](policies/night01_main/controller.c).
 
 Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles the C controller. The default simulation needs only a CPU. No robot, GPU or model files are required.
 
@@ -156,14 +156,14 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 
 | Motion | Paired simulation results | Code and evidence |
 |---|---|---|
-| Walking and reversing | Across 10,552 cases, G37 + RR01 reduced falls by 37.6% relative to q09. RR01 added 24 passes over G37 alone with no additional falls. | [Controller](v2/g37/original/merged.c) · [Integration tests](v2/g37/README.md) · [Reverse study](rr/README.md) |
+| Walking and reversing | Across 10,552 cases, the revised gait reduced falls by 37.6% relative to the field version. Adjusting reverse starts added 24 passes with no additional falls. | [Controller](v2/g37/original/merged.c) · [Integration tests](v2/g37/README.md) · [Reverse study](rr/README.md) |
 | Rising from a seat and braking | Two offline C candidates are compared with sitstand ONNX under the original and matched handoffs. The analysis tracks pitch rate, double support and stability after walking resumes. | [Sit-to-stand](q13/README.md) · [Braking](brake/MECHANISM.md) · [Calibration](brake/CALIBRATION.md) |
-| Fusion sit-to-walk | Across 3,456 trials, Fusion recorded 170 falls against 156 for earlier + soft. | [Results](fusion/REPORT.md) · [Reward analysis](fusion/REWARDS.md) |
-| Balance under disturbance (previous soft study) | Across 27,216 matched trials, fall rates were 51.95% for G37 + RR01, 24.26% for the C candidate and 29.78% for RL. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
-| Getting up and resuming motion (previous soft study) | In 365 trials where all three fell, the C candidate and RL returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
-| Sit-to-stand | In 2,688 cases, V5, V6 and the original ONNX policy fell 149, 133 and 39 times respectively. V6 completed 93.86% of cases and ONNX completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
+| Walking after standing up from a seat | Across 3,456 trials, the new controller recorded 170 falls against 156 for the previous standing motion followed by the push recovery controller. | [Results](fusion/REPORT.md) · [Reward analysis](fusion/REWARDS.md) |
+| Balance under disturbance (push recovery study) | Across 27,216 matched trials, fall rates were 51.95% for the previous gait, 24.26% for the C candidate and 29.78% for RL. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
+| Getting up and resuming motion (push recovery study) | In 365 trials where all three fell, the C candidate and RL returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
+| Sit-to-stand | In 2,688 cases, falls dropped from 149 to 133 after revision. The original neural network fell 39 times. The revised controller completed 93.86% of cases and ONNX completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
 
-Relative to q09, the combined walking policy still had [two new falls](v2/g37/original/replays.csv) on 10 m mat walks. The walking evaluation used q09 for sit-to-stand. V6 was evaluated separately. These results do not establish hardware readiness for a combined controller.
+Compared with the field version, the combined walking policy still had [two new falls](v2/g37/original/replays.csv) on 10 m mat walks. The walking evaluation used the original sit-to-stand motion. We tested the revised motion separately. These results do not establish hardware readiness for a combined controller.
 
 ## Current limitations
 

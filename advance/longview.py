@@ -69,7 +69,7 @@ def render(bank):
     section('function change(){',"el('scene').onchange=change;",(DIR/'longview.js').read_text(encoding='utf-8-sig')+'\n')
     replace("el('push').onclick=()=>go(scene.second||scene.c[3])","el('push').onclick=()=>go(scene.c[3])")
     replace('__SCENES__',dump(bank))
-    (DIR/'journey.html').write_text(text,encoding='utf8')
+    (DIR/'journey.html').write_bytes(text.encode('utf8'))
 
 def make(preview=False):
     src=locked()

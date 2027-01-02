@@ -22,6 +22,7 @@ static int fused_walk(const double*p,double*s,const double*o,double*u){
             u[i]+=F[31]*exposure*clip1(goal-u[i],.18);
         }
     }
+    if(F[35]>0.)step_bias(s,o,u,exposure);
     if(F[22]>.5)inside(s,u,1.);
     return rc;
 }
@@ -59,7 +60,18 @@ static int rise_flow(const double*p,double*s,double*o,double*u,int flags,int go)
     u[5]+=F[32]*(1.-up)*clip1(o[3]+.06*o[1],.6);
     u[6]+=F[33]*(1.-up)*clip1(o[4]-.06*o[0],.6);
     inside(s,u,1.);
-    if(o[5]<-.94 && risk<.22)f[2]++;else f[2]=0.;
+    double radial=(o[3]*o[1]-o[4]*o[0])/fmax(.08,hypot(o[3],o[4]));
+    if(o[5]<-.94 && risk<.22 && (F[43]<=0. || radial<F[43]))f[2]++;
+    else f[2]=0.;
+    if(F[44]>0. && f[0]>F[44] && up<.2){
+        /* A stalled turn can use an attitude-dependent tuck. */
+        double h=bound((f[0]-F[44])/28.,0.,1.)*(1.-5.*up);
+        for(int i=0;i<14;i++)u[i]+=h*F[45]*clip1(-u[i],.3);
+    }
+    if(F[46]>0. && f[2]>0.){
+        double ease=bound(f[2]/F[9],0.,1.);
+        for(int j=0;j<14;j++)u[j]+=ease*F[46]*(o[34+j]-u[j]);
+    }
     if(f[2]>=F[9]){
         s[0]=RECOVERED; s[6]=f[2]; f[3]=1.;
     }

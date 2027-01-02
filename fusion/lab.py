@@ -9,6 +9,13 @@ def seat_body():
     body=(seat/'extension.c').read_text()
     return ((out/'seat.inc').read_text() if (out/'seat.inc').exists() else 'static const double offsets[11][21][14]={0};\n')+'#define F (br+52)\n'+(root/'shared.c').read_text()+'\n'+body.replace('if(bounded_motion(q,o,u))', '''
         pressure(o,u,phase*F[28]);
+        if(t>=60 && F[47]){
+            double d=F[47]*clip1(o[3]+.07*o[1],.24);
+            for(int i=0;i<=9;i+=9){
+                double a=i?-d:d;
+                u[i+2]+=a;u[i+3]+=1.3*a;u[i+4]+=.7*a;
+            }
+        }
         if(t>=30 && t<195 && F[30]!=0.){
             int block=(t-30)/15;
             double trust=F[30]*bound((t-30)/12.,0.,1.)*bound((195-t)/12.,0.,1.);
@@ -28,6 +35,8 @@ def chair(job,k,who='new',capture=False):
     if who=='new':
         v=params.copy()
         for i in [4,5,6,7,36,37,38]:v[i]*=1.+k[29]
+        k=extend(k)
+        if k[41] or k[42]:v[12]=0.;v[25]=1.
         b.H.params({'fusion':v+k})
         setp(k)
     def execute():

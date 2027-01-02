@@ -4,6 +4,8 @@ root=Path(__file__).parent
 seat=Path('brake/freeze')
 params=json.loads((seat/'lock.json').read_text())['params']
 initial=[1,6,4,.55,1,.15,.5,.7,0,12,.06,0,0,-.7,.4,0,0,.16,0,0,0,0,0,44,12,50,25,0,0,0,0,0,0,0]
+def extend(k):
+    return list(k)+[0.]*(48-len(k))
 def source():
     s=(j.FROZEN/'controller.c').read_text()
     prefix='static const double* F;static const float* regions;static int width; API void configure(const double*k,const float*w,int n){F=k;regions=w;width=n;}\n'
@@ -12,7 +14,7 @@ def source():
     fb=fb.replace('feedback_b','local_flow').replace('region_b','regions').replace('count_b','width')
     s=s.replace('API int candidate(', 'static int soft_walk(')
     i=s.index('static int manage_r(')
-    s=s[:i]+fb+(root/'shared.c').read_text()+(root/'flow.c').read_text()+s[i:]
+    s=s[:i]+fb+(root/'shared.c').read_text()+(root/'step.c').read_text()+(root/'flow.c').read_text()+s[i:]
     pos='    if(test && r[0]==READY_R){'
     s=s.replace(pos,"""    if(test && F[0]>0. && (r[0]==DOWN_R || s[3750])){
         if(!(bits&OPEN_R))return block_r(s,38);
@@ -43,12 +45,12 @@ def setup():
 API void record_flow(double*x){sample=x;rows=0;}
 static int rise_flow(''').replace('local_flow(x,raw,kk);','if(sample && rows<1200)memcpy(sample+51*rows++,x,sizeof(x));local_flow(x,raw,kk);')
     j.setup_world(body)
-    weights=[np.fromfile(out/n,'<f4') for n in ['joint.bin','wide.bin','exact.bin'] if (out/n).exists()]
+    weights=[np.fromfile(out/n,'<f4') for n in ['joint.bin','wide.bin','exact.bin','branch.bin','direct.bin'] if (out/n).exists()]
     j.lab.dll.configure.argtypes=[ct.c_void_p,ct.c_void_p,ct.c_int]
     j.lab.dll.configure.restype=None
 def setp(k):
     global mem
-    mem=np.array(k,'d')
+    mem=np.array(extend(k),'d')
     w=weights[int(k[27])]
     j.lab.dll.configure(mem.ctypes.data,w.ctypes.data,(len(w)-51)//779)
 if __name__=='__main__':
@@ -57,5 +59,6 @@ if __name__=='__main__':
         k=initial.copy();k[0]=n;setp(k)
         a=[j.trial(job,'test') for job in list(j.schedule(111020000))[:30] if job[0][-1]==1.2]
         print(n,[(r['fall'],r['stable'],r['served'],r['reason']) for r in a[:10]])
+
 
 

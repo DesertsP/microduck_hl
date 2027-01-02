@@ -51,6 +51,17 @@ def freeze(tag,name,n):
     (lock/'extension.c').write_bytes(body.encode())
     (lock/'lock.json').write_bytes(json.dumps(info,indent=1).encode())
     with (OUT/'frozen.c').open('xb') as f:f.write(src.encode())
-    assert resolve(lock)[0]==info
-    print(info['name'],info['source'],len(probes))
+    # JSON object keys (notably integer skill slots) are serialized as strings.
+    assert resolve(lock)[0]==json.loads(json.dumps(info))
+def check_existing():
+    d=DIR/'freeze'
+    info,body=resolve(d)
+    k=info['params']
+    src=H.code(k,body)
+    assert (OUT/'frozen.c').read_bytes()==src.encode()
+    audit=J.E.verify(src)
+    H.setup(info['profile'],k,body)
+    audit['callback']=verify_callbacks(H.lib,k)
+    assert json.loads(json.dumps(audit))==info['audit']
+    print(info['source'],len(info['probes']),audit['callback'])
 if __name__=='__main__':freeze(sys.argv[1],sys.argv[2],int(sys.argv[3]))

@@ -2,11 +2,32 @@
 
 [中文](README.md) · **English**　|　[Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#code-policy-vs-nn-policy) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
 
-Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). Every 20 ms, **Code Policy (HL Policy)** decides how to move an 820 g biped. We let an AI agent revise the code after each round of MuJoCo tests and compared it with **NN Policy (RL Policy)**.
+**Can an AI write the code that makes a biped walk?** Microduck-HL explores that question with an 820 g Microduck. Inspired by Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/), we let an AI agent study walks and falls in MuJoCo, revise the code and try it on a fresh set of virtual robots.
 
-**The robot completed 436 more tasks in the same 4,032 simulations after we changed how it got back up.** In the previous round, Code Policy [adjusted foot placement after a push](advance/frozen/controller.c). In this round, we also [let the robot step as it rises](fusion/flow.c). Both fell about as often when pushed, but the latest revision got up faster and fell again less often.
+**Code Policy (HL Policy)** uses [explicit rules](policies/night01_main/controller.c) to time steps, place the feet and keep balance. **NN Policy (RL Policy)** computes actions with a neural network trained by reinforcement learning. Both update targets for 14 joints 50 times per second.
 
-[Three-way replay](fusion/replay.html) · [Dashboard](fusion/dashboard.html) · [Blind evaluation](fusion/REPORT.md) · [Code Policy](fusion/README.md)
+## Code Policy vs NN Policy
+
+**Code Policy walked straighter, stopped in less distance and fell less often when pushed mid-stride. NN Policy fell less often when rising from a seat, got back up faster after a fall and was less likely to fall again.**
+
+The [10 m walk](experiment01/V2_COMPARISON.md) shows why we track both falls and progress. At a commanded 0.20 m/s, NN Policy never fell in 1,024 trials. It often strayed off course, though, and only 31 trials reached the finish in time with a full two-second stop record. Code Policy fell twice and reached that point in 1,022 trials. Of those, 891 also passed all requirements for heading, lateral drift, stopping and step alternation.
+
+| What the robot did | Code Policy | NN Policy |
+|---|---:|---:|
+| [Stand for 10 minutes](experiment01/V2_COMPARISON.md), pass rate | **99.12%** | 69.92% |
+| [Walk straight for 4 seconds](experiment01/V2_COMPARISON.md), final lateral drift (P95) | **48.5 mm** | 224.2 mm |
+| [Stop on command](experiment01/V2_COMPARISON.md), stopping distance (P95) | **32.0 mm** | 44.1 mm |
+| [Start and stop 50 times](experiment01/V2_COMPARISON.md), pass rate | **97.95%** | 49.61% |
+| [Rise from a seat](sit/V6.md), falls in 2,688 trials | 133 | **39** |
+| [Walk under pushes](fusion/REPORT.md), falls in 27,216 trials | **6,522** | 8,091 |
+| [Get back up after a fall](fusion/REPORT.md), median time | 2.50 s | **1.54 s** |
+| [Fall again without a second push](fusion/REPORT.md) | 0.61% | **0%** |
+| [Keep walking or turning after a fall](fusion/REPORT.md) when required, success rate | **87.88%** | 56.05% |
+| [Complete the task](fusion/REPORT.md) across 4,032 trials of sustained motion, second pushes, stops and cancellations | **83.58%** | 67.93% |
+
+[Watch the recovery replay](fusion/replay.html) to see how getting upright differs from finishing the walk. The clock stops when the robot stands upright. Resuming the task also requires measurable progress in the commanded direction, including in the last four seconds. Code Policy waits for permission to get up. NN Policy can start immediately. When both started at the same time from identical fallen poses, median times were 1.41 s and 1.38 s respectively.
+
+Each row compares matched simulations. Standing and walking figures come from the [first study, rescored](experiment01/V2_COMPARISON.md). Later studies tested seated rises, pushes and recovery with their own versions. Follow each link for the version and scoring rules. About 95% of observations fall at or below the P95 value.
 
 ## Milestones
 
@@ -18,48 +39,7 @@ Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://
 | [Testing on wood and mats](terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [The revised gait](v2/g37/README.md) recorded 37.6% fewer falls than the field version in 10,552 paired simulations. |
 | [Push recovery](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against NN Policy. First falls dropped from 51.95% with the previous gait to 24.26% with Code Policy. NN Policy still led at the two lightest levels. |
 | [User review of the replay](advance/journey.html) | A user noticed NN Policy getting back up while the robot running Code Policy lay still. The seven-second replay omitted the get-up routine for Code Policy. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for Code Policy and 1.52 s for NN Policy. |
-| [Getting up and walking again](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. |
-
-## Code Policy vs NN Policy
-
-**Blind evaluation · 672 virtual robots, six tasks each.** Tasks covered sustained motion, a second push, stopping and cancellation. Sustained motion required measurable progress and a stable finish. Stops and cancellations required a stable halt. NN Policy ran without an external wait for get-up permission.
-
-| Metric | [Code Policy](advance/frozen/controller.c) (previous) | [Code Policy](fusion/flow.c) (current) | NN Policy |
-|---|---:|---:|---:|
-| Full task success | 72.77% | **83.58%** | 67.93% |
-| Kept walking or turning after a fall when required | 66.30% | **87.88%** | 56.05% |
-| Repeat falls after getting upright, excluding second pushes | 2.84% | **0.61%** | 0% |
-| Median time from fall to upright | 3.80 s | **2.50 s** | 1.54 s |
-
-**How fast was the get-up itself?** In 252 separate trials, all controllers took over at clearance with identical fallen poses and action histories. Median times for Code Policy (previous), Code Policy (current) and NN Policy were **2.78, 1.41 and 1.38 s**, respectively, across 250, 252 and 251 successful recoveries.
-
-**Did the revised Code Policy prevent more falls?** In a separate set of 27,216 moving push trials, Code Policy (previous), Code Policy (current) and NN Policy recorded 6,525, 6,522 and 8,091 falls. The revised Code Policy beat NN Policy at seven levels, tied at one and recorded four more falls at 0.24 N·s.
-
-**Backward walking is the next priority.** The revised Code Policy passed 1,030 of 1,172 trials. We checked foot changes and slip and required at least 40% of commanded progress both after standing up and in the final four seconds. Backward motion accounted for 74 of 142 failures. Checking only one second of progress, a stable finish and no repeat fall would yield 99.06%, hiding late slowdowns.
-
-<details>
-<summary>First benchmark · 7,168 runs per policy</summary>
-
-**Code Policy tracked a straighter path and stopped sooner on short walks. NN Policy fell less often across seven core tasks.** In 7,168 runs per policy, NN Policy recorded **zero falls**. Code Policy recorded **nine**, four on 10 m walks and five during repeated starts and stops.
-
-The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared [Code Policy from the first round](policies/night01_main/controller.c) with NN Policy running velstand at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
-
-| Dimension | Metric | Code Policy | NN Policy |
-|---|---|---:|---:|
-| Capability | Basic walking completed | 1,024 / 1,024 | 1,017 / 1,024 |
-| Capability | Median forward distance in 4 s | 503.7 mm | 460.2 mm |
-| Capability | Median average forward speed including startup | 0.126 m/s | 0.115 m/s |
-| Motion quality | P95 absolute lateral drift at the end | 48.5 mm | 224.2 mm |
-| Motion quality | P95 absolute heading change | 5.89° | 52.03° |
-| Motion quality | P95 stopping distance | 32.0 mm | 44.1 mm |
-| Control requests | Runs with out-of-range requests before clipping | 0 / 1,024 | 51 / 1,024 |
-| Control requests | P95 peak frame-to-frame joint target change after clipping | 22.35° | 21.91° |
-
-Basic walking requires a timely start, at least four effective foot alternations, at least 0.32 m of forward travel and a stable stop. Drift and heading are reported separately. P95 means the 95th percentile. For target changes we take the largest absolute change across joints and adjacent frames per run, then compute P95 across runs. [Control targets](experiment01/engine.c#L125-L144) do not measure physical joint motion or hardware loads.
-
-[Official V1 scoring](experiment01/evidence/official01_walk.md) combined direction, stopping and request compliance. The table separates them using the [post-hoc V2 analysis](experiment01/V2_COMPARISON.md), with speed and target changes calculated from the same [archived runs](experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz). No new blind trials were run and the original scores stand.
-
-</details>
+| [Getting up and walking again](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. Code Policy completed 436 more tasks in [4,032 trials](fusion/dashboard.html) than in the previous round. |
 
 ## Simulation gallery
 

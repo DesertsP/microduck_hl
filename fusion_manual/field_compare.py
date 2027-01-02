@@ -3,11 +3,25 @@ import gzip
 import hashlib
 import json
 import math
+import os
 from pathlib import Path
 from statistics import mean
 
 HERE = Path(__file__).resolve().parent
-ROOT = HERE.parent.parent / "microduck_deploy/out/sysid"
+
+
+def _resolve_sysid_root() -> Path:
+    if env_dir := os.environ.get("MICRODUCK_SYSID_DIR"):
+        return Path(env_dir).expanduser().resolve()
+    try:
+        from microduck.paths import sysid_dir
+
+        return sysid_dir()
+    except ImportError:
+        return Path(os.environ.get("MICRODUCK_DEPLOY_DIR", str(HERE.parent.parent / "microduck_deploy"))) / "out" / "sysid"
+
+
+ROOT = _resolve_sysid_root()
 FILES = {
     "m02": "20270102T081436Z-unknown-18446a06/samples.jsonl.gz",
     "m03": "20270102T083451Z-unknown-5e1ca1bd/partial.jsonl.gz",

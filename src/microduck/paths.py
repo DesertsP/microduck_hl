@@ -75,6 +75,21 @@ def resolve_external(
     return candidate
 
 
+def sysid_dir() -> Path:
+    """Resolve the optional hardware sysid telemetry directory."""
+    if override := os.environ.get("MICRODUCK_SYSID_DIR"):
+        return Path(override).expanduser().resolve()
+    return deploy_dir() / "out" / "sysid"
+
+
+def q12_walk_source() -> Path:
+    """Resolve the optional external Q12 reference ``native_walk.c`` path."""
+    return resolve_external(
+        "MICRODUCK_Q12_WALK_C",
+        "microduck_deploy/out/share-q12-readonly/native_walk.c",
+    )
+
+
 def research_dir(name: str) -> Path:
     """Return the path to a named archived study under ``research/``."""
     return RESEARCH_ROOT / name

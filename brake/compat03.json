@@ -1,0 +1,342 @@
+{
+ "front": {
+  "n": 576,
+  "actors": {
+   "q12": [
+    443,
+    133,
+    443,
+    0
+   ],
+   "joint": [
+    399,
+    170,
+    399,
+    0
+   ],
+   "onnx": [
+    63,
+    173,
+    401,
+    576
+   ],
+   "teacher_joint": [
+    25,
+    209,
+    363,
+    576
+   ],
+   "student": [
+    95,
+    470,
+    95,
+    0
+   ],
+   "locked": [
+    48,
+    512,
+    48,
+    0
+   ],
+   "teacher_joint_advance": [
+    9,
+    226,
+    347,
+    576
+   ],
+   "student_advance": [
+    55,
+    512,
+    55,
+    49
+   ],
+   "locked_advance": [
+    36,
+    533,
+    36,
+    23
+   ]
+  },
+  "pairs": {
+   "locked": [
+    52,
+    5,
+    5,
+    13
+   ],
+   "teacher_joint_advance": [
+    16,
+    0,
+    0,
+    1
+   ],
+   "student_advance": [
+    40,
+    0,
+    10,
+    2
+   ],
+   "locked_advance": [
+    13,
+    1,
+    13,
+    2
+   ]
+  }
+ },
+ "rear": {
+  "n": 576,
+  "actors": {
+   "q12": [
+    416,
+    159,
+    416,
+    0
+   ],
+   "joint": [
+    356,
+    213,
+    356,
+    0
+   ],
+   "onnx": [
+    146,
+    249,
+    325,
+    576
+   ],
+   "teacher_joint": [
+    82,
+    290,
+    261,
+    576
+   ],
+   "student": [
+    43,
+    520,
+    43,
+    0
+   ],
+   "locked": [
+    46,
+    513,
+    46,
+    0
+   ],
+   "teacher_joint_advance": [
+    48,
+    345,
+    227,
+    576
+   ],
+   "student_advance": [
+    31,
+    542,
+    31,
+    12
+   ],
+   "locked_advance": [
+    33,
+    536,
+    33,
+    23
+   ]
+  },
+  "pairs": {
+   "locked": [
+    12,
+    15,
+    15,
+    27
+   ],
+   "teacher_joint_advance": [
+    34,
+    0,
+    0,
+    0
+   ],
+   "student_advance": [
+    14,
+    2,
+    5,
+    2
+   ],
+   "locked_advance": [
+    16,
+    3,
+    9,
+    4
+   ]
+  }
+ },
+ "reg": {
+  "n": 384,
+  "actors": {
+   "q12": [
+    39,
+    345,
+    39,
+    0
+   ],
+   "joint": [
+    29,
+    355,
+    29,
+    0
+   ],
+   "onnx": [
+    4,
+    283,
+    101,
+    384
+   ],
+   "teacher_joint": [
+    0,
+    286,
+    97,
+    384
+   ],
+   "student": [
+    3,
+    379,
+    3,
+    0
+   ],
+   "locked": [
+    4,
+    375,
+    4,
+    0
+   ],
+   "teacher_joint_advance": [
+    0,
+    286,
+    97,
+    384
+   ],
+   "student_advance": [
+    2,
+    382,
+    2,
+    0
+   ],
+   "locked_advance": [
+    4,
+    380,
+    4,
+    0
+   ]
+  },
+  "pairs": {
+   "locked": [
+    1,
+    2,
+    2,
+    7
+   ],
+   "teacher_joint_advance": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "student_advance": [
+    1,
+    0,
+    0,
+    0
+   ],
+   "locked_advance": [
+    0,
+    0,
+    0,
+    0
+   ]
+  }
+ },
+ "stress": {
+  "n": 288,
+  "actors": {
+   "q12": [
+    55,
+    229,
+    55,
+    0
+   ],
+   "joint": [
+    21,
+    260,
+    21,
+    0
+   ],
+   "onnx": [
+    1,
+    276,
+    12,
+    288
+   ],
+   "teacher_joint": [
+    1,
+    276,
+    12,
+    288
+   ],
+   "student": [
+    4,
+    276,
+    4,
+    0
+   ],
+   "locked": [
+    2,
+    279,
+    2,
+    0
+   ],
+   "teacher_joint_advance": [
+    1,
+    276,
+    12,
+    288
+   ],
+   "student_advance": [
+    2,
+    277,
+    2,
+    2
+   ],
+   "locked_advance": [
+    0,
+    280,
+    0,
+    1
+   ]
+  },
+  "pairs": {
+   "locked": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "teacher_joint_advance": [
+    0,
+    0,
+    0,
+    0
+   ],
+   "student_advance": [
+    2,
+    0,
+    0,
+    0
+   ],
+   "locked_advance": [
+    2,
+    0,
+    0,
+    0
+   ]
+  }
+ }
+}

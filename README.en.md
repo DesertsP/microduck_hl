@@ -8,18 +8,18 @@
 
 ## Code Policy vs NN Policy
 
-**Code Policy drifted less on straight walks and fell less often when pushed in motion. NN Policy fell less often while sitting down and getting back up.** Both stayed upright in all 1,024 [ten-minute standing trials](experiment01/V2_COMPARISON.md), each with 60 light pushes.
+**Code Policy had a 5.8 percentage point lower fall rate when pushed in motion. NN Policy had a 3.5 percentage point lower fall rate when sitting down and standing up.** Both stayed upright in all 1,024 [ten-minute standing trials](experiment01/V2_COMPARISON.md), each with 60 light pushes.
 
-| Simulation task | Code Policy | NN Policy |
-|---|---:|---:|
-| [Walk straight for 4 seconds](experiment01/V2_COMPARISON.md), lateral drift (P95) | 48.5 mm | 224.2 mm |
-| [Sit, wait and stand](sit/V6.md), falls in 2,688 trials | 133 | 39 |
-| [Move under pushes](fusion/REPORT.md), falls in 27,216 trials | 6,522 | 8,091 |
-| [Rise from identical fallen poses](fusion/REPORT.md), successes and median time | 252/252 · 1.41 s | 251/252 · 1.38 s |
-| [Resume walking or turning after a fall](fusion/REPORT.md), successes | 630/717 | 401/717 |
-| [Complete a 24-second task](fusion/REPORT.md) involving sustained motion, a second push, stopping or cancellation | 3,370/4,032 | 2,739/4,032 |
+| Simulation metric | Trials per policy | Code Policy | NN Policy |
+|---|---:|---:|---:|
+| [Walk straight for 4 seconds](experiment01/V2_COMPARISON.md), lateral drift (P95) | 1,024 | 48.5 mm | 224.2 mm |
+| [Sit, wait and stand](sit/V6.md), fall rate | 2,688 | 4.95% | 1.45% |
+| [Move under pushes](fusion/REPORT.md), fall rate | 27,216 | 23.96% | 29.73% |
+| [Rise from identical poses](fusion/REPORT.md), success rate and median time | 252 | 100% · 1.41 s | 99.60% · 1.38 s |
+| [Resume walking or turning after a fall](fusion/REPORT.md), success rate | 717 | 87.87% | 55.93% |
+| [24-second tasks](fusion/REPORT.md), completion rate | 4,032 | 83.58% | 67.93% |
 
-At a commanded 0.20 m/s, about 95% of straight walks stayed at or below the listed final drift. The get-up test timed successful recoveries from simultaneous clearance. The separate resumption test used the 717 sustained-motion trials in which both versions of Code Policy and NN Policy fell. Success required progress on the original command through the final four seconds without falling again.
+The 24-second tasks cover sustained motion, a second push, stopping and cancellation. At a commanded 0.20 m/s, about 95% of straight walks stayed at or below the listed final drift. The get-up test timed successful recoveries from simultaneous clearance. The separate resumption test used the 717 sustained-motion trials in which both versions of Code Policy and NN Policy fell. Success required progress on the original command through the final four seconds without falling again.
 
 Each row uses the versions from the linked study. [Watch a replay](fusion/replay.html) · [Recount the trials](docs/check_readme.py)
 
@@ -29,11 +29,11 @@ Each row uses the versions from the linked study. [Watch a replay](fusion/replay
 |---|---|---|
 | [First hour](experiment01/MILESTONES.md) | The robot walked straight in simulation with Code Policy. | It showed less lateral drift than NN Policy on the same test. |
 | [First hardware deployment](experiment01/P0.md) | It worked on the first try. The robot stood without support and then walked steadily forward under joystick control. | The operator couldn’t steer yet. Backward steps, sidesteps and turns became the next priorities. |
-| [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Separate endurance and start-stop tests accounted for [all nine falls](experiment01/FAILURES.md) in 7,168 Code Policy trials. |
+| [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Code Policy had a [0.13% fall rate](experiment01/FAILURES.md) across 7,168 trials. All falls occurred on 10 m walks or during repeated starts and stops. |
 | [Testing on wood and mats](terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [The revised gait](v2/g37/README.md) recorded 37.6% fewer falls than the field version in 10,552 paired simulations. |
 | [Push recovery](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against NN Policy. First falls dropped from 51.95% with the previous gait to 24.26% with Code Policy. NN Policy still led at the two lightest levels. |
 | [User review of the replay](advance/journey.html) | A user noticed NN Policy getting back up while the robot running Code Policy lay still. The seven-second replay omitted the get-up routine for Code Policy. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for Code Policy and 1.52 s for NN Policy. |
-| [Getting up and walking again](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. Code Policy completed 436 more tasks in [4,032 trials](fusion/dashboard.html) than in the previous round. |
+| [Getting up and walking again](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. Across [4,032 trials](fusion/dashboard.html), the Code Policy completion rate rose from 72.77% to 83.58%. |
 
 ## Simulation gallery
 
@@ -83,7 +83,7 @@ On the same nominal robot, the longest continuous hold at 25–35 mm of right-fo
 
 ## Hardware progress
 
-[On one HD1910](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. The controller wrote 5,961 walking frames across three sessions. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
+[On one HD1910](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
 
 [Field observations on wood and mats](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).
 
@@ -122,7 +122,7 @@ uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 
 A stop command can arrive mid-stride. In [development replays](experiment01/SEVEN.md), some robots had both feet on the ground while the torso rocked further with each swing. The agent used gyro readings to [predict posture a few milliseconds ahead](policies/night01_main/controller.c#L653-L681) and compared the result with extending the step.
 
-Each variant faced [4,608 trials](experiment01/PROGRESS.md#1-月-1-日-0239) on the same 512 virtual robots. A 15 ms prediction **reduced falls from 48 to 27 and raised passes from 4,412 to 4,466**. Extending the step gave just 24 falls but missed the braking criterion 355 times. Picking a controller required checking both balance and stopping distance.
+Each variant faced [4,608 trials](experiment01/PROGRESS.md#1-月-1-日-0239) on the same 512 virtual robots. A 15 ms prediction **reduced the fall rate from 1.04% to 0.59%**. Extending the step lowered it to 0.52%, but 7.70% of trials missed the braking criterion. Picking a controller required checking both balance and stopping distance.
 
 The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](experiment01/CONTROLLER_EVOLUTION.md) trace these decisions. These figures describe development runs. Only one candidate entered the blind evaluation, frozen before disclosure.
 
@@ -136,7 +136,7 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 
 In the [first-round report](experiment01/REPORT.md), both main short walks passed and all four endurance tasks missed the [formal criteria](docs/acceptance.current.md).
 
-- **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched NN Policy baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. In 24 trials, the controller did not confirm stability in time. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
+- **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched NN Policy baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. Stability confirmation timed out in 0.78% of 3,072 first-round trials. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
 
 ### Two walks with the same policy
 
@@ -151,7 +151,7 @@ Eight of the [nine core falls](experiment01/FAILURES.md) showed instability duri
 
 ![The nominal robot ends on its back after 271.6 degrees, while the other stands after 360.1 degrees](docs/sim/roll.gif)
 
-The nominal robot on the left rolled 271.6° and ended on its back. Archived case `r023296` on the right rotated 360.1° and stood up. Of 768 standard trials, 523 completed the rotation and 312 passed the full test including a stable recovery.
+The nominal robot on the left rolled 271.6° and ended on its back. Archived case `r023296` on the right rotated 360.1° and stood up. Of 768 standard trials, 68.1% completed the rotation and 40.6% passed the full test including a stable recovery.
 
 </details>
 

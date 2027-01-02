@@ -18,6 +18,11 @@ def p95(values):
     return round(1000 * quantiles(values, n=100, method="inclusive")[94], 3)
 
 
+def rate(count, total):
+    pct = "100%" if count == total else f"{100 * count / total:.2f}%"
+    return f"{count}/{total} ({pct})"
+
+
 def core():
     groups = defaultdict(list)
     for r in read("experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz"):
@@ -70,7 +75,7 @@ def seated():
         done = sum(not r["fall"] and not r["refused"] and not r["errors"] and r["resumed"]
                    for r in rows)  # sit/north.py
         early = sum(r["fall_tick"] is not None and r["fall_tick"] < 0 for r in rows)
-        print(name, "seat: falls, before rise, completed", sum(r["fall"] for r in rows), early, done)
+        print(name, "seat: falls, before rise, completed", rate(sum(r["fall"] for r in rows), len(rows)), early, done)
 
 
 def recovery():
@@ -86,20 +91,20 @@ def recovery():
     forks = [g for _, g in read("fusion/evidence/fork.gz") if g]
     assert len(forks) == 252
     for name, i, branch in zip(NAMES, (1, 3), (1, 2)):
-        print(name, "motion: falls, before push", sum(g[i]["fall"] for k, g in motion),
+        print(name, "motion: falls, before push", rate(sum(g[i]["fall"] for k, g in motion), len(motion)),
               sum(0 <= g[i]["at"] < k[3] or 0 <= g[i]["at5"] < 4*k[3] for k, g in motion))
         a = [g[i] for _, g in rows]
         f = [r for r in a if r["fall"] >= 0]
         u = [r for r in f if r["stable"] >= 0]
-        print("  tasks", sum(r["north"] for r in a), "/", len(a),
+        print("  tasks", rate(sum(r["north"] for r in a), len(a)),
               "upright", len(u), "/", len(f), "median seconds",
               median(r["stable"] - r["fall"] for r in u) * .02)
         print("  resumed (live and again)", Counter(r["continued"] for r in f if r["continued"] is not None))
-        print("  resumed (shared falls, live only)", sum(g[i]["continued"] for g in common), "/", len(common))
+        print("  resumed (shared falls, live only)", rate(sum(g[i]["continued"] for g in common), len(common)))
         single = [g[i] for t, g in rows if t != "again" and g[i]["fall"] >= 0 and g[i]["stable"] >= 0]
         print("  repeat without second push", sum(r["relapse"] >= 0 for r in single), "/", len(single))
         times = [g[branch]["seconds"] for g in forks if g[branch]["seconds"] is not None]
-        print("  matched start: upright", len(times), "/", len(forks), "median seconds", round(median(times), 3))
+        print("  matched start: upright", rate(len(times), len(forks)), "median seconds", round(median(times), 3))
 
 
 NAMES = ("Code Policy", "NN Policy")

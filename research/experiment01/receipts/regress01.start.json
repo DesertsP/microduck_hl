@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T05:10:59+08:00",
- "command": "regress regress01 runs/build/assembly03,runs/build/assembly04,export,execution,old history 673000 0 3",
- "branch": "experiment/night01",
- "commit": "480c53dc4833e691e3e182b6dd99c9c6fc394776",
- "source_sha256": "7fc00202f2dda003db7519a430f003e06c9e8ad6302bbf8893660ede644d62b3",
- "uncommitted": "M night01/frozen.py\n M night01/suite.py\n?? night01/pulse.py"
-}

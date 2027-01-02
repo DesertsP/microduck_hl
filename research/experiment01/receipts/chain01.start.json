@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T04:28:53+08:00",
- "command": "chain chain01 runs/build/assembly03 643000 256 2 code,vel,adapt,mix,cross",
- "branch": "experiment/night01",
- "commit": "ca1f94b67355b6f33d659aa6316e76edbbbcf5dd",
- "source_sha256": "4cc790dbad837fb1122e04d9cb5c32eb68c324bad2d72317377a26c97826f9c6",
- "uncommitted": ""
-}

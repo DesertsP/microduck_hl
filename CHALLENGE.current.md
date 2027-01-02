@@ -1,10 +1,10 @@
 # Microduck HD1910 · 首轮实验任务书（含修订）
 
-[项目首页](README.md) · [验收口径](docs/acceptance.current.md) · [进度](research/experiment01/PROGRESS.md) · [正式报告](research/experiment01/REPORT.md) · [揭盲后研究](research/experiment01/RESCUE.md)
+[项目首页](README.md) · [验收口径](docs/acceptance.current.md) · [进度](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/PROGRESS.md) · [正式报告](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md) · [揭盲后研究](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md)
 
 **目标是用独立运行的纯代码策略覆盖原版能力，争取在跨机器稳定性和任务效果上超越 RL。** 取舍时优先考虑将来首次受保护真机试验能否成功。先看跌倒、越界、突变、控制时序和其他硬失败，再看最弱工况、泛化与可靠起停，最后比较精度、速度和效率。
 
-正式盲测已经结束。冻结包通过短程直行，未通过四项耐久挑战和完整替换要求。本页合并[开跑前原件](CHALLENGE.md)与其后授权，保留原件供[完整性校验](research/experiment01/FROZEN.json)。本页不触发新实验、续时或部署。
+正式盲测已经结束。冻结包通过短程直行，未通过四项耐久挑战和完整替换要求。本页合并[开跑前原件](CHALLENGE.md)与其后授权，保留原件供[完整性校验](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FROZEN.json)。本页不触发新实验、续时或部署。
 
 本页中的“纯代码”按首轮约定指**运行时**，允许研发阶段离线查询原版。哪些参数用过教师，见[逐动作来源](docs/POLICY_PROVENANCE.md)。项目[最终目标](docs/PRINCIPLES.md)另要求策略研发独立于神经网络和强化学习。
 
@@ -26,16 +26,16 @@
 
 | 时间与依据 | 早期约定 | 本轮生效的决定 |
 |---|---|---|
-| 12-31 22:22 [开跑登记](research/experiment01/PROTOCOL.md) | 等待明确开跑 | 时钟和评测输入已登记。原件的“尚未开跑”只描述规划时点 |
-| 23:16 [修订 01](research/experiment01/REVISION-01.md) | 两档 10 m 最大横偏 ≤30 cm | 两档全程最大绝对横偏均为 **≤50 cm 正式、≤30 cm 进阶**。只改这一项，两套原版与代码同口径 |
-| 23:22 [优先级](research/experiment01/PRIORITIES.md) | 多目标并行探索 | 先处置硬失败和最弱工况，稳定起停与迁移优先。投入比例随风险和实测收益调整 |
-| 01-01 00:38 [P0 扩展](research/experiment01/P0.md) | 直行主导，方向与恢复可选 | 全向与恢复并列 P0。停止新开只优化前行、横偏或航向的搜索，保留原评分与直行回归 |
-| 02:02 [九项动作](research/experiment01/NINE.md) | 其余原版技能暂缓替换 | 增加 P1–P3，按动作核实对应模型与契约。保留所有原版文件和独立回退能力 |
-| 07:03 [冻结](research/experiment01/FROZEN.json)与[揭盲](research/experiment01/DISCLOSED.json) | 可并行保留专项版本 | 唯一正式包为 `assembly17 → night01_main`，标签 `night01/frozen`，提交 `04378a3`。禁止拼接各专项最佳成绩 |
-| 揭盲后 [V2 复算](research/experiment01/V2_COMPARISON.md) | V1 按严格门槛判定 | 另用同一批数据分析规则敏感性，保留 V1、所有失败和物理限幅 |
-| 09:44 [独立研究](research/experiment01/RESCUE.md) | 正式选版已封闭 | 从 `04668bd` 分出 `research/night01-rescue`，用新开发个体研究起步、延迟与动态收步。原截止和正式身份不变 |
-| 09:56 [研究选版](research/experiment01/review/rescue_choice.json) | 研究组有多套反馈变体 | 固定 8 号方案（`7ad3f2b`）参与独立开发留出，同场对比冻结包与两种 velstand。开发筛选和留出成绩分列 |
-| 10:10 [研究结论](research/experiment01/RESCUE.md) | 8 号已先行固定 | 192 台新个体各 39 项，四配置配对共 29,952 条。冻结包、8 号、导出、执行分别跌倒 52、57、0、1 次。原版多项未完成指令。8 号常规起停与连续手柄退化，淘汰。正式包仍为 night01_main |
+| 12-31 22:22 [开跑登记](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/PROTOCOL.md) | 等待明确开跑 | 时钟和评测输入已登记。原件的“尚未开跑”只描述规划时点 |
+| 23:16 [修订 01](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REVISION-01.md) | 两档 10 m 最大横偏 ≤30 cm | 两档全程最大绝对横偏均为 **≤50 cm 正式、≤30 cm 进阶**。只改这一项，两套原版与代码同口径 |
+| 23:22 [优先级](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/PRIORITIES.md) | 多目标并行探索 | 先处置硬失败和最弱工况，稳定起停与迁移优先。投入比例随风险和实测收益调整 |
+| 01-01 00:38 [P0 扩展](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md) | 直行主导，方向与恢复可选 | 全向与恢复并列 P0。停止新开只优化前行、横偏或航向的搜索，保留原评分与直行回归 |
+| 02:02 [九项动作](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/NINE.md) | 其余原版技能暂缓替换 | 增加 P1–P3，按动作核实对应模型与契约。保留所有原版文件和独立回退能力 |
+| 07:03 [冻结](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FROZEN.json)与[揭盲](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/DISCLOSED.json) | 可并行保留专项版本 | 唯一正式包为 `assembly17 → night01_main`，标签 `night01/frozen`，提交 `04378a3`。禁止拼接各专项最佳成绩 |
+| 揭盲后 [V2 复算](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/V2_COMPARISON.md) | V1 按严格门槛判定 | 另用同一批数据分析规则敏感性，保留 V1、所有失败和物理限幅 |
+| 09:44 [独立研究](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md) | 正式选版已封闭 | 从 `04668bd` 分出 `research/night01-rescue`，用新开发个体研究起步、延迟与动态收步。原截止和正式身份不变 |
+| 09:56 [研究选版](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/review/rescue_choice.json) | 研究组有多套反馈变体 | 固定 8 号方案（`7ad3f2b`）参与独立开发留出，同场对比冻结包与两种 velstand。开发筛选和留出成绩分列 |
+| 10:10 [研究结论](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md) | 8 号已先行固定 | 192 台新个体各 39 项，四配置配对共 29,952 条。冻结包、8 号、导出、执行分别跌倒 52、57、0、1 次。原版多项未完成指令。8 号常规起停与连续手柄退化，淘汰。正式包仍为 night01_main |
 
 ## 首轮研发权限与证据边界
 
@@ -46,4 +46,4 @@
 
 ## 交付与追溯
 
-从[构建与复现](research/experiment01/REPRODUCE.md)核对源码、参数、资产及检查方法。从[里程碑](research/experiment01/MILESTONES.md)、[批次登记](research/experiment01/EXPERIMENT_REGISTRY.csv)、[优化日志](research/experiment01/OPTIMIZATION_LOG.md)和[控制器谱系](research/experiment01/CONTROLLER_EVOLUTION.md)查分支、取舍与恢复入口。按[正式报告](research/experiment01/REPORT.md)和[失败索引](research/experiment01/FAILURES.md)逐项报告样本量、最弱族、尾部风险、动作实效及证据缺口。仅有摘要或哈希的记录须区别于可完整回放的轨迹。
+从[构建与复现](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPRODUCE.md)核对源码、参数、资产及检查方法。从[里程碑](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/MILESTONES.md)、[批次登记](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/EXPERIMENT_REGISTRY.csv)、[优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md)和[控制器谱系](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/CONTROLLER_EVOLUTION.md)查分支、取舍与恢复入口。按[正式报告](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md)和[失败索引](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FAILURES.md)逐项报告样本量、最弱族、尾部风险、动作实效及证据缺口。仅有摘要或哈希的记录须区别于可完整回放的轨迹。

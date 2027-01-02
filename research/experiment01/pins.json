@@ -1,9 +1,0 @@
-{
-  "commitment": "781f05070a96e822b8e4faad8a091eb585a809aa15b72b8a50dc62d3dfa41135",
-  "docs/acceptance.md": "20296340ea5b6a3d259b6b2d9ad55011d884953052b47641296c94f6bdf94e5c",
-  "assets.lock.json": "39def7348fdd98ee28f57b0648dcb5e3b1af38abc402c1b5ec12b80a71eb3f6c",
-  "CHALLENGE.md": "dd6d478f2a17cffe2e5c6ea4e42ef269e24769a767f5f1247bd50a1386ce2bab",
-  "uv.lock": "e0184bc4f21047f426271e1210ed04479aa2a140fb8b0355e2c0eab19efc11d9",
-  "lab/world.py": "8a2fe6b72b377973bb124fb41522bf08d543ffe097d13344e7952e821dd5fe6a",
-  "local/model/policy.onnx": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f"
-}

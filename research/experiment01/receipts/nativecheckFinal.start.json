@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T08:57:01+08:00",
- "command": "parity nativecheckFinal night01/release/night01_main 710000",
- "branch": "experiment/night01",
- "commit": "6a6c6d8ab70d023028a1a3f3d51282b8827044f9",
- "source_sha256": "c67033e5e07765f53178691a0a18e9f6be199bf2c9affe3a6a70e265b4b2d419",
- "uncommitted": ""
-}

@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T08:12:29+08:00",
- "command": "handover routeFinal night01/release/night01_main 702000 384 3",
- "branch": "experiment/night01",
- "commit": "0ebfce9451277fb91eb1d72ce9009f0a5f6b3377",
- "source_sha256": "c67033e5e07765f53178691a0a18e9f6be199bf2c9affe3a6a70e265b4b2d419",
- "uncommitted": ""
-}

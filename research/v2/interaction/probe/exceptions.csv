@@ -1,2 +1,0 @@
-seed,kind,task,profile,base_pass,lost,protected,new_jump,new_fall,fresh_flags,errors,old_slip,slip,first,old_trace,trace
-9656999,mat,short30,med30_both_drop,1,1,0,0,0,,brake|distance|heading,45.87038628,38.56520002,120,6fd33900a8f1e0f9bded3c89fbe185236e4020a16760ed57f415b5662b998892,49235652502bf3707e9dfd4965deae6144cce1e067efea99dfed516639408e0c

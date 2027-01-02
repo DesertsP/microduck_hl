@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T05:44:41+08:00",
- "command": "quiet_band damping02 follow-damping01 680400 112 3 30000",
- "branch": "experiment/night01",
- "commit": "1f84b83089413ce318bbca3b1ba098d355d4bbbc",
- "source_sha256": "95724667269329eb0b1848b9cd57c4059da82799580dae33e3113489724bca05",
- "uncommitted": ""
-}

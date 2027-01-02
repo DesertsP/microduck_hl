@@ -2,33 +2,39 @@
 
 [文档索引](INDEX.md) · [大文件与归档治理](ARCHIVE_POLICY.md) · [项目原则](PRINCIPLES.md) · [复现指南](REPRODUCE.md)
 
-本文档说明 `microduck-hl` 重构后的分层架构、C11 控制器 ABI 契约、统一 Python 工具链与新实验/新策略的接入规范。
+本文档说明 `microduck-hl` L2 分层架构、C11 控制器 ABI 契约、统一 Python 工具链与新策略的接入规范。历史阶段性研究源码与原始多 GB 轨迹数据已永久固化在只读 Git 标签 [`archive/research-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/research-20270102) 中，主工程仓库保持零历史研究反向依赖。
 
 ---
 
 ## 1. 仓库顶层结构
 
-重构后，所有历史阶段研究收敛至 `research/`，根目录仅保留职责单一的工程层目录：
+根目录仅保留职责单一、边界清晰的活跃工程目录：
 
 ```text
 .
-├── src/microduck/          # 统一核心库（无历史研究反向依赖）
+├── src/microduck/          # 统一核心 Python 库（严格无循环依赖）
 │   ├── paths.py            # 仓库路径与外部资产配置中心（支持环境变量覆盖）
-│   ├── integrity.py        # SHA-256 冻结校验（FROZEN.json / policies / fusion / g37）
+│   ├── integrity.py        # SHA-256 冻结校验（night01_main / fusion_v1 / csrc / assets）
 │   ├── compiler.py         # 统一 C 编译工具链（Windows tcc / Linux-macOS zig cc + 指纹缓存）
-│   ├── compat.py           # research/ 历史导入兼容垫片（不修改冻结源码字节）
 │   ├── physics/            # MuJoCo + M6 摩擦/电机模型、61 维观测适配、Policy 协议（惰性加载 ONNX）
-│   ├── eval/               # 共享运动学、跌倒/步态指标与仓库健康度巡检
-│   ├── controllers/        # 类型化 ctypes 封装与策略目录注册表
+│   ├── sim_engine/         # 统一高速 C 仿真引擎（平地、木地板/软垫地形、全身碰撞）
+│   ├── eval/               # 共享评分、30cm/50cm 双口径修订、配对统计检验、仓库健康巡检
+│   ├── controllers/        # NativeController 封装、ManualBench 闭环测试器与策略注册表
+│   ├── telemetry/          # 真机 m02/m03 遥测复算与对照分析
 │   └── cli.py              # 统一命令行入口 `microduck`
 ├── include/microduck/      # C11 公共头文件层（ABI、状态槽位、手柄、起身制动）
-├── sim/                    # 离线 MuJoCo 仿真、动作回放与视频渲染（复用 microduck.*）
-├── fusion_manual/          # 手柄遥控与 m03 起身阻尼制动服务（基于 include/microduck/）
-├── real/                   # control.69 硬件运行时离线构建与模拟总线回归
-├── policies/               # 冻结可发布策略包（night01_main 等）及零依赖核验脚本
-├── research/               # 14 个历史研究目录 + 冻结版 lab/（只读归档）
+├── csrc/                   # 活跃 C11 源码（与策略数据分离）
+│   ├── engine/             # 冻结 MuJoCo C 回合引擎（engine.c / arena.c / fixture.h / instrument.c）
+│   └── manual/             # Fusion 手柄遥控与 m03 起身阻尼制动 C 源码（manual.c / brake.c / bench.c）
+├── policies/               # 冻结可发布策略包与零依赖核验脚本
+│   ├── night01_main/       # V1 全套步行 + 技能 + 四向起身冻结策略 + frozen.lock.json
+│   ├── fusion_v1/          # Fusion 联合步行/起身/坐立冻结源码 + 12 个锁定 G37 增益
+│   └── verify.py           # 100% 标准库离线核验入口（供 real/prepare.py `-I -B -S` 调用）
+├── benchmarks/             # 轻量化权威参考基准（official01 159 例、README 汇总、手柄/制动/实测对照）
+├── sim/                    # 离线 MuJoCo 仿真、148 例动作回放与视频/GIF 渲染
+├── real/                   # control.69 真机运行时构建（night01_main 与 fusion_overlay.py）及实测档案
 ├── docs/                   # 架构说明、文档索引、评测口径与演示媒体
-├── tests/                  # pytest / unittest 回归套件
+├── tests/                  # pytest 回归套件
 └── .github/workflows/      # GitHub Actions CI（Lint、类型检查、冻结核验、C 一致性、仿真）
 ```
 
@@ -36,18 +42,20 @@
 
 ```mermaid
 flowchart TD
-    APPS["sim / fusion_manual / real / CLI"] --> CORE["src/microduck (paths, compiler, physics, eval, integrity)"]
+    APPS["sim / real / CLI"] --> CORE["src/microduck (physics, sim_engine, eval, controllers, telemetry)"]
+    CORE --> CSRC["csrc/ (engine & manual C11 sources)"]
     CORE --> HDR["include/microduck (C11 ABI & State Headers)"]
-    CORE --> POL["policies/ (Frozen Policy Bundles)"]
+    CORE --> POL["policies/ (night01_main & fusion_v1)"]
+    APPS --> BENCH["benchmarks/ (Compact Reference Baselines)"]
     TESTS["tests/ & CI"] --> APPS
     TESTS --> CORE
-    TESTS --> RES["research/ (Archived Studies + Frozen lab)"]
 ```
 
 **架构红线**：
-1. `src/microduck/` 不得反向 import `research/` 下的实验脚本，仅通过 `paths.py` 与 `integrity.py` 读取冻结清单与归档数据。
-2. 严禁在活跃工程代码中硬编码外部同级仓库路径或手动修改 `sys.path`；外部资产统一通过 `microduck.paths` 与环境变量注入。
+1. 活跃仓库**零 `research/` 依赖、零 `sys.path` 注入、零硬编码本机缓存路径**；外部私有资产统一通过 `microduck.paths` 与环境变量注入。
+2. `policies/verify.py`、`real/build.py` 与 `docs/check_readme.py` 保持 **100% Python 标准库自包含**，支持 `-I -B -S` 隔离运行。
 3. 严禁在非 ONNX 路径中顶层 `import onnxruntime`（保证纯代码运行、无模型验证与 `sim.check` 零泄漏）。
+4. 已冻结的 `policies/*`、`csrc/engine/*`、`assets.lock.json`、`CHALLENGE.md` 与 `docs/acceptance.md` 保持逐字节不变。
 
 ---
 
@@ -64,11 +72,11 @@ flowchart TD
 
 ### 标准编译宏（替代字符串注入）
 - `MD_ENABLE_RISE_BRAKE=1`：在 `manual_step()` 跌倒恢复期启用 m03 `damped_rise()`。
-- `MD_RUNTIME_BRAKE_TOGGLE=1`：在 `bench.c` 对照测试中按 `actor == 4` 动态切换 m02 / m03。
-- `MD_SUPERVISED_RISE_LEASE=1`：在 `robotd` 服务叠加构建（`fusion_manual/service.py`）中将跌倒后租约交由上层恢复监管器校验。
+- `MD_RUNTIME_BRAKE_TOGGLE=1`：在 `csrc/manual/bench.c` 对照测试中按 `actor == 4` 动态切换 m02 / m03。
+- `MD_SUPERVISED_RISE_LEASE=1`：在 `robotd` 服务叠加构建（[real/fusion_overlay.py](../real/fusion_overlay.py)）中将跌倒后租约交由上层恢复监管器校验。
 - `MD_FIELD_HANDOFF_RESET=1`：在 m02/m03 对照仿真中镜像现场 `field_handoff`（`RECOVERED` 后清零状态与手柄上下文）。
 
-每次重构 C 控制器均须通过 [test_c_manual_parity.py](../tests/test_c_manual_parity.py)，断言与冻结原版逐帧输出 `max_abs_diff == 0.0`。
+每次修改 C 控制器均须通过 [test_c_manual_parity.py](../tests/test_c_manual_parity.py)，断言与 `main` 冻结原版逐帧输出 `max_abs_diff == 0.0`。
 
 ---
 
@@ -80,20 +88,20 @@ flowchart TD
 # 1. 安装统一环境（含仿真、C 编译器、pytest、ruff、mypy、onnxruntime）
 uv sync --group dev --extra video
 
-# 2. （可选）写入 site-packages/microduck_research.pth，兼容历史 research 脚本的旧顶层 import
-uv run microduck install-compat
-
-# 3. 核验全部冻结策略、物理资产与核心锁文件
-uv run microduck verify --full
+# 2. 核验全部冻结策略、C 引擎与物理资产（含隔离标准库校验）
 python -I -B -S policies/verify.py
+uv run microduck verify
+uv run microduck policies
 
-# 4. 运行默认仿真冒烟与 6 例归档轨迹逐位回归
+# 3. 运行默认仿真冒烟、11 例步行/耐力逐位回归、148 例全技能/起身逐位回归
 uv run microduck sim --require-pass
-uv run python -m sim.check
+uv run python -m sim.check --extended --exact
+uv run python -m sim.action_check --extended --exact --jobs 8
 
-# 5. 运行静态检查、类型检查、文档死链检查与全量测试
-uv run ruff check src tests sim
+# 4. 运行静态检查、类型检查、文档死链检查、仓库体检与全量测试
+uv run ruff check src tests sim real/fusion_overlay.py
 uv run mypy src/microduck
+uv run microduck audit-readme
 uv run microduck audit-links
 uv run microduck audit-repo
 uv run pytest -v
@@ -104,16 +112,16 @@ uv run pytest -v
 
 | 环境变量 | 用途 |
 |---|---|
-| `MICRODUCK_LOCAL_DIR` | 覆盖 `local/`（用于加载 `local/model/policy.onnx` 与运行完整 ONNX 契约测试） |
+| `MICRODUCK_LOCAL_DIR` | 覆盖 `local/`（用于加载 `local/model/policy.onnx` 与运行完整 ONNX 契约/对照测试） |
 | `MICRODUCK_DEPLOY_DIR` | 覆盖外部硬件部署工程路径（如 `microduck_deploy`） |
-| `MICRODUCK_SYSID_DIR` | 覆盖真机遥测归档目录（供 `fusion_manual/field_compare.py` 复算） |
+| `MICRODUCK_SYSID_DIR` | 覆盖真机遥测归档目录（供 `uv run microduck telemetry --check` 复算） |
 | `MICRODUCK_Q12_WALK_C` | 覆盖外部只读 Q12 参考 `native_walk.c` 路径 |
+| `MICRODUCK_SITSTAND_ONNX` | 覆盖外部坐立教师 ONNX 路径（用于 `ManualBench` 坐立任务对照） |
 
 ---
 
-## 4. 新增实验或策略的工程规范
+## 4. 新增策略与提交门禁
 
-1. **目录归属**：新离线研究放在 `research/<study_name>/`，不再向仓库根目录新增研究目录；正式冻结交付的策略包以独立子目录放入 `policies/<policy_id>/` 并登记到 [registry.py](../src/microduck/controllers/registry.py)。
-2. **复用核心层**：新实验统一复用 `microduck.compiler`、`microduck.physics`、`microduck.eval`、`microduck.integrity`，不再复制 `tcc`/`zig` 编译代码或 MuJoCo 摩擦公式。
-3. **遵守对照与冻结红线**：遵循 [AGENTS.md](../AGENTS.md) 与 [PRINCIPLES.md](PRINCIPLES.md)，保持原版 ONNX、当前纯代码基线与新候选的同条件配对，不修改任何已冻结 SHA-256 资产。
-4. **合入前门禁**：所有 PR/分支合入 `main` 前须满足 CI 全绿（`ruff` 0 错、`mypy` 0 错、`microduck verify` 通过、`audit-links` 0 死链、`pytest` 全绿、`sim.check` 6/6 通过）。
+1. **目录归属**：正式冻结交付的新策略以独立子目录放入 `policies/<policy_id>/` 并登记到 [registry.py](../src/microduck/controllers/registry.py) 与 [policies/verify.py](../policies/verify.py)；配套活跃 C 模块放入 `csrc/` 与 `include/microduck/`。
+2. **复用核心层**：新实验统一复用 `microduck.compiler`、`microduck.physics`、`microduck.sim_engine`、`microduck.eval`、`microduck.integrity`，不再复制编译脚本、摩擦公式或生成同步文件。
+3. **合入前门禁**：所有 PR/分支合入 `main` 前须满足 CI 全绿（`ruff` 0 错、`mypy` 0 错、`policies/verify.py` & `microduck verify` 通过、`audit-links` 0 死链、`pytest` 全绿、`sim.check --exact` 与 `sim.action_check` 全通过）。

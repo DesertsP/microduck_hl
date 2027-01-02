@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T03:44:55+08:00",
- "command": "catch catch01 balance 619000 416 2",
- "branch": "experiment/night01",
- "commit": "3c3ac7e0033edf49fe7e62bc98cb8b6ae774b698",
- "source_sha256": "4e91f9c75ee861b967c6caefe3293a1369fd399ade4bc28d9205c8944fbf35b6",
- "uncommitted": "?? night01/action_api.h\n?? night01/fixture.h\n?? night01/frozen.py"
-}

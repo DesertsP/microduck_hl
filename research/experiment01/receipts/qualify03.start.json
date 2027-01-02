@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T06:28:50+08:00",
- "command": "regress qualify03 runs/build/assembly14,runs/build/assembly16,runs/build/assembly17,runs/build/assembly19,runs/build/assembly20 gait,drive,stress 692000 280 6",
- "branch": "experiment/night01",
- "commit": "50461baeb626727c24d35610196d8e432c961471",
- "source_sha256": "014cb08638288e17b04ca18ab29b1a0a5266856283626aa5b4a8eea93525391d",
- "uncommitted": ""
-}

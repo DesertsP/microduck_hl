@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T08:57:19+08:00",
- "command": "review.phase phaseFinal 15",
- "branch": "experiment/night01",
- "commit": "6a6c6d8ab70d023028a1a3f3d51282b8827044f9",
- "source_sha256": "69daa56458f4bb82ea8c2e67f6b1dd316c82dd008369f4bbe6a47bc37f51e2ee",
- "uncommitted": ""
-}

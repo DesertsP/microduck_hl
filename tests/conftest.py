@@ -1,12 +1,8 @@
-"""Shared pytest configuration and legacy frozen-research path bindings."""
+"""Shared pytest helpers for Microduck-HL."""
 
 from __future__ import annotations
 
-from microduck.compat import bind_legacy_lab_paths, enable_research_imports
 from microduck.paths import local_dir
-
-enable_research_imports()
-bind_legacy_lab_paths()
 
 
 def has_local_onnx_bundle() -> bool:

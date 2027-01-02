@@ -1,1 +1,0 @@
-{"model": "affine.h", "sha": "cf6d6d85361fcfd9bc026e92fb58377d172588205c39978f009cc3a5a815b088", "stats": {"0": {"train_rms": 0.04633182737304439, "rows": 37995, "ridge": 0.003, "prior": 1.0}, "1": {"train_rms": 0.057600116356736376, "rows": 37995, "ridge": 0.035, "prior": 4.0}}}

@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T08:30:51+08:00",
- "command": "review.resolution resolutionFinal 9",
- "branch": "experiment/night01",
- "commit": "64306765069c21bd28c7dc87da32c2619ade240c",
- "source_sha256": "6019671cdef34924daa64ebe3ca87efc80f6df2a9073867e952bc307b9e5070d",
- "uncommitted": ""
-}

@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T05:39:17+08:00",
- "command": "pulse pulse02 0,3,33,40 cycles 681000 156 2",
- "branch": "experiment/night01",
- "commit": "311f22aa963607dbc40984fb5681ac2510d84ba5",
- "source_sha256": "002e1d8a515a634531cf57ee199b8045c975956d2e7f6b5272b242d3d3be7fc4",
- "uncommitted": "?? night01/portable.py"
-}

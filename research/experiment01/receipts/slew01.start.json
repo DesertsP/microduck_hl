@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T06:45:11+08:00",
- "command": "stick_slew slew01 runs/build/assembly14,runs/build/assembly16,export,execution slew 697000 168 6",
- "branch": "experiment/night01",
- "commit": "bef2fc1e5308fb491473eadfc0f22d77adbac0b3",
- "source_sha256": "702c721460eec81facc16ca2d51c8c380e08dcf8f0a8d6270d002451a10de874",
- "uncommitted": "M night01/registry.py\n?? night01/stick_slew.py"
-}

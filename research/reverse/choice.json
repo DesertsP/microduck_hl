@@ -1,8 +1,0 @@
-{
-  "name": "fast",
-  "width_mps": 0.012,
-  "initial_cap_mps": 0.0,
-  "transfer_gain": 0.0,
-  "selection": "refine 59054fc. Of no-new-fall trials, fast had the fewest lost wood passes and the most strict completions. Preserve forward/turning paths; inspect light reverse-to-forward independently.",
-  "test": "9901000-9901031 and 9901040-9901051. No reselection. No hardware approval."
-}

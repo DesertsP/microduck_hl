@@ -1,10 +1,10 @@
 # 首轮研究路线与后续方向
 
-[项目原则](PRINCIPLES.md)规定最终目标。首轮允许观察原版和混合不同来源的参数，下文第 1–6 节保留当时的研究范围。[坐起专项](../research/sit/V6.md)使用过离线教师，运行时采用纯 C。对要求开发过程也满足 0 NN、0 RL 的研究，独立设计控制律与参数，原版仅在冻结后参加隔离对照。
+[项目原则](PRINCIPLES.md)规定最终目标。首轮允许观察原版和混合不同来源的参数，下文第 1–6 节保留当时的研究范围。[坐起专项](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/sit/V6.md)使用过离线教师，运行时采用纯 C。对要求开发过程也满足 0 NN、0 RL 的研究，独立设计控制律与参数，原版仅在冻结后参加隔离对照。
 
 [首轮任务书](../CHALLENGE.current.md)规定目标与授权，[验收标准](acceptance.current.md)区分正式成绩和扩展评测。先解决硬失败、最弱工况、跨机器泛化和可靠起停。保留直行基线与回归，停止新开单纯优化前行、航向或横偏的搜索。
 
-以下是研究选项。实际实现、合并与淘汰见[控制器谱系](../research/experiment01/CONTROLLER_EVOLUTION.md)和[优化日志](../research/experiment01/OPTIMIZATION_LOG.md)。允许并行检验假设，专项最优只能代表该版本，合并后必须复测整套闭环。
+以下是研究选项。实际实现、合并与淘汰见[控制器谱系](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/CONTROLLER_EVOLUTION.md)和[优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md)。允许并行检验假设，专项最优只能代表该版本，合并后必须复测整套闭环。
 
 ## 1. 同时探索不同的控制原理
 
@@ -41,7 +41,7 @@
 
 ## 3. 能力诊断与开放式挑战
 
-M0–M7 是诊断索引，实际状态见[里程碑](../research/experiment01/MILESTONES.md)。M1–M5 的快速检查用于定位问题，无固定先后或单阶段预算。动态步态无法长时间悬停单脚时，仍可直接接受正式行走验收。
+M0–M7 是诊断索引，实际状态见[里程碑](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/MILESTONES.md)。M1–M5 的快速检查用于定位问题，无固定先后或单阶段预算。动态步态无法长时间悬停单脚时，仍可直接接受正式行走验收。
 
 | 索引 | 诊断问题 | 可选检查 |
 |---|---|---|
@@ -58,16 +58,16 @@ M0–M7 是诊断索引，实际状态见[里程碑](../research/experiment01/MI
 
 ## 4. 全向 walk、保护与技能
 
-- [P0 全向](../research/experiment01/P0.md) 要求机身坐标 vx、vy、偏航角速度独立响应。覆盖后退、双侧移、原地与弧线转向、混合和反向，另查连续手柄、延迟抖动、切入切出及不同支撑侧收步。头身独立控制和全速度包络仍需单独验证。
+- [P0 全向](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md) 要求机身坐标 vx、vy、偏航角速度独立响应。覆盖后退、双侧移、原地与弧线转向、混合和反向，另查连续手柄、延迟抖动、切入切出及不同支撑侧收步。头身独立控制和全速度包络仍需单独验证。
 - 并列 P0 为倒地检测、保护和前后左右四向起身。净空、许可或反馈不满足时禁止发起动作。记录触发、失败退出与恢复。HOME、坐姿起立和倒地恢复分开测试。
-- [九项动作扩展](../research/experiment01/NINE.md) 在 walk 之外增加 P1 坐起、下蹲、胸部律动和地面捡取，P2 左右踢球，P3 稳定跳与前翻。复用镜像、联锁与反馈时，分别检验实际动作效果、冲击、交接和恢复。对照用对应原版，缺失时明确标注。独立 stand、roller_stand 和 handstand 不在研究范围。
-- [交接专项](../research/experiment01/HANDOFF.md) 分开评估共同静止前后段与原版执行路径。连续切换保持物理状态，记录上帧原始动作、滤波历史、保护和必要的复位。不能用幅度缩水或提前退出换取成功。
+- [九项动作扩展](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/NINE.md) 在 walk 之外增加 P1 坐起、下蹲、胸部律动和地面捡取，P2 左右踢球，P3 稳定跳与前翻。复用镜像、联锁与反馈时，分别检验实际动作效果、冲击、交接和恢复。对照用对应原版，缺失时明确标注。独立 stand、roller_stand 和 handstand 不在研究范围。
+- [交接专项](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/HANDOFF.md) 分开评估共同静止前后段与原版执行路径。连续切换保持物理状态，记录上帧原始动作、滤波历史、保护和必要的复位。不能用幅度缩水或提前退出换取成功。
 
 ## 5. 冻结后的独立研究
 
 首轮实验唯一的正式候选为 `night01/frozen` 标签下的 `night01_main`。原控制器部分反馈系数来自离线查询与局部线性拟合，运行时仅用 C 和常量。正式跌倒只用于提出假设，禁止复用这些个体调参或选优。
 
-[揭盲后研究](../research/experiment01/RESCUE.md)在新开发机器上比较起步移重、短时髋膝或全轴反馈、相位与姿态预测。仅使用可测重力方向、角速度、关节位速和历史，保留真实注入的延迟。开发筛选后固定[研究版 8](../research/experiment01/review/rescue_choice.json)（`7ad3f2b`），采用受姿态风险控制的停止期全轴反馈。它在开发相位组从零跌倒变为两次，即便部分场景有改善也要保留退化。独立留出用同一版本配对冻结包及两种 velstand，结果不回写 V1 或 V2。
+[揭盲后研究](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md)在新开发机器上比较起步移重、短时髋膝或全轴反馈、相位与姿态预测。仅使用可测重力方向、角速度、关节位速和历史，保留真实注入的延迟。开发筛选后固定[研究版 8](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/review/rescue_choice.json)（`7ad3f2b`），采用受姿态风险控制的停止期全轴反馈。它在开发相位组从零跌倒变为两次，即便部分场景有改善也要保留退化。独立留出用同一版本配对冻结包及两种 velstand，结果不回写 V1 或 V2。
 
 ## 6. 研究工具也可优化
 
@@ -77,4 +77,4 @@ M0–M7 是诊断索引，实际状态见[里程碑](../research/experiment01/MI
 
 后续独立路线优先从传感器、关节约束、刚体动力学和自身仿真结果出发。先核查[原有参数的来源](POLICY_PROVENANCE.md)，将教师参与的行走、收步、坐立、翻滚及踢球收尾列为待重新设计的模块。历史成绩只作比较记录。新动作即使没有原版，也要事先锁定实际效果与失败条件。
 
-[研究留出](../research/experiment01/RESCUE.md)显示，延长风险反馈只在部分时延和停令相位下有益。常规反复起停和连续手柄新增跌倒，淘汰 8 号。下一轮优先用新样本检验首次移重、停令到再起步的持续收敛和双向反转，既看减少的跌倒，也看新增的跌倒。已读的正式与研究反例只作回归。
+[研究留出](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md)显示，延长风险反馈只在部分时延和停令相位下有益。常规反复起停和连续手柄新增跌倒，淘汰 8 号。下一轮优先用新样本检验首次移重、停令到再起步的持续收敛和双向反转，既看减少的跌倒，也看新增的跌倒。已读的正式与研究反例只作回归。

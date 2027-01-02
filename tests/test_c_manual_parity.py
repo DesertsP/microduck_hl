@@ -8,11 +8,13 @@ import subprocess
 import numpy as np
 import pytest
 
-from fusion_manual.brake_build import overlay as build_manual_overlay
-from fusion_manual.brake_build import source as build_brake_source
 from microduck.compiler import compile_source, load_library
+from microduck.controllers.manual import (
+    compose_brake_bench_source,
+    compose_manual_overlay,
+)
 from microduck.integrity import verify_fusion_freeze, verify_g37_gains
-from microduck.paths import NIGHT01_POLICY_ROOT, REPO_ROOT
+from microduck.paths import MANUAL_CSRC_ROOT, NIGHT01_POLICY_ROOT, REPO_ROOT
 
 C_INT, C_LONG, C_DOUBLE, C_PTR = ct.c_int, ct.c_longlong, ct.c_double, ct.c_void_p
 
@@ -50,8 +52,8 @@ def manual_libs() -> tuple[ct.CDLL, ct.CDLL, np.ndarray]:
     params = np.fromfile(NIGHT01_POLICY_ROOT / "constants.bin", dtype="<f8")
 
     # Compile refactored manual + bench (standard m02 mode without field handoff reset)
-    bench_code = (REPO_ROOT / "fusion_manual" / "bench.c").read_text(encoding="utf-8")
-    manual_code = build_manual_overlay(enable_brake=False)
+    bench_code = (MANUAL_CSRC_ROOT / "bench.c").read_text(encoding="utf-8")
+    manual_code = compose_manual_overlay(enable_brake=False)
     mod = load_library(
         compile_source("test_manual_m02", walk + b"\n" + (manual_code + bench_code).encode("utf-8"))
     )
@@ -174,7 +176,7 @@ def test_refactored_c_bit_exact_parity_against_main() -> None:
     )
 
     orig_lib = load_library(compile_source("test_parity_orig_brake", orig_combined))
-    new_lib = load_library(compile_source("test_parity_new_brake", build_brake_source()))
+    new_lib = load_library(compile_source("test_parity_new_brake", compose_brake_bench_source()))
     seat_lib = load_library(compile_source("test_parity_seat", sit))
 
     for lib in (orig_lib, new_lib):

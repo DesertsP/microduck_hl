@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T05:15:12+08:00",
- "command": "warm_panel warmcheck01 runs/build/assembly03 warm 672000 168 2 0,350,650",
- "branch": "experiment/night01",
- "commit": "ca94329c9319027f4660ea5ac607b7a57a0bdd23",
- "source_sha256": "42c1f604ca81bf1e751ec9d9bb43ef37137e68e4decf53ed5a616f4c47c7efa0",
- "uncommitted": ""
-}

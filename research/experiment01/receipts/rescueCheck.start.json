@@ -1,7 +1,0 @@
-{
- "time": "2027-01-01T09:56:04+08:00",
- "command": "review.rescue_hold rescueCheck 16",
- "branch": "research/night01-rescue",
- "commit": "7ad3f2b3a0bf3d54909242aff3e31a6829a11037",
- "uncommitted": ""
-}

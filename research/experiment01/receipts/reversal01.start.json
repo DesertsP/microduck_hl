@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T05:36:34+08:00",
- "command": "reversal reversal01 runs/build/assembly07:all focus 679000 320 6",
- "branch": "experiment/night01",
- "commit": "311f22aa963607dbc40984fb5681ac2510d84ba5",
- "source_sha256": "32f1e2558a69af69394bac3f81b0b87ef0d5f123b4a97132d80b0368ab0c732d",
- "uncommitted": ""
-}

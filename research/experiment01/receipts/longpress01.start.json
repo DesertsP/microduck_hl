@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T06:12:18+08:00",
- "command": "long_stress longpress01 runs/build/assembly11,runs/build/assembly14,runs/build/assembly15 pressure 691000 68 6",
- "branch": "experiment/night01",
- "commit": "fe2ccfa88f52f74e260e60d1917c3ac5d11347cb",
- "source_sha256": "3183c997ef28b668e5c6219522965e0bb5d83fc0472a89e360578a20f7927fbb",
- "uncommitted": ""
-}

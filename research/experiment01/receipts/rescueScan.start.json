@@ -1,7 +1,0 @@
-{
- "time": "2027-01-01T09:47:07+08:00",
- "command": "review.rescue rescueScan 15",
- "branch": "research/night01-rescue",
- "commit": "7170284b37f1adb6dbdafbc737cd0fa1bde1b3a5",
- "uncommitted": ""
-}

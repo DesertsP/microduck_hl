@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T04:45:19+08:00",
- "command": "kick_exit exit01 runs/build/assembly03 0,1,2,3,4,5,6,7,8,9 649000 96 2 0,350,650",
- "branch": "experiment/night01",
- "commit": "c07173ccfee7f212c4c0672b5c34ee555d22211c",
- "source_sha256": "14da570df10a01befc49fb162a345853ee01df605dde98b70335c795c2125c95",
- "uncommitted": ""
-}

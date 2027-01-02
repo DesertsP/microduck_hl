@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T08:16:37+08:00",
- "command": "review.exposure stickExposure stick 5",
- "branch": "experiment/night01",
- "commit": "0ebfce9451277fb91eb1d72ce9009f0a5f6b3377",
- "source_sha256": "ca52954556a88180ee7b56eef4b183964f5699f685521685c039c2fb507ab52e",
- "uncommitted": ""
-}

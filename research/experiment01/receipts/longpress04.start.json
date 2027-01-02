@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T06:59:04+08:00",
- "command": "long_stress longpress04 runs/build/assembly18 pressure 698000 36 9",
- "branch": "experiment/night01",
- "commit": "0d9387c0b2e49aeed516650ec813dc84545d9d20",
- "source_sha256": "41d1e86d6ad14c3cece4814e006c8ef43595dda2b175c57055d426551dbd2222",
- "uncommitted": "M night01/registry.py"
-}

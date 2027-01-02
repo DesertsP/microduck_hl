@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T04:27:47+08:00",
- "command": "still_geometry stance04 geometry 633000 80 6 3450",
- "branch": "experiment/night01",
- "commit": "277fd08e24afb72e509daaf70e60a84d39452e3f",
- "source_sha256": "4cc790dbad837fb1122e04d9cb5c32eb68c324bad2d72317377a26c97826f9c6",
- "uncommitted": "?? night01/recover_pair.py"
-}

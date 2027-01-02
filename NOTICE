@@ -36,7 +36,7 @@ restriction is asserted over separately licensed upstream material.
   The project does not grant any rights to third-party policies or hardware.
 * Python, MuJoCo, NumPy, Zig, TinyCC and other dependencies are installed
   separately under their respective licenses. Optional video output uses
-  Pillow and imageio-ffmpeg with its own FFmpeg distribution. See sim/uv.lock.
+  Pillow and imageio-ffmpeg with its own FFmpeg distribution. See uv.lock.
 
 * real/runtime69/ contains an adapter patch against Microduck control.69 at
   https://github.com/fanhao375/microduck/tree/4d60c300c6d271feaafe75aa9b342cae42b4b9fe.

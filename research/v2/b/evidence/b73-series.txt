@@ -1,5 +1,0 @@
-DEVELOPMENT ['b73', 'x73', 'y73', 'motor73', 'p73', 'e73'] Counter({'n': 22704, 'woodpass': 2983, 'fall': 1395, 'matfall': 479})
-tag active active_pass saved full gain loss wood_change new_fall flags slide jump mat_saved mat_full mat_new decreases_by_group
-B73 146 42 25 1 4 34 0 2 10 8 0 7 1 1 {'b73_mat': 1, 'b73_patch': 5, 'b73_splitR': 3, 'x73_mat': 2, 'x73_patch': 5, 'x73_splitR': 1, 'y73_patch': 6, 'y73_enter': 3, 'y73_mat': 2, 'p73_enter': 2}
-B74 30 6 7 3 5 5 0 0 0 0 0 1 1 0 {'x73_patch': 2, 'p73_mat': 2}
-B75 279 97 35 3 7 79 0 3 14 11 0 9 0 0 {'b73_mat': 3, 'b73_patch': 10, 'b73_enter': 1, 'b73_splitR': 3, 'b73_split': 1, 'x73_mat': 9, 'x73_patch': 15, 'x73_enter': 4, 'x73_splitR': 5, 'y73_patch': 8, 'y73_enter': 3, 'y73_splitR': 2, 'y73_mat': 2, 'p73_mat': 3, 'p73_enter': 4}

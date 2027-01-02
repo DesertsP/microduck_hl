@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T06:53:29+08:00",
- "command": "ankle_cycles ankle02 runs/build/assembly17,runs/build/assembly18 ankles 695000 36 4",
- "branch": "experiment/night01",
- "commit": "0d9387c0b2e49aeed516650ec813dc84545d9d20",
- "source_sha256": "d61b2363142c6d679b60ecd18111b963468a7dfa84a44f0a7379ef78f29a142b",
- "uncommitted": ""
-}

@@ -1,88 +1,109 @@
-import unittest
-from unittest.mock import patch
+"""Unified C-engine rollout parity, determinism, scoring, and impulse tests."""
+
+from __future__ import annotations
 
 import numpy as np
+import pytest
 
-from microduck.compat import bind_legacy_lab_paths
-from microduck.paths import local_dir
-
-bind_legacy_lab_paths()
-
-from experiment01.score import assess, sliding, support  # noqa: E402
-from experiment01.simulator import END, Sim, inputs  # noqa: E402
-from lab.policy import PROFILES, Adapter, Onnx, load_bundle  # noqa: E402
-from lab.world import Case, World  # noqa: E402
+from microduck.controllers import NativeController
+from microduck.eval.scoring import assess, sliding, support
+from microduck.integrity import verify_night01_policy
+from microduck.paths import NIGHT01_POLICY_ROOT, local_dir
+from microduck.physics import PROFILES, MicroduckWorld, ObservationAdapter, OnnxPolicy, SimCase
+from microduck.sim_engine.core import Sim, callback, inputs
 
 
-class NightTests(unittest.TestCase):
-    def setUp(self):
-        # Replay within the archived experiment window without changing the global clock.
-        self.clock = self.enterContext(patch("experiment01.simulator.time"))
-        self.clock.time.return_value = END - 60
+@pytest.fixture(scope="module")
+def sim_engine() -> Sim:
+    return Sim()
 
-    def test_expired_experiment_blocks_rollout(self):
-        self.sim.reset()
-        x, _ = inputs(0, noise=False)
-        self.clock.time.return_value = END
-        with self.assertRaises(TimeoutError):
-            self.sim.run("fixed", x)
 
-    @classmethod
-    def setUpClass(cls):
-        if not (local_dir() / "model" / "policy.onnx").is_file():
-            raise unittest.SkipTest(
-                "Private local/model/policy.onnx not staged; set MICRODUCK_LOCAL_DIR to run."
-            )
-        cls.sim = Sim()
+def test_c_engine_matches_python_world_on_code_policy(sim_engine: Sim) -> None:
+    """Verify ``csrc/engine/engine.c`` matches ``MicroduckWorld`` frame-by-frame for 80 ticks."""
+    meta = verify_night01_policy()
+    ctrl = NativeController.from_source(
+        NIGHT01_POLICY_ROOT / "controller.c",
+        NIGHT01_POLICY_ROOT / "constants.bin",
+        expected_doubles=meta["doubles"],
+    )
+    x, _ = inputs(0, noise=False)
+    sim_engine.reset()
+    y = sim_engine.run(ctrl.lib.control, x[:80], ctrl.params)
 
-    def test_match(self):
-        s = self.sim
-        s.reset()
-        x, _ = inputs(0, noise=False)
-        y = s.run("onnx", x)
-        w = World(load_bundle())
-        w.reset(Case())
-        f = Onnx()
-        a = Adapter(w.home, PROFILES["export"])
-        for i in range(80):
-            obs = a.observe(w.sense(), x[i, :3])
-            u = a.map(f(obs))
-            w.advance(u)
-            np.testing.assert_allclose(y[i, 16:50], obs[:34], rtol=0, atol=1e-5)
-            np.testing.assert_allclose(y[i, 64:78], u, rtol=0, atol=1e-5)
-            np.testing.assert_allclose(y[i, :7], w.d.qpos[:7], rtol=0, atol=1e-5)
+    world = MicroduckWorld()
+    world.reset(SimCase())
+    adapter = ObservationAdapter(world.home, PROFILES["export"])
+    ctrl.reset()
+    for i in range(80):
+        obs = adapter.observe(world.sense(), x[i, :3])
+        rc, raw = ctrl.step(obs)
+        assert rc == 0
+        u = adapter.map(raw)
+        world.advance(u)
+        np.testing.assert_allclose(y[i, 16:50], obs[:34], rtol=0, atol=1e-5)
+        np.testing.assert_allclose(y[i, 64:78], u, rtol=0, atol=1e-5)
+        np.testing.assert_allclose(y[i, :7], world.d.qpos[:7], rtol=0, atol=1e-5)
 
-    def test_reset(self):
-        s = self.sim
-        x, _ = inputs(70)
-        s.reset(70, 1)
-        y = s.run("onnx", x)
-        s.reset(123, 3, alt=True)
-        s.run("fixed", x)
-        s.reset(70, 1)
-        np.testing.assert_equal(y, s.run("onnx", x))
-        self.assertFalse(np.any(y[:, 15].astype(int) & 8))
 
-    def test_control(self):
-        self.sim.reset()
-        x, _ = inputs(0, noise=False)
-        y = self.sim.run("fixed", x)
-        self.assertFalse(assess(y)["success"])
-        self.assertFalse(np.any(support(y)))
-        y[:, 11] = 0.001
-        self.assertGreater(sliding(y), 0.3)
-        y[::5, 7] = 0
-        self.assertLess(sliding(y), 0.005)
+@pytest.mark.skipif(
+    not (local_dir() / "model" / "policy.onnx").is_file(),
+    reason="Private local/model/policy.onnx not staged",
+)
+def test_c_engine_matches_python_world_on_onnx(sim_engine: Sim) -> None:
+    x, _ = inputs(0, noise=False)
+    net = OnnxPolicy()
+    sim_engine.reset()
+    y = sim_engine.run(callback(net), x[:80], None)
 
-    def test_impulse(self):
-        x, _ = inputs(552, "stand")
-        self.assertAlmostEqual(
-            np.linalg.norm(x[:, 7:9], axis=1).sum() * 0.02, 0.09 * 60
-        )
-        self.sim.reset()
-        a = self.sim.run("fixed", x[:500])
-        x[:, 7:9] = 0
-        self.sim.reset()
-        b = self.sim.run("fixed", x[:500])
-        np.testing.assert_equal(a[:250], b[:250])
-        self.assertGreater(abs(a[255, :3] - b[255, :3]).max(), 0.0001)
+    world = MicroduckWorld()
+    world.reset(SimCase())
+    adapter = ObservationAdapter(world.home, PROFILES["export"])
+    for i in range(80):
+        obs = adapter.observe(world.sense(), x[i, :3])
+        u = adapter.map(net(obs))
+        world.advance(u)
+        np.testing.assert_allclose(y[i, 16:50], obs[:34], rtol=0, atol=1e-5)
+        np.testing.assert_allclose(y[i, 64:78], u, rtol=0, atol=1e-5)
+        np.testing.assert_allclose(y[i, :7], world.d.qpos[:7], rtol=0, atol=1e-5)
+
+
+def test_c_engine_reset_determinism(sim_engine: Sim) -> None:
+    meta = verify_night01_policy()
+    ctrl = NativeController.from_source(
+        NIGHT01_POLICY_ROOT / "controller.c",
+        NIGHT01_POLICY_ROOT / "constants.bin",
+        expected_doubles=meta["doubles"],
+    )
+    fixed_cb = callback(lambda _obs: np.zeros(14, dtype=np.float32))
+    x, _ = inputs(70)
+    sim_engine.reset(70, 1)
+    y1 = sim_engine.run(ctrl.lib.control, x[:120], ctrl.params)
+    sim_engine.reset(123, 3, alt=True)
+    sim_engine.run(fixed_cb, x[:80], None)
+    sim_engine.reset(70, 1)
+    y2 = sim_engine.run(ctrl.lib.control, x[:120], ctrl.params)
+    np.testing.assert_array_equal(y1, y2)
+    assert not np.any(y1[:, 15].astype(int) & 8)
+
+
+def test_scoring_and_impulse_response(sim_engine: Sim) -> None:
+    fixed_cb = callback(lambda _obs: np.zeros(14, dtype=np.float32))
+    sim_engine.reset()
+    x, _ = inputs(0, noise=False)
+    y = sim_engine.run(fixed_cb, x, None)
+    assert not assess(y)["success"]
+    assert not np.any(support(y))
+    y[:, 11] = 0.001
+    assert sliding(y) > 0.3
+    y[::5, 7] = 0
+    assert sliding(y) < 0.005
+
+    x_stand, _ = inputs(552, "stand")
+    assert np.linalg.norm(x_stand[:, 7:9], axis=1).sum() * 0.02 == pytest.approx(0.09 * 60)
+    sim_engine.reset()
+    a = sim_engine.run(fixed_cb, x_stand[:500], None)
+    x_stand[:, 7:9] = 0
+    sim_engine.reset()
+    b = sim_engine.run(fixed_cb, x_stand[:500], None)
+    np.testing.assert_array_equal(a[:250], b[:250])
+    assert abs(a[255, :3] - b[255, :3]).max() > 0.0001

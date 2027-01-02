@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T05:59:41+08:00",
- "command": "stop_corrected pulse05 0,2,3,10,24,30,33,40 mixed 687000 256 3",
- "branch": "experiment/night01",
- "commit": "7473e3cb65ee65b706083edf55a63290a88082d3",
- "source_sha256": "7c47fd83ead7473630707f23bdc98ebe6b30ad6287fa16a7d65edb6028c3a50f",
- "uncommitted": ""
-}

@@ -1,3 +1,0 @@
-# The original Windows archives refer to these files by byte-level SHA-256.
-v*/metrics.json -text whitespace=cr-at-eol
-v*/flamingo_*.c -text whitespace=cr-at-eol

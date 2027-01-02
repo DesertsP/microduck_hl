@@ -1,6 +1,6 @@
 import unittest
 
-from experiment01.inference import interval, paired_bootstrap, pairs
+from microduck.eval.inference import interval, paired_bootstrap, pairs
 
 
 class Bounds(unittest.TestCase):

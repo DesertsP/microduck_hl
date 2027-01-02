@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T04:41:11+08:00",
- "command": "flight_panel flight07 jump05,jump06 638000 480 2",
- "branch": "experiment/night01",
- "commit": "c07173ccfee7f212c4c0672b5c34ee555d22211c",
- "source_sha256": "14da570df10a01befc49fb162a345853ee01df605dde98b70335c795c2125c95",
- "uncommitted": ""
-}

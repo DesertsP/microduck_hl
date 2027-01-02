@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T03:58:41+08:00",
- "command": "ball_follow ball01 626000 2 90 17332",
- "branch": "experiment/night01",
- "commit": "31775a6ecd2c245dbeea0988dce39a6b9b43d984",
- "source_sha256": "43737c68495ede546d1db3e9781a6edcb5dc7e3ae7776d523cbd3a7bd9dadeae",
- "uncommitted": ""
-}

@@ -21,23 +21,23 @@ jobs:
       - name: Sync unified Python environment
         run: uv sync --group dev
 
-      - name: Install research legacy import compatibility shim
-        run: uv run microduck install-compat
-
       - name: Lint with ruff
-        run: uv run ruff check src tests sim
+        run: uv run ruff check src tests sim real/fusion_overlay.py
 
       - name: Type-check core package with mypy
         run: uv run mypy src/microduck
 
-      - name: Verify frozen policies, physics, and manifests
+      - name: Verify frozen policies, C engine, manifests, and doc links
         run: |
           python3 -I -B -S policies/verify.py
-          uv run microduck verify --full
+          uv run microduck verify
+          uv run microduck audit-readme
           uv run microduck audit-links
 
       - name: Run full pytest regression suite
         run: uv run pytest -v
 
-      - name: Run archived simulator verdict check
-        run: uv run python -m sim.check
+      - name: Run bit-exact simulator walk and action regression checks
+        run: |
+          uv run python -m sim.check --exact
+          uv run python -m sim.action_check --jobs 2

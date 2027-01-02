@@ -19,23 +19,23 @@
 
 | 来源 | 适用范围 |
 |---|---|
-| 同级 `microduck_first_trial/runtime69` 内的模型包、部署契约与控制源码 | [模型清单与哈希](../research/experiment01/evidence/skills.json)核对 sitstand、左右踢球、ground_pick、roulade 和 RollerCrouch 等资料。[交接核对](../research/experiment01/HANDOFF.md)记录 raw 历史、滤波、动作时长、供电补偿和限位顺序 |
-| [九项动作登记](../research/experiment01/NINE.md)与[最终抽样](../research/experiment01/FINAL_PROTOCOL.md) | 普通 crouch 缺同契约对照，轮足模型只作旁证。idle_chest、hop_stable 和倒地恢复缺可核对的对应原版。共同 hold 前后段与 velstand 原路径模拟分表 |
-| 同级 `microduck_first_trial` 的现场摘要与观测 | [现场证据范围](../research/experiment01/P0.md)限早期开发版。不能用作冻结包的实测留出，也不能据此确认当前设备状态 |
-| [冻结清单](../research/experiment01/FROZEN.json)、[复现步骤](../research/experiment01/REPRODUCE.md)与[实验索引](../research/experiment01/EXPERIMENT_REGISTRY.csv) | 用于核对正式源码、常量、规则、依赖与归档。原任务书和验收条文保留冻结时的内容，历次修订见[现行任务书](../CHALLENGE.current.md) |
+| 同级 `microduck_first_trial/runtime69` 内的模型包、部署契约与控制源码 | [模型清单与哈希](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/evidence/skills.json)核对 sitstand、左右踢球、ground_pick、roulade 和 RollerCrouch 等资料。[交接核对](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/HANDOFF.md)记录 raw 历史、滤波、动作时长、供电补偿和限位顺序 |
+| [九项动作登记](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/NINE.md)与[最终抽样](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FINAL_PROTOCOL.md) | 普通 crouch 缺同契约对照，轮足模型只作旁证。idle_chest、hop_stable 和倒地恢复缺可核对的对应原版。共同 hold 前后段与 velstand 原路径模拟分表 |
+| 同级 `microduck_first_trial` 的现场摘要与观测 | [现场证据范围](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md)限早期开发版。不能用作冻结包的实测留出，也不能据此确认当前设备状态 |
+| [冻结清单](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/FROZEN.json)、[复现步骤](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPRODUCE.md)与[实验索引](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/EXPERIMENT_REGISTRY.csv) | 用于核对正式源码、常量、规则、依赖与归档。原任务书和验收条文保留冻结时的内容，历次修订见[现行任务书](../CHALLENGE.current.md) |
 
 首轮将参考模型用于配对基准、离线动作拟合和诊断。见[逐动作来源](POLICY_PROVENANCE.md)。[独立研发目标](PRINCIPLES.md)则只允许冻结后的隔离对照。纯代码受测路径不加载 ONNX。完整 robotd 可能仍装载其他技能，控制器依赖审计仅覆盖相应交付包。
 
 ## 揭盲后独立研究资料
 
-[教师查询与干预来源](../research/experiment01/RESCUE.md)区分已有侧线程的九例内存诊断和本项目在新开发个体上的离线辨识。复核时按[复现说明](../research/experiment01/REPRODUCE.md)使用 [h33](../research/experiment01/checkpoints/h33/manifest.json) 的统计量、[研究版本锁定记录](../research/experiment01/review/rescue_choice.json)及 [h37](../research/experiment01/checkpoints/h37/manifest.json) 的留出记录。8 号未被采纳，原版 ONNX 保留。
+[教师查询与干预来源](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md)区分已有侧线程的九例内存诊断和本项目在新开发个体上的离线辨识。复核时按[复现说明](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPRODUCE.md)使用 [h33](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/checkpoints/h33/manifest.json) 的统计量、[研究版本锁定记录](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/review/rescue_choice.json)及 [h37](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/checkpoints/h37/manifest.json) 的留出记录。8 号未被采纳，原版 ONNX 保留。
 
 ## M0 开发记录
 
-以下数据来自正式实验前的 M0 离线探索，仅用于提出问题。**实机预测能力尚未验证**。正式成绩与基线见[验收报告](../research/experiment01/REPORT.md)。
+以下数据来自正式实验前的 M0 离线探索，仅用于提出问题。**实机预测能力尚未验证**。正式成绩与基线见[验收报告](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md)。
 
 - 同一 ONNX 有不同的倍率与滤波记录。标称条件下 0.20 m/s 指令持续 4 秒，四种设置的前进量约 0.26–0.44 m。优先核实真实运行链。
 - 在导出配置下，16 个开发场景中 0.12 m/s 有 9 次达到初步起步判据（前移 30 mm 且至少两次支撑切换）。0.20 m/s 全部达到，但横漂绝对值中位数约 165 mm。必须分开评价起步、方向和停止。
 - 64 个随机工况 ONNX 回合中有 31 个出现髋侧摆目标超出包内标定区间，最大约 0.057 rad。记录的是仿真目标，不能据此推断实际关节越界。板端限幅、动作缩放及当前标定需要独立核实。
 
-本地探索记录为 `runs/sweep-002` 与 `runs/dev-002`，生成版本 `9f94eb7`，逐回合表见[回溯归档清单](../research/experiment01/checkpoints/retro02/manifest.json)。这些开发回合未计入正式盲测。
+本地探索记录为 `runs/sweep-002` 与 `runs/dev-002`，生成版本 `9f94eb7`，逐回合表见[回溯归档清单](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/checkpoints/retro02/manifest.json)。这些开发回合未计入正式盲测。

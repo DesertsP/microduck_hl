@@ -1,6 +1,6 @@
 import unittest
 
-from experiment01.revision import dual, grade
+from microduck.eval.revision import dual, grade
 
 
 class Revision(unittest.TestCase):

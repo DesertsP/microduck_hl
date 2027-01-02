@@ -36,20 +36,18 @@ where = ["src"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
-pythonpath = [".", "src", "research"]
+pythonpath = [".", "src"]
 addopts = "-ra"
 
 [tool.ruff]
 target-version = "py312"
 line-length = 100
 exclude = [
-    "research",
     "third_party",
     "local",
     "runs",
     "sim/.build",
-    "sim/frozen_env.py",
-    "sim/frozen_actions.py",
+    "sim/action_env.py",
 ]
 
 [tool.ruff.lint]

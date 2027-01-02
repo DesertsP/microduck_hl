@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T04:37:33+08:00",
- "command": "still_geometry still04 follow-stance04 633400 192 6 30000",
- "branch": "experiment/night01",
- "commit": "29cdda8dc741d5eb7143e624d2643c357252d371",
- "source_sha256": "cbdb74f069adc4a3ff0968fa1ac1b84a93c2f541ac9482905557bebc68cca6a4",
- "uncommitted": ""
-}

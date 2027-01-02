@@ -12,7 +12,7 @@
 
 **Heuristic Learning（启发式学习，HL）** 描述程序怎样改进。借鉴 Jiayi Weng 的 [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/#zh)，让编程智能体看见一次失误，解释可能的原因，直接修改策略实现，再用实验检验这次修改。人负责目标、预算和验收。LLM 是开发工具，不能按观测逐帧给出动作，也不进入机器人控制回路。参数扫描可帮助检验假设，单独提供一次搜索的最优值无法展示这个过程。
 
-一条可复核的迭代记录包含父提交、失败轨迹或摘要、假设、代码差异、参数来源、配对工况、样本数、改前改后结果、退化项和决定。另列智能体与人分别做了什么，记录能核实的模型版本和时间。缺失信息标为未知。首轮实例见[收步预测](../research/experiment01/predict.c)、[同条件结果](../research/experiment01/PROGRESS.md#1-月-1-日-0239)和[被淘汰的研究版](../research/experiment01/RESCUE.md)。
+一条可复核的迭代记录包含父提交、失败轨迹或摘要、假设、代码差异、参数来源、配对工况、样本数、改前改后结果、退化项和决定。另列智能体与人分别做了什么，记录能核实的模型版本和时间。缺失信息标为未知。首轮实例见[收步预测](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/predict.c)、[同条件结果](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/PROGRESS.md#1-月-1-日-0239)和[被淘汰的研究版](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/RESCUE.md)。
 
 ## 2. 0 NN 和 0 RL 分别核对
 
@@ -29,9 +29,9 @@
 
 | 可主张的结论 | 需要怎样的证据 | 首轮状态 |
 |---|---|---|
-| 纯代码运行 | 断开网络连接，移除神经网络模型和推理库，完成初始化、运行、复位、保护及退出。用相同输入回放，关节目标最大绝对差 ≤10⁻⁵ rad，状态与保护时点一致 | [交付控制器独立回放](../research/experiment01/REPORT.md)达到数值要求。完整 `robotd` 和目标板仍待核对 |
+| 纯代码运行 | 断开网络连接，移除神经网络模型和推理库，完成初始化、运行、复位、保护及退出。用相同输入回放，关节目标最大绝对差 ≤10⁻⁵ rad，状态与保护时点一致 | [交付控制器独立回放](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/REPORT.md)达到数值要求。完整 `robotd` 和目标板仍待核对 |
 | 0 NN、0 RL 独立研发 | 为每个模块提供来源清单、生成脚本、依赖和参数校验。能从允许的输入重新生成，说明随机性和容差。逐项核对上表，保留失败与回退记录 | 已确认使用教师输出，整包不满足 0 NN。首轮未对整条研发链单独审计 0 RL |
-| HL 迭代可复核 | 至少展示一次由反馈驱动的实质代码变更，以及同条件前后对比和独立验证。给出可核实的模型与贡献记录 | [优化日志](../research/experiment01/OPTIMIZATION_LOG.md)有改进与退化。[LLM 记录](LLM_USAGE.md)无法证明每次请求的版本及全部模型公开可用 |
+| HL 迭代可复核 | 至少展示一次由反馈驱动的实质代码变更，以及同条件前后对比和独立验证。给出可核实的模型与贡献记录 | [优化日志](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/OPTIMIZATION_LOG.md)有改进与退化。[LLM 记录](LLM_USAGE.md)无法证明每次请求的版本及全部模型公开可用 |
 | 达到或超越原版 | 预登记绝对任务门槛和配对比较规则，唯一候选先冻结再揭盲。报告整体、最弱族、尾部风险、硬失败和缺样。逐动作核对原版契约 | [主任务](acceptance.current.md)未全部通过，不能宣称全面达到或超越原版 |
 | 具备真机迁移证据 | 另核对执行接口、标定、时序、保护、仿真预测误差和独立实机证据 | [证据不足](sim2real.md)。旧版现场片段无法替代冻结版试验 |
 
@@ -43,4 +43,4 @@
 
 以**可调力度踢球**为例，这是验收设计示例，首轮没有验证这个能力。在相同球位和地面下给轻踢、重踢指令，提前锁定两档球速范围、最小配对速度差、方向容差、踢后站稳时间和冲击上限。除逐档达标外，还要检验同一机器上的两档效果确实可分。没碰到球、只摆腿或踢完失衡都要记录。可以和固定力度版本做消融，缺同契约原版时只报告任务达标情况，原版比较填“无可比基线”。
 
-首轮已有可查的实例。`hop_stable` 要求真实腾空并落稳，`crouch` 要求达到下蹲深度并回升，四向起身要确认双足承重与姿态恢复。详见[技能协议](../research/experiment01/NINE.md)和[恢复协议](../research/experiment01/P0.md)。
+首轮已有可查的实例。`hop_stable` 要求真实腾空并落稳，`crouch` 要求达到下蹲深度并回升，四向起身要确认双足承重与姿态恢复。详见[技能协议](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/NINE.md)和[恢复协议](https://github.com/DesertsP/microduck_hl/blob/archive/research-20270102/research/experiment01/P0.md)。

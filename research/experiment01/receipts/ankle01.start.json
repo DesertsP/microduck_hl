@@ -1,8 +1,0 @@
-{
- "time": "2027-01-01T06:37:57+08:00",
- "command": "ankle_cycles ankle01 runs/build/assembly14,runs/build/assembly16,export,execution ankles 695000 36 3",
- "branch": "experiment/night01",
- "commit": "bef2fc1e5308fb491473eadfc0f22d77adbac0b3",
- "source_sha256": "d3c4e90f5b823c494046fd2d893eafab270cb9d11efec0498ac3d00b14bc8ca2",
- "uncommitted": "?? night01/stick_slew.py"
-}

@@ -1,0 +1,6 @@
+# The pre-test lock hashes byte streams, including original mixed line endings.
+*.py -text
+*.c -text
+ACCEPTANCE.md -text
+frozen/* -text
+evidence/* -text

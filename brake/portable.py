@@ -44,10 +44,10 @@ def counts(lock):
         stats={}
         machines=set()
         for k,g in validate(tag,lock):
+            machines.add(k[0])
             if tag=='cold01':
                 for m in ('walk','full'):assert g[m+'_student']==g[m+'_locked']
                 continue
-            machines.add(k[0])
             group=part(k) if tag.startswith('final_')else 'all'
             t=stats.setdefault(group,dict(n=0,saved=0,new=0,wood_new=0,actors={}))
             t['n']+=1

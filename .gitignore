@@ -8,4 +8,5 @@ runs/
 *.onnx
 *.npz
 *.mp4
+!docs/hardware/microduck.mp4
 *.log

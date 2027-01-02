@@ -83,6 +83,10 @@ On the same nominal robot, the longest continuous hold at 25–35 mm of right-fo
 
 ## Hardware progress
 
+[![Microduck gets up and takes its first steps on a padded mat](docs/hardware/preview.webp)](docs/hardware/microduck.mp4)
+
+[▶ Watch the full hardware test (39 seconds, with audio, 8.45 MB)](docs/hardware/microduck.mp4)
+
 [On one HD1910](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
 
 [Field observations on wood and mats](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).

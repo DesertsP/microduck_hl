@@ -1,0 +1,22 @@
+{
+ "end.json": {
+  "bytes": 116,
+  "sha256": "4611b35f3a0992e3f8f6144552eabac99dd3d5287ac55477b8d3f603161c066d",
+  "included": true
+ },
+ "plan.json": {
+  "bytes": 178180,
+  "sha256": "49ed18233943b5f7b7b71554761a4f4c1790c1032f00e88a719a4ea0a88415b8",
+  "included": true
+ },
+ "stats.gz": {
+  "bytes": 2385306,
+  "sha256": "cd30e4ab20bfdfcae65bbf913688f0cff219567e0730aee517f3e63f3121eef3",
+  "included": true
+ },
+ "transfer.c": {
+  "bytes": 3775,
+  "sha256": "345da85c5b0b36b9d271a73e4545cfaccc2bdaa2f1b3646a59464b6ed524d67c",
+  "included": true
+ }
+}

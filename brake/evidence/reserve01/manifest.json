@@ -1,0 +1,97 @@
+{
+ "end.json": {
+  "bytes": 41,
+  "sha256": "944909fdfe05eeb74af97a52068c28388eec631630a2343867af48c9e8b2cd2b",
+  "included": true
+ },
+ "g00.gz": {
+  "bytes": 173941,
+  "sha256": "ee951c011cb5877a772deef8bdfed0aa0423f4fee9f46688c9c7b3c0041a1ba4",
+  "included": true
+ },
+ "g01.gz": {
+  "bytes": 174900,
+  "sha256": "a18ace5dcc464fc8ce3f762e0ef10b3c2d75dbe71fe0e3bbdc6ba98a74872e2f",
+  "included": true
+ },
+ "g02.gz": {
+  "bytes": 183999,
+  "sha256": "424f97b5361e88248c68568ee6bad38b97de7d02a2ee6eab9dee25b1ec0ed1cb",
+  "included": true
+ },
+ "g03.gz": {
+  "bytes": 172602,
+  "sha256": "c3f12fb68d5b74d3a980c9e1b2ab3e2cd3ceec5b8e074e976795a570e8ed4000",
+  "included": true
+ },
+ "g04.gz": {
+  "bytes": 180526,
+  "sha256": "59b4c34007c38ddf8caa724da77ab9460fbce94fff6d7d67659d9b3d15e4373e",
+  "included": true
+ },
+ "g05.gz": {
+  "bytes": 184538,
+  "sha256": "b7d79c67721e00bdef52602ceaea8e106cd54c889088a68e2e4801dceba8c012",
+  "included": true
+ },
+ "g06.gz": {
+  "bytes": 181674,
+  "sha256": "0170c91d93d2f7f5cf1914ddbbd1e92b97e17300d57f4a5d80b47d8da927e74f",
+  "included": true
+ },
+ "g07.gz": {
+  "bytes": 187100,
+  "sha256": "1c67a5f6ba4bbe23ba390224950136d9355c7a8a14204bd868e4ab0aee2f963b",
+  "included": true
+ },
+ "plan.json": {
+  "bytes": 198599,
+  "sha256": "90a01dbaa16a9cafe267ee67d8d8b2f885cd8a322e40aeb7ba764bc446d8e10c",
+  "included": true
+ },
+ "rank00.json": {
+  "bytes": 8516,
+  "sha256": "899de573d870258482ae1ad6e6dd7d42e8853081c9041ee835ba04c100929d02",
+  "included": true
+ },
+ "rank01.json": {
+  "bytes": 8645,
+  "sha256": "70a2bded7da37210720e2418e00b8a5762ed8bb06a389ca3b842e3a624ca6851",
+  "included": true
+ },
+ "rank02.json": {
+  "bytes": 8674,
+  "sha256": "79d8c73b65e2e8f69b70c5778d73d5e56ecd958963b21a3c3f74a31033c5e15c",
+  "included": true
+ },
+ "rank03.json": {
+  "bytes": 8794,
+  "sha256": "4030e6f6d4552f91d69d233b2ea1b33d5f0b6df09fa52d7f8a026a88fed8e93d",
+  "included": true
+ },
+ "rank04.json": {
+  "bytes": 8577,
+  "sha256": "d1b562fc3a562e6ebe7541f5f8a690291b1d88f8d015056f1d1001e732311277",
+  "included": true
+ },
+ "rank05.json": {
+  "bytes": 8602,
+  "sha256": "582fc3ad416a8957eb49b8c528daf25d8e6915b9d9f4b4962d55a615b786b011",
+  "included": true
+ },
+ "rank06.json": {
+  "bytes": 8634,
+  "sha256": "a5e536612b0da482e9aeef4966c0abf8b58002ffbc1a9095a594af036354b2ab",
+  "included": true
+ },
+ "rank07.json": {
+  "bytes": 8849,
+  "sha256": "0e90f78b39e6843a7181055cf5bf3ebe088e1622f572b9e585f0ffb9159010bf",
+  "included": true
+ },
+ "transfer.c": {
+  "bytes": 3775,
+  "sha256": "345da85c5b0b36b9d271a73e4545cfaccc2bdaa2f1b3646a59464b6ed524d67c",
+  "included": true
+ }
+}

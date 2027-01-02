@@ -41,14 +41,18 @@ $env:PYTHONUTF8 = "1"
 
 ## 补测与复跑
 
-下列命令从归档重算分层统计、失败个案和离线回放。不要开启 Python 的 -O 优化。命令最后两行需编译仿真器。
+下列命令从归档重算分层统计、失败个案和离线回放。不要开启 Python 的 -O 优化。重放需编译仿真器。
 
 ```powershell
 & $py -B -m advance.supplement
 & $py -B -m advance.rare
 & $py -B -m advance.journey_stats
+& $py -B -m advance.halt_check
 & $py -B -m advance.scenes official
 & $py -B -m advance.longview
+& $py -B -m advance.presentation_check
+& $py -B -m advance.panel official
+node advance/panel_check.js
 ```
 
 - [supplement.py](supplement.py) 校验轻推、镜像和后退的脚本及数据身份，重建两份 summary.csv 和分层表。原始 extra、reverse 采集脚本保留锁定字节，直接运行它们的旧版汇总会混淆进度与新增通过的列名。最终统计以 supplement 为准。
@@ -56,3 +60,5 @@ $env:PYTHONUTF8 = "1"
 - [fork.py](fork.py) 与 [ablate.py](ablate.py) 的本机开发数据来自 runs/advance 目录中的 stage/control、stage/soft 和分叉试验。该目录体积较大，未纳入版本控制。分支保留实验脚本、逐组统计、正式独立评测和冻结后的各项补测。分叉试验不替换正式记录。
 - [journey.py](journey.py) 保持冻结控制器及 RL 参数不变，附加离线任务适配器与观测日志。重跑完整长窗时在另一个空目录归档，例如 `& $py -B -u -c "import advance.journey as j; j.archive(j.locked(), list(j.schedule()), j.STORE/'long-replay', 4)"`。按源文件摘要、逐例观测哈希、控制与上层指令哈希核对。
 - [长窗回放](journey.html) 使用浏览器本地 gzip 解压和 WebGL。可核对 [回放索引](journey/gallery.csv) 中的逐条轨迹、控制和指令摘要。动画不用于重新评分。长窗条件与旧 7 秒步行入口不同，只有相同场景内三方可按同条件对比。
+
+最后一行是可选的 Node 看板检查，覆盖双轨 42 种筛选及 9 种长窗分组。halt_check 不带参数只核查归档，包含对两种启发式撤销后旧任务重发的轨迹一致性断言。

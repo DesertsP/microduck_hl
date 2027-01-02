@@ -40,7 +40,7 @@ small i:first-child{margin-left:0}.muted{color:var(--muted)}#desc{margin:8px 0 1
 </header>
 <nav><label for="mode">观察轨道</label>
 <select id="mode"><option value="full">全身 · 正式判定</option><option value="walk">常规 · 早停诊断</option></select>
-<label for="scope">样本范围</label><select id="scope"></select><a href="replay.html">7 秒与服务回放</a><a href="journey.html">24 秒三方回放 →</a><a href="results/light-failures.csv">轻推失败明细</a></nav>
+<label for="scope">样本范围</label><select id="scope"></select><a href="replay.html">7 秒与服务回放</a><a href="#long">跌后起身对比 ↓</a><a href="journey.html">24 秒三方回放 →</a><a href="results/light-failures.csv">轻推失败明细</a></nav>
 <div id="kpi"></div>
 <section><h2>每档跌倒率</h2>
 <small><i style="background:var(--base)"></i>原主线 G37 + RR01<i style="background:var(--test)"></i>纯 C 候选<i style="background:var(--rl)"></i>固定 RL execution　·　同一行的三个横条共用 0–100% 刻度</small>
@@ -56,6 +56,21 @@ small i:first-child{margin-left:0}.muted{color:var(--muted)}#desc{margin:8px 0 1
 <h2>无推时的运动能力</h2><p class="note">下表固定为全身轨无推组，每台计一次。取 4 秒内沿指令方向的实际位移或转角中位数。移动距离以米计，转向以弧度计。</p><div class="scroll" id="clean"></div>
 </section>
 <section><h2>跌倒保护</h2><p class="note">固定为全身轨七项运动、三方均跌倒的交集。头先触地含同时触地。短冲量从该部位首次接触起累积 100 ms。</p><div class="scroll" id="impact"></div></section>
+<section id="long">
+<h2>跌倒后谁能站起，谁能继续运动？</h2>
+<p>独立 24 秒仿真，启发式接入起身服务，RL 执行原生闭环。此处单独筛选，保留上方九档结果。</p>
+<nav><label for="life">持续指令</label><select id="life">
+<option value="live/common">三方共同跌倒</option><option value="live/all">全部运动</option>
+<option value="live/deep">三方均深度倒地</option><option value="live/paired">候选与 RL 均跌倒</option>
+<option value="manual/all">手动新指令</option><option value="auto/all">自主重规划</option>
+<option value="0.44/all">0.44 N·s</option><option value="0.84/all">0.84 N·s</option><option value="1.2/all">1.20 N·s</option>
+</select><a href="journey.html">查看全程回放 →</a> <a href="LONG.md">判据和分母</a></nav>
+<div class="scroll" id="lifetable"></div>
+<p class="note">物理站起要求连续 0.5 秒姿态、承重和角速度合格。深度倒地要求首次恢复前高度低于 60 mm 或倾角超过 60°。实际续行还需验证连续 1 秒有效运动。计时均从跌倒开始，只统计达到事件者。原主线缺少同等续行服务。累计冲量含持续压地。</p>
+<h2>第 5 秒停止对起身的影响</h2>
+<div class="scroll" id="halttable"></div>
+<p class="note">每版 336 组。直接停止会撤回当前起身许可，候选在起身途中的 148 例全部阻断。取消速度任务时保留既有起身许可，候选有 6 次复跌。RL 两组均收到相同零速。两种操作均未重新执行旧速度。</p>
+</section>
 <section id="svc"><h2>跌倒后起身与任务续行</h2><div id="service"></div></section>
 <footer class="note">同机、同指令、同地面、同一施力时序，各自闭环运行。控制器冻结后不再按各档切换版本。仅代表离线样本。<a href="REPORT.md">详细报告</a> · <a href="results/full-discordant.csv">逐例反例</a> · <a href="results/totals.json">统计数据</a></footer>
 </main><script>
@@ -87,6 +102,28 @@ function start(){
  table('clean',['动作','机器数','原主线','候选','RL','候选换脚中位数','候选通过数'],clean.filter(r=>r.actor==='test').map(r=>[labels[r.task],r.n,...keys.map(k=>clean.find(x=>x.task===r.task&&x.actor===k).actual.toFixed(3)),r.steps,r.passed]));
  let a=D.impact.filter(r=>r.group==='triple');
  if(a.length)table('impact',['策略','共同跌倒','头先触地','头峰 P95 N','头短冲量 P95 N·s','躯干峰 P95 N','躯干最坏 N'],keys.map((k,i)=>{let x=(f,g)=>a.find(z=>z.actor===k&&z.field===f&&z.axis===g),h=x('peaks','head'),t=x('peaks','trunk');return [names[i],n(h.n),n(h.first),h.p95.toFixed(1),x('short','head').p95.toFixed(3),t.p95.toFixed(1),t.worst.toFixed(1)]}));
+ if(D.long){
+   const frac=(x,y)=>y?n(x)+' / '+n(y):'—';
+   function life(){
+     let k=get('life').value,h=D.long.filter(x=>x.group+'/'+x.subset===k);
+     const row=(name,f)=>[name,...h.map((x,i)=>'<span class="'+keys[i]+'">'+f(x,i)+'</span>')];
+     table('lifetable',['指标',...names],[
+       row('首次跌倒 / 全部条件',x=>frac(x.fallen,x.n)),
+       row('物理站起 / 跌倒',x=>frac(x.stable,x.fallen)),
+       row('站起中位时间 · 秒',x=>x.up_s),
+       row('内部确认 / 检测',x=>x.detected?frac(x.ready,x.detected):'无接口'),
+       row('实际续行 / 跌倒',(x,i)=>i?frac(x.served,x.fallen):'缺少服务'),
+       row('确认续行中位时间 · 秒',(x,i)=>i?x.served_s:'—'),
+       row('复跌 / 已站起',x=>frac(x.relapse,x.stable)),
+       row('站起时航向变化中位数 · rad',x=>x.yaw_rad.toFixed(2)),
+       row('累计非足冲量中位数 · N·s',x=>x.total_ns.toFixed(2)),
+       row('累计头部冲量 P95 · N·s',x=>x.head95.toFixed(2))
+     ]);
+   }
+   get('life').onchange=life;get('life').value='live/common';life();
+   let values=k=>D.halt.filter(x=>x.group===k&&x.subset==='all');
+   table('halttable',['策略','跌倒','直接停止后曾站起','取消任务后曾站起','取消任务后复跌'],values('stop').map((x,i)=>[names[i],x.fallen,x.stable,values('cancel')[i].stable,values('cancel')[i].relapse]));
+ }else get('long').hidden=true;
  if(!D.service){get('svc').hidden=true;return}
  let t=D.service.test;
  get('service').innerHTML='<p>独立测试 '+n(t.n)+' 例，候选跌倒 '+n(t.falls)+' 次，其中起身 '+n(t.up)+' 次。起身后再次跌倒 '+n(t.relapse)+' 次。RL 没有同等服务，未参与此项。</p><div class="scroll" id="routes"></div><p class="note">只对运动任务统计续行。手动需要新指令，自主需要定位、重规划和可通行许可，续行需实测运动。仿真显式提供空旷场地信号。</p>';
@@ -102,4 +139,12 @@ if __name__=='__main__':
     target=STORE/'preview' if dry else DIR/'results'
     data=json.loads((target/'totals.json').read_bytes())
     if not dry:data['service']=lifecycle(DIR/'evidence/service')
+    if not dry and (DIR/'journey/summary.csv').exists() and (DIR/'journey/halt.csv').exists():
+        import csv
+        for key,file in [('long','summary'),('halt','halt')]:
+            with (DIR/'journey'/(file+'.csv')).open(encoding='utf-8-sig') as f:
+                data[key]=[{k:(v if k in ('group','actor','subset') else None if not v else float(v))
+                           for k,v in row.items()} for row in csv.DictReader(f)
+                           if row['group'] in ('stop','cancel','live','manual','auto','.44','0.44','0.84','1.2')
+                           and (row['subset']=='all' or row['group']=='live')]
     render(data,target.parent/'dashboard.html','流程预演' if dry else '独立留出')

@@ -1,0 +1,51 @@
+{
+  "cases": 18,
+  "variants": 126,
+  "long": 336,
+  "original": 42,
+  "view_sha256": "f45fbf4599700255e35ae95f4461ff589c8f9e899517b82ae4d1a524309c56f0",
+  "stop_replay": 0,
+  "base_not_resumed": null,
+  "test_not_resumed": {
+    "walk": 1,
+    "turnR": 2,
+    "turnL": 3,
+    "sideL": 4,
+    "back": 1,
+    "fast": 1,
+    "sideR": 3
+  },
+  "execution_not_resumed": {
+    "sideL": 36,
+    "sideR": 38,
+    "back": 24,
+    "walk": 2,
+    "turnL": 1
+  },
+  "repush_vs_continuous": [
+    {
+      "actor": "base",
+      "n": 279,
+      "both": 0,
+      "new": 73,
+      "saved": 0,
+      "neither": 206
+    },
+    {
+      "actor": "test",
+      "n": 145,
+      "both": 1,
+      "new": 3,
+      "saved": 0,
+      "neither": 141
+    },
+    {
+      "actor": "execution",
+      "n": 189,
+      "both": 0,
+      "new": 0,
+      "saved": 0,
+      "neither": 189
+    }
+  ]
+}

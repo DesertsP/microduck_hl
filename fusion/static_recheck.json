@@ -1,0 +1,58 @@
+{
+ "long0.gz": [
+  2190,
+  "e7647f8b9725c0e8bf691e3a212566d4e99ce35b95750afb4df8da5157f9a97f"
+ ],
+ "long1.gz": [
+  2142,
+  "98611fa4daba096cbacf1f288f17b965cc8a2bf91dfdab805a34acadf94889a4"
+ ],
+ "seat0.gz": [
+  1152,
+  "786a24c67f5784a68dc0025f5483f644e306a6e9959c0a6ccdca46d617a1cea0"
+ ],
+ "seat1.gz": [
+  1152,
+  "943e00e56abef3ca77130338d3b03a37c8bf1d951f09631cb55a226c73487bba"
+ ],
+ "seat2.gz": [
+  1152,
+  "f464ad4ba7a42c55fcd454afb4ba7fdcad40939c1a399b292e28f9a1fbc40f25"
+ ],
+ "short0.gz": [
+  4320,
+  "7c7fd2e56179de65816f52d24b4b082ee0c41b9b1bb6316928d4c8a125328fa4"
+ ],
+ "short1.gz": [
+  4320,
+  "330e20480210b9c5cd54aece248e85117de3a1b4f84c51b13ea7441c2d5a8818"
+ ],
+ "short2.gz": [
+  4320,
+  "3fed13387f8b95c934252e71b8e02e2de47ed0c11709a26cfa77e63f9f2902e3"
+ ],
+ "short3.gz": [
+  4320,
+  "e8425d45b7153ac3e2feda9cf0a86e7c91c460f42552b43141ebc05964fc16bc"
+ ],
+ "short4.gz": [
+  4320,
+  "3d1b32feb782c33a797e9f8a067fe864a1ca9d7e4a19411d1d9646d79a372987"
+ ],
+ "short5.gz": [
+  4320,
+  "ad58814fc4455d88742b7423f2cf2295ddf08fee7a7417cc316e303c4843d837"
+ ],
+ "short6.gz": [
+  4320,
+  "cb102332902a5b751cfd5222ca9a434bd1cd729cebaef5c9d3be2540169448ba"
+ ],
+ "short7.gz": [
+  4320,
+  "bc23534928da4baf33971b33db506b69991099b12a72f9b981dbea3716bcd3ae"
+ ],
+ "short8.gz": [
+  4320,
+  "a4455f2eb7fcd44427d4a2e475cb3313309ac0770e9de1d56d1f3672e3984de7"
+ ]
+}

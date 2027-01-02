@@ -31,6 +31,10 @@ def check(target=None):
                     if prefix=='fork':assert len({z['pre'] for z in arms})==1
                     if prefix=='long':assert len({z['shared']for z in arms})==1
         assert len(keys)==num and sha(json.dumps(keys).encode())==digest,prefix
+    for filename,(num,digest) in js(D/'static_recheck.json').items():
+        with gzip.open(e/filename,'rt')as f:
+            hashes=[g[1]['hash']for job,g in map(json.loads,f)]
+        assert len(hashes)==num and sha(''.join(hashes).encode())==digest,filename
     html=(D/'replay.html').read_text(encoding='utf8')
     bank=json.loads(html.split('const bank=',1)[1].split(', el=id=>',1)[0])
     for item in bank['items']:

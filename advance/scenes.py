@@ -155,8 +155,8 @@ def scenes(dry=False):
     print('verified',len(items),sum(len(x['actors']) for x in items),p.stat().st_size)
 def render(dry=False):
     p=STORE/'preview' if dry else DIR/'results'
-    (p.parent/'replay.html').write_text((DIR/'player.html').read_text(encoding='utf-8-sig').replace('__SCENES__',(p/'motion.json').read_text(encoding='utf-8')),encoding='utf-8')
+    (p.parent/'replay.html').write_text((DIR/'player.html.in').read_text(encoding='utf-8-sig').replace('__SCENES__',(p/'motion.json').read_text(encoding='utf-8')),encoding='utf-8')
 if __name__=='__main__':
     dry=sys.argv[1]=='dry'
     if len(sys.argv)<3:scenes(dry)
-    if (DIR/'player.html').is_file():render(dry)
+    if (DIR/'player.html.in').is_file():render(dry)

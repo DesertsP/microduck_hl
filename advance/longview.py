@@ -37,7 +37,7 @@ def pack(obj):
     return base64.b64encode(gzip.compress(dump(obj).encode(),compresslevel=4,mtime=0)).decode()
 
 def render(bank):
-    text=(DIR/'player.html').read_text(encoding='utf-8-sig')
+    text=(DIR/'player.html.in').read_text(encoding='utf-8-sig')
     def replace(a,b):
         nonlocal text
         assert a in text,a

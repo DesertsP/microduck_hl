@@ -1,14 +1,27 @@
 # MicroDuck 运动抗扰动与自主恢复
 
-本模块提供纯 C 闭环控制器、离线仿真和可复核的同机对照。目标是在七种运动中主动修正步态，失衡时连续调整落脚、降低行进需求，无法挽回时做头颈和全身保护。授权起身后，按手动或自主任务的新指令恢复。普通停止和撤销锁存，仍允许补步找回平衡。
+这里可以对比同一只模拟机器人受推后的三种表现，分别来自原主线 G37 + RR01、纯 C 候选 soft 和固定 RL 执行版。控制器每 20 ms 根据观测和历史调整支撑、落点与保护动作。倒地后的任务管理使用外部许可和新的有效指令。
 
-**验收为 7/9 档。** 27,216 个受推运动条件中，纯 C 候选跌倒率 24.26%，RL 为 29.78%，原主线为 51.95%。0.14 和 0.24 N·s 两档未达标。延长观察暴露起身中停止会阻断恢复的问题，暂不切换默认策略。
+## 查看结果
 
-- [24 秒三方回放](journey.html) · [起身和续行实测](LONG.md) · [停止与撤销对照](journey/halt.csv) · [长窗设计](LONG_DESIGN.md)
-- [交互看板](dashboard.html)可用浏览器离线打开。切换动作、地面、波形、候选支撑阶段和轨道后，可分别看跌倒率、净救回、通过率及触限。
-- [三维回放](replay.html)可逐帧核对接触、支撑、起身与二次受推。[轻推失败分析](LIGHT.md)和[补测](CHECKS.md)单独披露。
-- [独立验收](REPORT.md) · [既定口径](PROTOCOL.md) · [研究记录](PROGRESS.md) · [相位、支撑与落点](PHASE.md)
-- [冻结源码](frozen/controller.c) · [身份锁](frozen/lock.json) · [主要参数](frozen/settings.json) · [复核说明](REPRODUCE.md)
-- [开发指标](development.csv) · [验收统计](results/totals.json) · [全身反例](results/full-discordant.csv) · [逐例证据](evidence/)
+将仓库下载到本地，用浏览器打开 HTML 即可。回放使用 WebGL，24 秒版还需要支持 gzip 流解压的浏览器。
 
-默认控制器与真机均未改动。完整恢复服务依赖外部任务管理和场地许可。所有结果来自模拟，不能用于推断硬件可靠性。
+| 关心的问题 | 交互入口 | 结论与判据 |
+|---|---|---|
+| 哪些推力、动作或地面更容易跌倒 | [三方看板](dashboard.html) | [正式报告](REPORT.md) · [九档验收登记](PROTOCOL.md) |
+| 为什么轻推也会失稳 | [原始案例与服务回放](replay.html) | [失败逐例](LIGHT.md) · [扩样、后退及消融](CHECKS.md) |
+| 跌倒后能否站起、续行或停稳 | [24 秒三方同步回放](journey.html) | [长窗报告](LONG.md) · [试验设计](LONG_DESIGN.md) |
+
+**使用边界**　候选只供离线研究。九档中七档达到目标，最轻两档未达标。起身途中收到停止信号会中断恢复。仓库默认策略保持不变，模拟结果不能证明真机可靠性。
+
+## 阅读代码与复核
+
+| 用途 | 入口 |
+|---|---|
+| 查看纯 C 运行时 | [冻结源码](frozen/controller.c) · [参数](frozen/settings.json) · [模型与依赖锁](frozen/lock.json) |
+| 理解离线训练与选优 | [研究记录](PROGRESS.md) · [步态消融](PHASE.md) · [开发指标](development.csv) |
+| 核对首跌 | [评测入口](gate.py) · [统计](results/totals.json) · [配对分歧](results/full-discordant.csv) · [原始记录](evidence/) |
+| 核对恢复与停止 | [长窗仿真](journey.py) · [配对时差](paired_recovery.py) · [停止分叉](halt_check.py) · [逐例记录](journey/cases.csv) |
+| 重新生成或验证 | [复核说明](REPRODUCE.md) · [正式复跑](results/recheck.json) · [长窗复跑](journey/recheck.json) |
+
+在仓库根目录运行 `python -m advance.paired_recovery`，可直接从已归档的长窗轨迹记录复算起身时差、头部累计冲量和复跌时序。此命令只依赖 Python 标准库，不会启动仿真。

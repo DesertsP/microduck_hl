@@ -1,14 +1,20 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
 from experiment01 import payload
 from experiment01.drive_engine import Bench
 from experiment01.drives import cases, configure
-from experiment01.simulator import Sim, inputs
+from experiment01.simulator import END, Sim, inputs
 
 
 class Interventions(unittest.TestCase):
+    def setUp(self):
+        # Replay within the archived experiment window without changing the global clock.
+        self.clock = self.enterContext(patch("experiment01.simulator.time"))
+        self.clock.time.return_value = END - 60
+
     def test_weight_grid(self):
         s = Sim()
         for seed in (0, 120002):

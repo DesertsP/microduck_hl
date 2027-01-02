@@ -1,6 +1,17 @@
 # 主线程复核与集成
 
-起点为 def52a8。分支 research/impulse12 只新增 advance 模块。合并研究记录与切换默认步态分开处理。先核对 [登记](PROTOCOL.md)、[冻结清单](frozen/lock.json)、[统计报告](REPORT.md) 和失败样本。开发产物在本机 runs/advance，独立留出逐例数据在本模块 evidence，二者严格分开。旧专项的 83 开头样本和已揭盲反例未用于新一轮拟合。
+研究分支 research/impulse12 基于 def52a8。核心代码与证据位于 advance，仓库首页、文档索引和测试提供对应入口。合并研究记录与切换默认步态分开处理。先核对 [登记](PROTOCOL.md)、[冻结清单](frozen/lock.json)、[统计报告](REPORT.md) 和失败样本。开发产物在本机 runs/advance，独立留出逐例数据在本模块 evidence，二者严格分开。旧专项的 83 开头样本和已揭盲反例未用于新一轮拟合。
+
+## 直接核验归档
+
+无需 ONNX 或仿真器即可核对配对时差、冻结文件和主要统计。请在仓库根目录使用 Python 3.12。
+
+```powershell
+python -B -m advance.paired_recovery
+python -B -m unittest discover -s tests -p test_advance.py
+```
+
+完整仓库测试还需按 [复现指南](../docs/REPRODUCE.md) 准备本地资产。历史仿真器只在两组单元测试里使用固定时钟，另测截止后拒绝执行。正式计时与验收脚本保持原样。
 
 ## 离线复核
 
@@ -55,7 +66,7 @@ $env:PYTHONUTF8 = "1"
 node advance/panel_check.js
 ```
 
-- [supplement.py](supplement.py) 校验轻推、镜像和后退的脚本及数据身份，重建两份 summary.csv 和分层表。原始 extra、reverse 采集脚本保留锁定字节，直接运行它们的旧版汇总会混淆进度与新增通过的列名。最终统计以 supplement 为准。
+- [supplement.py](supplement.py) 校验轻推、镜像和后退的脚本及数据身份，重建两份 summary.csv 和分层表。`advance.extra` 和 `advance.reverse` 也使用这一汇总入口，分别生成轻推与镜像组和后退组表格。带下划线的两个 v1 文件保留原始采集代码字节，供归档核对。
 - [recheck.py](recheck.py) 在新进程池按相反的机器顺序运行正式两轨、服务和回归，双轨也将策略顺序反转。使用 `& $py -B -u -m advance.recheck 10` 逐字段核对，进度记录写入 results/recheck.json。仅在独立副本复跑，避免覆盖原始复核时间。
 - [fork.py](fork.py) 与 [ablate.py](ablate.py) 的本机开发数据来自 runs/advance 目录中的 stage/control、stage/soft 和分叉试验。该目录体积较大，未纳入版本控制。分支保留实验脚本、逐组统计、正式独立评测和冻结后的各项补测。分叉试验不替换正式记录。
 - [journey.py](journey.py) 保持冻结控制器及 RL 参数不变，附加离线任务适配器与观测日志。重跑完整长窗时在另一个空目录归档，例如 `& $py -B -u -c "import advance.journey as j; j.archive(j.locked(), list(j.schedule()), j.STORE/'long-replay', 4)"`。按源文件摘要、逐例观测哈希、控制与上层指令哈希核对。

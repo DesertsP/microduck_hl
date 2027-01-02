@@ -2,7 +2,7 @@
 
 **7/9 档达标，未通过九档验收。** 冻结纯 C 候选 soft 在 0.34 至 1.20 N·s 七档均少于 RL。最轻两档分别多跌 1 次和 2 次，按事先登记的规则不能跨档抵消。建议保留现有默认控制器。未在真机上执行。
 
-[三方看板](dashboard.html) · [24 秒同步回放](journey.html) · [独立长窗对比](LONG.md) · [19 个三维回放](replay.html) · [轻推逐例诊断](LIGHT.md) · [补充验证](CHECKS.md) · [完整统计](results/totals.json) · [复核与集成](REPRODUCE.md)
+[模块入口](README.md) · [三方看板](dashboard.html) · [24 秒同步回放](journey.html) · [独立长窗对比](LONG.md) · [19 个三维回放](replay.html) · [轻推逐例诊断](LIGHT.md) · [补充验证](CHECKS.md) · [完整统计](results/totals.json) · [复核与集成](REPRODUCE.md)
 
 ## 一眼看结果
 

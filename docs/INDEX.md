@@ -10,6 +10,7 @@
 | 读控制算法与参数 | [首轮策略包](../policies/README.md) · [开发版控制原理](controller.md) · [策略来源](POLICY_PROVENANCE.md) |
 | 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](LLM_USAGE.md) · [优化日志](../experiment01/OPTIMIZATION_LOG.md) · [版本谱系](../experiment01/CONTROLLER_EVOLUTION.md) |
 | 检查真机证据及适配范围 | [运行时与离线构建](../real/README.md) · [q08 试走](../real/Q08.md) · [q09 主机测试](../real/Q09.md) · [后续现场反馈](../terrain/FIELD.md) |
+| 比较运动抗扰动、起身及停止 | [离线看板](../advance/dashboard.html) · [24 秒同步回放](../advance/journey.html) · [使用入口](../advance/README.md) · [归档复核](../advance/REPRODUCE.md) |
 | 研究仿真与实机差异 | [迁移假设](sim2real.md) · [分件与驱动测试](../experiment01/TRANSFER.md) · [软地面模型](../terrain/CONTACT.md) · [坐起现场重建](../sit/TIGHT.md) |
 
 ## 版本与证据范围
@@ -29,6 +30,7 @@
 | 方向 | 早期探索 | 后续验证 |
 |---|---|---|
 | 行走、地面与收步 | [首轮跌倒分析](../experiment01/FAILURES.md) · [揭盲后研究](../experiment01/RESCUE.md) · [地面适应](../terrain/README.md) | [三小时报告](../v2/REPORT.md) · [G37 盲测](../v2/g37/BLIND.md) · [交互对照](../v2/dashboard/index.html) |
+| 抗扰动与自主恢复 | [前期三方试验](../impulse/README.md) · [步态分叉](../advance/PHASE.md) | [九档首跌](../advance/REPORT.md) · [起身、续行与复跌](../advance/LONG.md) · [轻推扩样及后退](../advance/CHECKS.md) |
 | 后退 | [B01 轻拨](../reverse/README.md) · [RR01 独立研究](../rr/README.md) | [G37 + RR01 联合验收](../v2/g37/README.md) · [逐例对比](../v2/g37/original/comparison.csv) |
 | 坐姿站起 | [R01 承重转移](../rise/README.md) · [轨迹蒸馏](../sit/TRANSFER.md) | [V5](../sit/V5.md) · [V6](../sit/V6.md) · [批次与决策](../sit/PROGRESS.md) |
 | 离地与落稳 | [动作评测](../sim/ACTIONS.md) | [前跳距离专项](../hop/README.md) |

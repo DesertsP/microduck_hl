@@ -1,6 +1,6 @@
 # Microduck-HL 文档索引
 
-[中文首页](../README.md) · [English overview](../README.en.md) · [项目架构指南](ARCHITECTURE.md) · [大文件治理](ARCHIVE_POLICY.md) · [复现指南 / Reproduction](REPRODUCE.md)
+[中文首页](../README.md) · [English overview](../README.en.md) · [项目架构指南](ARCHITECTURE.md) · [架构重构迁移记录](MIGRATION.md) · [大文件治理](ARCHIVE_POLICY.md) · [复现指南 / Reproduction](REPRODUCE.md)
 
 ## 从目标出发
 

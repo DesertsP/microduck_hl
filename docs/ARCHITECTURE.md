@@ -1,6 +1,6 @@
 # Microduck-HL 项目架构与工程开发指南
 
-[文档索引](INDEX.md) · [大文件与归档治理](ARCHIVE_POLICY.md) · [项目原则](PRINCIPLES.md) · [复现指南](REPRODUCE.md)
+[文档索引](INDEX.md) · [重构迁移记录](MIGRATION.md) · [大文件与归档治理](ARCHIVE_POLICY.md) · [项目原则](PRINCIPLES.md) · [复现指南](REPRODUCE.md)
 
 本文档说明 `microduck-hl` L2 分层架构、C11 控制器 ABI 契约、统一 Python 工具链与新策略的接入规范。历史阶段性研究源码与原始多 GB 轨迹数据已永久固化在只读 Git 标签 [`archive/research-20270102`](https://github.com/DesertsP/microduck_hl/tree/archive/research-20270102) 中，主工程仓库保持零历史研究反向依赖。
 

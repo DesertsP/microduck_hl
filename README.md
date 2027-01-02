@@ -153,6 +153,6 @@ uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 
 ## 复核与许可
 
-[文档与版本索引](docs/INDEX.md) · [评测与复现](docs/REPRODUCE.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [真机适配](real/README.md)
+[文档与版本索引](docs/INDEX.md) · [项目架构](docs/ARCHITECTURE.md) · [评测与复现](docs/REPRODUCE.md) · [策略来源](docs/POLICY_PROVENANCE.md) · [真机适配](real/README.md)
 
 原创内容采用 [MIT + NO CLAUDE（MITNC-1.0）](LICENSE)，许可限制特定使用主体，按源码可见项目说明。第三方代码与机器人几何另有许可，见 [NOTICE](NOTICE) 和[参考来源](docs/references.md)。

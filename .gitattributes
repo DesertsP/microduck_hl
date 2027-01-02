@@ -1,1 +1,14 @@
 * text=auto eol=lf
+
+# Mark large binary and archived research artifacts cleanly for Git diffs and GitHub stats.
+*.bin binary
+*.gz binary
+*.npz binary
+*.npy binary
+*.stl binary
+*.mp4 binary
+*.gif binary
+*.webp binary
+research/** linguist-vendored
+sim/frozen_env.py linguist-generated=true
+sim/frozen_actions.py linguist-generated=true

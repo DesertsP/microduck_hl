@@ -1,11 +1,12 @@
 # Microduck-HL 文档索引
 
-[中文首页](../README.md) · [English overview](../README.en.md) · [复现指南 / Reproduction](REPRODUCE.md)
+[中文首页](../README.md) · [English overview](../README.en.md) · [项目架构指南](ARCHITECTURE.md) · [大文件治理](ARCHIVE_POLICY.md) · [复现指南 / Reproduction](REPRODUCE.md)
 
 ## 从目标出发
 
 | 我想做什么 | 从哪里开始 |
 |---|---|
+| 了解代码分层架构、C ABI 头文件与统一 CLI | [项目架构指南](ARCHITECTURE.md) · [大文件与归档治理](ARCHIVE_POLICY.md) · [研究归档总览](../research/README.md) |
 | 在 MuJoCo 中跑一步、看动作或导出视频 | [仿真入口](../sim/README.md) · [动作回放与渲染](../sim/ACTIONS.md) |
 | 读控制算法与参数 | [首轮策略包](../policies/README.md) · [开发版控制原理](controller.md) · [策略来源](POLICY_PROVENANCE.md) |
 | 了解 AI 如何改进策略 | [项目原则](PRINCIPLES.md) · [LLM 使用记录](LLM_USAGE.md) · [优化日志](../research/experiment01/OPTIMIZATION_LOG.md) · [版本谱系](../research/experiment01/CONTROLLER_EVOLUTION.md) |

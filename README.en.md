@@ -1,10 +1,65 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　|　[Simulation gallery](#simulation-gallery) · [Comparison](#pure-code-vs-reinforcement-learning) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
+[中文](README.md) · **English**　|　[Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#pure-code-vs-reinforcement-learning) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
 
-Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). We applied the article’s idea of heuristic learning to a biped, letting an AI coding agent rewrite the motion policy in response to simulation feedback. **Could a pure C controller match or beat Microduck’s original reinforcement learning policy on walking stability?**
+Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). Every 20 ms, a C controller decides how to move an 820 g biped. We let an AI agent revise the code after each round of MuJoCo tests and compared it with the robot’s original reinforcement learning policy (RL).
 
-We gave the agent [12 hours](docs/night-01.md) to study how an 820 g Microduck HD1910 takes a step, turns and stops in MuJoCo. It revised the controller autonomously and tested its changes on fresh virtual robots. The resulting policy computes an action every 20 ms using [C code](policies/night01_main/controller.c) and a [table of constants](policies/README.md). **It runs without neural networks, ONNX Runtime or cloud services.**
+**Fusion completed 3,370 of 4,032 simulated 24-second tasks, 436 more than its predecessor soft.** The two controllers recorded almost identical first-fall counts under pushes. The difference came after a fall, when the robot had to regain balance, step and finish the original task.
+
+[Three-way replay](fusion/replay.html) · [Dashboard](fusion/dashboard.html) · [Blind evaluation](fusion/REPORT.md) · [C controller](fusion/README.md)
+
+## Milestones
+
+| Milestone | Observation | What changed |
+|---|---|---|
+| [First hour](experiment01/MILESTONES.md) | The robot walked straight in simulation under pure C control. | It showed less lateral drift than the original neural network on the same test. |
+| [First hardware deployment](experiment01/P0.md) | It worked on the first try. The robot stood without support and then walked steadily forward under joystick control. | The operator couldn’t steer yet. Backward steps, sidesteps and turns became the next priorities. |
+| [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Separate endurance and start-stop tests accounted for [all nine falls](experiment01/FAILURES.md) in 7,168 C trials. |
+| [q09 hardware trial](terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [G37 + RR01](v2/g37/README.md) recorded 37.6% fewer falls than q09 in 10,552 paired simulations. |
+| [Push recovery with soft](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against RL. First falls dropped from 51.95% with G37 + RR01 to 24.26% with soft. RL still led at the two lightest levels. |
+| [User review of the replay](advance/journey.html) | A user noticed RL getting back up while the C robot lay still. The seven-second replay omitted the C get-up service. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for soft and 1.52 s for RL. |
+| [Fusion](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. |
+
+## Pure code vs reinforcement learning
+
+**Fusion blind evaluation · 672 virtual robots, six tasks each.** Tasks covered sustained motion, a second push, stopping and cancellation. Sustained motion required measurable progress and a stable finish. Stops and cancellations required a stable halt. Native RL ran without an external wait for get-up permission.
+
+| Metric | soft | Fusion | RL |
+|---|---:|---:|---:|
+| Full task success | 72.77% | **83.58%** | 67.93% |
+| Kept walking or turning after a fall when required | 66.30% | **87.88%** | 56.05% |
+| Repeat falls after getting upright, excluding second pushes | 2.84% | **0.61%** | 0% |
+| Median time from fall to upright | 3.80 s | **2.50 s** | 1.54 s |
+
+**How fast was the get-up itself?** In 252 separate trials, all controllers took over at clearance with identical fallen poses and action histories. Median times for soft, Fusion and RL were **2.78, 1.41 and 1.38 s**, respectively, across 250, 252 and 251 successful recoveries.
+
+**Did Fusion prevent more falls?** In a separate set of 27,216 moving push trials, soft, Fusion and RL recorded 6,525, 6,522 and 8,091 falls. Fusion beat RL at seven levels, tied at one and recorded four more falls at 0.24 N·s.
+
+**Backward walking is the next priority.** Fusion passed 1,030 of 1,172 trials. We checked foot changes and slip and required at least 40% of commanded progress both after standing up and in the final four seconds. Backward motion accounted for 74 of 142 failures. Checking only one second of progress, a stable finish and no repeat fall would yield 99.06%, hiding late slowdowns.
+
+<details>
+<summary>First benchmark · night01_main · 7,168 runs per policy</summary>
+
+**The C controller tracked a straighter path and stopped sooner on short walks. The original ONNX policy fell less often across seven core tasks.** In 7,168 runs per policy, ONNX recorded **zero falls**. The C controller recorded **nine**, four on 10 m walks and five during repeated starts and stops.
+
+The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared the frozen `night01_main` controller with velstand ONNX at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
+
+| Dimension | Metric | Pure C | Original ONNX |
+|---|---|---:|---:|
+| Capability | Basic walking completed | 1,024 / 1,024 | 1,017 / 1,024 |
+| Capability | Median forward distance in 4 s | 503.7 mm | 460.2 mm |
+| Capability | Median average forward speed including startup | 0.126 m/s | 0.115 m/s |
+| Motion quality | P95 absolute lateral drift at the end | 48.5 mm | 224.2 mm |
+| Motion quality | P95 absolute heading change | 5.89° | 52.03° |
+| Motion quality | P95 stopping distance | 32.0 mm | 44.1 mm |
+| Control requests | Runs with out-of-range requests before clipping | 0 / 1,024 | 51 / 1,024 |
+| Control requests | P95 peak frame-to-frame joint target change after clipping | 22.35° | 21.91° |
+
+Basic walking requires a timely start, at least four effective foot alternations, at least 0.32 m of forward travel and a stable stop. Drift and heading are reported separately. P95 means the 95th percentile. For target changes we take the largest absolute change across joints and adjacent frames per run, then compute P95 across runs. [Control targets](experiment01/engine.c#L125-L144) do not measure physical joint motion or hardware loads.
+
+[Official V1 scoring](experiment01/evidence/official01_walk.md) combined direction, stopping and request compliance. The table separates them using the [post-hoc V2 analysis](experiment01/V2_COMPARISON.md), with speed and target changes calculated from the same [archived runs](experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz). No new blind trials were run and the original scores stand.
+
+</details>
 
 ## Simulation gallery
 
@@ -52,32 +107,13 @@ On the same nominal robot, the longest continuous hold at 25–35 mm of right-fo
 
 </details>
 
-## Pure code vs reinforcement learning
-
-**The C controller tracked a straighter path and stopped sooner on short walks. The original ONNX policy fell less often across seven core tasks.** In 7,168 runs per policy, ONNX recorded **zero falls**. The C controller recorded **nine**, four on 10 m walks and five during repeated starts and stops.
-
-The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared the frozen `night01_main` controller with velstand ONNX at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
-
-| Dimension | Metric | Pure C | Original ONNX |
-|---|---|---:|---:|
-| Capability | Basic walking completed | 1,024 / 1,024 | 1,017 / 1,024 |
-| Capability | Median forward distance in 4 s | 503.7 mm | 460.2 mm |
-| Capability | Median average forward speed including startup | 0.126 m/s | 0.115 m/s |
-| Motion quality | P95 absolute lateral drift at the end | 48.5 mm | 224.2 mm |
-| Motion quality | P95 absolute heading change | 5.89° | 52.03° |
-| Motion quality | P95 stopping distance | 32.0 mm | 44.1 mm |
-| Control requests | Runs with out-of-range requests before clipping | 0 / 1,024 | 51 / 1,024 |
-| Control requests | P95 peak frame-to-frame joint target change after clipping | 22.35° | 21.91° |
-
-Basic walking requires a timely start, at least four effective foot alternations, at least 0.32 m of forward travel and a stable stop. Drift and heading are reported separately. P95 means the 95th percentile. For target changes we take the largest absolute change across joints and adjacent frames per run, then compute P95 across runs. [Control targets](experiment01/engine.c#L125-L144) do not measure physical joint motion or hardware loads.
-
-[Official V1 scoring](experiment01/evidence/official01_walk.md) combined direction, stopping and request compliance. The table separates them using the [post-hoc V2 analysis](experiment01/V2_COMPARISON.md), with speed and target changes calculated from the same [archived runs](experiment01/checkpoints/formal01/data/official01/stats.jsonl.gz). No new blind trials were run and the original scores stand.
-
 ## Hardware progress
 
 [On one HD1910 running q08](real/Q08.md), the robot responded to forward, reverse, lateral and turning commands. The controller wrote 5,961 walking frames across three sessions. No external trajectory or matched hardware baseline was available to establish speed, distance or fall rate.
 
 [Field observations with q09](terrain/FIELD.md) suggest steady forward walking on wood. Walking on mats, standing from sitting and starting to reverse remain fall risks. See the [terrain study](terrain/README.md).
+
+[Two q12 backward falls during sit-to-stand](brake/CALIBRATION.md) tested whether the simulator could predict the motion. A local fit reproduced the first event but accelerated too early on the second.
 
 ## Run a simulation
 
@@ -122,7 +158,7 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 |---|---|---|
 | Walking and reversing | Across 10,552 cases, G37 + RR01 reduced falls by 37.6% relative to q09. RR01 added 24 passes over G37 alone with no additional falls. | [Controller](v2/g37/original/merged.c) · [Integration tests](v2/g37/README.md) · [Reverse study](rr/README.md) |
 | Rising from a seat and braking | Two offline C candidates are compared with sitstand ONNX under the original and matched handoffs. The analysis tracks pitch rate, double support and stability after walking resumes. | [Sit-to-stand](q13/README.md) · [Braking](brake/MECHANISM.md) · [Calibration](brake/CALIBRATION.md) |
-| **Fusion lifecycle study** | In 4,032 simulated tasks, success rose from 72.77% with soft to **83.58%**. Repeat falls without a second push fell from 2.84% to 0.61%. Fusion matched or beat RL at 8 of 9 impulse levels. Strict resumption reached 87.88%, and seated trials had 14 more falls. The default controller is unchanged. | [Dashboard](fusion/dashboard.html) · [Replay](fusion/replay.html) · [Blind evaluation](fusion/REPORT.md) · [C export](fusion/README.md) |
+| Fusion sit-to-walk | Across 3,456 trials, Fusion recorded 170 falls against 156 for earlier + soft. | [Results](fusion/REPORT.md) · [Reward analysis](fusion/REWARDS.md) |
 | Balance under disturbance (previous soft study) | Across 27,216 matched trials, fall rates were 51.95% for G37 + RR01, 24.26% for the C candidate and 29.78% for RL. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
 | Getting up and resuming motion (previous soft study) | In 365 trials where all three fell, the C candidate and RL returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
 | Sit-to-stand | In 2,688 cases, V5, V6 and the original ONNX policy fell 149, 133 and 39 times respectively. V6 completed 93.86% of cases and ONNX completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
@@ -134,7 +170,6 @@ Relative to q09, the combined walking policy still had [two new falls](v2/g37/or
 In the [first-round report](experiment01/REPORT.md), both main short walks passed and all four endurance tasks missed the [formal criteria](docs/acceptance.current.md).
 
 - **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched original baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. In 24 trials, the controller did not confirm stability in time. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
-- **Policy origins.** Our long-term goal is [0 NN, 0 RL](docs/PRINCIPLES.md). The controller runs independently of neural networks. During development we fitted some feedback for walking, sitting and standing, and rolling from ONNX demonstrations. Both kicks reused teacher-derived balance feedback. The full development history has yet to receive a separate 0 RL audit.
 
 ### Two walks with the same policy
 

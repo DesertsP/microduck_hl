@@ -1,6 +1,6 @@
 """No-prior-walk long-window interface contrast with matched sit prehistory."""
-from . import compat as X,continuation as T
 from .holdout import *
+from . import compat as X,continuation as T
 def init():
     # Load the frozen pair in separate DLLs with no supervisor integration.
     with patch.object(T,'setup_locked',lambda lock,profile:X.setup()):
@@ -30,7 +30,9 @@ def assess(k):
     return summary(k,g)
 def launch(n,count):
     sys.path.insert(0,str(DIR.parent))
-    d=OUT/'compat_long01';d.mkdir(exist_ok=False)
+    d=OUT/'compat_long01'
+    if d.exists():assert not any(d.iterdir())
+    else:d.mkdir()
     keys=[k for k in T.make_keys(15220000,count,'long')if not k[2]]
     meta=stamp(d.name,keys,DIR/'freeze','original')
     meta.update(advance=X.inspect()[1],revision=X.REV,script=fingerprint(__file__),names=NAMES+['locked','teacher_joint_advance','student_advance','locked_advance'])

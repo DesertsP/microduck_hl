@@ -1,0 +1,57 @@
+{
+  "controller_ms": 20,
+  "physics_ms": 5,
+  "lease_ms": 100,
+  "actors": [
+    "execution",
+    "q12",
+    "frozen",
+    "manual"
+  ],
+  "profiles": {
+    "execution": {
+      "scale": 1,
+      "head": 0.5,
+      "legs": 0.7
+    },
+    "q12": {
+      "scale": 1,
+      "head": 1,
+      "legs": 1
+    },
+    "frozen": {
+      "scale": 1,
+      "head": 1,
+      "legs": 1
+    },
+    "manual": {
+      "scale": 1,
+      "head": 1,
+      "legs": 1
+    }
+  },
+  "files": {
+    "fusion_manual/run.py": "e796e4182079979979c15604cf99cda28044c4c54f97fbc065d5919bfe4a2ab0",
+    "fusion_manual/manual.c": "30d2a71eeb431fa388e12ec49cee4cd45c4c22a6f0ab6a78036fc6cd8fb28505",
+    "fusion_manual/bench.c": "22e876286b733efd08b99f35e064e16a71a5db72a134e393efd54b5f69367ce5",
+    "fusion/frozen/lock.json": "f96f27ef2501ac11839f60bba289f4f4c13e42d83a1f860f73c68b357af89c81",
+    "v2/g37/original/lock.json": "1c11ed161b8a790d2e77e1bce9de517d98cab14ec8edbf49652fafca37a0d087",
+    "impulse/world.py": "cc479b8e6defd985f571be77e2c242a0f6f3a9662e28adfe862380dd04e72731",
+    "sim/frozen_env.py": "3332dd6ff08e707abb122a1b4dff5de8622d79e026835ecd7db6f0c28af85bd8",
+    "sim/physics.json": "774801df45376fffb80aa61336deeda8b8ee1317e06813993774fc9ed082d3d8",
+    "policies/night01_main/constants.bin": "3e701ad5608849635a665de130975db33573feb67e2eaabb2c196a6f5af3d437",
+    "terrain/contact.py": "66c06504be766ff6c2dea8d2bd81fd2dccf797b0e8125d5c8b1f162357dc3e91"
+  },
+  "engine": "0ede5490240f6ecc967caeb8197b409cfe0ce387cb554492c41fcc1f4cf713cc",
+  "q12": "23a8f4b16298b00ddeb87424b20d08119972c7d048b4a936a4085309e9491f1c",
+  "walk": "1cbf8730eadd75a5704332c9f3c10f60bfa9412135b907831c9dbd731ce1795f",
+  "sit": "1c94934c6421ec72ed48079cea74966868a7a59f7d732e0207d0f7bdaeed3c50",
+  "contracts": {
+    "walk": "0e645c9298997e2266538bfef68a8fcb3c70d6a4a4a62d64dc5a5c9d52651067",
+    "sitstand": "fcd3b944a0bd6314daa4f27a050817e3e189e36fc30687cc1623ed7a6700aaef"
+  },
+  "mujoco": "4.2.0",
+  "onnxruntime": "1.32.0",
+  "numpy": "2.5.5",
+  "jobs_hash": "5146be6fd9c4696a3c5ee77b1a976167cb557187c17cba749b6331b8ac4ab17e"
+}

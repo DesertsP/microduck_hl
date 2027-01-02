@@ -62,3 +62,5 @@ node advance/panel_check.js
 - [长窗回放](journey.html) 使用浏览器本地 gzip 解压和 WebGL。可核对 [回放索引](journey/gallery.csv) 中的逐条轨迹、控制和指令摘要。动画不用于重新评分。长窗条件与旧 7 秒步行入口不同，只有相同场景内三方可按同条件对比。
 
 最后一行是可选的 Node 看板检查，覆盖双轨 42 种筛选及 9 种长窗分组。halt_check 不带参数只核查归档，包含对两种启发式撤销后旧任务重发的轨迹一致性断言。
+
+独立复跑全部长窗三方条件可用 `& $py -B -u -m advance.journey_recheck 10`。该命令反转条件与策略顺序，另写 journey/recheck.json，建议在独立副本上复跑。

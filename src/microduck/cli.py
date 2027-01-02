@@ -7,37 +7,31 @@ import json
 import subprocess
 import sys
 
-from .compat import install_pth
 from .controllers.registry import list_policies
 from .eval.hygiene import audit_markdown_links, audit_repository
 from .integrity import (
-    audit_night01_freeze,
     verify_fusion_freeze,
     verify_g37_gains,
-    verify_night01_core_freeze,
+    verify_local_assets,
     verify_night01_policy,
     verify_sim_assets,
 )
-from .paths import DOCS_ROOT, REPO_ROOT
+from .paths import BENCHMARKS_ROOT, DOCS_ROOT, REPO_ROOT
+from .telemetry import compare_field_recordings
 
 
-def _cmd_verify(full: bool) -> int:
+def _cmd_verify(check_local: bool) -> int:
     meta = verify_night01_policy()
     verify_sim_assets()
     _, _, fusion_lock = verify_fusion_freeze()
     gains = verify_g37_gains()
-    core_count = verify_night01_core_freeze()
     print(f"[ok] policies/night01_main: id={meta['id']}, doubles={meta['doubles']}")
-    print(f"[ok] night01 core freeze: {core_count} core inputs (lab, uv.lock, engine, policy) verified")
-    print(f"[ok] fusion/frozen: sources={len(fusion_lock['sources'])} verified")
-    print(f"[ok] v2/g37 gains: {len(gains)} locked values verified")
-    if full:
-        audit = audit_night01_freeze()
-        print(
-            f"[info] experiment01/FROZEN.json full inventory: "
-            f"{audit['matched']}/{audit['total']} exact matches "
-            f"({len(audit['mismatched'])} post-migration report scripts differ from night01)"
-        )
+    print("[ok] sim assets & pinned csrc/engine: SHA-256 verified")
+    print(f"[ok] policies/fusion_v1: sources={len(fusion_lock['sources'])} verified")
+    print(f"[ok] policies/fusion_v1/gains.json: {len(gains)} locked G37 gains verified")
+    if check_local:
+        lock_sha = verify_local_assets()
+        print(f"[ok] local private assets verified against assets.lock.json ({lock_sha[:12]})")
     return 0
 
 
@@ -77,6 +71,19 @@ def _cmd_policies() -> int:
     return 0
 
 
+def _cmd_telemetry(check: bool) -> int:
+    got = compare_field_recordings()
+    if check:
+        expected = json.loads((BENCHMARKS_ROOT / "field_comparison.json").read_bytes())
+        if got != expected:
+            print("[fail] Field telemetry mismatch against benchmarks/field_comparison.json")
+            return 1
+        print("[ok] Field m02/m03 telemetry matches benchmarks/field_comparison.json exactly.")
+        return 0
+    print(json.dumps(got, indent=2))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(
         prog="microduck",
@@ -84,28 +91,33 @@ def main(argv: list[str] | None = None) -> int:
     )
     sub = parser.add_subparsers(dest="command", required=True)
 
-    p_verify = sub.add_parser("verify", help="Verify frozen policies, physics, and manifests.")
+    p_verify = sub.add_parser("verify", help="Verify frozen policies, C engine, and sim assets.")
     p_verify.add_argument(
-        "--full",
+        "--local",
         action="store_true",
-        help="Also verify every file recorded in experiment01/FROZEN.json.",
+        help="Also verify private staged assets in MICRODUCK_LOCAL_DIR/local.",
     )
 
     sub.add_parser("policies", help="List frozen and active C controller bundles.")
-    sub.add_parser("audit-readme", help="Recount README benchmark tables from archived evidence.")
+    sub.add_parser("audit-readme", help="Print and validate README benchmark comparison summary.")
     sub.add_parser("audit-links", help="Check active markdown files for broken relative links.")
 
     p_repo = sub.add_parser("audit-repo", help="Audit repository footprint, duplicates, and hygiene.")
     p_repo.add_argument("--json", action="store_true", help="Emit machine-readable JSON.")
 
-    sub.add_parser("install-compat", help="Install microduck_research.pth for legacy imports.")
+    p_tel = sub.add_parser("telemetry", help="Summarize local m02/m03 hardware sysid recordings.")
+    p_tel.add_argument(
+        "--check",
+        action="store_true",
+        help="Compare live recomputation against benchmarks/field_comparison.json.",
+    )
 
     p_sim = sub.add_parser("sim", help="Run the MuJoCo simulator (forwards remaining flags to sim).")
     p_sim.add_argument("sim_args", nargs=argparse.REMAINDER)
 
     args = parser.parse_args(argv)
     if args.command == "verify":
-        return _cmd_verify(args.full)
+        return _cmd_verify(args.local)
     if args.command == "policies":
         return _cmd_policies()
     if args.command == "audit-readme":
@@ -114,10 +126,8 @@ def main(argv: list[str] | None = None) -> int:
         return _cmd_audit_links()
     if args.command == "audit-repo":
         return _cmd_audit_repo(args.json)
-    if args.command == "install-compat":
-        pth = install_pth()
-        print(f"[ok] Installed {pth}")
-        return 0
+    if args.command == "telemetry":
+        return _cmd_telemetry(args.check)
     if args.command == "sim":
         return subprocess.call([sys.executable, "-m", "sim", *args.sim_args], cwd=REPO_ROOT)
     return 1

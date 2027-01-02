@@ -1,0 +1,21 @@
+{
+  "archive_tag": "archive/research-20270102",
+  "source_path": "research/v2/g37/original/lock.json",
+  "source_lock_sha256": "1c11ed161b8a790d2e77e1bce9de517d98cab14ec8edbf49652fafca37a0d087",
+  "gains": [
+    0.32,
+    0.107,
+    0.012,
+    0.78,
+    0.71,
+    0.82,
+    0.044,
+    0.85,
+    0.41,
+    0.22,
+    0.44,
+    0.124
+  ],
+  "constants_policy": "night01_main",
+  "constants_sha256": "3e701ad5608849635a665de130975db33573feb67e2eaabb2c196a6f5af3d437"
+}

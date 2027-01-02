@@ -75,12 +75,12 @@ class RepoAuditReport:
 
 
 def audit_markdown_links(repo_root: Path | None = None) -> list[LinkIssue]:
-    """Verify every relative markdown link outside ``research/`` and frozen historical specs."""
+    """Verify every relative markdown link outside frozen historical specification files."""
     root = (repo_root or REPO_ROOT).resolve()
     issues: list[LinkIssue] = []
     for md in sorted(root.rglob("*.md")):
         rel = md.relative_to(root).as_posix()
-        if rel.startswith(("research/", ".venv/", "sim/.venv/", "local/", "runs/")):
+        if rel.startswith((".venv/", "sim/.venv/", "local/", "runs/")):
             continue
         if rel in FROZEN_MARKDOWN:
             continue
@@ -125,8 +125,8 @@ def audit_repository(repo_root: Path | None = None) -> RepoAuditReport:
 
         is_active_py = (
             rel.endswith(".py")
-            and not rel.startswith(("research/", "third_party/"))
-            and rel not in {"src/microduck/compat.py", "src/microduck/paths.py", "src/microduck/eval/hygiene.py"}
+            and not rel.startswith("third_party/")
+            and rel not in {"src/microduck/paths.py", "src/microduck/eval/hygiene.py"}
         )
         if is_active_py:
             text = fp.read_text("utf-8", errors="replace")

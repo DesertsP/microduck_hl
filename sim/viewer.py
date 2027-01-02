@@ -5,7 +5,7 @@ import time
 import mujoco as mj
 import numpy as np
 
-from .frozen_env import Sim
+from microduck.sim_engine.core import Sim
 
 
 class Recorded(Sim):

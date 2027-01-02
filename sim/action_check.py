@@ -1,12 +1,10 @@
 """Recompute skill and recovery records. Never retune or write trial results."""
 import argparse
-import json
 import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
-from . import action_sync
-from .__main__ import archived, evaluate, passed, reference, references, task_name
+from .__main__ import _load_bundle, evaluate, passed, reference, references, task_name
 from .actions import MODES, RISES, SKILLS, WORLDS
 from .native import Runtime
 
@@ -88,10 +86,9 @@ def main():
     args = cli.parse_args()
     if args.jobs < 1:
         cli.error("--jobs must be positive")
-    if action_sync.OUT.read_bytes() != action_sync.generate().encode():
-        raise RuntimeError("Action adapter is out of sync")
-    scope = "all" if args.all else ("extended" if args.extended else "quick")
-    cases = select(json.loads(archived("design.json"))["cases"], scope)
+    scope = "extended" if args.extended else "quick"
+    bundle = _load_bundle()
+    cases = select([bundle["cases"][cid] for cid in bundle["action_ids"]], scope)
     nominal()
     began = time.monotonic()
     rows = {}

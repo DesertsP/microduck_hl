@@ -46,7 +46,7 @@ def main():
     try:
         from .movie import render
     except ImportError:
-        cli.error("Use uv run --project sim --locked --extra video python -m sim.gallery")
+        cli.error("Use uv run --locked --extra video python -m sim.gallery")
     folder = args.output
     if folder is None:
         folder = Path("runs/gallery")

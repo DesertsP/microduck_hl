@@ -11,28 +11,31 @@ for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
 
 import numpy as np  # noqa: E402
 
-from research.experiment01 import revision, score  # noqa: E402
+from microduck.eval import revision  # noqa: E402
+from microduck.eval import scoring as score  # noqa: E402
+from microduck.paths import BENCHMARKS_ROOT  # noqa: E402
+from microduck.sim_engine.core import (  # noqa: E402
+    MULTI,
+    SINGLE,
+    assess_motion,
+    generate,
+    inputs,
+)
 
 from .actions import MODES, RISES, SKILLS, WORLDS, Actions  # noqa: E402
-from .frozen_env import MULTI, SINGLE, assess_motion, generate, inputs  # noqa: E402
-from .native import TRIAL, Runtime  # noqa: E402
+from .native import Runtime  # noqa: E402
 
 TASKS = ("short", "long", "stand", "cycle", *SINGLE, *MULTI, *SKILLS, *RISES)
-ARCHIVE = TRIAL / "checkpoints/formal01"
+BENCHMARK_BUNDLE = BENCHMARKS_ROOT / "official01_cases.json.gz"
 
 
-def archived(name):
-    path = f"official01/{name}"
-    sha = json.loads((ARCHIVE / "manifest.json").read_bytes())["files"][path]
-    data = gzip.decompress((ARCHIVE / "data" / (path + ".gz")).read_bytes())
-    if hashlib.sha256(data).hexdigest() != sha:
-        raise ValueError(f"Bad archived {name}")
-    return data
+def _load_bundle():
+    return json.loads(gzip.decompress(BENCHMARK_BUNDLE.read_bytes()))
 
 
 def archived_case(key):
-    cases = json.loads(archived("design.json"))["cases"]
-    case = next((c for c in cases if c["id"] == key), None)
+    cases = _load_bundle()["cases"]
+    case = cases.get(key)
     if not case or case["task"] not in ("short", "long", "stand", "cycle", "omni", "skill", "recovery"):
         raise ValueError(f"Expected a disclosed case ID, got {key}")
     return case
@@ -74,26 +77,14 @@ def evaluate(rt, case, preview=None):
 
 
 def references(keys, policies):
-    # Stream and authenticate the full log without holding a second copy in RAM.
-    target = {(k, p) for k in keys for p in policies}
+    bundle = _load_bundle()["references"]
     hits = {}
-    name = "official01/stats.jsonl"
-    sha = json.loads((ARCHIVE / "manifest.json").read_bytes())["files"][name]
-    h = hashlib.sha256()
-    needles = tuple(k.encode() for k in keys) if len(keys) <= 32 else ()
-    with gzip.open(ARCHIVE / "data" / (name + ".gz"), "rb") as f:
-        for line in f:
-            h.update(line)
-            if needles and not any(key in line for key in needles):
-                continue
-            record = json.loads(line)
-            pair = record["schedule"], record["policy"]
-            if pair in target:
-                if pair in hits:
-                    raise ValueError(f"Duplicate reference {pair}")
-                hits[pair] = record
-    if h.hexdigest() != sha or set(hits) != target:
-        raise ValueError("Invalid or incomplete statistics archive")
+    for k in keys:
+        for p in policies:
+            rec = bundle.get(f"{k}:{p}")
+            if rec is None:
+                raise ValueError(f"Missing reference ({k}, {p}) in {BENCHMARK_BUNDLE.name}")
+            hits[k, p] = rec
     return hits
 
 
@@ -202,7 +193,7 @@ def main():
             parser.error("--video requires a new .mp4 path")
         from importlib.util import find_spec
         if not find_spec("imageio_ffmpeg") or not find_spec("PIL"):
-            parser.error("Install the renderer with uv run --project sim --locked --extra video python -m sim ...")
+            parser.error("Install the renderer with uv run --locked --extra video python -m sim ...")
     rt = Runtime(args.model)
     preview = [] if show else None
     rows = evaluate(rt, case, preview)

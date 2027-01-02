@@ -1,13 +1,13 @@
-"""Integrity checks and an isolated CPU build via ``microduck.compiler`` and ``microduck.integrity``."""
+"""Integrity checks and isolated CPU builds backed by ``microduck`` core modules."""
 
 from __future__ import annotations
 
 import ctypes as ct
-import platform  # noqa: F401 - re-exported for legacy research callers
+import platform  # noqa: F401 - kept for callers inspecting host platform via sim.native
 import sys
 from pathlib import Path
 
-import mujoco as mj  # noqa: F401 - re-exported for legacy research callers
+import mujoco as mj  # noqa: F401 - kept for callers inspecting MuJoCo version via sim.native
 import numpy as np
 
 from microduck.compiler import (
@@ -19,15 +19,13 @@ from microduck.compiler import (
 from microduck.integrity import PHYSICS_SHA256 as PHYSICS  # noqa: F401
 from microduck.integrity import verify_file_sha256 as checked
 from microduck.integrity import verify_sim_assets as verify
-from microduck.paths import EXPERIMENT01_ROOT, NIGHT01_POLICY_ROOT, REPO_ROOT, SIM_ROOT
-
-from .frozen_env import Sim, callback
+from microduck.paths import ENGINE_CSRC_ROOT, NIGHT01_POLICY_ROOT, REPO_ROOT, SIM_ROOT
+from microduck.sim_engine.core import Sim, callback
 
 HERE = SIM_ROOT
 ROOT = REPO_ROOT
-TRIAL = EXPERIMENT01_ROOT
 PKG = NIGHT01_POLICY_ROOT
-ENGINE = TRIAL / "engine.c"
+ENGINE = ENGINE_CSRC_ROOT / "engine.c"
 
 
 def shared_library() -> Path:

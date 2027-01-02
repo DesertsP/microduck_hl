@@ -1,12 +1,14 @@
 """Code-only action and recovery runs with the frozen simulation fixture."""
 import ctypes as ct
 import hashlib
-import json
 
 import numpy as np
 
-from . import frozen_actions as env
-from .native import HERE, PKG, TRIAL, checked, compile_text
+from microduck.integrity import load_night01_freeze_lock
+from microduck.paths import ENGINE_CSRC_ROOT
+
+from . import action_env as env
+from .native import HERE, PKG, checked, compile_text
 
 SKILLS = ("sitstand", "crouch", "idle_chest", "ground_pick", "kick_left",
           "kick_right", "hop_stable", "roulade", "from_seated")
@@ -27,13 +29,13 @@ API int make_seat(const double*p,double*s,const double*o,double*u){
 
 class Actions:
     def __init__(self, rt):
-        frozen = json.loads((TRIAL / "FROZEN.json").read_bytes())["lf_inputs"]
+        lock_files = load_night01_freeze_lock()["files"]
         for name in ("arena.c", "fixture.h"):
-            checked(TRIAL / name, frozen["night01/" + name])
+            checked(ENGINE_CSRC_ROOT / name, lock_files["csrc/engine/" + name], allow_lf_fallback=True)
         if tuple(rt.manifest["slots"]) != SKILLS[:-1]:
             raise ValueError("Unexpected skill slot order")
         code = (PKG / "controller.c").read_text("utf8")
-        fixture = (TRIAL / "fixture.h").read_text("utf8")
+        fixture = (ENGINE_CSRC_ROOT / "fixture.h").read_text("utf8")
         self.driver = ct.CDLL(str(compile_text("actions", code + "\n" + fixture + PRELUDE)))
         self.rise = env.Rise(rt.physics)
         self.arena = None

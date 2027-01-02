@@ -1,50 +1,50 @@
 # Microduck-HL · Code Is the Policy
 
-[中文](README.md) · **English**　|　[Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#pure-code-vs-reinforcement-learning) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
+[中文](README.md) · **English**　|　[Milestones](#milestones) · [Simulation gallery](#simulation-gallery) · [Comparison](#code-policy-vs-nn-policy) · [Hardware](#hardware-progress) · [Quick start](#run-a-simulation) · [How it works](#how-the-controller-works) · [Docs](docs/INDEX.md)
 
-Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). Every 20 ms, a C controller decides how to move an 820 g biped. We let an AI agent revise the code after each round of MuJoCo tests and compared it with the robot’s original reinforcement learning policy (RL).
+Microduck-HL grew out of Jiayi Weng’s [Beating Neural Nets with Code](https://trinkle23897.github.io/beating-neural-nets/) ([中文](https://trinkle23897.github.io/beating-neural-nets/#zh)). Every 20 ms, **Code Policy (HL Policy)** decides how to move an 820 g biped. We let an AI agent revise the code after each round of MuJoCo tests and compared it with **NN Policy (RL Policy)**.
 
-**The robot completed 436 more tasks in the same 4,032 simulations after we changed how it got back up.** The [push recovery controller](advance/frozen/controller.c) adjusts foot placement to keep the robot upright. The [get-up and walk controller](fusion/flow.c) also lets it step as it rises. Both fell about as often when pushed, but the newer controller got up faster and fell again less often.
+**The robot completed 436 more tasks in the same 4,032 simulations after we changed how it got back up.** In the previous round, Code Policy [adjusted foot placement after a push](advance/frozen/controller.c). In this round, we also [let the robot step as it rises](fusion/flow.c). Both fell about as often when pushed, but the latest revision got up faster and fell again less often.
 
-[Three-way replay](fusion/replay.html) · [Dashboard](fusion/dashboard.html) · [Blind evaluation](fusion/REPORT.md) · [C controller](fusion/README.md)
+[Three-way replay](fusion/replay.html) · [Dashboard](fusion/dashboard.html) · [Blind evaluation](fusion/REPORT.md) · [Code Policy](fusion/README.md)
 
 ## Milestones
 
 | Milestone | Observation | What changed |
 |---|---|---|
-| [First hour](experiment01/MILESTONES.md) | The robot walked straight in simulation under pure C control. | It showed less lateral drift than the original neural network on the same test. |
+| [First hour](experiment01/MILESTONES.md) | The robot walked straight in simulation with Code Policy. | It showed less lateral drift than NN Policy on the same test. |
 | [First hardware deployment](experiment01/P0.md) | It worked on the first try. The robot stood without support and then walked steadily forward under joystick control. | The operator couldn’t steer yet. Backward steps, sidesteps and turns became the next priorities. |
-| [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Separate endurance and start-stop tests accounted for [all nine falls](experiment01/FAILURES.md) in 7,168 C trials. |
+| [After 12 hours](docs/night-01.md) | Short walks looked straight. Long walks and repeated stops exposed instability. | Separate endurance and start-stop tests accounted for [all nine falls](experiment01/FAILURES.md) in 7,168 Code Policy trials. |
 | [Testing on wood and mats](terrain/FIELD.md) | The operator saw steady forward walking on wood but falls on mats and within the first two backward steps. | We tested surfaces separately and revised reverse starts. [The revised gait](v2/g37/README.md) recorded 37.6% fewer falls than the field version in 10,552 paired simulations. |
-| [Push recovery](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against RL. First falls dropped from 51.95% with the previous gait to 24.26% with the push recovery controller. RL still led at the two lightest levels. |
-| [User review of the replay](advance/journey.html) | A user noticed RL getting back up while the C robot lay still. The seven-second replay omitted the C get-up service. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for the push recovery controller and 1.52 s for RL. |
+| [Push recovery](advance/REPORT.md) | Could the robot stay upright when pushed mid-stride? | We compared nine impulse levels against NN Policy. First falls dropped from 51.95% with the previous gait to 24.26% with Code Policy. NN Policy still led at the two lightest levels. |
+| [User review of the replay](advance/journey.html) | A user noticed NN Policy getting back up while the robot running Code Policy lay still. The seven-second replay omitted the get-up routine for Code Policy. | We connected the service and ran [24-second trials](advance/LONG.md). Across 365 shared falls, median time to upright was 3.90 s for Code Policy and 1.52 s for NN Policy. |
 | [Getting up and walking again](fusion/RECORD.md) | A robot could fall again after getting upright or stop after a few steps. | We optimized balance, impact protection, get-up and resumption together, allowing steps during the rise and scoring actual progress on the original task. |
 
-## Pure code vs reinforcement learning
+## Code Policy vs NN Policy
 
-**Blind evaluation · 672 virtual robots, six tasks each.** Tasks covered sustained motion, a second push, stopping and cancellation. Sustained motion required measurable progress and a stable finish. Stops and cancellations required a stable halt. Native RL ran without an external wait for get-up permission.
+**Blind evaluation · 672 virtual robots, six tasks each.** Tasks covered sustained motion, a second push, stopping and cancellation. Sustained motion required measurable progress and a stable finish. Stops and cancellations required a stable halt. NN Policy ran without an external wait for get-up permission.
 
-| Metric | [Push recovery](advance/frozen/controller.c) | [Get-up and walk](fusion/flow.c) | Original neural network |
+| Metric | [Code Policy](advance/frozen/controller.c) (previous) | [Code Policy](fusion/flow.c) (current) | NN Policy |
 |---|---:|---:|---:|
 | Full task success | 72.77% | **83.58%** | 67.93% |
 | Kept walking or turning after a fall when required | 66.30% | **87.88%** | 56.05% |
 | Repeat falls after getting upright, excluding second pushes | 2.84% | **0.61%** | 0% |
 | Median time from fall to upright | 3.80 s | **2.50 s** | 1.54 s |
 
-**How fast was the get-up itself?** In 252 separate trials, all controllers took over at clearance with identical fallen poses and action histories. Median times for the push recovery controller, the new controller and RL were **2.78, 1.41 and 1.38 s**, respectively, across 250, 252 and 251 successful recoveries.
+**How fast was the get-up itself?** In 252 separate trials, all controllers took over at clearance with identical fallen poses and action histories. Median times for Code Policy (previous), Code Policy (current) and NN Policy were **2.78, 1.41 and 1.38 s**, respectively, across 250, 252 and 251 successful recoveries.
 
-**Did the new controller prevent more falls?** In a separate set of 27,216 moving push trials, the push recovery controller, the new controller and RL recorded 6,525, 6,522 and 8,091 falls. The new controller beat RL at seven levels, tied at one and recorded four more falls at 0.24 N·s.
+**Did the revised Code Policy prevent more falls?** In a separate set of 27,216 moving push trials, Code Policy (previous), Code Policy (current) and NN Policy recorded 6,525, 6,522 and 8,091 falls. The revised Code Policy beat NN Policy at seven levels, tied at one and recorded four more falls at 0.24 N·s.
 
-**Backward walking is the next priority.** The new controller passed 1,030 of 1,172 trials. We checked foot changes and slip and required at least 40% of commanded progress both after standing up and in the final four seconds. Backward motion accounted for 74 of 142 failures. Checking only one second of progress, a stable finish and no repeat fall would yield 99.06%, hiding late slowdowns.
+**Backward walking is the next priority.** The revised Code Policy passed 1,030 of 1,172 trials. We checked foot changes and slip and required at least 40% of commanded progress both after standing up and in the final four seconds. Backward motion accounted for 74 of 142 failures. Checking only one second of progress, a stable finish and no repeat fall would yield 99.06%, hiding late slowdowns.
 
 <details>
 <summary>First benchmark · 7,168 runs per policy</summary>
 
-**The C controller tracked a straighter path and stopped sooner on short walks. The original ONNX policy fell less often across seven core tasks.** In 7,168 runs per policy, ONNX recorded **zero falls**. The C controller recorded **nine**, four on 10 m walks and five during repeated starts and stops.
+**Code Policy tracked a straighter path and stopped sooner on short walks. NN Policy fell less often across seven core tasks.** In 7,168 runs per policy, NN Policy recorded **zero falls**. Code Policy recorded **nine**, four on 10 m walks and five during repeated starts and stops.
 
-The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared the [first controller](policies/night01_main/controller.c) with velstand ONNX at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
+The table focuses on **short walks commanded at 0.20 m/s**. Each policy ran the same 1,024 simulated cases with one second standing, four seconds of forward command and two seconds to stop. Neither policy fell in this task. We compared [Code Policy from the first round](policies/night01_main/controller.c) with NN Policy running velstand at scale 1, with head and leg filter coefficients of 0.5 and 0.7.
 
-| Dimension | Metric | Pure C | Original ONNX |
+| Dimension | Metric | Code Policy | NN Policy |
 |---|---|---:|---:|
 | Capability | Basic walking completed | 1,024 / 1,024 | 1,017 / 1,024 |
 | Capability | Median forward distance in 4 s | 503.7 mm | 460.2 mm |
@@ -117,9 +117,9 @@ On the same nominal robot, the longest continuous hold at 25–35 mm of right-fo
 
 ## Run a simulation
 
-The demo runs the [first controller](policies/night01_main/controller.c).
+The demo runs [Code Policy from the first round](policies/night01_main/controller.c).
 
-Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles the C controller. The default simulation needs only a CPU. No robot, GPU or model files are required.
+Install [Git](https://git-scm.com/downloads) and [uv](https://docs.astral.sh/uv/getting-started/installation/). The first run installs locked dependencies and compiles Code Policy. The default simulation needs only a CPU. No robot, GPU or model files are required.
 
 ```sh
 git clone --depth 1 https://github.com/DesertsP/microduck_hl.git
@@ -142,7 +142,7 @@ uv run --project sim --locked python -m sim --task hop_stable --view --rate 0.25
 
 ## How the controller works
 
-The [walking controller](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](experiment01/engine.c#L105-L145) applies scaling, filtering and joint limits. Only onboard observations and commands reach the controller. The simulator keeps true contact states and injected delays for evaluation.
+[Code Policy](policies/night01_main/controller.c) runs at 50 Hz. Its 61 inputs include gravity direction, angular velocity, joint angles and velocities, the previous action and current commands. It estimates how the body is tipping, manages starts, turns and stops, and outputs 14 raw actions relative to HOME. The [execution layer](experiment01/engine.c#L105-L145) applies scaling, filtering and joint limits. Only onboard observations and commands reach the controller. The simulator keeps true contact states and injected delays for evaluation.
 
 ### How the agent improved stopping
 
@@ -157,11 +157,11 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 | Motion | Paired simulation results | Code and evidence |
 |---|---|---|
 | Walking and reversing | Across 10,552 cases, the revised gait reduced falls by 37.6% relative to the field version. Adjusting reverse starts added 24 passes with no additional falls. | [Controller](v2/g37/original/merged.c) · [Integration tests](v2/g37/README.md) · [Reverse study](rr/README.md) |
-| Rising from a seat and braking | Two offline C candidates are compared with sitstand ONNX under the original and matched handoffs. The analysis tracks pitch rate, double support and stability after walking resumes. | [Sit-to-stand](q13/README.md) · [Braking](brake/MECHANISM.md) · [Calibration](brake/CALIBRATION.md) |
-| Walking after standing up from a seat | Across 3,456 trials, the new controller recorded 170 falls against 156 for the previous standing motion followed by the push recovery controller. | [Results](fusion/REPORT.md) · [Reward analysis](fusion/REWARDS.md) |
-| Balance under disturbance (push recovery study) | Across 27,216 matched trials, fall rates were 51.95% for the previous gait, 24.26% for the C candidate and 29.78% for RL. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
-| Getting up and resuming motion (push recovery study) | In 365 trials where all three fell, the C candidate and RL returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
-| Sit-to-stand | In 2,688 cases, falls dropped from 149 to 133 after revision. The original neural network fell 39 times. The revised controller completed 93.86% of cases and ONNX completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
+| Rising from a seat and braking | Two revisions of Code Policy are compared with NN Policy under the original and matched handoffs. The analysis tracks pitch rate, double support and stability after walking resumes. | [Sit-to-stand](q13/README.md) · [Braking](brake/MECHANISM.md) · [Calibration](brake/CALIBRATION.md) |
+| Walking after standing up from a seat | Across 3,456 trials, the revised Code Policy recorded 170 falls against 156 for the previous version of Code Policy paired with the earlier standing motion. | [Results](fusion/REPORT.md) · [Reward analysis](fusion/REWARDS.md) |
+| Balance under disturbance (push recovery study) | Across 27,216 matched trials, fall rates were 51.95% for the previous gait, 24.26% for Code Policy and 29.78% for NN Policy. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
+| Getting up and resuming motion (push recovery study) | In 365 trials where all three fell, Code Policy and NN Policy returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
+| Sit-to-stand | In 2,688 cases, falls dropped from 149 to 133 after revision. NN Policy fell 39 times. The revised Code Policy completed 93.86% of cases and NN Policy completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
 
 Compared with the field version, the combined walking policy still had [two new falls](v2/g37/original/replays.csv) on 10 m mat walks. The walking evaluation used the original sit-to-stand motion. We tested the revised motion separately. These results do not establish hardware readiness for a combined controller.
 
@@ -169,7 +169,7 @@ Compared with the field version, the combined walking policy still had [two new 
 
 In the [first-round report](experiment01/REPORT.md), both main short walks passed and all four endurance tasks missed the [formal criteria](docs/acceptance.current.md).
 
-- **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched original baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. In 24 trials, the controller did not confirm stability in time. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
+- **Skills and recovery.** Crouching and chest motion met their own criteria among eight skills. Neither had a matched NN Policy baseline. Grasping remains untested in `ground_pick`. Get-ups require an external clearance signal. In 24 trials, the controller did not confirm stability in time. [Per-skill results and sources](docs/POLICY_PROVENANCE.md)
 
 ### Two walks with the same policy
 

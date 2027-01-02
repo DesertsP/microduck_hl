@@ -5,7 +5,7 @@ seat=Path('brake/freeze')
 params=json.loads((seat/'lock.json').read_text())['params']
 initial=[1,6,4,.55,1,.15,.5,.7,0,12,.06,0,0,-.7,.4,0,0,.16,0,0,0,0,0,44,12,50,25,0,0,0,0,0,0,0]
 def extend(k):
-    return list(k)+[0.]*(48-len(k))
+    return list(k)+[0.]*(56-len(k))
 def source():
     s=(j.FROZEN/'controller.c').read_text()
     prefix='static const double* F;static const float* regions;static int width; API void configure(const double*k,const float*w,int n){F=k;regions=w;width=n;}\n'

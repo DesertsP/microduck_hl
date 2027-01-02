@@ -7,6 +7,13 @@ static int fused_walk(const double*p,double*s,const double*o,double*u){
     double ease=1.-F[18]*exposure;
     for(int i=48;i<51;i++)z[i]*=ease;
     if(z[48]<-.02)z[50]+=F[19]*clip1(o[2],1.);
+    if(F[48]>0. && s[3753]){
+        /* Only modify a live velocity. A zero command stays zero. */
+        double usable=bound(1.-2.*risk,0.,1.);
+        if(fabs(z[50])>.08)z[50]*=1.+usable*F[52];
+        else if(fabs(z[49])>.02)z[49]*=1.+usable*F[49];
+        else z[48]*=1.+usable*(z[48]<0.?F[50]:F[51]);
+    }
     int rc=soft_walk(p,s,z,u);
     if(rc)return rc;
     if(exposure>0.){
@@ -71,6 +78,28 @@ static int rise_flow(const double*p,double*s,double*o,double*u,int flags,int go)
     if(F[46]>0. && f[2]>0.){
         double ease=bound(f[2]/F[9],0.,1.);
         for(int j=0;j<14;j++)u[j]+=ease*F[46]*(o[34+j]-u[j]);
+    }
+    if(F[48]>0.){
+        /* Break a stalled roll by temporarily removing stored torque. Never
+           releases ownership, re-arms the attempt or changes task validity. */
+        double *v=s+3780;
+        double rate=hypot(o[0],o[1]);
+        if(f[0]>=F[48] && o[5]>-.74 && rate<1.6)v[0]++;
+        else v[0]=0.;
+        if(v[0]>7. && v[1]<=0.){v[1]=64.;v[0]=0.;}
+        if(v[1]>0.){
+            double a=bound(fmin((64.-v[1])/8.,(v[1]-30.)/9.),0.,1.);
+            a*=bound((o[5]+.86)/.32,0.,1.);
+            for(int j=0;j<14;j++){
+                double aim=(j==5?F[55]:0.);
+                double unload=o[34+j]+clip1(aim-o[34+j],F[54]);
+                u[j]+=a*(unload-u[j]);
+                f[4+j]+=a*(u[j]-f[4+j]);
+            }
+            v[1]--;
+        }
+        if(rate>F[53] && radial>.14)f[2]=0.;
+        inside(s,u,1.);
     }
     if(f[2]>=F[9]){
         s[0]=RECOVERED; s[6]=f[2]; f[3]=1.;

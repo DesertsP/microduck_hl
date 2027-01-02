@@ -1,6 +1,6 @@
 from .events import *
 def panels(base,blind=False):
-    assert base==(113000000 if blind else 112000000)
+    assert base==113000000 if blind else base in (112000000,112200000)
     shortcases=j.plan(base,1296) if blind else j.grid(base,432,j.LEVELS)
     lifetimes=[]
     for i in range(2 if blind else 1):
@@ -69,4 +69,5 @@ def screen():
     (folder/'decision.json').write_text(json.dumps(a,indent=2))
     print('winner',a['winner'],a['values'][a['winner']],flush=True)
 if __name__=='__main__':screen()
+
 

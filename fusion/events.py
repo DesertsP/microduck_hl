@@ -68,7 +68,7 @@ def short(c,k,actor='test'):
         return j.score(c,d)
     finally:j.lab.policies[actor]=old
 def earlier(c):
-    b.H.params({'previous':params+[0.]*48})
+    b.H.params({'previous':params+[0.]*56})
     return chair(c,initial,'previous')
 def start_score():
     init()

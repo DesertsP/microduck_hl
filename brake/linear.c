@@ -22,7 +22,7 @@ static void forward_law(const double*o,double*v,const double *raw,int table){
 static int reshape(const double*p,double*s,const double*o,double*u,const double*k,int seat,int t){
     double*b=s+1870;
     if(t<k[0] || k[3]<=0.)return 0;
-    double risk=stop_risk(o,k[1]);
+    double risk=o[3]+k[1]*clip1(o[1],3.);
     b[0]=fmax(risk,k[7]*b[0]);
     double gain=bound((b[0]-k[2])/k[4],0.,1.);
     double grad=bound((t-k[0]+1.)/k[9],0.,1.);

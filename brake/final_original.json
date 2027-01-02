@@ -1,0 +1,2176 @@
+{
+ "reg": {
+  "n": 4608,
+  "machines": 768,
+  "actors": {
+   "q12": {
+    "fall": 265,
+    "done": 4338,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 12,
+    "after": 0,
+    "back": 90,
+    "hard": {
+     "fall": 265,
+     "refusal": 265
+    },
+    "errors": {
+     "balance": 266,
+     "height": 253,
+     "incomplete": 265,
+     "seat": 17
+    },
+    "audit": {
+     "walk_slide": 9,
+     "walk_support": 30
+    },
+    "refuse": 265,
+    "fault": 265,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   },
+   "joint": {
+    "fall": 112,
+    "done": 4491,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 11,
+    "after": 0,
+    "back": 30,
+    "hard": {
+     "fall": 112,
+     "refusal": 112
+    },
+    "errors": {
+     "balance": 113,
+     "height": 101,
+     "incomplete": 112,
+     "seat": 16
+    },
+    "audit": {
+     "walk_slide": 9,
+     "walk_support": 27
+    },
+    "refuse": 112,
+    "fault": 112,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   },
+   "onnx": {
+    "fall": 32,
+    "done": 3860,
+    "clip_frames": 960001,
+    "clip_max": 7.9594559,
+    "clip_axis": [
+     5313,
+     745668,
+     0,
+     1799,
+     24206,
+     187840,
+     0,
+     0,
+     80,
+     0,
+     237,
+     29,
+     1887,
+     4
+    ],
+    "pre": 12,
+    "after": 12,
+    "back": 23,
+    "hard": {
+     "limit": 4596,
+     "refusal": 746,
+     "fall": 32
+    },
+    "errors": {
+     "balance": 748,
+     "seat": 12,
+     "incomplete": 12,
+     "height": 19
+    },
+    "audit": {
+     "walk_slide": 9,
+     "walk_support": 30
+    },
+    "refuse": 746,
+    "fault": 4608,
+    "p99jump": 0.39304,
+    "early_refusal": 715,
+    "lim": 4596
+   },
+   "teacher_joint": {
+    "fall": 19,
+    "done": 3866,
+    "clip_frames": 960196,
+    "clip_max": 7.9594559,
+    "clip_axis": [
+     5314,
+     745858,
+     0,
+     1799,
+     24211,
+     187840,
+     0,
+     0,
+     80,
+     0,
+     237,
+     29,
+     1887,
+     4
+    ],
+    "pre": 11,
+    "after": 0,
+    "back": 10,
+    "hard": {
+     "limit": 4597,
+     "refusal": 734,
+     "fall": 19
+    },
+    "errors": {
+     "balance": 742,
+     "seat": 11,
+     "incomplete": 11,
+     "height": 8
+    },
+    "audit": {
+     "walk_slide": 9,
+     "walk_support": 28
+    },
+    "refuse": 734,
+    "fault": 4608,
+    "p99jump": 0.39304,
+    "early_refusal": 715,
+    "lim": 4597
+   },
+   "student": {
+    "fall": 18,
+    "done": 4539,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 11,
+    "after": 0,
+    "back": 4,
+    "hard": {
+     "fall": 18,
+     "refusal": 18
+    },
+    "errors": {
+     "balance": 64,
+     "seat": 16,
+     "incomplete": 18,
+     "height": 7
+    },
+    "audit": {
+     "walk_slide": 9,
+     "walk_support": 32
+    },
+    "refuse": 18,
+    "fault": 18,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   },
+   "locked": {
+    "fall": 19,
+    "done": 4536,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 11,
+    "after": 1,
+    "back": 5,
+    "hard": {
+     "fall": 19,
+     "refusal": 19
+    },
+    "errors": {
+     "balance": 67,
+     "seat": 16,
+     "incomplete": 18,
+     "height": 8
+    },
+    "audit": {
+     "walk_slide": 10,
+     "walk_support": 28
+    },
+    "refuse": 19,
+    "fault": 19,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   }
+  },
+  "pairs": {
+   "q12": {
+    "saved": 247,
+    "new": 1,
+    "newhard": 1,
+    "lost": 45,
+    "gain": 243,
+    "fall": [
+     -5.3385,
+     -6.2283,
+     -4.4922
+    ],
+    "done": [
+     4.2969,
+     3.4722,
+     5.1649
+    ]
+   },
+   "joint": {
+    "saved": 94,
+    "new": 1,
+    "newhard": 1,
+    "lost": 46,
+    "gain": 91,
+    "fall": [
+     -2.0182,
+     -2.5825,
+     -1.4969
+    ],
+    "done": [
+     0.9766,
+     0.3906,
+     1.5625
+    ]
+   },
+   "onnx": {
+    "saved": 21,
+    "new": 8,
+    "newhard": 0,
+    "lost": 42,
+    "gain": 718,
+    "fall": [
+     -0.2821,
+     -0.5208,
+     -0.0651
+    ],
+    "done": [
+     14.6701,
+     13.303,
+     16.0156
+    ]
+   },
+   "teacher_joint": {
+    "saved": 8,
+    "new": 8,
+    "newhard": 0,
+    "lost": 42,
+    "gain": 712,
+    "fall": [
+     0.0,
+     -0.1736,
+     0.1953
+    ],
+    "done": [
+     14.5399,
+     13.1727,
+     15.8854
+    ]
+   },
+   "student": {
+    "saved": 0,
+    "new": 1,
+    "newhard": 1,
+    "lost": 43,
+    "gain": 40,
+    "fall": [
+     0.0217,
+     0.0,
+     0.0651
+    ],
+    "done": [
+     -0.0651,
+     -0.4774,
+     0.3689
+    ]
+   }
+  },
+  "motion": {
+   "n": 3726,
+   "q12": {
+    "joints_deg": [
+     2.626,
+     0.978,
+     4.337,
+     2.708,
+     5.824
+    ],
+    "height_mm": [
+     5.098,
+     0.612,
+     4.605,
+     0.999,
+     1.995
+    ],
+    "speed_deg": [
+     41.599,
+     1.197,
+     73.101,
+     12.092,
+     0.962
+    ]
+   },
+   "joint": {
+    "joints_deg": [
+     2.626,
+     0.978,
+     4.849,
+     2.917,
+     5.842
+    ],
+    "height_mm": [
+     5.098,
+     0.612,
+     4.617,
+     0.986,
+     2.045
+    ],
+    "speed_deg": [
+     41.599,
+     1.197,
+     73.853,
+     13.595,
+     1.049
+    ]
+   },
+   "onnx": {
+    "joints_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "height_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "speed_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "teacher_joint": {
+    "joints_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "height_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "speed_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "student": {
+    "joints_deg": [
+     2.626,
+     0.978,
+     4.86,
+     4.013,
+     4.702
+    ],
+    "height_mm": [
+     5.098,
+     0.612,
+     4.63,
+     1.584,
+     2.139
+    ],
+    "speed_deg": [
+     41.599,
+     1.197,
+     76.494,
+     21.7,
+     6.393
+    ]
+   },
+   "locked": {
+    "joints_deg": [
+     2.626,
+     0.978,
+     4.86,
+     4.217,
+     5.272
+    ],
+    "height_mm": [
+     5.098,
+     0.612,
+     4.63,
+     1.598,
+     2.11
+    ],
+    "speed_deg": [
+     41.599,
+     1.197,
+     76.494,
+     22.433,
+     4.339
+    ]
+   }
+  },
+  "groups": {
+   "wood": {
+    "n": 2304,
+    "q12": [
+     38,
+     2266
+    ],
+    "joint": [
+     19,
+     2285
+    ],
+    "onnx": [
+     9,
+     2229
+    ],
+    "teacher_joint": [
+     0,
+     2231
+    ],
+    "student": [
+     0,
+     2264
+    ],
+    "locked": [
+     0,
+     2259
+    ],
+    "new": 0,
+    "lost": 39,
+    "saved": 0
+   },
+   "base_0": {
+    "n": 3072,
+    "q12": [
+     213,
+     2858
+    ],
+    "joint": [
+     91,
+     2980
+    ],
+    "onnx": [
+     14,
+     2410
+    ],
+    "teacher_joint": [
+     2,
+     2415
+    ],
+    "student": [
+     7,
+     3020
+    ],
+    "locked": [
+     8,
+     3022
+    ],
+    "new": 1,
+    "lost": 37,
+    "saved": 0
+   },
+   "wait16": {
+    "n": 1536,
+    "q12": [
+     94,
+     1442
+    ],
+    "joint": [
+     48,
+     1488
+    ],
+    "onnx": [
+     5,
+     1219
+    ],
+    "teacher_joint": [
+     1,
+     1221
+    ],
+    "student": [
+     3,
+     1510
+    ],
+    "locked": [
+     3,
+     1516
+    ],
+    "new": 0,
+    "lost": 15,
+    "saved": 0
+   },
+   "lag25.0_imu20.0": {
+    "n": 456,
+    "q12": [
+     36,
+     420
+    ],
+    "joint": [
+     15,
+     441
+    ],
+    "onnx": [
+     3,
+     325
+    ],
+    "teacher_joint": [
+     1,
+     325
+    ],
+    "student": [
+     0,
+     444
+    ],
+    "locked": [
+     0,
+     445
+    ],
+    "new": 0,
+    "lost": 10,
+    "saved": 0
+   },
+   "base_q12": {
+    "n": 1536,
+    "q12": [
+     52,
+     1480
+    ],
+    "joint": [
+     21,
+     1511
+    ],
+    "onnx": [
+     18,
+     1450
+    ],
+    "teacher_joint": [
+     17,
+     1451
+    ],
+    "student": [
+     11,
+     1519
+    ],
+    "locked": [
+     11,
+     1514
+    ],
+    "new": 0,
+    "lost": 6,
+    "saved": 0
+   },
+   "wait39": {
+    "n": 1536,
+    "q12": [
+     52,
+     1480
+    ],
+    "joint": [
+     21,
+     1511
+    ],
+    "onnx": [
+     18,
+     1450
+    ],
+    "teacher_joint": [
+     17,
+     1451
+    ],
+    "student": [
+     11,
+     1519
+    ],
+    "locked": [
+     11,
+     1514
+    ],
+    "new": 0,
+    "lost": 6,
+    "saved": 0
+   },
+   "lag15.0_imu20.0": {
+    "n": 1020,
+    "q12": [
+     39,
+     980
+    ],
+    "joint": [
+     9,
+     1010
+    ],
+    "onnx": [
+     8,
+     946
+    ],
+    "teacher_joint": [
+     7,
+     947
+    ],
+    "student": [
+     3,
+     1015
+    ],
+    "locked": [
+     3,
+     1010
+    ],
+    "new": 0,
+    "lost": 6,
+    "saved": 0
+   },
+   "wait109": {
+    "n": 768,
+    "q12": [
+     11,
+     757
+    ],
+    "joint": [
+     7,
+     761
+    ],
+    "onnx": [
+     7,
+     738
+    ],
+    "teacher_joint": [
+     0,
+     740
+    ],
+    "student": [
+     0,
+     749
+    ],
+    "locked": [
+     0,
+     743
+    ],
+    "new": 0,
+    "lost": 21,
+    "saved": 0
+   },
+   "mat": {
+    "n": 1536,
+    "q12": [
+     119,
+     1413
+    ],
+    "joint": [
+     57,
+     1475
+    ],
+    "onnx": [
+     21,
+     1178
+    ],
+    "teacher_joint": [
+     18,
+     1181
+    ],
+    "student": [
+     14,
+     1514
+    ],
+    "locked": [
+     14,
+     1514
+    ],
+    "new": 0,
+    "lost": 3,
+    "saved": 0
+   },
+   "patch": {
+    "n": 768,
+    "q12": [
+     108,
+     659
+    ],
+    "joint": [
+     36,
+     731
+    ],
+    "onnx": [
+     2,
+     453
+    ],
+    "teacher_joint": [
+     1,
+     454
+    ],
+    "student": [
+     4,
+     761
+    ],
+    "locked": [
+     5,
+     763
+    ],
+    "new": 1,
+    "lost": 1,
+    "saved": 0
+   },
+   "wait77": {
+    "n": 768,
+    "q12": [
+     108,
+     659
+    ],
+    "joint": [
+     36,
+     731
+    ],
+    "onnx": [
+     2,
+     453
+    ],
+    "teacher_joint": [
+     1,
+     454
+    ],
+    "student": [
+     4,
+     761
+    ],
+    "locked": [
+     5,
+     763
+    ],
+    "new": 1,
+    "lost": 1,
+    "saved": 0
+   },
+   "lag15.0_imu0.0": {
+    "n": 1076,
+    "q12": [
+     23,
+     1049
+    ],
+    "joint": [
+     14,
+     1058
+    ],
+    "onnx": [
+     10,
+     1018
+    ],
+    "teacher_joint": [
+     10,
+     1018
+    ],
+    "student": [
+     8,
+     1064
+    ],
+    "locked": [
+     8,
+     1064
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag25.0_imu0.0": {
+    "n": 492,
+    "q12": [
+     10,
+     482
+    ],
+    "joint": [
+     5,
+     487
+    ],
+    "onnx": [
+     1,
+     421
+    ],
+    "teacher_joint": [
+     0,
+     422
+    ],
+    "student": [
+     1,
+     491
+    ],
+    "locked": [
+     1,
+     490
+    ],
+    "new": 0,
+    "lost": 1,
+    "saved": 0
+   },
+   "lag30.0_imu0.0": {
+    "n": 444,
+    "q12": [
+     28,
+     416
+    ],
+    "joint": [
+     9,
+     435
+    ],
+    "onnx": [
+     2,
+     356
+    ],
+    "teacher_joint": [
+     1,
+     357
+    ],
+    "student": [
+     0,
+     442
+    ],
+    "locked": [
+     0,
+     441
+    ],
+    "new": 0,
+    "lost": 3,
+    "saved": 0
+   },
+   "lag30.0_imu20.0": {
+    "n": 564,
+    "q12": [
+     117,
+     447
+    ],
+    "joint": [
+     57,
+     507
+    ],
+    "onnx": [
+     8,
+     298
+    ],
+    "teacher_joint": [
+     0,
+     301
+    ],
+    "student": [
+     6,
+     532
+    ],
+    "locked": [
+     7,
+     534
+    ],
+    "new": 1,
+    "lost": 19,
+    "saved": 0
+   },
+   "lag20.0_imu20.0": {
+    "n": 276,
+    "q12": [
+     9,
+     267
+    ],
+    "joint": [
+     3,
+     273
+    ],
+    "onnx": [
+     0,
+     230
+    ],
+    "teacher_joint": [
+     0,
+     230
+    ],
+    "student": [
+     0,
+     271
+    ],
+    "locked": [
+     0,
+     272
+    ],
+    "new": 0,
+    "lost": 4,
+    "saved": 0
+   },
+   "lag20.0_imu0.0": {
+    "n": 280,
+    "q12": [
+     3,
+     277
+    ],
+    "joint": [
+     0,
+     280
+    ],
+    "onnx": [
+     0,
+     266
+    ],
+    "teacher_joint": [
+     0,
+     266
+    ],
+    "student": [
+     0,
+     280
+    ],
+    "locked": [
+     0,
+     280
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   }
+  }
+ },
+ "stress": {
+  "n": 4608,
+  "machines": 768,
+  "actors": {
+   "q12": {
+    "fall": 684,
+    "done": 3835,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 89,
+    "after": 0,
+    "back": 575,
+    "hard": {
+     "fall": 684,
+     "refusal": 684
+    },
+    "errors": {
+     "balance": 684,
+     "height": 602,
+     "incomplete": 684,
+     "seat": 202
+    },
+    "audit": {
+     "walk_support": 128,
+     "walk_slide": 31
+    },
+    "refuse": 684,
+    "fault": 684,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   },
+   "joint": {
+    "fall": 322,
+    "done": 4180,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 88,
+    "after": 0,
+    "back": 199,
+    "hard": {
+     "fall": 322,
+     "refusal": 322
+    },
+    "errors": {
+     "balance": 323,
+     "height": 243,
+     "incomplete": 322,
+     "seat": 201
+    },
+    "audit": {
+     "walk_support": 120,
+     "walk_slide": 32
+    },
+    "refuse": 322,
+    "fault": 322,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   },
+   "onnx": {
+    "fall": 128,
+    "done": 4211,
+    "clip_frames": 922560,
+    "clip_max": 7.8029551,
+    "clip_axis": [
+     4618,
+     822412,
+     4,
+     823,
+     24773,
+     74763,
+     0,
+     0,
+     237,
+     0,
+     366,
+     100,
+     1310,
+     18
+    ],
+    "pre": 85,
+    "after": 13,
+    "back": 95,
+    "hard": {
+     "limit": 4524,
+     "refusal": 391,
+     "fall": 128
+    },
+    "errors": {
+     "balance": 391,
+     "seat": 91,
+     "incomplete": 84,
+     "height": 44
+    },
+    "audit": {
+     "walk_support": 128,
+     "walk_slide": 31
+    },
+    "refuse": 391,
+    "fault": 4608,
+    "p99jump": 0.39296,
+    "early_refusal": 264,
+    "lim": 4524
+   },
+   "teacher_joint": {
+    "fall": 115,
+    "done": 4215,
+    "clip_frames": 922842,
+    "clip_max": 7.8029551,
+    "clip_axis": [
+     4620,
+     822476,
+     4,
+     825,
+     24780,
+     74973,
+     0,
+     0,
+     237,
+     0,
+     366,
+     100,
+     1312,
+     18
+    ],
+    "pre": 84,
+    "after": 1,
+    "back": 83,
+    "hard": {
+     "limit": 4525,
+     "refusal": 379,
+     "fall": 115
+    },
+    "errors": {
+     "balance": 387,
+     "seat": 90,
+     "incomplete": 83,
+     "height": 34
+    },
+    "audit": {
+     "walk_support": 121,
+     "walk_slide": 32
+    },
+    "refuse": 379,
+    "fault": 4608,
+    "p99jump": 0.39296,
+    "early_refusal": 265,
+    "lim": 4525
+   },
+   "student": {
+    "fall": 113,
+    "done": 4318,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 88,
+    "after": 21,
+    "back": 56,
+    "hard": {
+     "fall": 113,
+     "refusal": 112
+    },
+    "errors": {
+     "seat": 201,
+     "balance": 181,
+     "incomplete": 92,
+     "height": 33
+    },
+    "audit": {
+     "walk_support": 127,
+     "walk_slide": 32
+    },
+    "refuse": 112,
+    "fault": 113,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   },
+   "locked": {
+    "fall": 92,
+    "done": 4321,
+    "clip_frames": 0,
+    "clip_max": 0.0,
+    "clip_axis": [
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0,
+     0
+    ],
+    "pre": 88,
+    "after": 2,
+    "back": 54,
+    "hard": {
+     "fall": 92,
+     "refusal": 92
+    },
+    "errors": {
+     "seat": 201,
+     "balance": 176,
+     "incomplete": 90,
+     "height": 13
+    },
+    "audit": {
+     "walk_support": 121,
+     "walk_slide": 32
+    },
+    "refuse": 92,
+    "fault": 92,
+    "p99jump": 0.39,
+    "early_refusal": 0,
+    "lim": 0
+   }
+  },
+  "pairs": {
+   "q12": {
+    "saved": 593,
+    "new": 1,
+    "newhard": 1,
+    "lost": 80,
+    "gain": 566,
+    "fall": [
+     -12.8472,
+     -14.2361,
+     -11.5017
+    ],
+    "done": [
+     10.5469,
+     9.1797,
+     11.9575
+    ]
+   },
+   "joint": {
+    "saved": 232,
+    "new": 2,
+    "newhard": 2,
+    "lost": 79,
+    "gain": 220,
+    "fall": [
+     -4.9913,
+     -5.8811,
+     -4.1667
+    ],
+    "done": [
+     3.0599,
+     2.1701,
+     4.0148
+    ]
+   },
+   "onnx": {
+    "saved": 42,
+    "new": 6,
+    "newhard": 0,
+    "lost": 190,
+    "gain": 300,
+    "fall": [
+     -0.7812,
+     -1.1068,
+     -0.4991
+    ],
+    "done": [
+     2.3872,
+     1.3238,
+     3.4071
+    ]
+   },
+   "teacher_joint": {
+    "saved": 30,
+    "new": 7,
+    "newhard": 0,
+    "lost": 190,
+    "gain": 296,
+    "fall": [
+     -0.4991,
+     -0.7812,
+     -0.2387
+    ],
+    "done": [
+     2.3003,
+     1.2587,
+     3.3203
+    ]
+   },
+   "student": {
+    "saved": 21,
+    "new": 0,
+    "newhard": 0,
+    "lost": 52,
+    "gain": 55,
+    "fall": [
+     -0.4557,
+     -0.6944,
+     -0.2387
+    ],
+    "done": [
+     0.0651,
+     -0.3906,
+     0.5208
+    ]
+   }
+  },
+  "motion": {
+   "n": 3440,
+   "q12": {
+    "joints_deg": [
+     2.611,
+     1.094,
+     4.364,
+     2.793,
+     5.903
+    ],
+    "height_mm": [
+     4.93,
+     0.838,
+     4.04,
+     0.951,
+     2.009
+    ],
+    "speed_deg": [
+     40.7,
+     1.528,
+     63.644,
+     13.066,
+     1.003
+    ]
+   },
+   "joint": {
+    "joints_deg": [
+     2.611,
+     1.094,
+     5.315,
+     3.225,
+     5.943
+    ],
+    "height_mm": [
+     4.93,
+     0.838,
+     4.06,
+     0.912,
+     2.061
+    ],
+    "speed_deg": [
+     40.7,
+     1.528,
+     65.864,
+     16.142,
+     1.054
+    ]
+   },
+   "onnx": {
+    "joints_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "height_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "speed_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "teacher_joint": {
+    "joints_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "height_mm": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "speed_deg": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "student": {
+    "joints_deg": [
+     2.611,
+     1.094,
+     5.251,
+     4.195,
+     4.285
+    ],
+    "height_mm": [
+     4.93,
+     0.838,
+     4.199,
+     1.794,
+     2.383
+    ],
+    "speed_deg": [
+     40.7,
+     1.528,
+     70.206,
+     24.255,
+     5.069
+    ]
+   },
+   "locked": {
+    "joints_deg": [
+     2.611,
+     1.094,
+     5.251,
+     4.423,
+     5.103
+    ],
+    "height_mm": [
+     4.93,
+     0.838,
+     4.199,
+     1.78,
+     2.294
+    ],
+    "speed_deg": [
+     40.7,
+     1.528,
+     70.206,
+     24.724,
+     3.529
+    ]
+   }
+  },
+  "groups": {
+   "wood": {
+    "n": 2304,
+    "q12": [
+     417,
+     1812
+    ],
+    "joint": [
+     147,
+     2065
+    ],
+    "onnx": [
+     12,
+     2270
+    ],
+    "teacher_joint": [
+     3,
+     2271
+    ],
+    "student": [
+     19,
+     2123
+    ],
+    "locked": [
+     7,
+     2117
+    ],
+    "new": 0,
+    "lost": 52,
+    "saved": 12
+   },
+   "zero_near": {
+    "n": 768,
+    "q12": [
+     143,
+     568
+    ],
+    "joint": [
+     33,
+     663
+    ],
+    "onnx": [
+     2,
+     762
+    ],
+    "teacher_joint": [
+     0,
+     762
+    ],
+    "student": [
+     5,
+     686
+    ],
+    "locked": [
+     2,
+     688
+    ],
+    "new": 0,
+    "lost": 1,
+    "saved": 3
+   },
+   "wait16": {
+    "n": 2304,
+    "q12": [
+     261,
+     1972
+    ],
+    "joint": [
+     100,
+     2118
+    ],
+    "onnx": [
+     54,
+     2174
+    ],
+    "teacher_joint": [
+     45,
+     2175
+    ],
+    "student": [
+     36,
+     2117
+    ],
+    "locked": [
+     31,
+     2104
+    ],
+    "new": 0,
+    "lost": 47,
+    "saved": 5
+   },
+   "lag10.0_imu20.0": {
+    "n": 1598,
+    "q12": [
+     239,
+     1293
+    ],
+    "joint": [
+     91,
+     1426
+    ],
+    "onnx": [
+     6,
+     1552
+    ],
+    "teacher_joint": [
+     4,
+     1552
+    ],
+    "student": [
+     18,
+     1493
+    ],
+    "locked": [
+     6,
+     1504
+    ],
+    "new": 0,
+    "lost": 1,
+    "saved": 12
+   },
+   "base_grid": {
+    "n": 768,
+    "q12": [
+     228,
+     532
+    ],
+    "joint": [
+     90,
+     668
+    ],
+    "onnx": [
+     1,
+     758
+    ],
+    "teacher_joint": [
+     1,
+     758
+    ],
+    "student": [
+     9,
+     744
+    ],
+    "locked": [
+     2,
+     751
+    ],
+    "new": 0,
+    "lost": 5,
+    "saved": 7
+   },
+   "wait39": {
+    "n": 1536,
+    "q12": [
+     324,
+     1195
+    ],
+    "joint": [
+     147,
+     1370
+    ],
+    "onnx": [
+     4,
+     1492
+    ],
+    "teacher_joint": [
+     4,
+     1492
+    ],
+    "student": [
+     22,
+     1489
+    ],
+    "locked": [
+     6,
+     1505
+    ],
+    "new": 0,
+    "lost": 5,
+    "saved": 16
+   },
+   "lag15.0_imu20.0": {
+    "n": 1285,
+    "q12": [
+     293,
+     981
+    ],
+    "joint": [
+     127,
+     1145
+    ],
+    "onnx": [
+     35,
+     1199
+    ],
+    "teacher_joint": [
+     35,
+     1199
+    ],
+    "student": [
+     27,
+     1238
+    ],
+    "locked": [
+     20,
+     1243
+    ],
+    "new": 0,
+    "lost": 7,
+    "saved": 7
+   },
+   "combo_0": {
+    "n": 768,
+    "q12": [
+     46,
+     712
+    ],
+    "joint": [
+     24,
+     734
+    ],
+    "onnx": [
+     9,
+     750
+    ],
+    "teacher_joint": [
+     2,
+     751
+    ],
+    "student": [
+     5,
+     693
+    ],
+    "locked": [
+     3,
+     678
+    ],
+    "new": 0,
+    "lost": 46,
+    "saved": 2
+   },
+   "lag25.0_imu20.0": {
+    "n": 255,
+    "q12": [
+     54,
+     201
+    ],
+    "joint": [
+     39,
+     216
+    ],
+    "onnx": [
+     33,
+     167
+    ],
+    "teacher_joint": [
+     30,
+     169
+    ],
+    "student": [
+     29,
+     210
+    ],
+    "locked": [
+     28,
+     212
+    ],
+    "new": 0,
+    "lost": 9,
+    "saved": 1
+   },
+   "mat": {
+    "n": 1536,
+    "q12": [
+     195,
+     1331
+    ],
+    "joint": [
+     132,
+     1394
+    ],
+    "onnx": [
+     73,
+     1279
+    ],
+    "teacher_joint": [
+     69,
+     1282
+    ],
+    "student": [
+     68,
+     1457
+    ],
+    "locked": [
+     59,
+     1466
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 9
+   },
+   "combo_1": {
+    "n": 768,
+    "q12": [
+     99,
+     668
+    ],
+    "joint": [
+     75,
+     692
+    ],
+    "onnx": [
+     70,
+     545
+    ],
+    "teacher_joint": [
+     66,
+     548
+    ],
+    "student": [
+     55,
+     712
+    ],
+    "locked": [
+     55,
+     712
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "wait109": {
+    "n": 768,
+    "q12": [
+     99,
+     668
+    ],
+    "joint": [
+     75,
+     692
+    ],
+    "onnx": [
+     70,
+     545
+    ],
+    "teacher_joint": [
+     66,
+     548
+    ],
+    "student": [
+     55,
+     712
+    ],
+    "locked": [
+     55,
+     712
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag20.0_imu20.0": {
+    "n": 183,
+    "q12": [
+     22,
+     159
+    ],
+    "joint": [
+     14,
+     167
+    ],
+    "onnx": [
+     13,
+     137
+    ],
+    "teacher_joint": [
+     13,
+     137
+    ],
+    "student": [
+     9,
+     163
+    ],
+    "locked": [
+     9,
+     158
+    ],
+    "new": 0,
+    "lost": 9,
+    "saved": 0
+   },
+   "weak_near": {
+    "n": 768,
+    "q12": [
+     96,
+     663
+    ],
+    "joint": [
+     57,
+     702
+    ],
+    "onnx": [
+     3,
+     734
+    ],
+    "teacher_joint": [
+     3,
+     734
+    ],
+    "student": [
+     13,
+     745
+    ],
+    "locked": [
+     4,
+     754
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 9
+   },
+   "patch": {
+    "n": 768,
+    "q12": [
+     72,
+     692
+    ],
+    "joint": [
+     43,
+     721
+    ],
+    "onnx": [
+     43,
+     662
+    ],
+    "teacher_joint": [
+     43,
+     662
+    ],
+    "student": [
+     26,
+     738
+    ],
+    "locked": [
+     26,
+     738
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "drop_q12": {
+    "n": 768,
+    "q12": [
+     72,
+     692
+    ],
+    "joint": [
+     43,
+     721
+    ],
+    "onnx": [
+     43,
+     662
+    ],
+    "teacher_joint": [
+     43,
+     662
+    ],
+    "student": [
+     26,
+     738
+    ],
+    "locked": [
+     26,
+     738
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag15.0_imu0.0": {
+    "n": 530,
+    "q12": [
+     23,
+     500
+    ],
+    "joint": [
+     16,
+     507
+    ],
+    "onnx": [
+     16,
+     484
+    ],
+    "teacher_joint": [
+     16,
+     484
+    ],
+    "student": [
+     13,
+     510
+    ],
+    "locked": [
+     13,
+     510
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag10.0_imu0.0": {
+    "n": 78,
+    "q12": [
+     2,
+     76
+    ],
+    "joint": [
+     2,
+     76
+    ],
+    "onnx": [
+     2,
+     69
+    ],
+    "teacher_joint": [
+     2,
+     69
+    ],
+    "student": [
+     2,
+     76
+    ],
+    "locked": [
+     2,
+     76
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag25.0_imu0.0": {
+    "n": 234,
+    "q12": [
+     18,
+     216
+    ],
+    "joint": [
+     11,
+     223
+    ],
+    "onnx": [
+     8,
+     197
+    ],
+    "teacher_joint": [
+     7,
+     198
+    ],
+    "student": [
+     6,
+     227
+    ],
+    "locked": [
+     6,
+     227
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag20.0_imu0.0": {
+    "n": 193,
+    "q12": [
+     14,
+     177
+    ],
+    "joint": [
+     9,
+     182
+    ],
+    "onnx": [
+     8,
+     165
+    ],
+    "teacher_joint": [
+     8,
+     165
+    ],
+    "student": [
+     8,
+     183
+    ],
+    "locked": [
+     8,
+     183
+    ],
+    "new": 0,
+    "lost": 0,
+    "saved": 0
+   },
+   "lag30.0_imu0.0": {
+    "n": 111,
+    "q12": [
+     8,
+     102
+    ],
+    "joint": [
+     4,
+     106
+    ],
+    "onnx": [
+     1,
+     110
+    ],
+    "teacher_joint": [
+     0,
+     110
+    ],
+    "student": [
+     0,
+     104
+    ],
+    "locked": [
+     0,
+     101
+    ],
+    "new": 0,
+    "lost": 6,
+    "saved": 0
+   },
+   "lag30.0_imu20.0": {
+    "n": 141,
+    "q12": [
+     11,
+     130
+    ],
+    "joint": [
+     9,
+     132
+    ],
+    "onnx": [
+     6,
+     131
+    ],
+    "teacher_joint": [
+     0,
+     132
+    ],
+    "student": [
+     1,
+     114
+    ],
+    "locked": [
+     0,
+     107
+    ],
+    "new": 0,
+    "lost": 20,
+    "saved": 1
+   }
+  }
+ }
+}

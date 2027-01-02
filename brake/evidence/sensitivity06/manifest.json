@@ -1,0 +1,17 @@
+{
+ "end.json": {
+  "bytes": 85,
+  "sha256": "93e6e3826e84a156fed9bc798f88a9d8baf83d4e9cd7cdadaf4cda25441b865b",
+  "included": true
+ },
+ "plan.json": {
+  "bytes": 94186,
+  "sha256": "e9c01d1ff82c6e1f97a63b760c64f863550faf5591435e4353044f9420e2e0b7",
+  "included": true
+ },
+ "stats.gz": {
+  "bytes": 87628,
+  "sha256": "12a6ae8cb390c87583832836503b962de7cfed745fe06d36935ea64474cb8363",
+  "included": true
+ }
+}

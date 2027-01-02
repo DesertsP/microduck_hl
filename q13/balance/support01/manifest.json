@@ -1,0 +1,47 @@
+{
+ "new_-0.24.json": [
+  "628c489833efb842756b924189ce7628c3398438d4976c8d7d36c030a522030a",
+  915,
+  true
+ ],
+ "new_-0.24.npz": [
+  "9e07d9b7b3bddfcd0b3b90b8114101a9cffc9dd7e059943a664d1ba6e7996fef",
+  37527,
+  true
+ ],
+ "new_0.24.json": [
+  "315fe42f8fd2a05429d5fda141da7aa293825ff88bcfaa8e7754f6b50dc00f10",
+  905,
+  true
+ ],
+ "new_0.24.npz": [
+  "9a5a64541eb322975d4b7956930074c0065abda5c48009e6d651b2cffd4c03d7",
+  39243,
+  true
+ ],
+ "rows.gz": [
+  "c4992b4f602c6f5f820d335a15234ddf4a8b51dacd121c3deb12862ce6445651",
+  10656,
+  true
+ ],
+ "stock_-0.24.json": [
+  "fe360326de5254ec583272634e95ad75105066f8f19ea829bcde6cb8cd9088bf",
+  915,
+  true
+ ],
+ "stock_-0.24.npz": [
+  "73475e4cd876e69e459dc8ef4d6fb9d51dcfefaf105969e3623a6699cfdec8a4",
+  37672,
+  true
+ ],
+ "stock_0.24.json": [
+  "871c30717fc6c3cad5a608bc5becb903abdf74e07511cbe6f204567f524cf1d9",
+  910,
+  true
+ ],
+ "stock_0.24.npz": [
+  "c1d4ce7ef15bf616b9d30fe3a4bc014cdb2aedfe2511b83a6cd211ea12b1281d",
+  38819,
+  true
+ ]
+}

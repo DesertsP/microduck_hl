@@ -1,0 +1,207 @@
+{
+ "0-00.gz": [
+  "8021f9f16e4ad4809c570e7e6a52265acc21bf24a2ffa6098405e8484371b9ab",
+  16677,
+  true
+ ],
+ "0-01.gz": [
+  "d5c39b15c6a912e6cde2ab3e31974b631d404c44ec7e1feff83921183cdb3fc4",
+  17514,
+  true
+ ],
+ "0-02.gz": [
+  "1d1b597577467d8172bf3bfe992ebb81e6c6f0d91855c24e17334935c46410d7",
+  16622,
+  true
+ ],
+ "0-03.gz": [
+  "885256a72606554377e9810fa56fcd743ff425aad292da8be8dd9eb2ef7b166c",
+  15727,
+  true
+ ],
+ "0-04.gz": [
+  "68030abcdf8e3475697b748ecd42897783ebfd2900d5ef87dab5d7633418abcb",
+  16927,
+  true
+ ],
+ "0-05.gz": [
+  "fcdbad72716b93ab17f875dd4439ec71b5ab2bfdcc972ba55b789197c348de79",
+  18329,
+  true
+ ],
+ "0-06.gz": [
+  "4811038d44c9e205fbb20cd2fcf94d7faa5af3980a2cbe32f4d839e2e46c7fc9",
+  19734,
+  true
+ ],
+ "0-07.gz": [
+  "8b6e20e53310dd280be1f9ee4404c1d0f10e5eb058213b060179c4eb3641936d",
+  20983,
+  true
+ ],
+ "0-08.gz": [
+  "5dadae4206962584515aa4d8d98a646cdf6ccee5c8222ea34934f8bee4f52e0f",
+  20329,
+  true
+ ],
+ "0-09.gz": [
+  "c5028fee267c8af6231785ead96274fcfb3cb1015baed9cf62c7f0a6a22adcc9",
+  21562,
+  true
+ ],
+ "0-10.gz": [
+  "e8969aad31153dbb9cd31d65c23f698821c7dc57c150677517636f8f60f00765",
+  21430,
+  true
+ ],
+ "0-11.gz": [
+  "fd4cb6b36cf1c2d9a272aa31c84a81193829ae2bcaf09e1b8052048149c782fd",
+  21627,
+  true
+ ],
+ "0-12.gz": [
+  "393a4d51cb7e3b168f19c6d06dbbde2404272c61fb1e9a6833015ef3d0201078",
+  21961,
+  true
+ ],
+ "0-13.gz": [
+  "6a3e49e3b7480f3641beec305232ce1342aa0c567b96c2579951891e2010d966",
+  21962,
+  true
+ ],
+ "0-14.gz": [
+  "50235a5ae941454b3d5b29cdac575d55336def77b7378a845f2c89ce113f8c09",
+  22521,
+  true
+ ],
+ "0-15.gz": [
+  "dcb1dfcdc4b7d5ec06bbec059f6be5c8e2689998c970b90b1a4d3ab5bf4b8897",
+  21718,
+  true
+ ],
+ "0-16.gz": [
+  "86bce397f7e5a6135c1a525c1dca0557c4e6a3ca4d5791bece182f825a60a611",
+  21696,
+  true
+ ],
+ "0-17.gz": [
+  "06d287d9899bce3f8ac24824cb23cbc611895ebc6f7f432c6beedb3421bb3ee8",
+  22348,
+  true
+ ],
+ "1-00.gz": [
+  "f6da48c54273b963995ee4c52d8882d37fc3a3e64934bfaa157e660744499166",
+  12049,
+  true
+ ],
+ "1-01.gz": [
+  "712e0205dd58e6e152b68f78fab012b783af19e337c1ed651e5842704897fa43",
+  12917,
+  true
+ ],
+ "1-02.gz": [
+  "22d8f8b337b12fa2c1b6502e5e7b712e8417566ef3f1a519787dd4b5dae0d14e",
+  13713,
+  true
+ ],
+ "1-03.gz": [
+  "3fbbfc9dfb4771540fed57c6ea4d9f26953f23c80887abb5dc4ad66662e52b08",
+  13567,
+  true
+ ],
+ "1-04.gz": [
+  "ee1f7b78ee5087b2ca85e981216bda0eccfbb43ddfba175006f7d344b99018b1",
+  13052,
+  true
+ ],
+ "1-05.gz": [
+  "df39e0642b95aec29b6aaf54185b147fd9585d0492aabd5da7607a04446587aa",
+  14484,
+  true
+ ],
+ "1-06.gz": [
+  "eef695faffce8770f5fabc01723a9022bf9417b339ac585cf82e924bfb8a7fd5",
+  14373,
+  true
+ ],
+ "1-07.gz": [
+  "1fc292ffe4ab247fccfea4a4c9c462ea2308299fcc35cd791d59e3de9db4974f",
+  16215,
+  true
+ ],
+ "1-08.gz": [
+  "412bbc4f904f87b644cbd49804bffe199e64111bfdf4646278bd240dbf9a8b26",
+  15235,
+  true
+ ],
+ "1-09.gz": [
+  "be1b231fc07325e2e59a14d8fdaef277d0f5c99273bf02e66810afc2f9315927",
+  15507,
+  true
+ ],
+ "1-10.gz": [
+  "5a4ea87c57cb7ae8f44956fc6fb93b68d600b8cee9f90f4f3ca18cefa0aa6b5f",
+  15707,
+  true
+ ],
+ "1-11.gz": [
+  "a5d9d45c142ab9bdd2b72153607f875f1dbf7ca9d8c815d65497c2c5e45e25a7",
+  16262,
+  true
+ ],
+ "1-12.gz": [
+  "31c68f34cfee5e0f72ae6d9437d9802332759610b04a1b516890f4a95ca18e77",
+  14824,
+  true
+ ],
+ "1-13.gz": [
+  "00b28a0ff3e2e04e113af064c3b040f24c24194f2de425de847d7c1a15088ec7",
+  16073,
+  true
+ ],
+ "1-14.gz": [
+  "ff35e43b35bb7b1ea4eca4db6161e315c6c01476e3971c8e1088c000d8b0de39",
+  16376,
+  true
+ ],
+ "1-15.gz": [
+  "75cf79370b3d7f49068723266de4a1e6680e7d6ae54a1f3f9a3d8157fe3c55b1",
+  16625,
+  true
+ ],
+ "1-16.gz": [
+  "bf352e64f2e313e4d50da36f19df1c43ed5c86de7e569aebc8ee3ffd2039cfe9",
+  15927,
+  true
+ ],
+ "1-17.gz": [
+  "e319f01b965ffe692f387b10bd898faef6f61907ac813594ead4237dd02a6886",
+  16716,
+  true
+ ],
+ "final.json": [
+  "be32d5a8304b01be48649d29e138894157a78ad2a13186c4fe98efcc5b0ee210",
+  16948,
+  true
+ ],
+ "moment.c": [
+  "dbaadaf94216929a952871d17bf4d30f1f339d0f1f3d1b18df6a4eacaecd30fb",
+  2002,
+  true
+ ],
+ "plan.json": [
+  "e445a8b233738bdc7fe4886378a1feddb0fe8f2f7c72cb129af85e3ba6113150",
+  395,
+  true
+ ],
+ "winner0.json": [
+  "e4b5cb13c5b1173b85956af97ae9ffa0c71d41d5b832c38acf6b9b7f93e5fbcd",
+  8796,
+  true
+ ],
+ "winner1.json": [
+  "3a3e843ab5d2e6729fba61af04e22e25c5a660a4e3a953d088633ad14dc9599b",
+  8148,
+  true
+ ]
+}

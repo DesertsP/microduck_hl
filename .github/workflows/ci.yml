@@ -1,0 +1,43 @@
+name: CI
+
+on:
+  push:
+    branches: [main, "refactor/**"]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality-and-sim:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+
+      - name: Sync unified Python environment
+        run: uv sync --group dev
+
+      - name: Install research legacy import compatibility shim
+        run: uv run microduck install-compat
+
+      - name: Lint with ruff
+        run: uv run ruff check src tests sim
+
+      - name: Type-check core package with mypy
+        run: uv run mypy src/microduck
+
+      - name: Verify frozen policies, physics, and manifests
+        run: |
+          python3 -I -B -S policies/verify.py
+          uv run microduck verify --full
+          uv run microduck audit-links
+
+      - name: Run full pytest regression suite
+        run: uv run pytest -v
+
+      - name: Run archived simulator verdict check
+        run: uv run python -m sim.check

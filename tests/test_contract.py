@@ -4,13 +4,22 @@ from pathlib import Path
 
 import numpy as np
 
-from lab.policy import PROFILES, Adapter, Onnx, fixed, load_bundle
-from lab.world import Case, World, dev_case
+from microduck.compat import bind_legacy_lab_paths
+from microduck.paths import local_dir
+
+bind_legacy_lab_paths()
+
+from lab.policy import PROFILES, Adapter, Onnx, fixed, load_bundle  # noqa: E402
+from lab.world import Case, World, dev_case  # noqa: E402
 
 
 class ContractTests(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
+        if not (local_dir() / "model" / "policy.onnx").is_file():
+            raise unittest.SkipTest(
+                "Private local/model/policy.onnx not staged; set MICRODUCK_LOCAL_DIR to run."
+            )
         cls.world = World(load_bundle())
         cls.net = Onnx()
 

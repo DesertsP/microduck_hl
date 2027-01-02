@@ -69,9 +69,10 @@ def simulate(key):
     model = rt.actions.model if rt.actions else rt.sim.m
     if len(q) != row["ticks"] + 1 or passed(row) != (key != "roulade"):
         raise RuntimeError(f"Unexpected result for {key}. Check the local run before publishing.")
-    if name.startswith("kick_"):
-        if not np.array_equal(q[1:, 35:38], rt.actions.arena.trace[:row["ticks"], :3]):
-            raise RuntimeError("Ball path differs from the physics trace")
+    if name.startswith("kick_") and not np.array_equal(
+        q[1:, 35:38], rt.actions.arena.trace[: row["ticks"], :3]
+    ):
+        raise RuntimeError("Ball path differs from the physics trace")
     title = key if name != "roulade" else ("roulade   /   seed 0" if key == name else "roulade   /   r023296")
     value = metric(name, row)
     print(title, value, row["ticks"], row["trajectory"], flush=True)

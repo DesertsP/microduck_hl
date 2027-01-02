@@ -14,11 +14,9 @@ from microduck.compiler import (
     load_library,
     mujoco_shared_library,
 )
-from microduck.integrity import (
-    PHYSICS_SHA256 as PHYSICS,
-    verify_file_sha256 as checked,
-    verify_sim_assets as verify,
-)
+from microduck.integrity import PHYSICS_SHA256 as PHYSICS  # noqa: F401
+from microduck.integrity import verify_file_sha256 as checked
+from microduck.integrity import verify_sim_assets as verify
 from microduck.paths import EXPERIMENT01_ROOT, NIGHT01_POLICY_ROOT, REPO_ROOT, SIM_ROOT
 
 from .frozen_env import Sim, callback

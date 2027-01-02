@@ -3,10 +3,15 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiment01.score import assess, sliding, support
-from experiment01.simulator import END, Sim, inputs
-from lab.policy import PROFILES, Adapter, Onnx, load_bundle
-from lab.world import Case, World
+from microduck.compat import bind_legacy_lab_paths
+from microduck.paths import local_dir
+
+bind_legacy_lab_paths()
+
+from experiment01.score import assess, sliding, support  # noqa: E402
+from experiment01.simulator import END, Sim, inputs  # noqa: E402
+from lab.policy import PROFILES, Adapter, Onnx, load_bundle  # noqa: E402
+from lab.world import Case, World  # noqa: E402
 
 
 class NightTests(unittest.TestCase):
@@ -24,6 +29,10 @@ class NightTests(unittest.TestCase):
 
     @classmethod
     def setUpClass(cls):
+        if not (local_dir() / "model" / "policy.onnx").is_file():
+            raise unittest.SkipTest(
+                "Private local/model/policy.onnx not staged; set MICRODUCK_LOCAL_DIR to run."
+            )
         cls.sim = Sim()
 
     def test_match(self):

@@ -5,9 +5,9 @@ import sys
 import time
 from concurrent.futures import ProcessPoolExecutor
 
-from .__main__ import archived, evaluate, passed, reference, references, task_name
 from . import action_sync
-from .actions import SKILLS, RISES, MODES, WORLDS
+from .__main__ import archived, evaluate, passed, reference, references, task_name
+from .actions import MODES, RISES, SKILLS, WORLDS
 from .native import Runtime
 
 # Known failures are additionally checked in the quick and extended suites.
@@ -63,9 +63,10 @@ def nominal():
         if (q.shape != (n + 1, rt.actions.model.nq) or not np.isfinite(q).all()
                 or np.ptp(q[:, 7:35], axis=0).max() < 0.01):
             raise RuntimeError("Invalid preview " + name)
-        if name.startswith("kick_"):
-            if not np.array_equal(q[1:, 35:38], rt.actions.arena.trace[:n, :3]):
-                raise RuntimeError("Ball trajectory mismatch")
+        if name.startswith("kick_") and not np.array_equal(
+            q[1:, 35:38], rt.actions.arena.trace[:n, :3]
+        ):
+            raise RuntimeError("Ball trajectory mismatch")
         if first is None:
             first = r
         elif name == SKILLS[0]:
@@ -123,7 +124,7 @@ def main():
     print("task / runs / verdicts / trajectories / shared metrics")
     for name, values in counts.items():
         print(name, *values)
-    n, ok, exact, metrics = map(sum, zip(*counts.values()))
+    n, ok, exact, metrics = map(sum, zip(*counts.values(), strict=True))
     print("total", n, ok, exact, metrics)
     return int(ok != n or (args.exact and mismatches != 0))
 

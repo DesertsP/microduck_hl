@@ -1,7 +1,7 @@
 """Render the README comparison from two verified MuJoCo runs. No saved frames required."""
 import argparse
-from pathlib import Path
 import subprocess
+from pathlib import Path
 
 import imageio_ffmpeg as ffmpeg
 import mujoco as mj
@@ -43,7 +43,9 @@ def strip(tick, poses, fonts, top):
         draw.text((2*WIDTH-18, 22), f"{tick/50:.2f} s", font=label, fill=ink, anchor="rm")
         draw.rectangle((0, 42, int(2*WIDTH*tick/END), 43), fill="#68cacf")
     else:
-        for side, (key, q, accent) in enumerate(zip(CASES, poses, ("#82e3c3", "#ffb185"))):
+        for side, (key, q, accent) in enumerate(
+            zip(CASES, poses, ("#82e3c3", "#ffb185"), strict=True)
+        ):
             x = WIDTH * side
             draw.text((x+18, 22), key, font=label, fill=accent, anchor="lm")
             draw.text((x+128, 22), "Pass at 10 m" if not side else "Fall at 4.82 s",

@@ -1,7 +1,6 @@
 import unittest
 
 import numpy as np
-
 from lab.bench import END, START, STOP, matrix, score
 
 

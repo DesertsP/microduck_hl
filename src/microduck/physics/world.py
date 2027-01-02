@@ -195,7 +195,7 @@ class MicroduckWorld:
 
     def advance(self, target: np.ndarray) -> None:
         d, m, p, c = self.d, self.m, self.p, self.case
-        limit = p["max_velocity"] * m.opt.timestep
+        limit = p.get("max_velocity", 100.0) * m.opt.timestep
         for _ in range(SUBSTEPS):
             self.queue.append(np.asarray(target, dtype=float))
             self.goal += np.clip(self.queue.popleft() - self.goal, -limit, limit)

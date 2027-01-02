@@ -4,7 +4,7 @@ import json
 from pathlib import Path
 
 from .__main__ import archived_case, evaluate, passed, task_name
-from .actions import SKILLS, RISES
+from .actions import RISES, SKILLS
 from .native import Runtime
 
 TITLES = {

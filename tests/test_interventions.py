@@ -3,13 +3,25 @@ from unittest.mock import patch
 
 import numpy as np
 
-from experiment01 import payload
-from experiment01.drive_engine import Bench
-from experiment01.drives import cases, configure
-from experiment01.simulator import END, Sim, inputs
+from microduck.compat import bind_legacy_lab_paths
+from microduck.paths import local_dir
+
+bind_legacy_lab_paths()
+
+from experiment01 import payload  # noqa: E402
+from experiment01.drive_engine import Bench  # noqa: E402
+from experiment01.drives import cases, configure  # noqa: E402
+from experiment01.simulator import END, Sim, inputs  # noqa: E402
 
 
 class Interventions(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        if not (local_dir() / "model" / "policy.onnx").is_file():
+            raise unittest.SkipTest(
+                "Private local/model/policy.onnx not staged; set MICRODUCK_LOCAL_DIR to run."
+            )
+
     def setUp(self):
         # Replay within the archived experiment window without changing the global clock.
         self.clock = self.enterContext(patch("experiment01.simulator.time"))

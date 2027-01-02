@@ -9,12 +9,13 @@ from pathlib import Path
 for name in ("OMP_NUM_THREADS", "OPENBLAS_NUM_THREADS", "MKL_NUM_THREADS"):
     os.environ[name] = "1"
 
-import numpy as np
+import numpy as np  # noqa: E402
 
-from research.experiment01 import revision, score
-from .frozen_env import MULTI, SINGLE, assess_motion, generate, inputs
-from .native import Runtime, TRIAL
-from .actions import Actions, MODES, RISES, SKILLS, WORLDS
+from research.experiment01 import revision, score  # noqa: E402
+
+from .actions import MODES, RISES, SKILLS, WORLDS, Actions  # noqa: E402
+from .frozen_env import MULTI, SINGLE, assess_motion, generate, inputs  # noqa: E402
+from .native import TRIAL, Runtime  # noqa: E402
 
 TASKS = ("short", "long", "stand", "cycle", *SINGLE, *MULTI, *SKILLS, *RISES)
 ARCHIVE = TRIAL / "checkpoints/formal01"
@@ -53,8 +54,8 @@ def evaluate(rt, case, preview=None):
     for label, actor in rt.policies.items():
         profile = "execution" if label == "execution" else "export"
         c = rt.sim.reset(seed, fam, profile)
-        def rollout():
-            return rt.sim.run(actor, x, rt.params, stopx=10 if task == "long" else 0)
+        def rollout(policy_fn=actor):
+            return rt.sim.run(policy_fn, x, rt.params, stopx=10 if task == "long" else 0)
 
         if preview is None:
             y = rollout()

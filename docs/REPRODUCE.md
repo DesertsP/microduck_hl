@@ -64,3 +64,17 @@ Use the project research environment for the last two checks. G37 verification n
 | [共享策略 / Frozen policy](../policies/README.md) | `python -I -S policies/verify.py` |
 | [行走与后退 / Walking](../v2/g37/README.md) | `python -B -m v2.g37.ledger` |
 | [坐姿站起 / Sit-to-stand](../sit/V6.md) | `python -B -m sit.audit6` |
+
+## Fusion 离线归档 · Offline verification
+
+在仓库根目录用 Python 3.12 执行。前两条只需标准库，第二条向新目录导出两份独立编译的 C 源码。第三条需要 NumPy，复核候选排名、事件口径和正式成绩。
+
+```powershell
+python -I -B fusion/portable.py
+python -I -B fusion/portable.py --extract local/fusion-export
+python -B -m fusion.check
+```
+
+[核验说明](../fusion/README.md) · [研究记录](../fusion/RECORD.md) · [验收报告](../fusion/REPORT.md)
+
+The first two commands verify the archive and extract the frozen C sources with Python 3.12 alone. The third checks the rankings and recomputes the results with NumPy. Open the [dashboard](../fusion/dashboard.html) and [replay](../fusion/replay.html) locally in a recent browser. Running the original simulations requires the local assets described in the study.

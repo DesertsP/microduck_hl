@@ -4,6 +4,7 @@ from .bench import *
 from concurrent.futures import ProcessPoolExecutor
 def assemble(module):
     if not module:return None
+    if module.startswith('reflex'):return (DIR/module).read_text()
     return (DIR/'affine.h').read_text()+'\n'+(DIR/module).read_text()
 def install(options,profile='original',module=None):
     if not options:
@@ -30,7 +31,7 @@ def plan(tag,keys,opts,profile='original',ref=None,module=None):
        keys=keys,options=opts,source=sha(H.code()),base=sha(PARENT()),profile=profile,ref=ref,
        git=subprocess.check_output(['git','rev-parse','HEAD'],text=True).strip(),script=script)
     if module:
-        info.update(module=module,source=sha(H.code(body=assemble(module))),table=fingerprint(DIR/'affine.h'))
+        info.update(module=module,source=sha(H.code(body=assemble(module))),table=None if module.startswith('reflex') else fingerprint(DIR/'affine.h'))
     (d/'plan.json').write_text(json.dumps(info))
     (d/'transfer.c').write_bytes((DIR/(module or 'transfer.c')).read_bytes())
     return d

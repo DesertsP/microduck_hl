@@ -121,7 +121,8 @@ The [iteration log](experiment01/OPTIMIZATION_LOG.md) and [controller history](e
 | Motion | Paired simulation results | Code and evidence |
 |---|---|---|
 | Walking and reversing | Across 10,552 cases, G37 + RR01 reduced falls by 37.6% relative to q09. RR01 added 24 passes over G37 alone with no additional falls. | [Controller](v2/g37/original/merged.c) · [Integration tests](v2/g37/README.md) · [Reverse study](rr/README.md) |
-| Push recovery and fall protection | Falls decreased by 18.19% in the full-body perturbation tests. The walking benchmark recorded 42 new falls. The candidate remains offline. | [Comparison](impulse/compare.html) · [Study](impulse/README.md) · [Report](impulse/REPORT.md) |
+| Balance under disturbance | Across 27,216 matched trials, fall rates were 51.95% for G37 + RR01, 24.26% for the C candidate and 29.78% for RL. The candidate met the target at 7 of 9 levels, missing the two lightest. The default stays unchanged. | [Dashboard](advance/dashboard.html) · [Evaluation](advance/REPORT.md) · [Earlier study](impulse/README.md) |
+| Getting up and resuming motion | In 365 trials where all three fell, the C candidate and RL returned upright in a median 3.90 and 1.52 seconds. They resumed motion in 352 and 295 trials. A stop during get-up interrupts the candidate’s recovery. | [Replay](advance/journey.html) · [24-second trials](advance/LONG.md) · [Study](advance/README.md) |
 | Sit-to-stand | In 2,688 cases, V5, V6 and the original ONNX policy fell 149, 133 and 39 times respectively. V6 completed 93.86% of cases and ONNX completed 91.26%. | [Controller](sit/confirm6/assist.c) · [Paired evaluation](sit/V6.md) · [Research log](sit/PROGRESS.md) |
 
 Relative to q09, the combined walking policy still had [two new falls](v2/g37/original/replays.csv) on 10 m mat walks. The walking evaluation used q09 for sit-to-stand. V6 was evaluated separately. These results do not establish hardware readiness for a combined controller.

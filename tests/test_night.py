@@ -1,14 +1,27 @@
 import unittest
+from unittest.mock import patch
 
 import numpy as np
 
+from experiment01.score import assess, sliding, support
+from experiment01.simulator import END, Sim, inputs
 from lab.policy import PROFILES, Adapter, Onnx, load_bundle
 from lab.world import Case, World
-from experiment01.score import assess, sliding, support
-from experiment01.simulator import Sim, inputs
 
 
 class NightTests(unittest.TestCase):
+    def setUp(self):
+        # Replay within the archived experiment window without changing the global clock.
+        self.clock = self.enterContext(patch("experiment01.simulator.time"))
+        self.clock.time.return_value = END - 60
+
+    def test_expired_experiment_blocks_rollout(self):
+        self.sim.reset()
+        x, _ = inputs(0, noise=False)
+        self.clock.time.return_value = END
+        with self.assertRaises(TimeoutError):
+            self.sim.run("fixed", x)
+
     @classmethod
     def setUpClass(cls):
         cls.sim = Sim()

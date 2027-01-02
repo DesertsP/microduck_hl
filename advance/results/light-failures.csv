@@ -1,0 +1,12 @@
+﻿seed,task,floor,push_ms,heading,wave,Ns,base_ms,test_ms,rl_ms,test_phase,test_saturated,test_gain
+92000237,back,patch,2660,4,hit,0.14,,5360,,both,37,0.72325
+92000237,back,patch,2660,4,hit,0.24,3580,,3480,both,0,0.72325
+92000237,back,patch,2660,4,press,0.24,3660,5400,,both,13,0.72325
+92000237,back,patch,2660,4,train,0.24,,3420,,both,10,0.72325
+92000390,back,mat,2740,7,hit,0.24,,6400,,right,42,0.26507
+92000524,fast,exit,2540,1,hit,0.24,,,3300,left,0,0.64145
+92000758,fast,wood,2000,6,hit,0.24,2640,,2760,transfer,9,0.47803
+92000835,turnR,patch,2960,15,hit,0.24,,3760,,transfer,15,0.4197
+92000840,back,enter,2420,7,hit,0.24,,4540,,left,11,0.55301
+92000928,walk,mat,2720,17,hit,0.24,3420,3420,,both,13,0.84472
+92001033,turnR,wood,3200,19,hit,0.24,,,4240,transfer,1,0.67478

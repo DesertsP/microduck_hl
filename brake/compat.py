@@ -39,6 +39,9 @@ def test(k):
     assert len(seq)==9
     return summary(k,g)
 def launch(n,size,tag):
+    # The local sysid helper prepends another worktree. Resolve this package first
+    # for Windows spawn even when main now contains an earlier brake snapshot.
+    sys.path.insert(0,str(DIR.parent))
     grid=list(C.disturbances(15200000,size))+[k for k in design(15203000,size)if not k[2]]
     d=OUT/tag;d.mkdir(exist_ok=False)
     meta=stamp(tag,grid,DIR/'freeze','original')
